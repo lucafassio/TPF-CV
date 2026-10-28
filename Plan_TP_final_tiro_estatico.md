@@ -23,9 +23,11 @@ Ese objetivo se desarrollará de manera progresiva: primero obtener detecciones 
 - Se explorará transformar los ejemplos de manos cercanas para representar su apariencia a mayor distancia de cámara.
 - Se contempla realizar **fine-tuning**, es decir, ajustar un modelo preentrenado para la tarea de manos a distancia.
 - Se integrará la información corporal y de la mano para detectar fases y analizar la técnica del tiro.
+- Se incorporará un detector preentrenado de pelota como apoyo para localizar la liberación y relacionar el movimiento de la pelota con la mano y el cuerpo. Se probarán los modelos de E-BARD identificados previamente.
+- La detección del aro se evaluará como un extra para contextualizar la trayectoria y explorar el resultado del tiro cuando sea observable.
 - Se analizarán los resultados y las limitaciones de cada etapa y del sistema completo.
 
-**Todavía no está decidido** qué modelos o datasets se usarán, cuántas cámaras habrá ni cómo se implementará la integración. Las tres redes son una organización inicial del problema, no una arquitectura definitiva ni la obligación de entrenar tres modelos desde cero.
+**Todavía no está decidido** qué modelos o datasets se usarán definitivamente, cuántas cámaras habrá ni cómo se implementará la integración. E-BARD queda identificado como candidato concreto para la detección auxiliar de pelota y, como extra, de aro. Las tres redes son una organización inicial del problema, no una arquitectura definitiva ni la obligación de entrenar tres modelos desde cero.
 
 ## 3. Objetivos
 
@@ -43,6 +45,8 @@ Investigar la integración de detección de personas, estimación de pose corpor
 6. Integrar las señales en una secuencia temporal coherente.
 7. Identificar las fases del tiro y los instantes relevantes que puedan observarse.
 8. Evaluar qué información permite describir la técnica y qué criterios adicionales hacen falta para recomendar correcciones.
+9. Probar la detección de pelota y medir su utilidad para localizar la liberación y describir su movimiento respecto de la mano.
+10. Como extra, evaluar la detección del aro y su utilidad para contextualizar la trayectoria y el resultado observable del tiro.
 
 ## 4. Componentes del sistema
 
@@ -51,9 +55,11 @@ Investigar la integración de detección de personas, estimación de pose corpor
 | 1. Detección del jugador | Localizar a la persona que realiza el tiro | Región del jugador por cuadro y, si hace falta, identidad temporal | Elegir y probar un detector |
 | 2. Pose corporal 3D | Estimar postura y movimiento del cuerpo | Articulaciones 3D y señales de confianza cuando el modelo las provea | Elegir método, referencia de coordenadas y forma de evaluación |
 | 3. Mano | Localizar la mano y estimar su postura o puntos articulares | Región de la mano, puntos y confianza según el modelo elegido | Definir salida 2D o 3D, dataset y adaptación a distancia |
-| Integración y análisis | Combinar cuerpo y mano a lo largo del tiempo | Secuencia integrada, fases y descriptores del tiro | Resolver correspondencias, coordenadas y evaluación temporal |
+| Auxiliar: pelota | Detectar y seguir la pelota para apoyar la localización de la liberación | Cajas, confianza y trayectoria 2D cuando pueda mantenerse | Probar pesos E-BARD y validar continuidad y oclusiones en videos propios |
+| Extra: aro | Localizar el objetivo y contextualizar la trayectoria | Caja del aro y posición relativa de la pelota en imagen | Evaluar detección y visibilidad; definir si permite analizar el resultado |
+| Integración y análisis | Combinar cuerpo, mano y señal auxiliar de pelota a lo largo del tiempo | Secuencia integrada, fases y descriptores del tiro | Resolver correspondencias, coordenadas y evaluación temporal |
 
-La integración y el análisis pueden necesitar reglas, procesamiento temporal o un modelo adicional. Eso no está definido y no cambia la organización conceptual en tres componentes visuales.
+Los tres componentes centrales se complementan con detección auxiliar de pelota y, como extra, de aro. Un mismo detector podría aportar jugador, pelota y aro si funciona adecuadamente; esta organización no obliga a usar una red independiente por objeto ni a entrenar otro modelo desde cero. La integración y el análisis pueden necesitar reglas, seguimiento o procesamiento temporal adicionales.
 
 ### Flujo conceptual
 
@@ -75,7 +81,19 @@ Detección del jugador
                            Devolución, si hay criterios validados
 ```
 
+El detector auxiliar de pelota se ejecutará sobre el video y aportará señales a la integración y a la detección de fases. La detección del aro se conectará al análisis de trayectoria y resultado como una extensión opcional.
+
 Este diagrama representa dependencias conceptuales. Aún no fija si los modelos recibirán el cuadro completo, un recorte del jugador o un recorte específico de la mano.
+
+### Detector candidato de pelota y extra de aro
+
+Se propone probar los modelos preentrenados de [E-BARD detection models](https://huggingface.co/GabrieleGiudici/E-BARD-detection-models), identificados en la investigación previa: **YOLOv8n y RF-DETR Nano**, documentados para pelota, aro, jugadores y árbitros. El [repositorio de E-BARD](https://github.com/GabrieleGiudic/E-BARD) y el [dataset de detección](https://huggingface.co/datasets/GabrieleGiudici/E-BARD-detection) quedan como referencias del recurso.
+
+**Estado del recurso:** se había revisado su documentación y una muestra del dataset; los pesos no se habían descargado ni ejecutado. Su rendimiento en nuestros videos de tiro estático sigue pendiente de comprobación. La primera prueba reutilizará pesos publicados; cualquier ajuste posterior se decidirá según los errores observados.
+
+- **Pelota, auxiliar previsto:** obtener detecciones y una trayectoria 2D cuando sea posible, relacionarlas con la mano y estimar un intervalo de liberación. La separación aparente en una imagen puede ser ambigua por perspectiva u oclusión; el instante se contrastará con anotaciones manuales.
+- **Aro, extra:** aprovechar la clase correspondiente del mismo detector si resulta útil, sin exigir otra red. Explorar posición relativa pelota–aro y resultado visible del tiro. Una caja del aro y una trayectoria 2D no bastan por sí solas para asegurar enceste ni reconstruir una trayectoria 3D.
+- **Prueba inicial:** comparar los candidatos sobre una muestra corta, registrar cobertura, falsos positivos, pérdidas cerca de la mano, continuidad temporal y tiempo de inferencia; seleccionar el que resulte adecuado para el equipo y las capturas.
 
 ## 5. Línea de trabajo de manos: de cerca a distancia
 
@@ -121,7 +139,7 @@ Se intentará evaluar las variantes sobre **capturas reales a distancia**, adem�
 - **Continuidad:** tratar detecciones faltantes, oclusiones y cambios bruscos entre cuadros.
 - **Confianza:** identificar cuándo la información es insuficiente para analizar un movimiento.
 
-Como primera integración se propone usar la muñeca corporal para orientar la búsqueda de la mano y superponer las salidas sobre el video. Una reconstrucción 3D conjunta y consistente requerirá una validación específica; no queda resuelta solo por mostrar ambas predicciones juntas.
+Como primera integración se propone usar la muñeca corporal para orientar la búsqueda de la mano y superponer las salidas sobre el video. Las detecciones de pelota se alinearán con esos mismos cuadros y coordenadas de imagen para analizar su separación de la mano; cuando falten detecciones, se registrará la incertidumbre. La posición del aro se incorporará solo en los experimentos del extra. Una reconstrucción 3D conjunta y consistente requerirá una validación específica; no queda resuelta solo por mostrar ambas predicciones juntas.
 
 ## 7. Fases del tiro y análisis técnico
 
@@ -132,7 +150,7 @@ Como esquema inicial de trabajo se proponen las siguientes fases:
 3. Lanzamiento y liberación.
 4. Seguimiento del gesto.
 
-**Son categorías provisionales.** La definición final, sus límites y el tratamiento del instante de liberación deberán fijarse con bibliografía y un protocolo de anotación. Si la liberación no puede observarse con claridad, habrá que registrar esa incertidumbre. La detección de pelota podría ser una herramienta auxiliar, pero no está acordada como una cuarta red obligatoria.
+**Son categorías provisionales.** La definición final, sus límites y el tratamiento del instante de liberación deberán fijarse con bibliografía y un protocolo de anotación. Si la liberación no puede observarse con claridad, habrá que registrar esa incertidumbre. Se incorpora la detección de pelota como herramienta auxiliar para estimar la liberación y contrastarla con las señales de cuerpo y mano. Su aporte se medirá comparando la localización temporal con y sin esta señal. El aro queda como extra y no condiciona la detección de las fases corporales.
 
 Entre las variables candidatas a estudiar están la trayectoria de la muñeca, la relación entre hombro, codo y muñeca, el movimiento corporal y la postura de la mano durante el lanzamiento y el seguimiento. No se han fijado ángulos ideales ni umbrales de corrección.
 
@@ -144,9 +162,10 @@ Detectar fases, describir una ejecución y calificar su calidad son tareas difer
 |---|---|---|
 | 1. Manos cercanas | Precisar el dataset y probar un modelo de manos | Ejemplos, cobertura, errores y definición de la salida |
 | 2. Jugador y cuerpo 3D | Probar detección de persona y pose sobre videos de tiro estático | Secuencias visualizadas y registro de articulaciones utilizables |
+| 2b. Pelota y extra de aro | Probar detectores E-BARD en la captura piloto y seguimiento de pelota; explorar aro si es visible | Video con cajas, cobertura, pérdidas, costo e intervalos de liberación contrastados manualmente |
 | 3. Manos a distancia | Construir transformaciones, ajustar el modelo y comparar variantes | Resultados por tamaño aparente y capturas reales cuando estén disponibles |
-| 4. Integración | Asociar cuerpo y mano, alinear tiempos y coordenadas | Video integrado y registro de fallos de correspondencia |
-| 5. Fases | Definir etiquetas temporales e implementar una referencia | Comparación con anotaciones de fases |
+| 4. Integración | Asociar cuerpo y mano e incorporar pelota; alinear tiempos y coordenadas | Video integrado y registro de fallos de correspondencia y detecciones faltantes |
+| 5. Fases | Definir etiquetas temporales y comparar referencias con y sin pelota | Comparación con anotaciones de fases y error temporal de liberación |
 | 6. Análisis técnico | Definir descriptores y criterios de devolución | Mediciones interpretables y ejemplos revisados |
 | 7. Evaluación y presentación | Comparar variantes y analizar errores | Resultados cuantitativos, visualizaciones, informe y demostración |
 
@@ -166,6 +185,7 @@ Contamos con la definición conceptual del objetivo, los tres componentes, la pr
 | `evidencia_basquet/spl_sample_0.json` y `spl_sample_1.json` | El informe anterior registra dos muestras de secuencias 3D de cuerpo y pelota de SPL | Posible material exploratorio; no constituye referencia de videos propios |
 | Referencia a PoseShot en la revisión anterior | Antecedente de detección de fases del tiro libre | Acceso a videos no confirmado en ese informe; requiere revisión para el nuevo alcance |
 | [Estado anterior de la idea de básquet](Estado_idea_basquet_I308.md) | Investigación de acciones, rebotes e identidad y resumen de requisitos académicos | Se conserva como historial; su objetivo principal no es el actual |
+| Modelos de detección E-BARD enlazados en la sección 4 | Candidatos YOLOv8n y RF-DETR Nano para pelota, aro y jugador | Recurso identificado; pesos pendientes de descarga, ejecución y evaluación en tiros estáticos |
 | Archivos de BARD y E-BARD | Material reunido para reconocimiento de acciones y detección en partidos | No se asume que provea etiquetas de mano o pose 3D para este proyecto |
 
 Esta tabla resume lo registrado en documentos existentes, sin una nueva verificación externa de sus fuentes. La existencia de archivos o antecedentes no demuestra que sean suficientes para entrenar o evaluar el sistema propuesto.
@@ -183,6 +203,8 @@ También registran entregables de informe, código y póster con defensa, y la n
 - Ejemplos reales con diferentes distancias o tamaños aparentes de mano.
 - Anotaciones de fases y, si se pretende medir precisión 3D, una referencia 3D compatible.
 - Criterios y etiquetas de técnica para evaluar las devoluciones del corrector.
+- Una muestra anotada de pelota e intervalos de liberación para evaluar el detector y su aporte temporal.
+- Para el extra de aro: capturas donde se vean aro y llegada de la pelota, con cajas y resultado anotados si se evalúa esa tarea.
 
 Como primera captura piloto se propone una persona por escena, cámara fija y cuerpo completo visible. La posición de cámara, cantidad de cámaras, resolución, frecuencia de cuadros, distancia y número de participantes siguen abiertos. El tiro libre puede ser un escenario inicial, pero **tiro estático no queda restringido todavía a tiro libre**.
 
@@ -195,6 +217,8 @@ Las métricas se elegirán según las etiquetas disponibles; no se fijan metas n
 | Jugador | Que se localice al tirador | Cobertura y calidad de localización frente a cajas anotadas |
 | Cuerpo 3D | Que la pose sea útil y consistente | Error 3D solo si existe referencia compatible; análisis visual y estabilidad como diagnósticos complementarios |
 | Mano | Que la adaptación ayude a distancia | Error de puntos 2D o 3D según las etiquetas, cobertura y resultados por tamaño en píxeles |
+| Pelota | Que se localice y aporte a identificar la liberación | Calidad de cajas, cobertura, pérdidas temporales y error de liberación con y sin pelota |
+| Aro (extra) | Que se localice el objetivo y aporte contexto observable | Calidad de cajas; si se implementa resultado, evaluarlo por separado frente a etiquetas manuales |
 | Integración | Que mano y cuerpo correspondan | Frecuencia de asociaciones correctas, pérdidas y discontinuidades |
 | Fases | Que se localicen las etapas del gesto | F1 por fase y error temporal de límites frente a anotaciones |
 | Devolución técnica | Que el análisis coincida con criterios definidos | Comparación con etiquetas o revisión experta; sin esa referencia, limitar conclusiones a descripción |
@@ -221,15 +245,17 @@ La novedad y el alcance académico requieren revisar trabajos previos. No damos 
 | Oclusión por pelota o cuerpo | Puede ocultar los puntos más relevantes | Evaluar visibilidad y definir tratamiento de faltantes |
 | Diferencia entre datos cercanos y tiros reales | Las transformaciones podrían transferirse poco | Comparar con ejemplos reales a distancia |
 | Pose 3D | Depende del método y de las condiciones de cámara | Definir si será monocular o multicámara y cómo se validará |
+| Pelota pequeña, rápida u oculta | Puede perderse justo en la liberación | Medir pérdidas, desenfoque y error temporal; permitir intervalos inciertos |
+| Aro y resultado (extra) | Perspectiva y oclusiones pueden volver ambiguo el enceste | Exigir visibilidad y anotaciones antes de concluir el resultado |
 | Unión de modelos | Pueden producir coordenadas incompatibles | Definir una representación común |
 | Corrección técnica | Requiere criterios más allá de detectar puntos | Determinar qué devoluciones podrán validarse |
 | Alcance y recursos | Integrar todos los componentes puede exceder el plazo | Medir una primera referencia y priorizar un experimento central |
 
 ## 14. Alcance progresivo y próximos pasos
 
-**Visión completa:** jugador + cuerpo 3D + mano a distancia + integración + fases + devolución técnica.
+**Visión completa:** jugador + cuerpo 3D + mano a distancia + pelota auxiliar + integración + fases + devolución técnica. **Extra:** aro y análisis del resultado observable del tiro.
 
-**Primer hito propuesto:** ejecutar los componentes sobre una muestra corta de tiros y comprobar si la mano y las articulaciones corporales contienen información suficiente. Este hito permite evaluar la viabilidad antes de comprometer un entrenamiento extenso.
+**Primer hito propuesto:** ejecutar los componentes sobre una muestra corta de tiros y comprobar si la mano y las articulaciones corporales contienen información suficiente; probar también el detector de pelota y su utilidad cerca de la liberación. Si el aro es visible, registrar su detección como exploración del extra. Este hito permite evaluar la viabilidad antes de comprometer un entrenamiento extenso.
 
 **Recorte experimental posible:** concentrar el aporte en la adaptación de manos a distancia y medir su efecto sobre una tarea definida de análisis del tiro. Si las correcciones no pueden validarse, la salida deberá describir las fases y mediciones disponibles, conservando el corrector como objetivo posterior.
 
@@ -237,11 +263,11 @@ Próximas acciones:
 
 1. Identificar qué se quiso señalar con “dataset háptico” y verificar su contenido.
 2. Reunir una primera muestra de video representativa de la distancia de uso.
-3. Elegir modelos candidatos para los tres componentes y ejecutar una referencia.
+3. Elegir modelos candidatos para los tres componentes centrales y ejecutar una referencia. En paralelo, descargar y probar los pesos de detección E-BARD, evaluar pelota y registrar aro como extra.
 4. Definir la representación y el experimento de adaptación de manos.
 5. Medir visibilidad, errores y costo para cerrar un alcance concreto.
 6. Revisar bibliografía y presentar la reformulación a la cátedra.
 
 ## 15. Resumen de la propuesta para reutilizar
 
-El proyecto propone analizar la técnica de tiro estático en básquet mediante la integración de tres componentes de visión artificial: detección del jugador, estimación de pose corporal 3D y estimación de la mano. Se investigará la adaptación de un modelo de manos a condiciones de captura a distancia, partiendo de datos cercanos y transformaciones que representen un menor tamaño aparente. La información corporal y de la mano se combinará para identificar fases del tiro y estudiar su ejecución. El objetivo final es ofrecer devoluciones sobre la técnica, cuyo alcance dependerá de la calidad de las estimaciones y de los criterios de evaluación que puedan validarse.
+El proyecto propone analizar la técnica de tiro estático en básquet mediante la integración de tres componentes de visión artificial: detección del jugador, estimación de pose corporal 3D y estimación de la mano. Se investigará la adaptación de un modelo de manos a condiciones de captura a distancia, partiendo de datos cercanos y transformaciones que representen un menor tamaño aparente. La información corporal y de la mano se combinará con un detector auxiliar de pelota, inicialmente con modelos preentrenados de E-BARD, para identificar fases del tiro y estudiar su ejecución, especialmente la liberación. Como extra se evaluará detectar el aro para contextualizar la trayectoria y explorar el resultado observable del tiro. El objetivo final es ofrecer devoluciones sobre la técnica, cuyo alcance dependerá de la calidad de las estimaciones y de los criterios de evaluación que puedan validarse.

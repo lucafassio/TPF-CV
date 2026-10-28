@@ -1,0 +1,17 @@
+# Config y notas personales de agentes
+.claude/
+CLAUDE.local.md
+
+# Secretos
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Herramientas locales
+graphify-out/

@@ -50,7 +50,7 @@ virtuales) estan en `.gitignore`. Lo que el equipo comparte va en `AGENTS.md`,
 
 ### 5. Tablero de progreso para el equipo
 
-`docs/progreso.html` es lo que leen los integrantes; no leen issues ni docs de
+`progreso.html` (raiz del repo) es lo que leen los integrantes; no leen issues ni docs de
 research. Cada vez que se cierra un ticket del mapa (issue `wayfinder:map`),
 actualizarlo en el mismo trabajo: fecha, contador de decisiones, estado de la
 ruta y, si cambia algo para el equipo, hallazgos, decisiones o temas abiertos.

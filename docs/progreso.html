@@ -1,0 +1,376 @@
+<title>Bitacora del corrector de tiro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Pagina de seguimiento para el equipo (lectura humana).
+  Fuente de verdad: mapa wayfinder (issue 1) y docs/research/.
+  Al cerrar un ticket del mapa: actualizar la fecha, el contador, el estado del
+  ticket en "La ruta" y, si cambia algo para el equipo, "Lo que ya sabemos",
+  "Lo que ya decidimos" o "Para hablar entre los tres".
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* layout: columna de lectura unica; la ruta como linea de etapas, de izquierda a derecha en escritorio y apilada en celular */
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --ink: #172033;
+    --muted: #5b6375;
+    --line: #dde1e8;
+    --accent: #c9531c;
+    --accent-soft: #fbe9df;
+    --done: #2f7d4f;
+    --done-soft: #e3f2e8;
+    --open: #b26b00;
+    --open-soft: #fdf0d8;
+    --blocked: #7a8191;
+    --blocked-soft: #eceef2;
+    --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11151d; --surface: #191f2a; --ink: #e8ebf1; --muted: #a2a9b8; --line: #2a3242;
+      --accent: #f07a3e; --accent-soft: #3a2418;
+      --done: #6cc792; --done-soft: #1a3226; --open: #f0b44c; --open-soft: #3a2d14;
+      --blocked: #8d94a3; --blocked-soft: #232a36;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151d; --surface: #191f2a; --ink: #e8ebf1; --muted: #a2a9b8; --line: #2a3242;
+    --accent: #f07a3e; --accent-soft: #3a2418;
+    --done: #6cc792; --done-soft: #1a3226; --open: #f0b44c; --open-soft: #3a2d14;
+    --blocked: #8d94a3; --blocked-soft: #232a36;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding-block: 40px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 56px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); letter-spacing: 0.005em; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.35rem; font-weight: 600; }
+  p { margin: 0; max-width: 68ch; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  section { display: grid; gap: 20px; }
+  .section-head { display: grid; gap: 6px; }
+  .section-head p { color: var(--muted); }
+
+  /* cabecera */
+  header { display: grid; gap: 18px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .stage-pill {
+    font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+    background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px;
+  }
+  .lede { font-size: 1.15rem; max-width: 60ch; }
+
+  /* estado */
+  .status {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+  .score { display: grid; gap: 4px; }
+  .score-num { font-family: var(--font-display); font-size: 4rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score-num small { font-size: 2rem; color: var(--muted); }
+  .bar { height: 8px; background: var(--blocked-soft); border-radius: 999px; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: var(--accent); }
+  .status-text { display: grid; gap: 10px; min-width: 0; }
+  @media (max-width: 640px) { .status { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ruta */
+  .route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .stage { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .stage-label { border-top: 3px solid var(--line); padding-top: 10px; display: grid; gap: 2px; }
+  .stage.is-done .stage-label { border-color: var(--done); }
+  .stage.is-now .stage-label { border-color: var(--accent); }
+  .stage-label h3 { font-size: 1.2rem; }
+  .ticket {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.92rem;
+    line-height: 1.35;
+  }
+  .chip {
+    justify-self: start;
+    font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .chip.done { background: var(--done-soft); color: var(--done); }
+  .chip.open { background: var(--open-soft); color: var(--open); }
+  .chip.blocked { background: var(--blocked-soft); color: var(--blocked); }
+  .ticket .why { color: var(--muted); font-size: 0.82rem; }
+  @media (max-width: 860px) { .route { grid-template-columns: minmax(0, 1fr); } }
+
+  /* hallazgos */
+  .findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .finding {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0;
+  }
+  .finding ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .finding .so { border-top: 1px solid var(--line); padding-top: 10px; font-size: 0.92rem; }
+  .finding .so b { font-weight: 600; }
+  .finding.wide { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .findings { grid-template-columns: minmax(0, 1fr); } }
+
+  /* listas de decisiones */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .plain-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .plain-list li { display: grid; gap: 2px; min-width: 0; }
+  .plain-list b { font-weight: 600; }
+  .plain-list span { color: var(--muted); }
+  @media (max-width: 720px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+
+  /* temas para hablar */
+  .talk { display: grid; gap: 14px; }
+  .talk-item {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0; padding: 18px 20px; display: grid; gap: 8px;
+  }
+  .talk-item .lean { font-size: 0.92rem; color: var(--muted); }
+
+  /* glosario */
+  dl { margin: 0; display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 10px 24px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dd { margin-bottom: 8px; } }
+
+  footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 6px; }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="meta-row">
+      <span class="stage-pill">Etapa: planificacion</span>
+      <span class="eyebrow">Actualizado 28 oct 2026</span>
+    </div>
+    <h1>Corrector de tecnica de tiro libre</h1>
+    <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
+  </header>
+
+  <section aria-labelledby="estado">
+    <div class="status">
+      <div class="score">
+        <span class="eyebrow" id="estado">Decisiones de planificacion</span>
+        <span class="score-num">5<small> / 12</small></span>
+        <div class="bar" role="img" aria-label="5 de 12 resueltas"><span style="width: 41.7%"></span></div>
+      </div>
+      <div class="status-text">
+        <p><b>Terminamos la investigacion inicial.</b> Cinco busquedas en paralelo cubrieron biomecanica del tiro, datasets publicos, datasets de manos, modelos preentrenados y como otros sistemas dan correcciones.</p>
+        <p><b>Lo siguiente:</b> definir las fases del tiro y el instante en que la pelota sale de la mano. Es una charla con Luca como fuente de basquet, apoyada en lo investigado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ruta">
+    <div class="section-head">
+      <h2 id="ruta">La ruta</h2>
+      <p>Cada caja es una decision. Las de la derecha esperan a las de la izquierda. Al final de la ruta queda la especificacion completa del pipeline, lista para implementar.</p>
+    </div>
+    <div class="route">
+      <div class="stage is-done">
+        <div class="stage-label"><span class="eyebrow">Etapa 1</span><h3>Investigar</h3></div>
+        <div class="ticket"><span class="chip done">Hecho</span>Biomecanica del tiro libre</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Datasets publicos de tiro</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Datasets de manos a distancia</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Modelos preentrenados</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Como dan feedback otros sistemas</div>
+      </div>
+      <div class="stage is-now">
+        <div class="stage-label"><span class="eyebrow">Etapa 2</span><h3>Probar y definir</h3></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Fases del tiro e instante de liberacion</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Correr modelos preentrenados sobre videos de tiro</div>
+      </div>
+      <div class="stage">
+        <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Que correcciones da el sistema<span class="why">Espera: fases</span></div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Que red entrenamos nosotros<span class="why">Espera: prueba de modelos</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: red propia</span></div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Arquitectura del pipeline<span class="why">Espera: red propia</span></div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Como se muestra la correccion<span class="why">Espera: correcciones</span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-label"><span class="eyebrow">Despues</span><h3>Construir</h3></div>
+        <div class="ticket">Especificacion completa, repartida en tareas de implementacion</div>
+        <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sabemos">
+    <div class="section-head">
+      <h2 id="sabemos">Lo que ya sabemos</h2>
+      <p>Resumen de cada investigacion. El documento completo, con referencias, esta en el link de cada tarjeta.</p>
+    </div>
+    <div class="findings">
+
+      <article class="finding">
+        <span class="eyebrow">Biomecanica</span>
+        <h3>Que hace bien o mal un tiro libre</h3>
+        <ul>
+          <li>No hay un esquema de fases oficial para el tiro libre. Los estudios usan momentos concretos: cuando arranca el empuje de piernas y cuando la pelota deja la mano.</li>
+          <li>Errores con mas respaldo: codo abierto hacia afuera, soltar la pelota bajo, tronco inclinado hacia adelante y piernas apuradas o fuera de secuencia con el brazo.</li>
+          <li>No existen angulos ideales validados. Lo que distingue a un buen tirador es la consistencia, asi que conviene comparar a cada uno contra sus propios tiros.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> el codo abierto solo se ve desde atras, asi que la camara trasera es necesaria. Hay que grabar a 60 cuadros por segundo o mas.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/biomecanica-tiro-libre.md">Leer completo</a>
+      </article>
+
+      <article class="finding">
+        <span class="eyebrow">Datos de tiro</span>
+        <h3>Que hay publicado</h3>
+        <ul>
+          <li>Ningun dataset publico trae video, esqueleto y fases o tecnica juntos.</li>
+          <li>El mejor recurso es SPL Open Data: 583 tiros libres de 5 tiradores, con esqueleto 3D (incluidos los dedos) y la pelota. No incluye video.</li>
+          <li>El unico video publico de tiros libres es de transmisiones de la NBA, sin camara fija ni nuestros angulos.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> SPL sirve para desarrollar el analisis antes de tener video, pero para evaluar el sistema hace falta algo de video propio.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/datasets-tiro-estatico.md">Leer completo</a>
+      </article>
+
+      <article class="finding">
+        <span class="eyebrow">Manos</span>
+        <h3>El dataset "haptico" y la mano a distancia</h3>
+        <ul>
+          <li>No existe un dataset llamado "haptico". Los candidatos son FreiHAND, HOGraspNet (el unico con pelotas) y DexYCB.</li>
+          <li>La idea del profe funciona: se achica la imagen de una mano cercana para simular distancia y las etiquetas siguen siendo validas.</li>
+          <li>Simularlo no alcanza para probarlo. La evaluacion final tiene que ser con manos reales filmadas de lejos.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> en un video 1080p la mano ocupa unos 87 px a 3 m y 33 px a 8 m. Cuanto mas chica, mas sentido tiene el experimento.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/datasets-mano-distancia.md">Leer completo</a>
+      </article>
+
+      <article class="finding">
+        <span class="eyebrow">Modelos</span>
+        <h3>Que redes usamos sin entrenar</h3>
+        <ul>
+          <li>Persona: RT-DETR o YOLO. Esqueleto 2D con cuerpo y manos: RTMW, que corre hasta en CPU.</li>
+          <li>Esqueleto 3D real en metros solo sale con dos camaras sincronizadas. Con una sola camara el 3D es aproximado.</li>
+          <li>Pelota: el detector de E-BARD, que encuentra la pelota en apenas un 57% de los casos en video NBA. Probablemente haya que ajustarlo.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> ningun modelo publica resultados segun el tamano de la mano. Medir eso puede ser nuestro aporte.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/modelos-preentrenados.md">Leer completo</a>
+      </article>
+
+      <article class="finding wide">
+        <span class="eyebrow">Correcciones</span>
+        <h3>Como corrigen otros sistemas</h3>
+        <ul>
+          <li>Hay cuatro familias: reglas sobre angulos, comparacion contra un tiro de referencia, redes que aprenden errores y modelos de lenguaje que redactan el feedback.</li>
+          <li>Las redes que aprenden errores necesitan miles de clips etiquetados por expertos y aun asi rinden poco. No es viable para nosotros.</li>
+          <li>Lo que encaja: reglas con un margen de tolerancia por fase. Cada correccion dice en que fase pasa, que variable, hacia donde se desvia y cuanto se tolera.</li>
+          <li>Para validar con pocas etiquetas: pedirle al tirador que cometa un error a proposito, de modo que la consigna ya funciona como etiqueta.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> la red que entrenemos va antes del corrector (manos, esqueleto o fases), no en el corrector mismo.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/feedback-tecnica-deportiva.md">Leer completo</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="decidimos">
+    <div class="two-col">
+      <div class="section-head" style="gap: 16px;">
+        <h2 id="decidimos">Lo que ya decidimos</h2>
+        <ul class="plain-list">
+          <li><b>Solo tiro estatico</b><span>Tiro desde posicion fija, sin salto. Foco en tiro libre.</span></li>
+          <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
+          <li><b>Camaras en angulos fijos</b><span>Idea inicial: una de perfil y una desde atras.</span></li>
+          <li><b>Usamos modelos ya entrenados</b><span>Deteccion, esqueleto y pelota se usan como vienen y se citan. El TP es el pipeline que los une.</span></li>
+          <li><b>Primero planificar, despues construir</b><span>Al terminar la ruta tenemos la especificacion completa, y recien ahi se reparte la implementacion.</span></li>
+        </ul>
+      </div>
+      <div class="section-head" style="gap: 16px;">
+        <h2>Fuera del alcance</h2>
+        <ul class="plain-list">
+          <li><b>Tiros en movimiento o con salto</b><span>Tampoco como extra si sobra tiempo.</span></li>
+          <li><b>Detectar si el tiro entra</b><span>No define la tecnica.</span></li>
+          <li><b>Entrenar detectores o esqueleto desde cero</b><span>Ya existen y estan bien entrenados.</span></li>
+          <li><b>Camara en cualquier angulo</b><span>Agrega mucha dificultad sin sumar al aporte.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hablar">
+    <div class="section-head">
+      <h2 id="hablar">Para hablar entre los tres</h2>
+      <p>Temas donde la investigacion empuja en una direccion que todavia no aceptamos.</p>
+    </div>
+    <div class="talk">
+      <div class="talk-item">
+        <h3>Vamos a tener que grabar algo</h3>
+        <p>La preferencia era no grabar, pero cuatro de las cinco investigaciones coinciden en que sin video propio no se puede evaluar: ni las correcciones, ni las fases sobre video, ni las manos a distancia.</p>
+        <p class="lean">Hacia donde vamos: una sesion chica y controlada, con dos camaras y tiros con errores hechos a proposito. Los datos publicos se usan para todo lo demas. Se decide en "Plan de datos".</p>
+      </div>
+      <div class="talk-item">
+        <h3>Que red entrenamos nosotros</h3>
+        <p>La consigna pide entrenar o ajustar al menos una red. Hay tres candidatos: mano a distancia (la idea del profe), deteccion de fases entrenada con esqueletos de SPL proyectados a nuestras camaras (casi sin etiquetar a mano) y ajustar el detector de pelota (plan B seguro).</p>
+        <p class="lean">Se decide despues de probar los modelos sobre video real.</p>
+      </div>
+      <div class="talk-item">
+        <h3>Contra que comparamos un tiro</h3>
+        <p>No hay angulos ideales validados. Las opciones son comparar contra tiros de buena tecnica que marque Luca, contra los propios tiros del jugador o contra rangos de la literatura.</p>
+        <p class="lean">Se decide en "Que correcciones da el sistema".</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="glosario">
+    <div class="section-head"><h2 id="glosario">Palabras que usamos</h2></div>
+    <dl>
+      <dt>Tiro estatico</dt><dd>Tiro desde una posicion fija, sin desplazarse ni saltar. El caso principal es el tiro libre.</dd>
+      <dt>Tecnica</dt><dd>Como se ejecuta el gesto: postura, secuencia y coordinacion de cuerpo y mano.</dd>
+      <dt>Resultado</dt><dd>Si el tiro entra o no. No dice nada de la tecnica.</dd>
+      <dt>Correccion</dt><dd>Lo que el sistema le marca al tirador para cambiar en un tiro concreto.</dd>
+      <dt>Liberacion</dt><dd>El instante en que la pelota deja de tocar la mano.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>Esta pagina la mantienen los agentes del equipo cada vez que se cierra una decision. El detalle tecnico vive en los issues del repo y en <code>docs/research/</code>.</p>
+    <p>Repo: <a href="https://github.com/lucafassio/TPF-CV">lucafassio/TPF-CV</a></p>
+  </footer>
+
+</div>

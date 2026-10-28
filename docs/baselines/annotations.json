@@ -1,0 +1,28 @@
+{
+  "method": "Exploratory visual annotation from decoded native frames enlarged 2x (17) / 3x (18); approximate ball envelopes and visible shooting-hand envelopes; tolerance about 3 native pixels. Not expert-reviewed joint ground truth.",
+  "release_brackets": {"17": [328, 332], "18": [268, 272]},
+  "ball": [
+    {"clip":"17","frame":316,"box":[876,282,906,309],"contact":true},
+    {"clip":"17","frame":320,"box":[886,274,915,300],"contact":true},
+    {"clip":"17","frame":324,"box":[888,260,917,289],"contact":true},
+    {"clip":"17","frame":328,"box":[884,244,915,274],"contact":true},
+    {"clip":"17","frame":332,"box":[872,217,904,248],"contact":false},
+    {"clip":"17","frame":336,"box":[842,179,873,209],"contact":false},
+    {"clip":"17","frame":340,"box":[809,140,838,172],"contact":false},
+    {"clip":"18","frame":252,"box":[675,350,686,364],"contact":true},
+    {"clip":"18","frame":256,"box":[674,348,685,361],"contact":true},
+    {"clip":"18","frame":260,"box":[676,342,688,357],"contact":true},
+    {"clip":"18","frame":264,"box":[674,336,686,351],"contact":true},
+    {"clip":"18","frame":268,"box":[674,327,685,340],"contact":true},
+    {"clip":"18","frame":272,"box":[671,312,682,325],"contact":false},
+    {"clip":"18","frame":276,"box":[668,296,680,308],"contact":false}
+  ],
+  "visible_shooting_hand": [
+    {"clip":"17","frame":332,"box":[866,231,899,255],"status":"separating; fingers overlap"},
+    {"clip":"17","frame":340,"box":[856,247,880,267],"status":"follow-through; projected silhouette"},
+    {"clip":"17","frame":348,"box":[846,247,882,271],"status":"follow-through; projected silhouette"},
+    {"clip":"18","frame":276,"box":[687,330,697,345],"status":"follow-through; approximate, fingers unresolved"},
+    {"clip":"18","frame":280,"box":[687,330,700,348],"status":"follow-through; approximate, fingers unresolved"},
+    {"clip":"18","frame":284,"box":[687,331,701,349],"status":"follow-through; approximate, fingers unresolved"}
+  ]
+}

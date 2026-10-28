@@ -190,12 +190,12 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">5<small> / 12</small></span>
-        <div class="bar" role="img" aria-label="5 de 12 resueltas"><span style="width: 41.7%"></span></div>
+        <span class="score-num">6<small> / 12</small></span>
+        <div class="bar" role="img" aria-label="6 de 12 resueltas"><span style="width: 50%"></span></div>
       </div>
       <div class="status-text">
-        <p><b>Terminamos la investigacion inicial.</b> Cinco busquedas en paralelo cubrieron biomecanica del tiro, datasets publicos, datasets de manos, modelos preentrenados y como otros sistemas dan correcciones.</p>
-        <p><b>Lo siguiente:</b> definir las fases del tiro y el instante en que la pelota sale de la mano. Es una charla con Luca como fuente de basquet, apoyada en lo investigado.</p>
+        <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
+        <p><b>Lo siguiente:</b> definir las fases y el instante de salida de la pelota, y elegir que red vamos a ajustar. La prueba publica ya esta disponible para esa charla; todavia falta validar las camaras fijas con una captura piloto.</p>
       </div>
     </div>
   </section>
@@ -217,12 +217,12 @@
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 2</span><h3>Probar y definir</h3></div>
         <div class="ticket"><span class="chip open">Disponible</span>Fases del tiro e instante de liberacion</div>
-        <div class="ticket"><span class="chip open">Disponible</span>Correr modelos preentrenados sobre videos de tiro</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Correr modelos preentrenados sobre videos de tiro</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
         <div class="ticket"><span class="chip blocked">Espera</span>Que correcciones da el sistema<span class="why">Espera: fases</span></div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Que red entrenamos nosotros<span class="why">Espera: prueba de modelos</span></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Que red entrenamos nosotros</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
@@ -244,6 +244,19 @@
       <p>Resumen de cada investigacion. El documento completo, con referencias, esta en el link de cada tarjeta.</p>
     </div>
     <div class="findings">
+
+      <article class="finding">
+        <span class="eyebrow">Prueba sobre video</span>
+        <h3>El cuerpo aparece; pelota y manos requieren cuidado</h3>
+        <ul>
+          <li>Dos tiros del mismo jugador y 66 cuadros procesados en CPU. No alcanza para generalizar a otros tiradores.</li>
+          <li>La mano ocupa unos 24 a 36 pixeles en una vista y 15 a 18 en la otra. Los puntos dibujados no demuestran que los dedos sean correctos.</li>
+          <li>La pelota aparece en 10 de 14 cuadros revisados cerca de la salida; hay perdidas y dos detecciones falsas en la vista lejana.</li>
+          <li>El procesamiento tarda alrededor de 1,4 segundos por cuadro. Sirve para trabajar con videos guardados; no es tiempo real.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> ya hay evidencia para discutir que red ajustar. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
+      </article>
 
       <article class="finding">
         <span class="eyebrow">Biomecanica</span>
@@ -347,7 +360,7 @@
       <div class="talk-item">
         <h3>Que red entrenamos nosotros</h3>
         <p>La consigna pide entrenar o ajustar al menos una red. Hay tres candidatos: mano a distancia (la idea del profe), deteccion de fases entrenada con esqueletos de SPL proyectados a nuestras camaras (casi sin etiquetar a mano) y ajustar el detector de pelota (plan B seguro).</p>
-        <p class="lean">Se decide despues de probar los modelos sobre video real.</p>
+        <p class="lean">Ya probamos el stack sobre video publico. Los resultados ayudan a elegir, pero falta medir precision de dedos y pelota en nuestras vistas antes de cerrar el experimento.</p>
       </div>
       <div class="talk-item">
         <h3>Contra que comparamos un tiro</h3>

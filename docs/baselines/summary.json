@@ -1,0 +1,148 @@
+{
+  "17": {
+    "n_frames": 36,
+    "person_height_range_px": [
+      228.0904541015625,
+      341.2945556640625
+    ],
+    "visible_hand_max_dimension_px": [
+      33,
+      24,
+      36
+    ],
+    "coverage_mean": {
+      "body_coverage_03": 1.0,
+      "left_hand_coverage_03": 1.0,
+      "right_hand_coverage_03": 1.0
+    },
+    "body_joint_coverage_03": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bone_cv": {
+      "left_upper_arm": {
+        "n": 36,
+        "cv": 0.05307844545810654
+      },
+      "right_upper_arm": {
+        "n": 36,
+        "cv": 0.08678960704159014
+      },
+      "left_thigh": {
+        "n": 36,
+        "cv": 0.027825658199057565
+      },
+      "right_thigh": {
+        "n": 36,
+        "cv": 0.05025587937424041
+      }
+    },
+    "ms_median": [
+      795.2461000531912,
+      221.26869997009635,
+      407.2267999872565
+    ],
+    "ms_p90": [
+      877.3187999147922,
+      264.58968007937074,
+      464.80496004223824
+    ],
+    "total_ms_median": 1450.9475002996624,
+    "ball_hits_iou03": 5,
+    "ball_hits_iou05": 5,
+    "ball_n": 7,
+    "contact_hits_iou03": 2,
+    "contact_n": 4,
+    "free_hits_iou03": 3,
+    "free_n": 3,
+    "ball_fp_iou03": 0
+  },
+  "18": {
+    "n_frames": 30,
+    "person_height_range_px": [
+      96.22540283203125,
+      148.66998291015625
+    ],
+    "visible_hand_max_dimension_px": [
+      15,
+      18,
+      18
+    ],
+    "coverage_mean": {
+      "body_coverage_03": 1.0,
+      "left_hand_coverage_03": 0.7857142857142857,
+      "right_hand_coverage_03": 0.9206349206349206
+    },
+    "body_joint_coverage_03": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bone_cv": {
+      "left_upper_arm": {
+        "n": 30,
+        "cv": 0.27838257709932285
+      },
+      "right_upper_arm": {
+        "n": 30,
+        "cv": 0.3125767842790071
+      },
+      "left_thigh": {
+        "n": 30,
+        "cv": 0.057107052925696594
+      },
+      "right_thigh": {
+        "n": 30,
+        "cv": 0.06464450868181289
+      }
+    },
+    "ms_median": [
+      784.5713999122381,
+      205.6569999549538,
+      392.9136001970619
+    ],
+    "ms_p90": [
+      799.8851800803095,
+      277.62446007691324,
+      436.6856798529625
+    ],
+    "total_ms_median": 1406.163599807769,
+    "ball_hits_iou03": 5,
+    "ball_hits_iou05": 4,
+    "ball_n": 7,
+    "contact_hits_iou03": 4,
+    "contact_n": 5,
+    "free_hits_iou03": 1,
+    "free_n": 2,
+    "ball_fp_iou03": 2
+  }
+}

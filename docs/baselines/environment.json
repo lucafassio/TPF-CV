@@ -1,0 +1,51 @@
+{
+  "python": "3.10.0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "torch": "2.9.1+cpu",
+  "opencv": "5.0.0",
+  "onnxruntime": "1.23.2",
+  "threads": 4,
+  "device": "cpu",
+  "stride": 4,
+  "confidence": 0.25,
+  "ball_classes": {
+    "0": "basketball",
+    "1": "hoop",
+    "2": "player",
+    "3": "referee"
+  },
+  "model_sha256": {
+    "ebard.pt": "dfe3534d51bb21024d1a400c37f0c1fbf0c8b96ea9a56a5f3cb5454813bfd641",
+    "rtmw/end2end.onnx": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "yolox/end2end.onnx": "3dea6513388889f0fff4b77bf7a26013600321b9eb9ceb0e9a400a82572f5f23"
+  },
+  "17": {
+    "fps": 60.0,
+    "frames": 547,
+    "width": 1280,
+    "height": 720,
+    "start": 252,
+    "end_exclusive": 396,
+    "seed_xy": [
+      900,
+      435
+    ],
+    "sha256": "b00bb5a0a461860af565198ea674dc5d2585a1ebb8ad779c4b008224d0f40f2a"
+  },
+  "18": {
+    "fps": 60.0,
+    "frames": 543,
+    "width": 1280,
+    "height": 720,
+    "start": 216,
+    "end_exclusive": 336,
+    "seed_xy": [
+      680,
+      415
+    ],
+    "sha256": "c4ab6b4cafac65c875454887a41b634951fc1a3903f174b95d7e835c3a23273f"
+  },
+  "rtmlib": "0.0.16",
+  "ultralytics": "8.4.191",
+  "numpy": "2.2.6"
+}

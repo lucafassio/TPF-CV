@@ -190,12 +190,13 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">6<small> / 12</small></span>
-        <div class="bar" role="img" aria-label="6 de 12 resueltas"><span style="width: 50%"></span></div>
+        <span class="score-num">7<small> / 12</small></span>
+        <div class="bar" role="img" aria-label="7 de 12 resueltas"><span style="width: 58.3%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
-        <p><b>Lo siguiente:</b> definir las fases y el instante de salida de la pelota, y elegir que red vamos a ajustar. La prueba publica ya esta disponible para esa charla; todavia falta validar las camaras fijas con una captura piloto.</p>
+        <p><b>Definimos las fases del tiro.</b> El sistema busca dos momentos: cuando la pelota llega a su punto mas bajo y empieza a subir, y el ultimo cuadro en que la mano toca la pelota. Todo se mira desde la camara de perfil.</p>
+        <p><b>Lo siguiente:</b> elegir que red vamos a ajustar y que correcciones da el sistema. Las dos charlas ya se pueden hacer; todavia falta validar las camaras fijas con una captura piloto.</p>
       </div>
     </div>
   </section>
@@ -214,14 +215,14 @@
         <div class="ticket"><span class="chip done">Hecho</span>Modelos preentrenados</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como dan feedback otros sistemas</div>
       </div>
-      <div class="stage is-now">
+      <div class="stage is-done">
         <div class="stage-label"><span class="eyebrow">Etapa 2</span><h3>Probar y definir</h3></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Fases del tiro e instante de liberacion</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Fases del tiro e instante de liberacion</div>
         <div class="ticket"><span class="chip done">Hecho</span>Correr modelos preentrenados sobre videos de tiro</div>
       </div>
-      <div class="stage">
+      <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Que correcciones da el sistema<span class="why">Espera: fases</span></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Que correcciones da el sistema</div>
         <div class="ticket"><span class="chip open">Disponible</span>Que red entrenamos nosotros</div>
       </div>
       <div class="stage">
@@ -331,6 +332,10 @@
           <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
           <li><b>Camaras en angulos fijos</b><span>Idea inicial: una de perfil y una desde atras.</span></li>
           <li><b>Usamos modelos ya entrenados</b><span>Deteccion, esqueleto y pelota se usan como vienen y se citan. El TP es el pipeline que los une.</span></li>
+          <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
+          <li><b>Tres fases</b><span>Preparacion hasta el punto mas bajo, subida hasta la liberacion y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
+          <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si la pelota sale derecha.</span></li>
+          <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen.</span></li>
           <li><b>Primero planificar, despues construir</b><span>Al terminar la ruta tenemos la especificacion completa, y recien ahi se reparte la implementacion.</span></li>
         </ul>
       </div>
@@ -359,7 +364,7 @@
       </div>
       <div class="talk-item">
         <h3>Que red entrenamos nosotros</h3>
-        <p>La consigna pide entrenar o ajustar al menos una red. Hay tres candidatos: mano a distancia (la idea del profe), deteccion de fases entrenada con esqueletos de SPL proyectados a nuestras camaras (casi sin etiquetar a mano) y ajustar el detector de pelota (plan B seguro).</p>
+        <p>La consigna pide entrenar o ajustar al menos una red. Quedan dos candidatos: mano a distancia (la idea del profe) y ajustar el detector de pelota (plan B seguro). Entrenar un detector de fases quedo descartado, porque las fases se detectan con reglas fijas.</p>
         <p class="lean">Ya probamos el stack sobre video publico. Los resultados ayudan a elegir, pero falta medir precision de dedos y pelota en nuestras vistas antes de cerrar el experimento.</p>
       </div>
       <div class="talk-item">
@@ -377,7 +382,10 @@
       <dt>Tecnica</dt><dd>Como se ejecuta el gesto: postura, secuencia y coordinacion de cuerpo y mano.</dd>
       <dt>Resultado</dt><dd>Si el tiro entra o no. No dice nada de la tecnica.</dd>
       <dt>Correccion</dt><dd>Lo que el sistema le marca al tirador para cambiar en un tiro concreto.</dd>
-      <dt>Liberacion</dt><dd>El instante en que la pelota deja de tocar la mano.</dd>
+      <dt>Fase</dt><dd>Tramo del tiro entre dos momentos clave: preparacion, subida y seguimiento.</dd>
+      <dt>Inicio de la subida</dt><dd>Cuando la pelota llega a su punto mas bajo y el cuerpo empieza a extenderse. En los papers: inicio concentrico.</dd>
+      <dt>Liberacion</dt><dd>El ultimo cuadro en que la mano de tiro toca la pelota, idealmente con la punta del dedo medio.</dd>
+      <dt>Latigazo</dt><dd>El movimiento brusco de la muneca al soltar. Antes del latigazo, la mano se mantiene a unos 90 grados del antebrazo.</dd>
     </dl>
   </section>
 

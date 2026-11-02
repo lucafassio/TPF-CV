@@ -190,14 +190,15 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">12<small> / 13</small></span>
-        <div class="bar" role="img" aria-label="12 de 13 resueltas"><span style="width: 92.3%"></span></div>
+        <span class="score-num">12<small> / 16</small></span>
+        <div class="bar" role="img" aria-label="12 de 16 resueltas"><span style="width: 75%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
-        <p><b>Lo siguiente:</b> el plan de datos, la ultima decision antes de construir: que datos usa cada parte, cuanto anotamos a mano y que grabamos nosotros.</p>
+        <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
+        <p><b>Lo siguiente:</b> investigar la tecnica objetivo chequeo por chequeo (ya en curso), fijar sus valores con Luca, ver si el esqueleto del modelo mide bien cada chequeo y despues el plan de datos.</p>
       </div>
     </div>
   </section>
@@ -229,7 +230,10 @@
       </div>
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip open">En curso</span>Investigar la tecnica objetivo de cada chequeo</div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Fijar la tecnica objetivo con Luca<span class="why">Espera: la investigacion</span></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Ver si el esqueleto mide bien cada chequeo</div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: ver el esqueleto</span></div>
         <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
@@ -267,10 +271,10 @@
         <ul>
           <li>Con los 583 tiros pasados a camaras de perfil y de atras se pueden marcar los tres momentos y medir casi todos los chequeos.</li>
           <li>"Mano firme" no: en SPL la muneca casi no se dobla, cuando en un tiro real se dobla cerca de 90 grados. Ese rango tiene que salir de la literatura o de video nuestro.</li>
-          <li>Cada tirador tiene su estilo: las diferencias entre los 5 son mucho mas grandes que entre tiros del mismo. Un rango armado con todos mezcla estilos con errores.</li>
+          <li>Cada tirador repite su tiro casi igual, pero los 5 son muy distintos entre si. Por eso el valor correcto no puede salir del promedio: sale de la tecnica objetivo.</li>
           <li>La rodilla sigue bajando un rato despues de que la pelota empieza a subir; un tirador sube la pelota primero y empuja con las piernas despues.</li>
         </ul>
-        <p class="so"><b>Para nosotros:</b> la distancia de la camara casi no cambia los numeros. Los rangos necesitan la mirada de Luca para separar estilo de error.</p>
+        <p class="so"><b>Para nosotros:</b> la distancia de la camara casi no cambia los numeros. SPL alcanza para el margen; la cantidad de tiros no es problema.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/spl/README.md">Ver tablas</a>
       </article>
 
@@ -352,7 +356,7 @@
           <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
           <li><b>Cuatro fases</b><span>Preparacion hasta el punto mas bajo; subida, donde piernas, tronco y brazo suben juntos; lanzamiento, desde que el codo empieza a abrir hasta la liberacion; y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
           <li><b>12 chequeos por reglas</b><span>Codo cerca del cuerpo, antebrazo alineado, brazo a 90 grados, cuerpo derecho y sin quebrarse, piernas y brazo coordinados al arrancar y al terminar, brazo final, mano firme, flexion de rodillas, pelota derecha desde atras y, como extra, el arco. Los detalles de dedos y mano guia entran solo si logramos ver bien la mano.</span></li>
-          <li><b>Rangos desde datos, no a ojo</b><span>Cada rango sale de SPL (varios tiradores) y de la literatura, y Luca los revisa. No se graban tiros de un integrante como modelo: el tiro perfecto no existe. Los tiros propios con errores hechos a proposito sirven solo para probar.</span></li>
+          <li><b>Tecnica objetivo</b><span>Cada chequeo se compara contra la tecnica que se ensena como correcta, sacada de la teoria y revisada por Luca. No hay estilos aceptados: a un buen tirador el sistema le marca las diferencias que el ya sabe que tiene. SPL sirve para ver que cada chequeo se pueda medir y para el margen. Los tiros propios con errores hechos a proposito sirven para probar.</span></li>
           <li><b>Siempre hay veredicto</b><span>Cada chequeo sale "bien" o con su correccion, ordenados por importancia. Si algo no se pudo medir es falla nuestra y se pide repetir el tiro.</span></li>
           <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si la pelota sale derecha.</span></li>
           <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen.</span></li>

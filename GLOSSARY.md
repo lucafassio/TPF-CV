@@ -16,6 +16,17 @@ Forma en que el tirador ejecuta el gesto: postura, secuencia y coordinacion de
 cuerpo y mano a lo largo de las fases del tiro. Se evalua independientemente del
 resultado.
 
+## Tecnica objetivo
+
+Forma del tiro que se ensena como correcta y que el corrector toma como referencia
+universal. Es teorica: sale de la tecnica ensenada y la literatura, revisada por el
+integrante con experiencia en basquet; no es el promedio de buenos tiradores. Todo
+desvio de ella es una correccion, aunque el tirador sea bueno: para un novato son
+correcciones; para un experto, la lista de diferencias que ya sabe que tiene.
+
+_Evitar_: estilo (no hay estilos aceptados aparte de la tecnica objetivo), tiro modelo,
+tiro perfecto.
+
 ## Resultado
 
 Si el tiro entra o no. No es senal de tecnica: una buena tecnica puede errar y

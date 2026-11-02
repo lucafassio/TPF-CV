@@ -7,8 +7,9 @@ como lo calcularia el pipeline: un numero 2D por chequeo, desde una camara de pe
 una de atras. Se corrio sobre los 583 tiros (5 tiradores, 2 sesiones). Fecha: 2/11/2026.
 
 Los numeros son una **distribucion preliminar**: describen como tiran estos 5 tiradores,
-no que tiro es correcto. Con ellos se arman los rangos que despues revisa el integrante
-con experiencia en basquet.
+no que tiro es correcto. El valor correcto de cada chequeo lo fija la **tecnica objetivo**
+(ver `GLOSSARY.md`), que es teorica; SPL sirve para saber si cada chequeo se puede medir,
+cuanto varia un tirador entre tiros y cuanto ruido mete la medicion (el margen).
 
 ## Como se reproduce
 
@@ -163,12 +164,14 @@ Medianas por tirador:
 
 ## Lectura
 
-- **El estilo de cada tirador pesa mas que la variacion entre sus tiros.** En casi todos
+- **Cada tirador repite su tiro y los tiradores difieren mucho entre si.** En casi todos
   los chequeos la distancia entre medianas de tiradores es varias veces el rango
   intercuartil dentro de cada uno (brazo a 90: 68 a 122 grados entre tiradores contra 7 dentro;
-  pierde fuerza: 116 a 158 contra 2.6). Con 5 tiradores, un rango "p5-p95 de todos" mezcla estilos:
-  P0004 (brazo final muy alto, 59) o P0002 (casi sin flexion de rodillas, 158) quedarian en el borde por
-  ser como son, no por un error. Esto alimenta "Variaciones de estilo legitimas".
+  pierde fuerza: 116 a 158 contra 2.6). Por eso el valor correcto no puede salir del promedio
+  de estos tiradores: sale de la tecnica objetivo, y cada diferencia de un tirador con ella es
+  una correccion (P0004 con el brazo final muy alto, 59, o P0002 casi sin flexion de rodillas,
+  158). La variacion dentro de cada tirador si sirve: da una idea del margen minimo para no
+  marcar como error lo que cambia de un tiro a otro.
 - **Brazo a 90 cae centrado en 90** (mediana 91), coherente con la unica constante convencional
   del catalogo.
 - **El mismo tirador cambia entre sesiones** (P0001: brazo a 90 da 93 en 2024 contra 75 en 2025;

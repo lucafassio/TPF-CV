@@ -190,13 +190,14 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">9<small> / 13</small></span>
-        <div class="bar" role="img" aria-label="9 de 13 resueltas"><span style="width: 69.2%"></span></div>
+        <span class="score-num">12<small> / 13</small></span>
+        <div class="bar" role="img" aria-label="12 de 13 resueltas"><span style="width: 92.3%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
-        <p><b>Lo siguiente:</b> ver si los datos de SPL alcanzan para medir cada chequeo, disenar la integracion y definir como se muestra la correccion. Ya elegimos ajustar RTMPose-hand para manos pequenas; primero trabajamos con cuerpo y dedos en 2D y despues evaluaremos si hace falta 3D.</p>
+        <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
+        <p><b>Lo siguiente:</b> el plan de datos, la ultima decision antes de construir: que datos usa cada parte, cuanto anotamos a mano y que grabamos nosotros.</p>
       </div>
     </div>
   </section>
@@ -220,17 +221,17 @@
         <div class="ticket"><span class="chip done">Hecho</span>Fases del tiro e instante de liberacion</div>
         <div class="ticket"><span class="chip done">Hecho</span>Correr modelos preentrenados sobre videos de tiro</div>
       </div>
-      <div class="stage is-now">
+      <div class="stage is-done">
         <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
         <div class="ticket"><span class="chip done">Hecho</span>Que correcciones da el sistema</div>
         <div class="ticket"><span class="chip done">Hecho</span>Que red entrenamos nosotros</div>
-        <div class="ticket"><span class="chip open">Disponible</span>Ver si los datos de SPL alcanzan para cada chequeo</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Ver si los datos de SPL alcanzan para cada chequeo</div>
       </div>
-      <div class="stage">
+      <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: revisar SPL</span></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Arquitectura del pipeline</div>
-        <div class="ticket"><span class="chip open">Disponible</span>Como se muestra la correccion</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Despues</span><h3>Construir</h3></div>
@@ -258,6 +259,19 @@
         </ul>
         <p class="so"><b>Para nosotros:</b> ya elegimos ajustar la mano y hay evidencia inicial de los desafios. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
+      </article>
+
+      <article class="finding">
+        <span class="eyebrow">Datos SPL</span>
+        <h3>Que se puede medir con SPL</h3>
+        <ul>
+          <li>Con los 583 tiros pasados a camaras de perfil y de atras se pueden marcar los tres momentos y medir casi todos los chequeos.</li>
+          <li>"Mano firme" no: en SPL la muneca casi no se dobla, cuando en un tiro real se dobla cerca de 90 grados. Ese rango tiene que salir de la literatura o de video nuestro.</li>
+          <li>Cada tirador tiene su estilo: las diferencias entre los 5 son mucho mas grandes que entre tiros del mismo. Un rango armado con todos mezcla estilos con errores.</li>
+          <li>La rodilla sigue bajando un rato despues de que la pelota empieza a subir; un tirador sube la pelota primero y empuja con las piernas despues.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> la distancia de la camara casi no cambia los numeros. Los rangos necesitan la mirada de Luca para separar estilo de error.</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/spl/README.md">Ver tablas</a>
       </article>
 
       <article class="finding">

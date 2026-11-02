@@ -180,7 +180,7 @@
   <header>
     <div class="meta-row">
       <span class="stage-pill">Etapa: planificacion</span>
-      <span class="eyebrow">Actualizado 28 oct 2026</span>
+      <span class="eyebrow">Actualizado 2 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -190,13 +190,13 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">7<small> / 12</small></span>
-        <div class="bar" role="img" aria-label="7 de 12 resueltas"><span style="width: 58.3%"></span></div>
+        <span class="score-num">8<small> / 12</small></span>
+        <div class="bar" role="img" aria-label="8 de 12 resueltas"><span style="width: 66.7%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Definimos las fases del tiro.</b> El sistema busca dos momentos: cuando la pelota llega a su punto mas bajo y empieza a subir, y el ultimo cuadro en que la mano toca la pelota. Todo se mira desde la camara de perfil.</p>
-        <p><b>Lo siguiente:</b> elegir que red vamos a ajustar y que correcciones da el sistema. Las dos charlas ya se pueden hacer; todavia falta validar las camaras fijas con una captura piloto.</p>
+        <p><b>Lo siguiente:</b> cerrar el catalogo de correcciones, concretar los datos y disenar la integracion. Ya elegimos ajustar RTMPose-hand para manos pequenas; primero trabajamos con cuerpo y dedos en 2D y despues evaluaremos si hace falta 3D.</p>
       </div>
     </div>
   </section>
@@ -223,12 +223,12 @@
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
         <div class="ticket"><span class="chip open">Disponible</span>Que correcciones da el sistema</div>
-        <div class="ticket"><span class="chip open">Disponible</span>Que red entrenamos nosotros</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Que red entrenamos nosotros</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: red propia</span></div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Arquitectura del pipeline<span class="why">Espera: red propia</span></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip blocked">Espera</span>Como se muestra la correccion<span class="why">Espera: correcciones</span></div>
       </div>
       <div class="stage">
@@ -255,7 +255,7 @@
           <li>La pelota aparece en 10 de 14 cuadros revisados cerca de la salida; hay perdidas y dos detecciones falsas en la vista lejana.</li>
           <li>El procesamiento tarda alrededor de 1,4 segundos por cuadro. Sirve para trabajar con videos guardados; no es tiempo real.</li>
         </ul>
-        <p class="so"><b>Para nosotros:</b> ya hay evidencia para discutir que red ajustar. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
+        <p class="so"><b>Para nosotros:</b> ya elegimos ajustar la mano y hay evidencia inicial de los desafios. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
       </article>
 
@@ -331,7 +331,9 @@
           <li><b>Solo tiro estatico</b><span>Tiro desde posicion fija, sin salto. Foco en tiro libre.</span></li>
           <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
           <li><b>Camaras en angulos fijos</b><span>Idea inicial: una de perfil y una desde atras.</span></li>
-          <li><b>Usamos modelos ya entrenados</b><span>Deteccion, esqueleto y pelota se usan como vienen y se citan. El TP es el pipeline que los une.</span></li>
+          <li><b>Modelos preentrenados y ajuste propio de mano</b><span>Usamos modelos existentes como base. Nuestro experimento ajusta RTMPose-hand con FreiHAND para estimar los 21 puntos de mano, incluidos los dedos, a baja resolucion.</span></li>
+          <li><b>Primero cuerpo y mano en 2D</b><span>Analizamos perfil y atras. La reconstruccion 3D se evaluara despues, segun lo que no podamos resolver en 2D.</span></li>
+          <li><b>Tres variantes comparables</b><span>Modelo sin ajuste, ajustado con imagenes originales y ajustado con imagenes degradadas. Medimos puntos y puntas de dedos por tamano de mano, perdidas y error de liberacion en tiros reales separados por tirador.</span></li>
           <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
           <li><b>Tres fases</b><span>Preparacion hasta el punto mas bajo, subida hasta la liberacion y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
           <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si la pelota sale derecha.</span></li>
@@ -363,9 +365,9 @@
         <p class="lean">Hacia donde vamos: una sesion chica y controlada, con dos camaras y tiros con errores hechos a proposito. Los datos publicos se usan para todo lo demas. Se decide en "Plan de datos".</p>
       </div>
       <div class="talk-item">
-        <h3>Que red entrenamos nosotros</h3>
-        <p>La consigna pide entrenar o ajustar al menos una red. Quedan dos candidatos: mano a distancia (la idea del profe) y ajustar el detector de pelota (plan B seguro). Entrenar un detector de fases quedo descartado, porque las fases se detectan con reglas fijas.</p>
-        <p class="lean">Ya probamos el stack sobre video publico. Los resultados ayudan a elegir, pero falta medir precision de dedos y pelota en nuestras vistas antes de cerrar el experimento.</p>
+        <h3>Como grabamos y anotamos la evaluacion</h3>
+        <p>Ya elegimos RTMPose-hand y FreiHAND. Falta concretar cuantos tiros propios grabar y que cuadros anotar para medir dedos y liberacion en nuestras vistas.</p>
+        <p class="lean">Se define en "Plan de datos". Las versiones de una imagen quedan juntas en una particion; desarrollo y evaluacion real separan tiradores y tiros completos. Una mejora sintetica debe comprobarse en video real.</p>
       </div>
       <div class="talk-item">
         <h3>Contra que comparamos un tiro</h3>

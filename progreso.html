@@ -190,15 +190,15 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">12<small> / 16</small></span>
-        <div class="bar" role="img" aria-label="12 de 16 resueltas"><span style="width: 75%"></span></div>
+        <span class="score-num">12<small> / 17</small></span>
+        <div class="bar" role="img" aria-label="12 de 17 resueltas"><span style="width: 70.6%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> investigar la tecnica objetivo chequeo por chequeo (ya en curso), fijar sus valores con Luca, ver si el esqueleto del modelo mide bien cada chequeo y despues el plan de datos.</p>
+        <p><b>Lo siguiente:</b> investigar la tecnica objetivo chequeo por chequeo (ya en curso), fijar sus valores con Luca, una prueba piloto presencial grabando unos tiros para ver si los modelos los captan, despues ver si el esqueleto mide bien cada chequeo y por ultimo el plan de datos.</p>
       </div>
     </div>
   </section>
@@ -232,7 +232,8 @@
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
         <div class="ticket"><span class="chip open">En curso</span>Investigar la tecnica objetivo de cada chequeo</div>
         <div class="ticket"><span class="chip blocked">Espera</span>Fijar la tecnica objetivo con Luca<span class="why">Espera: la investigacion</span></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Ver si el esqueleto mide bien cada chequeo</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Prueba piloto: grabar unos tiros y ver si los modelos los captan</div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Ver si el esqueleto mide bien cada chequeo<span class="why">Espera: la prueba piloto</span></div>
         <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: ver el esqueleto</span></div>
         <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>

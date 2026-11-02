@@ -190,15 +190,15 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">12<small> / 17</small></span>
-        <div class="bar" role="img" aria-label="12 de 17 resueltas"><span style="width: 70.6%"></span></div>
+        <span class="score-num">13<small> / 17</small></span>
+        <div class="bar" role="img" aria-label="13 de 17 resueltas"><span style="width: 76.5%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> investigar la tecnica objetivo chequeo por chequeo (ya en curso), fijar sus valores con Luca, una prueba piloto presencial grabando unos tiros para ver si los modelos los captan, despues ver si el esqueleto mide bien cada chequeo y por ultimo el plan de datos.</p>
+        <p><b>Lo siguiente:</b> fijar con Luca los valores de la tecnica objetivo (la investigacion ya esta), una prueba piloto presencial grabando unos tiros para ver si los modelos los captan, despues ver si el esqueleto mide bien cada chequeo y por ultimo el plan de datos.</p>
       </div>
     </div>
   </section>
@@ -230,8 +230,8 @@
       </div>
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
-        <div class="ticket"><span class="chip open">En curso</span>Investigar la tecnica objetivo de cada chequeo</div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Fijar la tecnica objetivo con Luca<span class="why">Espera: la investigacion</span></div>
+        <div class="ticket"><span class="chip done">Hecho</span>Investigar la tecnica objetivo de cada chequeo</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Fijar la tecnica objetivo con Luca</div>
         <div class="ticket"><span class="chip open">Disponible</span>Prueba piloto: grabar unos tiros y ver si los modelos los captan</div>
         <div class="ticket"><span class="chip blocked">Espera</span>Ver si el esqueleto mide bien cada chequeo<span class="why">Espera: la prueba piloto</span></div>
         <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: ver el esqueleto</span></div>
@@ -264,6 +264,19 @@
         </ul>
         <p class="so"><b>Para nosotros:</b> ya elegimos ajustar la mano y hay evidencia inicial de los desafios. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
+      </article>
+
+      <article class="finding">
+        <span class="eyebrow">Tecnica objetivo</span>
+        <h3>Que dice la tecnica que se ensena</h3>
+        <ul>
+          <li>Casi todo es descripcion, no numeros. Solo hay tres: codo a 90 en el armado, brazo y pelota hacia el aro entre 45 y 60 grados, y el pie de tiro adelantado como mucho 13 cm.</li>
+          <li>Coinciden entrenadores y estudios en antebrazo vertical, brazo final extendido hacia el aro, pelota que sale derecha y tiro con arco.</li>
+          <li>El 90 que se ensena es el del codo, no el del hombro que mide nuestro chequeo. Y la tecnica ensenada dice que las piernas terminan de empujar mientras el brazo extiende, no antes.</li>
+          <li>Hay cosas que se ensenan y no medimos: pies, hombros de frente al aro, pelota sobre los ojos, soltar en el punto mas alto, muneca que cae al final.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> la mayoria de los valores los fija Luca a partir de la descripcion. Lo charlamos en "Fijar la tecnica objetivo".</p>
+        <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/tecnica-objetivo-tiro-libre.md">Leer completo</a>
       </article>
 
       <article class="finding">

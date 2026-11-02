@@ -15,3 +15,6 @@ venv/
 
 # Herramientas locales
 graphify-out/
+
+# Datos externos descargados (no se commitean)
+data/

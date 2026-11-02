@@ -190,13 +190,13 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">8<small> / 12</small></span>
-        <div class="bar" role="img" aria-label="8 de 12 resueltas"><span style="width: 66.7%"></span></div>
+        <span class="score-num">9<small> / 13</small></span>
+        <div class="bar" role="img" aria-label="9 de 13 resueltas"><span style="width: 69.2%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
-        <p><b>Definimos las fases del tiro.</b> El sistema busca dos momentos: cuando la pelota llega a su punto mas bajo y empieza a subir, y el ultimo cuadro en que la mano toca la pelota. Todo se mira desde la camara de perfil.</p>
-        <p><b>Lo siguiente:</b> cerrar el catalogo de correcciones, concretar los datos y disenar la integracion. Ya elegimos ajustar RTMPose-hand para manos pequenas; primero trabajamos con cuerpo y dedos en 2D y despues evaluaremos si hace falta 3D.</p>
+        <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
+        <p><b>Lo siguiente:</b> ver si los datos de SPL alcanzan para medir cada chequeo, disenar la integracion y definir como se muestra la correccion. Ya elegimos ajustar RTMPose-hand para manos pequenas; primero trabajamos con cuerpo y dedos en 2D y despues evaluaremos si hace falta 3D.</p>
       </div>
     </div>
   </section>
@@ -222,14 +222,15 @@
       </div>
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 3</span><h3>El nucleo</h3></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Que correcciones da el sistema</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Que correcciones da el sistema</div>
         <div class="ticket"><span class="chip done">Hecho</span>Que red entrenamos nosotros</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Ver si los datos de SPL alcanzan para cada chequeo</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: revisar SPL</span></div>
         <div class="ticket"><span class="chip open">Disponible</span>Arquitectura del pipeline</div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Como se muestra la correccion<span class="why">Espera: correcciones</span></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Como se muestra la correccion</div>
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Despues</span><h3>Construir</h3></div>
@@ -335,7 +336,10 @@
           <li><b>Primero cuerpo y mano en 2D</b><span>Analizamos perfil y atras. La reconstruccion 3D se evaluara despues, segun lo que no podamos resolver en 2D.</span></li>
           <li><b>Tres variantes comparables</b><span>Modelo sin ajuste, ajustado con imagenes originales y ajustado con imagenes degradadas. Medimos puntos y puntas de dedos por tamano de mano, perdidas y error de liberacion en tiros reales separados por tirador.</span></li>
           <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
-          <li><b>Tres fases</b><span>Preparacion hasta el punto mas bajo, subida hasta la liberacion y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
+          <li><b>Cuatro fases</b><span>Preparacion hasta el punto mas bajo; subida, donde piernas, tronco y brazo suben juntos; lanzamiento, desde que el codo empieza a abrir hasta la liberacion; y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
+          <li><b>12 chequeos por reglas</b><span>Codo cerca del cuerpo, antebrazo alineado, brazo a 90 grados, cuerpo derecho y sin quebrarse, piernas y brazo coordinados al arrancar y al terminar, brazo final, mano firme, flexion de rodillas, pelota derecha desde atras y, como extra, el arco. Los detalles de dedos y mano guia entran solo si logramos ver bien la mano.</span></li>
+          <li><b>Rangos desde datos, no a ojo</b><span>Cada rango sale de SPL (varios tiradores) y de la literatura, y Luca los revisa. No se graban tiros de un integrante como modelo: el tiro perfecto no existe. Los tiros propios con errores hechos a proposito sirven solo para probar.</span></li>
+          <li><b>Siempre hay veredicto</b><span>Cada chequeo sale "bien" o con su correccion, ordenados por importancia. Si algo no se pudo medir es falla nuestra y se pide repetir el tiro.</span></li>
           <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si la pelota sale derecha.</span></li>
           <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen.</span></li>
           <li><b>Primero planificar, despues construir</b><span>Al terminar la ruta tenemos la especificacion completa, y recien ahi se reparte la implementacion.</span></li>
@@ -370,9 +374,9 @@
         <p class="lean">Se define en "Plan de datos". Las versiones de una imagen quedan juntas en una particion; desarrollo y evaluacion real separan tiradores y tiros completos. Una mejora sintetica debe comprobarse en video real.</p>
       </div>
       <div class="talk-item">
-        <h3>Contra que comparamos un tiro</h3>
-        <p>No hay angulos ideales validados. Las opciones son comparar contra tiros de buena tecnica que marque Luca, contra los propios tiros del jugador o contra rangos de la literatura.</p>
-        <p class="lean">Se decide en "Que correcciones da el sistema".</p>
+        <h3>Preguntarle al profe en clase</h3>
+        <p>El corrector funciona con reglas y rangos, no con una red. La red que ajustamos va antes: RTMPose-hand para manos chicas. Queremos confirmar que eso cumple el pedido de deep learning de la consigna.</p>
+        <p class="lean">Cualquiera de los tres puede preguntarlo en la proxima clase. Si el profe pide otra cosa, se revisa el experimento.</p>
       </div>
     </div>
   </section>
@@ -383,11 +387,13 @@
       <dt>Tiro estatico</dt><dd>Tiro desde una posicion fija, sin desplazarse ni saltar. El caso principal es el tiro libre.</dd>
       <dt>Tecnica</dt><dd>Como se ejecuta el gesto: postura, secuencia y coordinacion de cuerpo y mano.</dd>
       <dt>Resultado</dt><dd>Si el tiro entra o no. No dice nada de la tecnica.</dd>
+      <dt>Chequeo</dt><dd>Cada item de la lista: mide un angulo o un desfase y lo compara con un rango. Sale "bien" o con una correccion.</dd>
       <dt>Correccion</dt><dd>Lo que el sistema le marca al tirador para cambiar en un tiro concreto.</dd>
-      <dt>Fase</dt><dd>Tramo del tiro entre dos momentos clave: preparacion, subida y seguimiento.</dd>
+      <dt>Fase</dt><dd>Tramo del tiro entre dos momentos clave: preparacion, subida, lanzamiento y seguimiento.</dd>
       <dt>Inicio de la subida</dt><dd>Cuando la pelota llega a su punto mas bajo y el cuerpo empieza a extenderse. En los papers: inicio concentrico.</dd>
+      <dt>Inicio del lanzamiento</dt><dd>Cuando el codo empieza a abrir: las piernas ya estan extendidas y desde ahi solo se mueve el brazo.</dd>
       <dt>Liberacion</dt><dd>El ultimo cuadro en que la mano de tiro toca la pelota, idealmente con la punta del dedo medio.</dd>
-      <dt>Latigazo</dt><dd>El movimiento brusco de la muneca al soltar. Antes del latigazo, la mano se mantiene a unos 90 grados del antebrazo.</dd>
+      <dt>Latigazo</dt><dd>El movimiento brusco de la muneca al soltar. Antes del latigazo, en la subida y el lanzamiento, la mano se mantiene a unos 90 grados del antebrazo.</dd>
     </dl>
   </section>
 

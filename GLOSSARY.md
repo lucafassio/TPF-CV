@@ -24,22 +24,36 @@ una mala puede encestar.
 ## Correccion
 
 Devolucion sobre la tecnica de un tiro concreto que senala un aspecto a cambiar.
-Nunca se basa en el resultado.
+Es lo que devuelve un chequeo cuando su numero sale del rango. Nunca se basa en
+el resultado.
 
 _Evitar_: feedback, evaluacion (ambiguos entre tecnica y resultado).
 
+## Chequeo
+
+Item del catalogo de correcciones: mide un numero del tiro (un angulo, un
+desfase) y lo compara contra un rango. Su resultado es "bien" o una correccion.
+
+_Evitar_: correccion (para el item del catalogo), check, regla.
+
+## Eje del cuerpo
+
+Recta del centro de la pelvis al punto medio de los hombros. Referencia de los
+angulos de brazo, antebrazo y tronco.
+
 ## Evento
 
-Instante del tiro que marca un corte: inicio concentrico o liberacion. Es la
-unidad que el sistema detecta; las fases se derivan de los eventos.
+Instante del tiro que marca un corte: inicio concentrico, inicio de lanzamiento
+o liberacion. Es la unidad que el sistema detecta; las fases se derivan de los eventos.
 
 _Evitar_: fase (para un instante), punto de corte.
 
 ## Fase
 
 Tramo del tiro entre dos eventos consecutivos: fase preparatoria (hasta el
-inicio concentrico), fase concentrica (del inicio concentrico a la liberacion)
-y seguimiento (margen corto despues de la liberacion).
+inicio concentrico), fase concentrica (del inicio concentrico al inicio de
+lanzamiento), lanzamiento (del inicio de lanzamiento a la liberacion) y
+seguimiento (margen corto despues de la liberacion).
 
 ## Inicio concentrico
 
@@ -47,6 +61,20 @@ Evento en que la pelota llega a su punto mas bajo: termina el descenso y el
 cuerpo empieza a extenderse.
 
 _Evitar_: maxima flexion de rodilla (correlato corporal, no la definicion).
+
+## Inicio de lanzamiento
+
+Evento en que el codo de tiro empieza a abrirse: termina la subida conjunta de
+piernas, tronco y brazo y desde ahi se mueve solo el brazo.
+
+_Evitar_: armado, set point.
+
+## Lanzamiento
+
+Fase del inicio de lanzamiento a la liberacion: el codo se extiende y al final
+llega el latigazo.
+
+_Evitar_: liberacion (es el evento, no la fase), release.
 
 ## Liberacion
 
@@ -63,11 +91,12 @@ define la liberacion.
 ## Angulo dorsal
 
 Angulo entre la contrapalma y el antebrazo de la mano de tiro. En un buen tiro
-se mantiene cerca de 90 grados durante la fase concentrica.
+se mantiene cerca de 90 grados durante la fase concentrica y el lanzamiento,
+hasta el latigazo.
 
 ## Latigazo
 
-Flexion brusca de la muneca de tiro al final de la fase concentrica, en la que
+Flexion brusca de la muneca de tiro al final del lanzamiento, en la que
 el angulo dorsal pasa de cerca de 90 grados a mucho mas de 180. La pelota se
-libera durante el latigazo. Distinto de abrir la mano durante la fase
-concentrica, que es un error de tecnica.
+libera durante el latigazo. Distinto de abrir la mano antes, durante la fase
+concentrica o el lanzamiento, que es un error de tecnica.

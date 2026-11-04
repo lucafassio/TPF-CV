@@ -15,6 +15,7 @@ venv/
 
 # Herramientas locales
 graphify-out/
+.playwright-mcp/
 
 # Datos externos descargados (no se commitean)
 data/

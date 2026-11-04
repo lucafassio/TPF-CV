@@ -31,6 +31,7 @@
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 52px; }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
@@ -83,9 +84,8 @@
   <section aria-labelledby="video">
     <h2 id="video">El video</h2>
     <video id="review" controls preload="metadata" src="videos/test1_revision.mp4"></video>
-    <p id="video-missing" class="note" hidden>Este video no esta en el repo, porque el repo se va a publicar. <a href="https://github.com/lucafassio/TPF-CV/releases/download/piloto-test1-2026-11-04/test1_revision.mp4">Bajalo del release</a> y guardalo como <code>videos/test1_revision.mp4</code> para verlo aca, o abrilo directo.</p>
-    <p class="muted">Va a mitad de velocidad, con las dos vistas sincronizadas y la cara tapada. En cada momento clave se pausa y dibuja, para cada chequeo que se mide ahi, la zona verde del rango aceptado y la linea medida: si la linea queda afuera de la zona, se ve por cuanto erra. Al costado esta la lista de chequeos del tiro: verde bien, rojo corregir, gris NA. Las manos solo se dibujan cuando coinciden con la muneca del cuerpo.</p>
-    <p class="muted"><a href="https://github.com/lucafassio/TPF-CV/releases/tag/piloto-test1-2026-11-04">Ver el release con el video</a></p>
+    <p id="video-missing" class="note" hidden>Video no disponible: no se sube al repo y esta copia no tiene <code>videos/test1_revision.mp4</code>.</p>
+    <p class="muted">Va a mitad de velocidad, con las dos vistas sincronizadas. En cada momento clave se pausa y dibuja, para cada chequeo que se mide ahi, la zona verde del rango aceptado y la linea medida: si la linea queda afuera de la zona, se ve por cuanto erra. Al costado esta la lista de chequeos del tiro: verde bien, rojo corregir, gris NA. Las manos solo se dibujan cuando coinciden con la muneca del cuerpo.</p>
   </section>
 
   <section aria-labelledby="evalua">
@@ -95,7 +95,7 @@
       <table>
         <thead><tr><th>Chequeo</th><th>Que mira</th><th>Camara y momento</th><th>Rango</th><th>Tiros 1 a 5</th><th>Resultado</th></tr></thead>
         <tbody>
-          <tr><td>Arranque coordinado</td><td>Que piernas, tronco y brazo arranquen juntos</td><td>Perfil, inicio de la subida</td><td class="num">hasta 200 ms</td><td class="num">167, 167, 150, 134, 167</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Arranque coordinado</td><td>Que piernas, tronco y brazo arranquen juntos</td><td>Perfil, inicio de la subida</td><td class="num">hasta 200 ms</td><td class="num">167, 167, 150, 134, 167</td><td><span class="chip doubt">Bien, a revisar</span></td></tr>
           <tr><td>Hombro a 90</td><td>Angulo de la axila, entre brazo y tronco</td><td>Perfil, inicio del lanzamiento</td><td class="num">80 a 100</td><td class="num">104, 107, 95, 123, 103</td><td><span class="chip fix">Brazo alto, 4 de 5</span></td></tr>
           <tr><td>Codo en el armado</td><td>Angulo interno del codo</td><td>Perfil, inicio del lanzamiento</td><td class="num">55 a 95</td><td class="num">66, 66, 67, 79, 66</td><td><span class="chip ok">Bien</span></td></tr>
           <tr><td>Antebrazo alineado</td><td>Antebrazo contra el eje del cuerpo</td><td>Atras, inicio del lanzamiento</td><td class="num">-25 a +3</td><td class="num">-18, -7, -13, -15, -19</td><td><span class="chip ok">Bien</span></td></tr>
@@ -166,6 +166,7 @@
           <li><b>Brazo derecho al aro:</b> sin aro ni pelota pierde la nocion de hacia donde tira, asi que no sabe si es error suyo, del modelo o que no tiro como tiraria de verdad. Ademas la camara de atras estaba en diagonal y unos 3 grados torcida. Queda sin concluir hasta repetirlo bien.</li>
           <li><b>Hombro a 90:</b> el numero no cerraba y por eso aparecio el error de arriba. Sigue la duda de si este chequeo se tiene que medir justo en ese instante.</li>
           <li><b>Cuerpo inclinado:</b> en la imagen le parece mas de 7 a 9 grados, aunque no lo ve grave. Revisamos la camara: estaba nivelada y en reposo da 1,6 grados, asi que no viene de ahi. Una explicacion posible es que el ojo mira el tronco y el chequeo mide la linea tobillo-hombro; ahora esa linea se dibuja para comparar.</li>
+          <li><b>Arranque coordinado:</b> paso de marcarse en 4 de 5 a estar bien en los 5 solo por usar mas cuadros, asi que todavia no es confiable. Queda cerca del limite de 200 ms, cambia con los cuadros por segundo y el brazo siempre aparece arrancando en el primer cuadro medido, por lo que su arranque real puede ser anterior.</li>
           <li><b>Pie adelantado:</b> tenia los pies casi a la misma altura. En la pasada rapida el modelo lo marco en 2 de 5, pero con todos los cuadros queda adentro del rango en los 5 (por poco). Hay que revisar si el numero exagera la distancia o si el margen es demasiado fino.</li>
           <li><b>Brazo final:</b> el modelo le parece bien. Lo que puede cambiar es el rango: viendose, 45 grados no le parece tan comun.</li>
         </ul>
@@ -231,9 +232,10 @@
         <span class="eyebrow">Ropa</span>
         <h3>Musculosas para prestar</h3>
         <ul>
-          <li><b>A favor:</b> ropa suelta tapa cadera y hombros, justo los puntos del eje del cuerpo. Una musculosa lisa y ajustada deja ver hombros y brazos, y hace mas parejas las condiciones entre tiradores. Los brazos descubiertos pueden ayudar con codo y muneca.</li>
-          <li><b>En contra:</b> los modelos no fueron entrenados con marcas, asi que dibujar puntos en la tela no les dice nada por si solo; solo sirve si agregamos un detector de marcas o los volvemos a ajustar. Ademas suma logistica y un paso para cada tirador.</li>
-          <li><b>Como decidirlo sin comprar nada:</b> grabar a la misma persona con ropa suelta y con una remera ajustada lisa, y comparar el ruido de los puntos y cuanto varia el largo de los segmentos. Si mejora, recien ahi pensamos color y marcas, evitando logos y rayas y buscando contraste con el fondo.</li>
+          <li><b>La idea:</b> dar una musculosa para ponerse por encima de la ropa, sin sacarse nada, con puntos de colores en lugares clave como hombros y cadera.</li>
+          <li><b>A favor:</b> marca los mismos lugares en todos los tiradores, sea cual sea su ropa, y un color fuerte se encuentra facil y rapido en la imagen. Hombros y cadera forman el eje del cuerpo que usan varios chequeos, y son justo lo que la ropa suelta tapa.</li>
+          <li><b>A tener en cuenta:</b> RTMW no aprovecha los colores por si solo, porque no fue entrenado con ellos. Hace falta un paso propio que encuentre los puntos y los combine con el esqueleto, o volver a ajustar el modelo. Encima de ropa suelta la musculosa se puede correr, y ahi el punto marca la tela y no la articulacion. Tampoco cubre codos ni munecas.</li>
+          <li><b>Como decidirlo:</b> grabar a la misma persona con y sin musculosa, encontrar los puntos por color y comparar con el esqueleto: cuanto se separan de hombros y cadera, y cual de los dos tiene menos ruido. Hay que elegir colores que contrasten con el fondo.</li>
         </ul>
       </article>
     </div>
@@ -242,7 +244,7 @@
   <section aria-labelledby="sigue">
     <h2 id="sigue">Lo que sigue</h2>
     <ul class="plain">
-      <li>Una segunda prueba con pelota, aro, camaras fijas y archivos originales. Ahi se puede responder brazo derecho al aro y ver la pelota con E-BARD.</li>
+      <li>Mas adelante, sin fecha todavia: probar con pelota, aro, camaras fijas y archivos originales. Ahi se puede responder brazo derecho al aro y ver la pelota con E-BARD.</li>
       <li>Revisar con Luca el instante de hombro a 90 y el rango de brazo final.</li>
       <li>Ver si el esqueleto mide bien cada chequeo: definir contra que referencia se mide el error de cada numero, con estos videos como punto de partida.</li>
     </ul>
@@ -256,7 +258,10 @@
 <script>
   const review = document.getElementById('review');
   const missing = document.getElementById('video-missing');
-  review.addEventListener('error', () => { review.hidden = true; missing.hidden = false; });
+  const showMissing = () => { review.hidden = true; missing.hidden = false; };
+  review.addEventListener('error', showMissing);
+  // la carga pudo fallar antes de que corra este script
+  if (review.error) { showMissing(); }
 </script>
 </body>
 </html>

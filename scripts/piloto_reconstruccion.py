@@ -56,33 +56,6 @@ def advance_capture(capture, state, target):
     return image
 
 
-def hide_face(image, points):
-    '''
-    Pixela la cara con los puntos del modelo, porque el video se comparte y el repo se publica.
-        Args:
-            image (np.ndarray): cuadro original.
-            points (np.ndarray): puntos del cuerpo en el cuadro.
-        Returns:
-            hidden (np.ndarray): copia del cuadro con la cara tapada.
-    '''
-    hidden = image.copy()
-    face = np.vstack([points[:5], points[23:91]])
-    if not np.isfinite(face).all():
-        return hidden
-    center = face.mean(axis=0)
-
-    # el margen cubre orejas y frente, que no tienen puntos propios
-    half_side = max(0.8 * float(np.max(face.max(axis=0) - face.min(axis=0))), 30)
-    height, width = image.shape[:2]
-    x1, x2 = max(int(center[0] - half_side), 0), min(int(center[0] + half_side), width)
-    y1, y2 = max(int(center[1] - half_side), 0), min(int(center[1] + half_side), height)
-    if x2 <= x1 or y2 <= y1:
-        return hidden
-    small = cv2.resize(hidden[y1:y2, x1:x2], (7, 7), interpolation=cv2.INTER_AREA)
-    hidden[y1:y2, x1:x2] = cv2.resize(small, (x2 - x1, y2 - y1), interpolation=cv2.INTER_NEAREST)
-    return hidden
-
-
 def draw_view(image, body, hands, index, title):
     '''
     Dibuja cuerpo y manos de una vista, reescalada a la altura comun.
@@ -368,7 +341,6 @@ def main():
     parser.add_argument('--stride', type=int, default=1)
     parser.add_argument('--crop-name', default='ajustado')
     parser.add_argument('--out', default='reconstruccion_test1.mp4')
-    parser.add_argument('--hide-face', action='store_true')
     parser.add_argument('--crf', default='20')
     args = parser.parse_args()
     analysis = checks.analyze(args.crop_name, args.stride)
@@ -403,9 +375,6 @@ def main():
         shot_number, phase = find_phase(profile_times, index, shots)
         shot_verdicts = verdicts[shot_number - 1] if shot_number else None
         events = events_by_index.get(index, [])
-        if args.hide_face:
-            profile_image = hide_face(profile_image, profile_body['points'][index])
-            back_image = hide_face(back_image, back_body['points'][back_index])
 
         profile_canvas, profile_scale = draw_view(profile_image, profile_body, profile_hands, index, 'Perfil')
         back_canvas, back_scale = draw_view(back_image, back_body, back_hands, back_index, 'Atras')

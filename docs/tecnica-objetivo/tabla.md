@@ -71,7 +71,7 @@ de 153 cm (mediana de SPL).
   llegada coordinada y a liberacion sobre la frente.
 - **Arranque coordinado**: un mismo tirador varia hasta 400 ms entre tiros, y el limite del
   20% de la velocidad puede saltar entre un arranque y otro. Si sigue igual sobre video
-  propio, hay que redefinir el arranque o bajarle el peso.
+  propio, hay que redefinir el arranque o bajarle el peso. En el primer test cambio segun los cuadros por segundo (200 ms a 15 fps, 134 a 167 a 60) y el brazo siempre arranco en el primer cuadro de la ventana.
 - **Antebrazo alineado**: todos los tiradores de SPL van hacia adentro en todo el
   lanzamiento; falta confirmar que no sea un error de ubicacion de la muneca.
 - **Pies**: desde atras la punta queda tapada por el talon, y nadie valido que SPL ubique

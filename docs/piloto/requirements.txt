@@ -1,0 +1,7 @@
+numpy==2.2.6
+opencv-python==5.0.0.93
+onnxruntime==1.23.2
+rtmlib==0.0.16
+requests==2.32.5
+matplotlib==3.10.7
+imageio-ffmpeg==0.6.0

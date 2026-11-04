@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primer test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #f4f5f7; --surface: #ffffff; --ink: #172033; --muted: #5b6375; --line: #dde1e8;
+    --accent: #c9531c; --accent-soft: #fbe9df; --done: #2f7d4f; --done-soft: #e3f2e8;
+    --open: #b26b00; --open-soft: #fdf0d8; --bad: #b3362b; --bad-soft: #fae6e3; --blocked: #7a8191; --blocked-soft: #eceef2;
+    --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11151d; --surface: #191f2a; --ink: #e8ebf1; --muted: #a2a9b8; --line: #2a3242;
+      --accent: #f07a3e; --accent-soft: #3a2418; --done: #6cc792; --done-soft: #1a3226;
+      --open: #f0b44c; --open-soft: #3a2d14; --bad: #f08a7e; --bad-soft: #3d1f1b; --blocked: #8d94a3; --blocked-soft: #232a36;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151d; --surface: #191f2a; --ink: #e8ebf1; --muted: #a2a9b8; --line: #2a3242;
+    --accent: #f07a3e; --accent-soft: #3a2418; --done: #6cc792; --done-soft: #1a3226;
+    --open: #f0b44c; --open-soft: #3a2d14; --bad: #f08a7e; --bad-soft: #3d1f1b; --blocked: #8d94a3; --blocked-soft: #232a36;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 52px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.2rem); }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.35rem; font-weight: 600; }
+  p { margin: 0; max-width: 72ch; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  code { font-family: var(--font-mono); font-size: 0.85em; }
+  section, header { display: grid; gap: 18px; min-width: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .pill { justify-self: start; font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px; }
+  .lede { font-size: 1.15rem; max-width: 64ch; }
+  video { width: 100%; display: block; background: #000; border-radius: 10px; }
+  .note { background: var(--open-soft); border-radius: 8px; padding: 12px 16px; font-size: 0.94rem; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .card ul, .plain { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .card.wide { grid-column: 1 / -1; }
+  @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chip { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .ok { background: var(--done-soft); color: var(--done); }
+  .fix { background: var(--bad-soft); color: var(--bad); }
+  .doubt { background: var(--open-soft); color: var(--open); }
+  .na { background: var(--blocked-soft); color: var(--blocked); }
+  dl { margin: 0; display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 10px 24px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dd { margin-bottom: 8px; } }
+  footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a href="progreso.html">Volver a la bitacora</a>
+    <span class="pill">Primera pasada, sin pelota</span>
+    <h1>Primer test: test1 (correccion)</h1>
+    <p class="lede">Grabamos a Luca haciendo cinco veces el gesto del tiro, sin pelota y sin aro, desde perfil y desde atras. Corrimos los modelos elegidos sin entrenar nada para ver si leen bien los puntos que necesitan los chequeos. Como primera version, el cuerpo funciona; la mano y lo que depende de la pelota todavia no.</p>
+  </header>
+
+  <section aria-labelledby="video">
+    <h2 id="video">El video</h2>
+    <video id="review" controls preload="metadata" src="videos/test1_revision.mp4"></video>
+    <p id="video-missing" class="note" hidden>Este video no esta en el repo, porque el repo se va a publicar. <a href="https://github.com/lucafassio/TPF-CV/releases/download/piloto-test1-2026-11-04/test1_revision.mp4">Bajalo del release</a> y guardalo como <code>videos/test1_revision.mp4</code> para verlo aca, o abrilo directo.</p>
+    <p class="muted">Va a mitad de velocidad, con las dos vistas sincronizadas y la cara tapada. En cada momento clave se pausa y dibuja, para cada chequeo que se mide ahi, la zona verde del rango aceptado y la linea medida: si la linea queda afuera de la zona, se ve por cuanto erra. Al costado esta la lista de chequeos del tiro: verde bien, rojo corregir, gris NA. Las manos solo se dibujan cuando coinciden con la muneca del cuerpo.</p>
+    <p class="muted"><a href="https://github.com/lucafassio/TPF-CV/releases/tag/piloto-test1-2026-11-04">Ver el release con el video</a></p>
+  </section>
+
+  <section aria-labelledby="evalua">
+    <h2 id="evalua">Que se evalua del tiro</h2>
+    <p>El tiro se divide en cuatro fases: preparacion, subida (piernas, tronco y brazo suben juntos), lanzamiento (desde que el codo empieza a abrir hasta soltar la pelota) y seguimiento. En cada una, un chequeo toma un angulo, una distancia o un tiempo desde una camara y lo compara con el rango de la tecnica objetivo que fijo Luca.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Chequeo</th><th>Que mira</th><th>Camara y momento</th><th>Rango</th><th>Tiros 1 a 5</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>Arranque coordinado</td><td>Que piernas, tronco y brazo arranquen juntos</td><td>Perfil, inicio de la subida</td><td class="num">hasta 200 ms</td><td class="num">167, 167, 150, 134, 167</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Hombro a 90</td><td>Angulo de la axila, entre brazo y tronco</td><td>Perfil, inicio del lanzamiento</td><td class="num">80 a 100</td><td class="num">104, 107, 95, 123, 103</td><td><span class="chip fix">Brazo alto, 4 de 5</span></td></tr>
+          <tr><td>Codo en el armado</td><td>Angulo interno del codo</td><td>Perfil, inicio del lanzamiento</td><td class="num">55 a 95</td><td class="num">66, 66, 67, 79, 66</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Antebrazo alineado</td><td>Antebrazo contra el eje del cuerpo</td><td>Atras, inicio del lanzamiento</td><td class="num">-25 a +3</td><td class="num">-18, -7, -13, -15, -19</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Codo cerca del cuerpo</td><td>Brazo contra el eje del cuerpo</td><td>Atras, inicio de la subida</td><td class="num">-5 a +10</td><td class="num">8, 5, 11, 8, 5</td><td><span class="chip fix">Codo abierto, 1 de 5</span></td></tr>
+          <tr><td>Tronco quebrado</td><td>Tronco contra la linea de las piernas</td><td>Perfil, maxima extension de rodilla</td><td class="num">-5 a +5</td><td class="num">-4, -6, -6, -7, -3</td><td><span class="chip fix">Hacia atras, 3 de 5</span></td></tr>
+          <tr><td>Cuerpo inclinado entero</td><td>Linea tobillo-hombro contra la vertical</td><td>Perfil, mayor valor de subida y lanzamiento</td><td class="num">-5 a +7.5</td><td class="num">7, 8, 8, 8, 9</td><td><span class="chip fix">Hacia adelante, 4 de 5</span></td></tr>
+          <tr><td>Brazo final</td><td>Hombro-muneca contra la horizontal</td><td>Perfil, brazo extendido</td><td class="num">45 a 60</td><td class="num">64, 58, 55, 57, 62</td><td><span class="chip fix">Muy alto, 2 de 5</span></td></tr>
+          <tr><td>Brazo derecho al aro</td><td>Hombro-muneca contra el eje del cuerpo</td><td>Atras, brazo extendido</td><td class="num">-5 a +10</td><td class="num">-7, -12, -7, -11, -14</td><td><span class="chip doubt">Sin concluir</span></td></tr>
+          <tr><td>Pierde fuerza / baja mucho</td><td>Angulo de rodilla en el fondo</td><td>Perfil, fondo de la agachada</td><td class="num">100 a 140</td><td class="num">117, 112, 111, 103, 103</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Codo estirado</td><td>Mayor apertura del codo en el seguimiento</td><td>Perfil, brazo extendido</td><td class="num">160 o mas</td><td class="num">165, 171, 179, 170, 164</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Apertura de pies</td><td>Hacia donde apuntan los pies</td><td>Atras, fondo de la agachada</td><td class="num">-5 a +15</td><td class="num">5, 0, 1, 1, 1</td><td><span class="chip ok">Bien</span></td></tr>
+          <tr><td>Pie adelantado</td><td>Distancia entre tobillos, en % del largo nariz-tobillo</td><td>Perfil, fondo de la agachada</td><td class="num">3.9 a 6.6</td><td class="num">4.5, 4.8, 5.5, 4.4, 4.1</td><td><span class="chip doubt">Bien, a revisar</span></td></tr>
+          <tr><td>Llegada coordinada</td><td>Rodilla y brazo terminan juntos al soltar</td><td>Perfil</td><td class="num">-100 a +100 ms</td><td class="num">NA</td><td><span class="chip na">Sin pelota no hay liberacion</span></td></tr>
+          <tr><td>Liberacion sobre la frente</td><td>Muneca arriba de la frente al soltar</td><td>Perfil</td><td class="num">sobre la frente</td><td class="num">NA</td><td><span class="chip na">Sin pelota no hay liberacion</span></td></tr>
+          <tr><td>Dedo medio sobre el diametro</td><td>Dedo medio al centro de la pelota</td><td>Atras</td><td class="num">a definir</td><td class="num">NA</td><td><span class="chip na">Hace falta la pelota</span></td></tr>
+          <tr><td>Mano firme</td><td>Que la muneca no se mueva antes del latigazo</td><td>Perfil</td><td class="num">a definir</td><td class="num">NA</td><td><span class="chip na">Sin rango todavia</span></td></tr>
+          <tr><td>Dedos separados</td><td>Apertura entre los dedos</td><td>A definir</td><td class="num">a definir</td><td class="num">NA</td><td><span class="chip na">Sin rango todavia</span></td></tr>
+          <tr><td>Mano y brazo de apoyo</td><td>Mano de apoyo al costado de la pelota</td><td>A definir</td><td class="num">a definir</td><td class="num">NA</td><td><span class="chip na">Sin definir</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Son mediciones orientativas: sin pelota el gesto cambia. No comparamos los puntos contra una referencia marcada a mano, asi que todavia no sabemos cuanto erra cada numero; eso se define en la evaluacion del esqueleto.</p>
+  </section>
+
+  <section aria-labelledby="llegamos">
+    <h2 id="llegamos">A que llegamos</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="eyebrow">Funciona</span>
+        <h3>El esqueleto alcanza como punto de partida</h3>
+        <ul>
+          <li>Tirador detectado en todos los cuadros de las dos vistas. A simple vista los puntos siguen al cuerpo, incluidos los pies.</li>
+          <li>El ruido cuadro a cuadro es chico frente a los margenes: entre 0,15 y 1,7 grados contra margenes de 5 a 20. Lo mas justo es antebrazo alineado, que tiene poco margen hacia afuera, y pie adelantado.</li>
+          <li>13 de los 19 chequeos ya dan un numero. Los 6 restantes dependen de la pelota o de rangos de mano que faltan definir.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Sincronia</span>
+        <h3>Los videos sirven sin editar</h3>
+        <ul>
+          <li>Perfil arranco 0,6 s despues que atras. Alcanza con guardar ese desfase: la altura de la muneca coincide casi perfecto entre vistas (0,99).</li>
+          <li>La camara movida no necesito estabilizacion, salvo en un tiro: en el tiro 2 la camara de atras se movio bastante.</li>
+          <li>Es lo que esperabamos: en la version final la camara va fija y la grabacion arranca coordinada.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Mano</span>
+        <h3>Todavia no alcanza para los dedos</h3>
+        <ul>
+          <li>Desde perfil, la mano coincide con la muneca en el 95% del gesto, pero ocupa unos 42 pixeles y la confianza es baja.</li>
+          <li>Desde atras coincide solo en el 46%. Falla sobre todo cuando la mano de tiro se dobla hacia la camara o sale movida.</li>
+          <li>El primer recorte incluia las dos manos y el modelo saltaba a la otra. Con un recorte mas ajustado mejoro mucho.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">La correccion de test1</span>
+        <h3>Luca encontro un error de medicion</h3>
+        <ul>
+          <li>Hombro a 90 estaba medido contra el tronco hacia arriba: marcaba 72 cuando la axila estaba en 108. La correccion decia "brazo bajo" y era al reves. No era el modelo sino nuestra cuenta.</li>
+          <li>Ahora se mide la axila y el video dibuja el eje que se usa de verdad.</li>
+          <li>La misma cuenta se uso para la columna de SPL de este chequeo. Como el rango es parejo alrededor de 90 no cambia lo decidido, pero esa columna hay que leerla al reves.</li>
+        </ul>
+      </article>
+      <article class="card wide">
+        <span class="eyebrow">Opinion del tirador</span>
+        <h3>Lo que dice Luca de cada correccion</h3>
+        <ul>
+          <li><b>Brazo derecho al aro:</b> sin aro ni pelota pierde la nocion de hacia donde tira, asi que no sabe si es error suyo, del modelo o que no tiro como tiraria de verdad. Ademas la camara de atras estaba en diagonal y unos 3 grados torcida. Queda sin concluir hasta repetirlo bien.</li>
+          <li><b>Hombro a 90:</b> el numero no cerraba y por eso aparecio el error de arriba. Sigue la duda de si este chequeo se tiene que medir justo en ese instante.</li>
+          <li><b>Cuerpo inclinado:</b> en la imagen le parece mas de 7 a 9 grados, aunque no lo ve grave. Revisamos la camara: estaba nivelada y en reposo da 1,6 grados, asi que no viene de ahi. Una explicacion posible es que el ojo mira el tronco y el chequeo mide la linea tobillo-hombro; ahora esa linea se dibuja para comparar.</li>
+          <li><b>Pie adelantado:</b> tenia los pies casi a la misma altura. En la pasada rapida el modelo lo marco en 2 de 5, pero con todos los cuadros queda adentro del rango en los 5 (por poco). Hay que revisar si el numero exagera la distancia o si el margen es demasiado fino.</li>
+          <li><b>Brazo final:</b> el modelo le parece bien. Lo que puede cambiar es el rango: viendose, 45 grados no le parece tan comun.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="especificaciones">
+    <h2 id="especificaciones">Con que se hizo</h2>
+    <dl>
+      <dt>Captura</dt><dd>Dos camaras, perfil y atras, que se movieron un poco durante la toma. 60 cuadros por segundo reales. Resolucion de los archivos: 478x850 y 464x832, unos 18 segundos cada uno. Interior, sin pelota ni aro. Parecen recomprimidos: hay que probar con los originales.</dd>
+      <dt>Persona</dt><dd>YOLOX-m entrenado con HumanArt, entrada de 640x640. Se toma la persona mas grande del cuadro.</dd>
+      <dt>Cuerpo y manos</dt><dd>RTMW (variante x-l, entrada de 192x256), con 133 puntos: cuerpo, pies, cara y manos.</dd>
+      <dt>Mano</dt><dd>RTMPose-m hand, entrada de 256x256, con 21 puntos por mano. Se corre sobre un recorte armado con los puntos de mano de RTMW.</dd>
+      <dt>Pelota</dt><dd>E-BARD no se corrio: no teniamos pelota.</dd>
+      <dt>Entrenamiento</dt><dd>Ninguno. Son los pesos publicos tal cual, corridos en CPU con ONNX Runtime y rtmlib.</dd>
+      <dt>Momentos del tiro</dt><dd>Salen de reglas sobre la vista de perfil: fondo de la agachada por la rodilla, inicio de la subida por la muneca e inicio del lanzamiento por el codo. Sin pelota, la liberacion se reemplaza por el instante de mayor velocidad de apertura del codo, solo para ubicar el seguimiento.</dd>
+      <dt>Para repetirlo</dt><dd>Codigo en <code>scripts/piloto_inferencia.py</code>, <code>scripts/piloto_chequeos.py</code> y <code>scripts/piloto_reconstruccion.py</code>. Lo calculado se guarda cuadro por cuadro en <code>data/piloto/</code> (sin subir al repo): probar otra medicion o dibujo no obliga a correr los modelos otra vez. Dependencias en <code>docs/piloto/requirements.txt</code>.</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="mejoras">
+    <h2 id="mejoras">Que se podria mejorar</h2>
+    <p class="muted">Son ideas para discutir, ninguna esta probada ni decidida.</p>
+    <div class="cards">
+      <article class="card">
+        <span class="eyebrow">Captura</span>
+        <h3>Grabar mejor</h3>
+        <ul>
+          <li>Pasar los archivos originales, sin comprimir por una app. Con mas resolucion la mano crece y los dedos se distinguen mejor.</li>
+          <li>Mas luz o menor tiempo de exposicion: en la liberacion la mano sale movida.</li>
+          <li>Repetir con pelota y aro. Es lo que falta para seis chequeos y para saber si la pelota tapa la mano.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Alineacion</span>
+        <h3>Alinear camaras y puntos</h3>
+        <ul>
+          <li>Tripodes con nivel y marcas en el piso: atras alineada con el aro y perfil perpendicular al tiro.</li>
+          <li>Un chequeo automatico antes de grabar que avise si la camara esta torcida, usando lineas rectas de la escena o el aro.</li>
+          <li>Sincronizar con una senal comun y suavizar levemente los puntos en el tiempo, conservando el dato original.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Mas puntos</span>
+        <h3>Agarrar puntos que hoy no estan</h3>
+        <ul>
+          <li>Para la frente hoy estimamos la linea de ojos mas un 4,6%. RTMW ya trae puntos de cara, como las cejas, que se podrian probar antes de entrenar nada.</li>
+          <li>Entrenar puntos nuevos (frente, centro del tronco, etc.) es posible, pero pide etiquetar imagenes propias.</li>
+          <li>Ajustar la mano con imagenes degradadas ya es nuestro experimento central.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="eyebrow">Escaneo</span>
+        <h3>Un escaneo de la persona</h3>
+        <ul>
+          <li>Unos segundos en una pose fija antes de tirar darian los largos reales de brazos y piernas tal como los ve la camara, para detectar escorzos y puntos que saltan.</li>
+          <li>Tambien podria ayudar a un 3D aproximado si el 2D no alcanza.</li>
+          <li>Ojo: decidimos no medir al tirador antes de tirar. Esto saldria de la misma camara, sin cinta ni datos, pero agrega un paso y habria que aceptarlo entre los tres.</li>
+        </ul>
+      </article>
+      <article class="card wide">
+        <span class="eyebrow">Ropa</span>
+        <h3>Musculosas para prestar</h3>
+        <ul>
+          <li><b>A favor:</b> ropa suelta tapa cadera y hombros, justo los puntos del eje del cuerpo. Una musculosa lisa y ajustada deja ver hombros y brazos, y hace mas parejas las condiciones entre tiradores. Los brazos descubiertos pueden ayudar con codo y muneca.</li>
+          <li><b>En contra:</b> los modelos no fueron entrenados con marcas, asi que dibujar puntos en la tela no les dice nada por si solo; solo sirve si agregamos un detector de marcas o los volvemos a ajustar. Ademas suma logistica y un paso para cada tirador.</li>
+          <li><b>Como decidirlo sin comprar nada:</b> grabar a la misma persona con ropa suelta y con una remera ajustada lisa, y comparar el ruido de los puntos y cuanto varia el largo de los segmentos. Si mejora, recien ahi pensamos color y marcas, evitando logos y rayas y buscando contraste con el fondo.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="sigue">
+    <h2 id="sigue">Lo que sigue</h2>
+    <ul class="plain">
+      <li>Una segunda prueba con pelota, aro, camaras fijas y archivos originales. Ahi se puede responder brazo derecho al aro y ver la pelota con E-BARD.</li>
+      <li>Revisar con Luca el instante de hombro a 90 y el rango de brazo final.</li>
+      <li>Ver si el esqueleto mide bien cada chequeo: definir contra que referencia se mide el error de cada numero, con estos videos como punto de partida.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Resultado de la prueba piloto del 4 de noviembre de 2026. Tablero general en la <a href="progreso.html">bitacora</a>.</p>
+  </footer>
+
+</div>
+<script>
+  const review = document.getElementById('review');
+  const missing = document.getElementById('video-missing');
+  review.addEventListener('error', () => { review.hidden = true; missing.hidden = false; });
+</script>
+</body>
+</html>

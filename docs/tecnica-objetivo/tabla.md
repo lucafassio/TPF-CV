@@ -63,6 +63,9 @@ de 153 cm (mediana de SPL).
 
 ### Para revisar con video propio
 
+- **Hombro a 90**: la columna SPL mide el brazo contra el tronco hacia arriba, asi que hay que leerla como 180 menos el angulo de la axila (mediana 89 y no 91; tiradores 58 a 112). El rango es parejo alrededor de 90 y no cambia. El piloto ya mide la axila. Falta revisar si este es el instante correcto.
+- **Brazo final**: viendose en el primer test, Luca duda del limite de 45; revisar el rango.
+- **Pie adelantado**: en el primer test los pies estaban casi a la misma altura y el numero dio adentro del rango; revisar si exagera la distancia.
 - **Liberacion en SPL**: el codo da 133 al soltar, contra ~160 en la literatura. La liberacion
   que marcamos en SPL podria estar unos 30 ms antes de la real; sin verificar. Afectaria a
   llegada coordinada y a liberacion sobre la frente.

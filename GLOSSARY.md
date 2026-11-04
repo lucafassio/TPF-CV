@@ -117,3 +117,11 @@ Flexion brusca de la muneca de tiro al final del lanzamiento, en la que
 el angulo dorsal pasa de cerca de 90 grados a mucho mas de 180. La pelota se
 libera durante el latigazo. Distinto de abrir la mano antes, durante la fase
 concentrica o el lanzamiento, que es un error de tecnica.
+
+## Grabacion de prueba
+
+Toma corta propia, de unos 5 tiros seguidos desde las dos vistas, hecha para probar
+algo concreto (por ejemplo, el modelo sobre un zurdo). No se juntan para entrenar ni
+se publican.
+
+_Evitar_: dataset propio, captura masiva.

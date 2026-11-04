@@ -190,17 +190,18 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">16<small> / 17</small></span>
-        <div class="bar" role="img" aria-label="16 de 17 resueltas"><span style="width: 94.1%"></span></div>
+        <span class="score-num">17<small> / 18</small></span>
+        <div class="bar" role="img" aria-label="17 de 18 resueltas"><span style="width: 94.4%"></span></div>
       </div>
       <div class="status-text">
-        <p><b>El esqueleto alcanza para 7 de los 15 chequeos del cuerpo; 4 quedan justos y 2 no alcanzan.</b> Medimos cuanto se mueve cada numero al repetir la medicion, sobre nuestro video y sobre SPL. Es ruido, no precision: todavia falta comparar contra puntos marcados a mano. Los otros 2 chequeos necesitan la pelota. <a href="docs/ruido-chequeos/README.md">Ver el detalle</a>.</p>
+        <p><b>Plan de datos cerrado: no armamos dataset ni marcamos nada a mano.</b> Grabamos pruebas de unos 5 tiros para ajustar y ver como reacciona: primero Luca, despues los tres en cancha con aro y pelota. Revisamos a ojo. Las camaras solo tienen que ver el cuerpo completo; si el angulo se corre, el programa avisa.</p>
+        <p><b>El esqueleto alcanza para 7 de los 15 chequeos del cuerpo; 4 quedan justos y 2 no alcanzan.</b> Medimos cuanto se mueve cada numero al repetir la medicion, sobre nuestro video y sobre SPL. Es ruido, no precision: como no marcamos puntos a mano, la precision no se mide. Los otros 2 chequeos necesitan la pelota. <a href="docs/ruido-chequeos/README.md">Ver el detalle</a>.</p>
         <p><b>Primer test sobre video propio: el esqueleto funciona.</b> Grabamos a Luca haciendo el gesto cinco veces, sin pelota ni aro. Con los modelos sin entrenar, 13 de los 19 chequeos ya dan un numero; la mano todavia no alcanza para los dedos. <a href="piloto-test1.html">Ver el video y los resultados</a>.</p>
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones con sus valores.</b> Son 19 chequeos, cada uno mide un angulo, una distancia o un desfase desde una camara y lo compara con un rango fijado por Luca. Los mas importantes: codo en el armado, antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y brazo derecho al aro visto desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> el plan de datos, la ultima decision de planificacion. Ahora sabe que tiene que pedir: video con pelota, puntos marcados a mano y camaras bien alineadas.</p>
+        <p><b>Lo siguiente:</b> decidir que deep learning sumamos sin grabar un dataset ni marcar a mano. Es la ultima decision de planificacion.</p>
       </div>
     </div>
   </section>
@@ -235,7 +236,8 @@
         <div class="ticket"><span class="chip done">Hecho</span>Investigar la tecnica objetivo de cada chequeo</div>
         <div class="ticket"><span class="chip done">Hecho</span>Fijar la tecnica objetivo con Luca</div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="piloto-test1.html">Prueba piloto: grabar unos tiros y ver si los modelos los captan</a></div>        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/ruido-chequeos/README.md">Ver si el esqueleto mide bien cada chequeo</a></div>
-        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Plan de datos: que usamos y que grabamos</div>
+        <div class="ticket"><span class="chip open">Disponible</span>Que deep learning sumamos sin grabar dataset ni marcar a mano</div>
         <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
@@ -263,7 +265,7 @@
           <li>La mano coincide con la muneca en 95% del gesto desde perfil y en 46% desde atras. Todavia no alcanza para los dedos.</li>
           <li>Viendose en el video, Luca encontro un error nuestro en hombro a 90: ya esta corregido.</li>
         </ul>
-        <p class="so"><b>Para nosotros:</b> hay que grabar con los archivos originales, mas luz, camaras fijas y bien alineadas, y repetir con pelota y aro. Brazo derecho al aro queda sin concluir hasta entonces.</p>
+        <p class="so"><b>Para nosotros:</b> hay que repetir con pelota y aro, con los archivos originales y mas luz. Brazo derecho al aro queda sin concluir hasta entonces.</p>
         <a href="piloto-test1.html">Ver el video y los resultados</a>
       </article>
 
@@ -377,10 +379,10 @@
         <ul class="plain-list">
           <li><b>Solo tiro estatico</b><span>Tiro desde posicion fija, sin salto. Foco en tiro libre.</span></li>
           <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
-          <li><b>Camaras en angulos fijos</b><span>Idea inicial: una de perfil y una desde atras.</span></li>
-          <li><b>Modelos preentrenados y ajuste propio de mano</b><span>Usamos modelos existentes como base. Nuestro experimento ajusta RTMPose-hand con FreiHAND para estimar los 21 puntos de mano, incluidos los dedos, a baja resolucion.</span></li>
+          <li><b>Sin dataset propio ni marcado a mano</b><span>Solo grabaciones de prueba de unos 5 tiros, para ajustar y ver como reacciona. Se revisa a ojo y con errores hechos a proposito. No medimos si cada punto esta bien ubicado, y el informe lo aclara.</span></li>
+          <li><b>Camaras versatiles</b><span>Unico requisito: cuerpo completo en plano, mas o menos de perfil y desde atras. No pedimos distancia ni modelo de camara, porque no sabemos cual habra en el AI Fest. Si el angulo se corre, el programa avisa y orienta. Lo ideal son 3 camaras: dos perfiles y atras.</span></li>
+          <li><b>Modelos preentrenados, ajuste por decidir</b><span>Por ahora usamos modelos existentes sin entrenar. Que entrenamos o ajustamos sin grabar ni marcar es la ultima decision abierta; la idea anterior era ajustar RTMPose-hand con FreiHAND para manos chicas.</span></li>
           <li><b>Primero cuerpo y mano en 2D</b><span>Analizamos perfil y atras. La reconstruccion 3D se evaluara despues, segun lo que no podamos resolver en 2D.</span></li>
-          <li><b>Tres variantes comparables</b><span>Modelo sin ajuste, ajustado con imagenes originales y ajustado con imagenes degradadas. Medimos puntos y puntas de dedos por tamano de mano, perdidas y error de liberacion en tiros reales separados por tirador.</span></li>
           <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
           <li><b>Cuatro fases</b><span>Preparacion hasta el punto mas bajo; subida, donde piernas, tronco y brazo suben juntos; lanzamiento, desde que el codo empieza a abrir hasta la liberacion; y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
           <li><b>19 chequeos por reglas</b><span>Codo cerca del cuerpo, antebrazo alineado, hombro a 90, codo en el armado, cuerpo derecho y sin quebrarse, piernas y brazo coordinados al arrancar y al terminar, brazo final, codo estirado, brazo derecho al aro, mano firme, flexion de rodillas, soltar sobre la frente, apertura de pies y pie adelantado. Los detalles de dedos y mano de apoyo entran solo si logramos ver bien la mano.</span></li>
@@ -388,7 +390,7 @@
           <li><b>Tecnica objetivo</b><span>Cada chequeo se compara contra la tecnica que se ensena como correcta, sacada de la teoria y revisada por Luca. No hay estilos aceptados: todo desvio se marca como error, sea quien sea el tirador, y lo unico que cambia es el peso de cada error. SPL sirve para ver que cada chequeo se pueda medir y para el margen. Los tiros propios con errores hechos a proposito sirven para probar.</span></li>
           <li><b>Siempre hay veredicto</b><span>Cada chequeo sale "bien" o con su correccion, ordenados por importancia. Si algo no se pudo medir es falla nuestra y se pide repetir el tiro.</span></li>
           <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si el brazo va derecho al aro.</span></li>
-          <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen.</span></li>
+          <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen. Lo ideal es que el programa detecte solo el brazo de tiro; si no, se indica por teclado, y con 2 camaras se mueve la de perfil.</span></li>
           <li><b>Primero planificar, despues construir</b><span>Al terminar la ruta tenemos la especificacion completa, y recien ahi se reparte la implementacion.</span></li>
         </ul>
       </div>
@@ -422,19 +424,14 @@
         <p class="lean">Hacia donde vamos: el modelo no usa los colores por si solo, asi que la musculosa pide un paso propio que encuentre los puntos. Se puede probar grabando a la misma persona con y sin ella. El detalle esta en <a href="piloto-test1.html">la pagina del primer test</a>.</p>
       </div>
       <div class="talk-item">
-        <h3>Vamos a tener que grabar algo</h3>
-        <p>La preferencia era no grabar, pero cuatro de las cinco investigaciones coinciden en que sin video propio no se puede evaluar: ni las correcciones, ni las fases sobre video, ni las manos a distancia.</p>
-        <p class="lean">Hacia donde vamos: una sesion chica y controlada, con dos camaras y tiros con errores hechos a proposito. Los datos publicos se usan para todo lo demas. Se decide en "Plan de datos".</p>
-      </div>
-      <div class="talk-item">
-        <h3>Como grabamos y anotamos la evaluacion</h3>
-        <p>Ya elegimos RTMPose-hand y FreiHAND. Falta concretar cuantos tiros propios grabar y que cuadros anotar para medir dedos y liberacion en nuestras vistas.</p>
-        <p class="lean">Se define en "Plan de datos". Las versiones de una imagen quedan juntas en una particion; desarrollo y evaluacion real separan tiradores y tiros completos. Una mejora sintetica debe comprobarse en video real.</p>
+        <h3>Que deep learning sumamos sin trabajo manual</h3>
+        <p>Si solo usamos modelos preentrenados, el informe no tiene curvas de entrenamiento y sus numeros miden estabilidad, no precision. Queremos sumar algo que mejore el producto sin grabar un dataset ni marcar a mano.</p>
+        <p class="lean">Ideas para arrancar: ajustar el modelo de mano con FreiHAND, una red chica que limpie el esqueleto entrenada con SPL, o agrandar el recorte de mano con super resolucion.</p>
       </div>
       <div class="talk-item">
         <h3>Preguntarle al profe en clase</h3>
-        <p>El corrector funciona con reglas y rangos, no con una red. La red que ajustamos va antes: RTMPose-hand para manos chicas. Queremos confirmar que eso cumple el pedido de deep learning de la consigna.</p>
-        <p class="lean">Cualquiera de los tres puede preguntarlo en la proxima clase. Si el profe pide otra cosa, se revisa el experimento.</p>
+        <p>El corrector funciona con reglas y rangos, no con una red. La consigna permite usar modelos existentes si hay un aporte propio, pero la guia de propuestas espera un modelo entrenado. Queremos confirmar si alcanza con modelos preentrenados o que tiene que tener la parte de deep learning.</p>
+        <p class="lean">Cualquiera de los tres puede preguntarlo en la proxima clase. La respuesta define cuanto tiene que pesar lo que entrenemos.</p>
       </div>
     </div>
   </section>

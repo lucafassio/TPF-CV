@@ -132,7 +132,9 @@ No existe el video que hace falta, y no se inventaron datos para reemplazarlo.
 
 ## Como medir la precision
 
-Para Plan de datos, cuando haya video con pelota.
+Descartado en [Plan de datos](https://github.com/lucafassio/TPF-CV/issues/11): no se marcan puntos a
+mano, asi que la precision no se mide y la revision es a ojo. Queda como referencia de lo que haria
+falta.
 
 1. Al menos 10 tiros por vista con originales de la camara, de dos tiradores o mas.
 2. Marcar a mano nariz, hombro, codo, muneca, cadera, rodilla, tobillo, talon y punta en el cuadro de

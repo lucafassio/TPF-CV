@@ -19,3 +19,6 @@ graphify-out/
 # Datos externos descargados (no se commitean)
 data/
 docs/spl/animaciones/
+
+# Videos propios (muestran personas; no se publican)
+videos/

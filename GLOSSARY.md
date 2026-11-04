@@ -75,10 +75,16 @@ _Evitar_: maxima flexion de rodilla (correlato corporal, no la definicion).
 
 ## Inicio de lanzamiento
 
-Evento en que el codo de tiro empieza a abrirse: termina la subida conjunta de
-piernas, tronco y brazo y desde ahi se mueve solo el brazo.
+Evento en que el codo de tiro empieza a abrirse. Las piernas siguen empujando: no
+hace falta que ya esten extendidas, porque piernas y brazo terminan juntos al soltar.
 
 _Evitar_: armado, set point.
+
+## Brazo extendido
+
+Cuadro de maxima extension del codo de tiro dentro del seguimiento. Es donde termina
+la tecnica que mira el corrector: la pelota se usa solo hasta soltarla y no se sigue
+su trayectoria.
 
 ## Lanzamiento
 

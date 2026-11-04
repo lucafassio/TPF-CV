@@ -180,7 +180,7 @@
   <header>
     <div class="meta-row">
       <span class="stage-pill">Etapa: planificacion</span>
-      <span class="eyebrow">Actualizado 2 nov 2026</span>
+      <span class="eyebrow">Actualizado 4 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -190,15 +190,15 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">13<small> / 17</small></span>
-        <div class="bar" role="img" aria-label="13 de 17 resueltas"><span style="width: 76.5%"></span></div>
+        <span class="score-num">14<small> / 17</small></span>
+        <div class="bar" role="img" aria-label="14 de 17 resueltas"><span style="width: 82.4%"></span></div>
       </div>
       <div class="status-text">
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
-        <p><b>Ya tenemos la lista de correcciones.</b> Son 12 chequeos, cada uno mide un angulo o un desfase desde una camara y lo compara con un rango sacado de datos publicos. Los mas importantes: antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y pelota que sale derecha vista desde atras.</p>
+        <p><b>Ya tenemos la lista de correcciones con sus valores.</b> Son 19 chequeos, cada uno mide un angulo, una distancia o un desfase desde una camara y lo compara con un rango fijado por Luca. Los mas importantes: codo en el armado, antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y brazo derecho al aro visto desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> fijar con Luca los valores de la tecnica objetivo (la investigacion ya esta), ver si el esqueleto mide bien cada chequeo y despues el plan de datos. En paralelo, cuando podamos juntarnos, una prueba piloto grabando unos tiros para ver si los modelos los captan; si algo no funciona, se ajusta lo ya decidido.</p>
+        <p><b>Lo siguiente:</b> ver si el esqueleto mide bien cada chequeo y despues el plan de datos. Varios margenes quedaron provisionales hasta medir el ruido sobre video propio. En paralelo, cuando podamos juntarnos, una prueba piloto grabando unos tiros para ver si los modelos los captan; si algo no funciona, se ajusta lo ya decidido.</p>
       </div>
     </div>
   </section>
@@ -231,7 +231,7 @@
       <div class="stage is-now">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
         <div class="ticket"><span class="chip done">Hecho</span>Investigar la tecnica objetivo de cada chequeo</div>
-        <div class="ticket"><span class="chip open">Disponible</span>Fijar la tecnica objetivo con Luca</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Fijar la tecnica objetivo con Luca</div>
         <div class="ticket"><span class="chip open">Disponible</span>Prueba piloto: grabar unos tiros y ver si los modelos los captan</div>
         <div class="ticket"><span class="chip open">Disponible</span>Ver si el esqueleto mide bien cada chequeo</div>
         <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: ver el esqueleto</span></div>
@@ -275,7 +275,7 @@
           <li>El 90 que se ensena es el del codo, no el del hombro que mide nuestro chequeo. Y la tecnica ensenada dice que las piernas terminan de empujar mientras el brazo extiende, no antes.</li>
           <li>Hay cosas que se ensenan y no medimos: pies, hombros de frente al aro, pelota sobre los ojos, soltar en el punto mas alto, muneca que cae al final.</li>
         </ul>
-        <p class="so"><b>Para nosotros:</b> la mayoria de los valores los fija Luca a partir de la descripcion. Lo charlamos en "Fijar la tecnica objetivo".</p>
+        <p class="so"><b>Para nosotros:</b> Luca ya fijo los valores, chequeo por chequeo. Estan en la <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/tecnica-objetivo/tabla.md">tabla de la tecnica objetivo</a>.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/research/tecnica-objetivo-tiro-libre.md">Leer completo</a>
       </article>
 
@@ -369,10 +369,11 @@
           <li><b>Tres variantes comparables</b><span>Modelo sin ajuste, ajustado con imagenes originales y ajustado con imagenes degradadas. Medimos puntos y puntas de dedos por tamano de mano, perdidas y error de liberacion en tiros reales separados por tirador.</span></li>
           <li><b>Dos momentos clave del tiro</b><span>Inicio de la subida: la pelota llega a su punto mas bajo. Liberacion: el ultimo cuadro en que la mano toca la pelota, idealmente con la punta del dedo medio. Si la pelota no se ve, se usa la mano de tiro y el latigazo de la muneca. Se detectan con reglas fijas, sin entrenar una red.</span></li>
           <li><b>Cuatro fases</b><span>Preparacion hasta el punto mas bajo; subida, donde piernas, tronco y brazo suben juntos; lanzamiento, desde que el codo empieza a abrir hasta la liberacion; y un margen corto despues para ver el latigazo. Despues de eso el analisis termina; la rutina previa y la bajada del brazo no cuentan.</span></li>
-          <li><b>12 chequeos por reglas</b><span>Codo cerca del cuerpo, antebrazo alineado, brazo a 90 grados, cuerpo derecho y sin quebrarse, piernas y brazo coordinados al arrancar y al terminar, brazo final, mano firme, flexion de rodillas, pelota derecha desde atras y, como extra, el arco. Los detalles de dedos y mano guia entran solo si logramos ver bien la mano.</span></li>
-          <li><b>Tecnica objetivo</b><span>Cada chequeo se compara contra la tecnica que se ensena como correcta, sacada de la teoria y revisada por Luca. No hay estilos aceptados: a un buen tirador el sistema le marca las diferencias que el ya sabe que tiene. SPL sirve para ver que cada chequeo se pueda medir y para el margen. Los tiros propios con errores hechos a proposito sirven para probar.</span></li>
+          <li><b>19 chequeos por reglas</b><span>Codo cerca del cuerpo, antebrazo alineado, hombro a 90, codo en el armado, cuerpo derecho y sin quebrarse, piernas y brazo coordinados al arrancar y al terminar, brazo final, codo estirado, brazo derecho al aro, mano firme, flexion de rodillas, soltar sobre la frente, apertura de pies y pie adelantado. Los detalles de dedos y mano de apoyo entran solo si logramos ver bien la mano.</span></li>
+          <li><b>La tecnica termina con el brazo extendido</b><span>No seguimos la pelota en vuelo: se usa solo hasta soltarla. Por eso salieron el arco y la pelota que sale derecha, y entro brazo derecho al aro, medido sobre el cuerpo.</span></li>
+          <li><b>Tecnica objetivo</b><span>Cada chequeo se compara contra la tecnica que se ensena como correcta, sacada de la teoria y revisada por Luca. No hay estilos aceptados: todo desvio se marca como error, sea quien sea el tirador, y lo unico que cambia es el peso de cada error. SPL sirve para ver que cada chequeo se pueda medir y para el margen. Los tiros propios con errores hechos a proposito sirven para probar.</span></li>
           <li><b>Siempre hay veredicto</b><span>Cada chequeo sale "bien" o con su correccion, ordenados por importancia. Si algo no se pudo medir es falla nuestra y se pide repetir el tiro.</span></li>
-          <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si la pelota sale derecha.</span></li>
+          <li><b>Perfil para los momentos, atras para la direccion</b><span>Los dos momentos salen de la camara de perfil. La de atras mira si el brazo va derecho al aro.</span></li>
           <li><b>Zurdos en espejo</b><span>El sistema asume siempre mano derecha. Al zurdo se lo graba del otro lado y se da vuelta la imagen.</span></li>
           <li><b>Primero planificar, despues construir</b><span>Al terminar la ruta tenemos la especificacion completa, y recien ahi se reparte la implementacion.</span></li>
         </ul>
@@ -382,6 +383,7 @@
         <ul class="plain-list">
           <li><b>Tiros en movimiento o con salto</b><span>Tampoco como extra si sobra tiempo.</span></li>
           <li><b>Detectar si el tiro entra</b><span>No define la tecnica.</span></li>
+          <li><b>Medir al tirador antes de tirar</b><span>Las distancias salen en proporcion al largo nariz-tobillo de la misma imagen.</span></li>
           <li><b>Entrenar detectores o esqueleto desde cero</b><span>Ya existen y estan bien entrenados.</span></li>
           <li><b>Camara en cualquier angulo</b><span>Agrega mucha dificultad sin sumar al aporte.</span></li>
         </ul>

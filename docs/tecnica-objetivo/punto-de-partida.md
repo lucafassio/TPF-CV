@@ -216,7 +216,7 @@ hacia adelante (hacia el aro).
   dirigidos al aro a 45-60 grados [W12, JNBA, DA20]. 45-60 grados sobre la horizontal son
   ~30-45 grados de la vertical. Biomecanica: brazo a 56.5 grados de la horizontal en eficaces
   (~33 de la vertical) [C21a]; codo a ~160 grados en la liberacion [C23]. Acuerdo: alto.
-- **SPL**: mediana 34 grados; tiradores 30 a 59 (P0004 termina con el brazo muy alto, 59);
+- **SPL**: mediana 34 grados; tiradores 30 a 59 (P0004 termina con el brazo bajo, 59);
   entre tiros 2. **Es el chequeo donde canon, biomecanica y SPL coinciden en el numero.**
 - **Decidir**: confirmar 30-45 grados del eje como objetivo, y si tambien se exige el codo
   extendido (otro numero).

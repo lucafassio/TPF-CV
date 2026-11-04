@@ -169,7 +169,7 @@ Medianas por tirador:
   intercuartil dentro de cada uno (brazo a 90: 68 a 122 grados entre tiradores contra 7 dentro;
   pierde fuerza: 116 a 158 contra 2.6). Por eso el valor correcto no puede salir del promedio
   de estos tiradores: sale de la tecnica objetivo, y cada diferencia de un tirador con ella es
-  una correccion (P0004 con el brazo final muy alto, 59, o P0002 casi sin flexion de rodillas,
+  una correccion (P0004 con el brazo final bajo, 59, o P0002 casi sin flexion de rodillas,
   158). La variacion dentro de cada tirador si sirve: da una idea del margen minimo para no
   marcar como error lo que cambia de un tiro a otro.
 - **Brazo a 90 cae centrado en 90** (mediana 91), coherente con la unica constante convencional

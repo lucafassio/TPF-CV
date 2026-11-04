@@ -190,16 +190,17 @@
     <div class="status">
       <div class="score">
         <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">15<small> / 17</small></span>
-        <div class="bar" role="img" aria-label="15 de 17 resueltas"><span style="width: 88.2%"></span></div>
+        <span class="score-num">16<small> / 17</small></span>
+        <div class="bar" role="img" aria-label="16 de 17 resueltas"><span style="width: 94.1%"></span></div>
       </div>
       <div class="status-text">
+        <p><b>El esqueleto alcanza para 7 de los 15 chequeos del cuerpo; 4 quedan justos y 2 no alcanzan.</b> Medimos cuanto se mueve cada numero al repetir la medicion, sobre nuestro video y sobre SPL. Es ruido, no precision: todavia falta comparar contra puntos marcados a mano. Los otros 2 chequeos necesitan la pelota. <a href="docs/ruido-chequeos/README.md">Ver el detalle</a>.</p>
         <p><b>Primer test sobre video propio: el esqueleto funciona.</b> Grabamos a Luca haciendo el gesto cinco veces, sin pelota ni aro. Con los modelos sin entrenar, 13 de los 19 chequeos ya dan un numero; la mano todavia no alcanza para los dedos. <a href="piloto-test1.html">Ver el video y los resultados</a>.</p>
         <p><b>Ya probamos los modelos sobre dos tiros libres publicos.</b> Procesamos 66 cuadros: el cuerpo tiene puntos en todos, pero eso no prueba su precision. La pelota se detecto en 10 de 14 cuadros revisados alrededor de la salida; las manos mas lejanas ocupan unos 15 a 18 pixeles.</p>
         <p><b>Ya tenemos la lista de correcciones con sus valores.</b> Son 19 chequeos, cada uno mide un angulo, una distancia o un desfase desde una camara y lo compara con un rango fijado por Luca. Los mas importantes: codo en el armado, antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y brazo derecho al aro visto desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> ver si el esqueleto mide bien cada chequeo, con estos videos como punto de partida, y despues el plan de datos. La prueba con pelota y aro queda para mas adelante, sin fecha.</p>
+        <p><b>Lo siguiente:</b> el plan de datos, la ultima decision de planificacion. Ahora sabe que tiene que pedir: video con pelota, puntos marcados a mano y camaras bien alineadas.</p>
       </div>
     </div>
   </section>
@@ -233,8 +234,8 @@
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
         <div class="ticket"><span class="chip done">Hecho</span>Investigar la tecnica objetivo de cada chequeo</div>
         <div class="ticket"><span class="chip done">Hecho</span>Fijar la tecnica objetivo con Luca</div>
-        <div class="ticket"><span class="chip done">Hecho</span><a href="piloto-test1.html">Prueba piloto: grabar unos tiros y ver si los modelos los captan</a></div>        <div class="ticket"><span class="chip open">Disponible</span>Ver si el esqueleto mide bien cada chequeo</div>
-        <div class="ticket"><span class="chip blocked">Espera</span>Plan de datos: que usamos y que grabamos<span class="why">Espera: ver el esqueleto</span></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="piloto-test1.html">Prueba piloto: grabar unos tiros y ver si los modelos los captan</a></div>        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/ruido-chequeos/README.md">Ver si el esqueleto mide bien cada chequeo</a></div>
+        <div class="ticket"><span class="chip open">Disponible</span>Plan de datos: que usamos y que grabamos</div>
         <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
@@ -410,6 +411,11 @@
       <p>Temas donde la investigacion empuja en una direccion que todavia no aceptamos.</p>
     </div>
     <div class="talk">
+      <div class="talk-item">
+        <h3>Chequeos que el esqueleto no sostiene como estan</h3>
+        <p>Pie adelantado: cada grado de giro entre camara y tirador suma lo mismo que un cuarto de su margen, y el ruido ya lo ocupa. Apertura de pies: la cuenta actual no mide el angulo real del pie. Del lado que pesa como fundamental, antebrazo alineado (+3) y codo en el armado (95) tienen menos margen que ruido. Hombro a 90 y codo en el armado dependen ademas de un inicio de lanzamiento que a veces se corre.</p>
+        <p class="lean">Hacia donde vamos: cambiar la cuenta de apertura de pies por una que da muy cerca del valor real en SPL, y estabilizar el inicio de lanzamiento. Si pie adelantado sigue con ese margen o se abre, y los lados ajustados, lo decide Luca.</p>
+      </div>
       <div class="talk-item">
         <h3>Musculosas para prestar y escaneo de la persona</h3>
         <p>Dos ideas para ubicar mejor los puntos: dar una musculosa para ponerse encima de la ropa, con puntos de colores en lugares clave, y unos segundos en una pose fija antes de tirar. El escaneo choca con lo que decidimos de no medir al tirador antes de tirar, aunque saldria de la misma camara.</p>

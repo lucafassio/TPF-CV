@@ -1,0 +1,1189 @@
+{
+ "pares_impares": {
+  "tiros_pares": 5,
+  "tiros_impares": 5,
+  "llegada_coordinada_ms": {
+   "por_tiro": [
+    -0.1,
+    0.1,
+    -0.1,
+    -333.2,
+    133.2
+   ],
+   "ruido": 113.47,
+   "max_abs": 333.2
+  },
+  "arranque_coordinado_ms": {
+   "por_tiro": [
+    -12.04,
+    29.16,
+    -1.7,
+    41.5,
+    16.68
+   ],
+   "ruido": 17.32,
+   "max_abs": 41.5
+  },
+  "hombro_90": {
+   "por_tiro": [
+    3.43,
+    3.07,
+    3.73,
+    1.15,
+    -3.85
+   ],
+   "ruido": 2.27,
+   "max_abs": 3.85
+  },
+  "codo_armado": {
+   "por_tiro": [
+    3.92,
+    2.9,
+    0.78,
+    -0.26,
+    -2.74
+   ],
+   "ruido": 1.79,
+   "max_abs": 3.92
+  },
+  "tronco_quebrado": {
+   "por_tiro": [
+    -0.76,
+    -0.01,
+    -1.01,
+    2.24,
+    -1.87
+   ],
+   "ruido": 1.01,
+   "max_abs": 2.24
+  },
+  "cuerpo_inclinado": {
+   "por_tiro": [
+    0.24,
+    0.32,
+    0.22,
+    -0.69,
+    0.1
+   ],
+   "ruido": 0.26,
+   "max_abs": 0.69
+  },
+  "brazo_final": {
+   "por_tiro": [
+    -0.0,
+    -0.76,
+    -1.45,
+    0.0,
+    -1.04
+   ],
+   "ruido": 0.61,
+   "max_abs": 1.45
+  },
+  "pierde_fuerza": {
+   "por_tiro": [
+    -1.29,
+    2.78,
+    -2.86,
+    2.2,
+    -0.46
+   ],
+   "ruido": 1.51,
+   "max_abs": 2.86
+  },
+  "codo_estirado": {
+   "por_tiro": [
+    1.19,
+    1.36,
+    -0.32,
+    -1.85,
+    0.76
+   ],
+   "ruido": 0.86,
+   "max_abs": 1.85
+  },
+  "frente": {
+   "por_tiro": [
+    0.04,
+    0.04,
+    0.0,
+    0.04,
+    0.02
+   ],
+   "ruido": 0.02,
+   "max_abs": 0.04
+  },
+  "pie_adelantado": {
+   "por_tiro": [
+    -0.37,
+    0.08,
+    -1.6,
+    -0.0,
+    0.38
+   ],
+   "ruido": 0.53,
+   "max_abs": 1.6
+  },
+  "antebrazo": {
+   "por_tiro": [
+    -2.55,
+    -8.38,
+    0.57,
+    -0.04,
+    0.46
+   ],
+   "ruido": 2.78,
+   "max_abs": 8.38
+  },
+  "codo_cuerpo": {
+   "por_tiro": [
+    -0.97,
+    0.1,
+    1.63,
+    1.79,
+    1.25
+   ],
+   "ruido": 0.92,
+   "max_abs": 1.79
+  },
+  "brazo_aro": {
+   "por_tiro": [
+    0.71,
+    -1.19,
+    0.21,
+    0.45,
+    -0.97
+   ],
+   "ruido": 0.56,
+   "max_abs": 1.19
+  },
+  "apertura_pies": {
+   "por_tiro": [
+    -1.99,
+    -2.14,
+    1.15,
+    -0.63,
+    -2.66
+   ],
+   "ruido": 1.32,
+   "max_abs": 2.66
+  },
+  "apertura_lateral": {
+   "por_tiro": [
+    0.07,
+    -1.23,
+    1.53,
+    -0.17,
+    -2.04
+   ],
+   "ruido": 0.9,
+   "max_abs": 2.04
+  }
+ },
+ "instante": {
+  "hombro_90": {
+   "33_ms": 4.23,
+   "100_ms": 16.21
+  },
+  "codo_armado": {
+   "33_ms": 3.05,
+   "100_ms": 9.31
+  },
+  "tronco_quebrado": {
+   "33_ms": 0.63,
+   "100_ms": 1.33
+  },
+  "cuerpo_inclinado": {
+   "33_ms": 0.61,
+   "100_ms": 1.22
+  },
+  "brazo_final": {
+   "33_ms": 0.55,
+   "100_ms": 2.84
+  },
+  "pierde_fuerza": {
+   "33_ms": 0.97,
+   "100_ms": 3.46
+  },
+  "frente": {
+   "33_ms": 0.05,
+   "100_ms": 0.09
+  },
+  "pie_adelantado": {
+   "33_ms": 0.36,
+   "100_ms": 0.74
+  },
+  "antebrazo": {
+   "33_ms": 2.22,
+   "100_ms": 5.59
+  },
+  "codo_cuerpo": {
+   "33_ms": 1.89,
+   "100_ms": 3.11
+  },
+  "brazo_aro": {
+   "33_ms": 1.29,
+   "100_ms": 1.29
+  },
+  "apertura_pies": {
+   "33_ms": 1.41,
+   "100_ms": 1.58
+  }
+ },
+ "puntos": {
+  "perfil": {
+   "largo_nariz_tobillo_px": 364.2,
+   "nariz": {
+    "ruido_pct": 0.161,
+    "ruido_px": 0.59,
+    "score_mediana": 0.91,
+    "score_p5": 0.81
+   },
+   "hombro": {
+    "ruido_pct": 0.271,
+    "ruido_px": 0.99,
+    "score_mediana": 0.76,
+    "score_p5": 0.7
+   },
+   "codo": {
+    "ruido_pct": 0.205,
+    "ruido_px": 0.75,
+    "score_mediana": 0.85,
+    "score_p5": 0.77
+   },
+   "muneca": {
+    "ruido_pct": 0.214,
+    "ruido_px": 0.78,
+    "score_mediana": 0.86,
+    "score_p5": 0.78
+   },
+   "cadera": {
+    "ruido_pct": 0.239,
+    "ruido_px": 0.87,
+    "score_mediana": 0.79,
+    "score_p5": 0.71
+   },
+   "rodilla": {
+    "ruido_pct": 0.209,
+    "ruido_px": 0.76,
+    "score_mediana": 0.84,
+    "score_p5": 0.76
+   },
+   "tobillo": {
+    "ruido_pct": 0.173,
+    "ruido_px": 0.63,
+    "score_mediana": 0.87,
+    "score_p5": 0.81
+   },
+   "talon": {
+    "ruido_pct": 0.17,
+    "ruido_px": 0.62,
+    "score_mediana": 0.9,
+    "score_p5": 0.83
+   },
+   "punta": {
+    "ruido_pct": 0.16,
+    "ruido_px": 0.58,
+    "score_mediana": 0.87,
+    "score_p5": 0.82
+   },
+   "muneca_modelo_mano": {
+    "ruido_pct": 0.209,
+    "ruido_px": 0.76
+   }
+  },
+  "atras": {
+   "largo_nariz_tobillo_px": 421.3,
+   "nariz": {
+    "ruido_pct": 0.254,
+    "ruido_px": 1.07,
+    "score_mediana": 0.8,
+    "score_p5": 0.69
+   },
+   "hombro": {
+    "ruido_pct": 0.119,
+    "ruido_px": 0.5,
+    "score_mediana": 0.84,
+    "score_p5": 0.77
+   },
+   "codo": {
+    "ruido_pct": 0.188,
+    "ruido_px": 0.79,
+    "score_mediana": 0.81,
+    "score_p5": 0.61
+   },
+   "muneca": {
+    "ruido_pct": 0.333,
+    "ruido_px": 1.4,
+    "score_mediana": 0.63,
+    "score_p5": 0.49
+   },
+   "cadera": {
+    "ruido_pct": 0.154,
+    "ruido_px": 0.65,
+    "score_mediana": 0.77,
+    "score_p5": 0.7
+   },
+   "rodilla": {
+    "ruido_pct": 0.139,
+    "ruido_px": 0.59,
+    "score_mediana": 0.87,
+    "score_p5": 0.8
+   },
+   "tobillo": {
+    "ruido_pct": 0.129,
+    "ruido_px": 0.54,
+    "score_mediana": 0.86,
+    "score_p5": 0.81
+   },
+   "talon": {
+    "ruido_pct": 0.127,
+    "ruido_px": 0.54,
+    "score_mediana": 0.86,
+    "score_p5": 0.79
+   },
+   "punta": {
+    "ruido_pct": 0.228,
+    "ruido_px": 0.96,
+    "score_mediana": 0.72,
+    "score_p5": 0.66
+   },
+   "muneca_modelo_mano": {
+    "ruido_pct": 0.705,
+    "ruido_px": 2.97
+   },
+   "pie_visible_px_mediana": 22.3
+  }
+ },
+ "entrada_alterada": {
+  "caja_chica": {
+   "tiros": 5,
+   "llegada_coordinada_ms": {
+    "por_tiro": [
+     -33.3,
+     0.0,
+     0.0,
+     100.0,
+     -33.4
+    ],
+    "desvio": 49.45,
+    "max_abs": 100.0
+   },
+   "arranque_coordinado_ms": {
+    "por_tiro": [
+     -1.15,
+     -22.65,
+     -5.18,
+     -3.37,
+     17.77
+    ],
+    "desvio": 13.18,
+    "max_abs": 22.65
+   },
+   "hombro_90": {
+    "por_tiro": [
+     2.57,
+     -4.04,
+     2.87,
+     -0.03,
+     2.5
+    ],
+    "desvio": 2.74,
+    "max_abs": 4.04
+   },
+   "codo_armado": {
+    "por_tiro": [
+     1.5,
+     -6.16,
+     -1.61,
+     -1.41,
+     -0.62
+    ],
+    "desvio": 3.01,
+    "max_abs": 6.16
+   },
+   "tronco_quebrado": {
+    "por_tiro": [
+     1.56,
+     0.35,
+     0.88,
+     0.42,
+     -0.19
+    ],
+    "desvio": 0.84,
+    "max_abs": 1.56
+   },
+   "cuerpo_inclinado": {
+    "por_tiro": [
+     0.37,
+     -0.38,
+     0.22,
+     -0.42,
+     0.16
+    ],
+    "desvio": 0.32,
+    "max_abs": 0.42
+   },
+   "brazo_final": {
+    "por_tiro": [
+     -0.65,
+     0.54,
+     1.0,
+     2.3,
+     -0.76
+    ],
+    "desvio": 1.23,
+    "max_abs": 2.3
+   },
+   "pierde_fuerza": {
+    "por_tiro": [
+     -2.14,
+     -0.5,
+     -3.46,
+     0.39,
+     -0.72
+    ],
+    "desvio": 1.87,
+    "max_abs": 3.46
+   },
+   "codo_estirado": {
+    "por_tiro": [
+     -0.3,
+     3.06,
+     -3.46,
+     4.53,
+     3.78
+    ],
+    "desvio": 3.35,
+    "max_abs": 4.53
+   },
+   "frente": {
+    "por_tiro": [
+     0.03,
+     -0.01,
+     0.02,
+     0.01,
+     0.02
+    ],
+    "desvio": 0.02,
+    "max_abs": 0.03
+   },
+   "pie_adelantado": {
+    "por_tiro": [
+     -0.94,
+     -0.52,
+     -1.86,
+     0.08,
+     0.44
+    ],
+    "desvio": 0.98,
+    "max_abs": 1.86
+   },
+   "antebrazo": {
+    "por_tiro": [
+     -5.17,
+     -3.98,
+     -1.77,
+     -0.88,
+     2.27
+    ],
+    "desvio": 3.21,
+    "max_abs": 5.17
+   },
+   "codo_cuerpo": {
+    "por_tiro": [
+     0.94,
+     -0.88,
+     -0.69,
+     0.23,
+     1.98
+    ],
+    "desvio": 1.11,
+    "max_abs": 1.98
+   },
+   "brazo_aro": {
+    "por_tiro": [
+     -1.34,
+     -1.71,
+     -3.25,
+     -0.23,
+     -0.45
+    ],
+    "desvio": 1.76,
+    "max_abs": 3.25
+   },
+   "apertura_pies": {
+    "por_tiro": [
+     -1.06,
+     1.47,
+     -2.08,
+     -1.54,
+     0.61
+    ],
+    "desvio": 1.44,
+    "max_abs": 2.08
+   },
+   "apertura_lateral": {
+    "por_tiro": [
+     0.35,
+     0.85,
+     0.09,
+     -1.24,
+     0.94
+    ],
+    "desvio": 0.81,
+    "max_abs": 1.24
+   }
+  },
+  "caja_grande": {
+   "tiros": 5,
+   "llegada_coordinada_ms": {
+    "por_tiro": [
+     -50.0,
+     0.0,
+     0.0,
+     116.7,
+     -166.6
+    ],
+    "desvio": 93.67,
+    "max_abs": 166.6
+   },
+   "arranque_coordinado_ms": {
+    "por_tiro": [
+     -12.12,
+     1.27,
+     -13.11,
+     14.75,
+     -26.85
+    ],
+    "desvio": 15.87,
+    "max_abs": 26.85
+   },
+   "hombro_90": {
+    "por_tiro": [
+     2.51,
+     -3.97,
+     -1.15,
+     -2.97,
+     6.62
+    ],
+    "desvio": 3.9,
+    "max_abs": 6.62
+   },
+   "codo_armado": {
+    "por_tiro": [
+     1.6,
+     -2.65,
+     -3.64,
+     -3.4,
+     1.01
+    ],
+    "desvio": 2.66,
+    "max_abs": 3.64
+   },
+   "tronco_quebrado": {
+    "por_tiro": [
+     1.18,
+     -1.88,
+     -0.08,
+     0.37,
+     -0.74
+    ],
+    "desvio": 1.06,
+    "max_abs": 1.88
+   },
+   "cuerpo_inclinado": {
+    "por_tiro": [
+     0.0,
+     0.22,
+     0.35,
+     0.07,
+     0.58
+    ],
+    "desvio": 0.32,
+    "max_abs": 0.58
+   },
+   "brazo_final": {
+    "por_tiro": [
+     -1.31,
+     -1.21,
+     -1.09,
+     1.08,
+     -3.87
+    ],
+    "desvio": 2.03,
+    "max_abs": 3.87
+   },
+   "pierde_fuerza": {
+    "por_tiro": [
+     -1.85,
+     0.76,
+     -2.31,
+     0.74,
+     0.11
+    ],
+    "desvio": 1.4,
+    "max_abs": 2.31
+   },
+   "codo_estirado": {
+    "por_tiro": [
+     -3.41,
+     3.94,
+     -2.2,
+     1.14,
+     -2.09
+    ],
+    "desvio": 2.74,
+    "max_abs": 3.94
+   },
+   "frente": {
+    "por_tiro": [
+     -0.01,
+     0.06,
+     0.01,
+     -0.03,
+     0.04
+    ],
+    "desvio": 0.04,
+    "max_abs": 0.06
+   },
+   "pie_adelantado": {
+    "por_tiro": [
+     -0.54,
+     -0.41,
+     -1.38,
+     -0.54,
+     0.22
+    ],
+    "desvio": 0.74,
+    "max_abs": 1.38
+   },
+   "antebrazo": {
+    "por_tiro": [
+     -1.52,
+     3.64,
+     -1.46,
+     -0.89,
+     1.74
+    ],
+    "desvio": 2.07,
+    "max_abs": 3.64
+   },
+   "codo_cuerpo": {
+    "por_tiro": [
+     0.14,
+     0.5,
+     0.49,
+     0.41,
+     0.71
+    ],
+    "desvio": 0.49,
+    "max_abs": 0.71
+   },
+   "brazo_aro": {
+    "por_tiro": [
+     0.21,
+     -3.07,
+     -1.82,
+     1.61,
+     -0.23
+    ],
+    "desvio": 1.76,
+    "max_abs": 3.07
+   },
+   "apertura_pies": {
+    "por_tiro": [
+     0.31,
+     2.65,
+     2.41,
+     5.43,
+     2.07
+    ],
+    "desvio": 3.06,
+    "max_abs": 5.43
+   },
+   "apertura_lateral": {
+    "por_tiro": [
+     1.11,
+     0.08,
+     1.22,
+     0.99,
+     -0.42
+    ],
+    "desvio": 0.88,
+    "max_abs": 1.22
+   }
+  },
+  "caja_corrida": {
+   "tiros": 5,
+   "llegada_coordinada_ms": {
+    "por_tiro": [
+     16.7,
+     0.0,
+     0.0,
+     -83.2,
+     -33.3
+    ],
+    "desvio": 40.77,
+    "max_abs": 83.2
+   },
+   "arranque_coordinado_ms": {
+    "por_tiro": [
+     13.51,
+     -16.67,
+     -8.25,
+     16.97,
+     4.33
+    ],
+    "desvio": 12.92,
+    "max_abs": 16.97
+   },
+   "hombro_90": {
+    "por_tiro": [
+     4.76,
+     -0.39,
+     -1.74,
+     -2.73,
+     4.9
+    ],
+    "desvio": 3.39,
+    "max_abs": 4.9
+   },
+   "codo_armado": {
+    "por_tiro": [
+     2.77,
+     -6.06,
+     -4.37,
+     -2.73,
+     0.4
+    ],
+    "desvio": 3.77,
+    "max_abs": 6.06
+   },
+   "tronco_quebrado": {
+    "por_tiro": [
+     0.75,
+     -0.43,
+     -0.39,
+     1.78,
+     -0.5
+    ],
+    "desvio": 0.93,
+    "max_abs": 1.78
+   },
+   "cuerpo_inclinado": {
+    "por_tiro": [
+     0.21,
+     -0.14,
+     0.06,
+     -0.53,
+     -0.13
+    ],
+    "desvio": 0.27,
+    "max_abs": 0.53
+   },
+   "brazo_final": {
+    "por_tiro": [
+     0.38,
+     2.72,
+     0.99,
+     0.59,
+     1.74
+    ],
+    "desvio": 1.54,
+    "max_abs": 2.72
+   },
+   "pierde_fuerza": {
+    "por_tiro": [
+     0.11,
+     -0.27,
+     -4.84,
+     -0.1,
+     -0.24
+    ],
+    "desvio": 2.17,
+    "max_abs": 4.84
+   },
+   "codo_estirado": {
+    "por_tiro": [
+     -1.31,
+     -0.94,
+     -4.49,
+     -0.44,
+     -3.63
+    ],
+    "desvio": 2.69,
+    "max_abs": 4.49
+   },
+   "frente": {
+    "por_tiro": [
+     -0.01,
+     -0.03,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "desvio": 0.01,
+    "max_abs": 0.03
+   },
+   "pie_adelantado": {
+    "por_tiro": [
+     -1.2,
+     -0.72,
+     -1.62,
+     -0.35,
+     -1.44
+    ],
+    "desvio": 1.16,
+    "max_abs": 1.62
+   },
+   "antebrazo": {
+    "por_tiro": [
+     -1.79,
+     -2.21,
+     -0.22,
+     -2.79,
+     2.62
+    ],
+    "desvio": 2.14,
+    "max_abs": 2.79
+   },
+   "codo_cuerpo": {
+    "por_tiro": [
+     0.4,
+     -0.33,
+     0.82,
+     1.34,
+     1.47
+    ],
+    "desvio": 0.99,
+    "max_abs": 1.47
+   },
+   "brazo_aro": {
+    "por_tiro": [
+     -2.73,
+     1.42,
+     -1.27,
+     0.57,
+     2.26
+    ],
+    "desvio": 1.82,
+    "max_abs": 2.73
+   },
+   "apertura_pies": {
+    "por_tiro": [
+     -4.39,
+     1.38,
+     1.01,
+     -0.07,
+     1.84
+    ],
+    "desvio": 2.26,
+    "max_abs": 4.39
+   },
+   "apertura_lateral": {
+    "por_tiro": [
+     -1.12,
+     -0.71,
+     0.31,
+     -2.23,
+     0.57
+    ],
+    "desvio": 1.2,
+    "max_abs": 2.23
+   }
+  },
+  "mitad_resolucion": {
+   "tiros": 5,
+   "llegada_coordinada_ms": {
+    "por_tiro": [
+     83.3,
+     0.0,
+     0.0,
+     16.7,
+     -66.7
+    ],
+    "desvio": 48.3,
+    "max_abs": 83.3
+   },
+   "arranque_coordinado_ms": {
+    "por_tiro": [
+     18.23,
+     22.73,
+     4.76,
+     22.51,
+     38.76
+    ],
+    "desvio": 24.0,
+    "max_abs": 38.76
+   },
+   "hombro_90": {
+    "por_tiro": [
+     -0.82,
+     -1.88,
+     3.83,
+     -1.9,
+     8.44
+    ],
+    "desvio": 4.33,
+    "max_abs": 8.44
+   },
+   "codo_armado": {
+    "por_tiro": [
+     0.45,
+     -2.97,
+     0.69,
+     -1.54,
+     4.84
+    ],
+    "desvio": 2.65,
+    "max_abs": 4.84
+   },
+   "tronco_quebrado": {
+    "por_tiro": [
+     -2.19,
+     0.58,
+     1.14,
+     1.61,
+     0.1
+    ],
+    "desvio": 1.34,
+    "max_abs": 2.19
+   },
+   "cuerpo_inclinado": {
+    "por_tiro": [
+     0.21,
+     -0.0,
+     -0.02,
+     -0.18,
+     -0.0
+    ],
+    "desvio": 0.12,
+    "max_abs": 0.21
+   },
+   "brazo_final": {
+    "por_tiro": [
+     0.31,
+     0.76,
+     -0.5,
+     -0.2,
+     -0.9
+    ],
+    "desvio": 0.6,
+    "max_abs": 0.9
+   },
+   "pierde_fuerza": {
+    "por_tiro": [
+     -0.75,
+     1.44,
+     -1.51,
+     2.49,
+     2.22
+    ],
+    "desvio": 1.79,
+    "max_abs": 2.49
+   },
+   "codo_estirado": {
+    "por_tiro": [
+     -0.45,
+     0.11,
+     1.39,
+     -0.24,
+     0.4
+    ],
+    "desvio": 0.69,
+    "max_abs": 1.39
+   },
+   "frente": {
+    "por_tiro": [
+     0.03,
+     0.01,
+     -0.0,
+     0.01,
+     -0.0
+    ],
+    "desvio": 0.01,
+    "max_abs": 0.03
+   },
+   "pie_adelantado": {
+    "por_tiro": [
+     -0.37,
+     0.02,
+     -1.6,
+     1.39,
+     0.3
+    ],
+    "desvio": 0.97,
+    "max_abs": 1.6
+   },
+   "antebrazo": {
+    "por_tiro": [
+     0.09,
+     0.71,
+     -3.18,
+     -0.25,
+     9.31
+    ],
+    "desvio": 4.41,
+    "max_abs": 9.31
+   },
+   "codo_cuerpo": {
+    "por_tiro": [
+     0.9,
+     0.53,
+     1.46,
+     0.73,
+     2.52
+    ],
+    "desvio": 1.42,
+    "max_abs": 2.52
+   },
+   "brazo_aro": {
+    "por_tiro": [
+     -0.91,
+     2.45,
+     -1.32,
+     0.25,
+     0.05
+    ],
+    "desvio": 1.32,
+    "max_abs": 2.45
+   },
+   "apertura_pies": {
+    "por_tiro": [
+     0.87,
+     -0.44,
+     -1.65,
+     -0.75,
+     2.18
+    ],
+    "desvio": 1.34,
+    "max_abs": 2.18
+   },
+   "apertura_lateral": {
+    "por_tiro": [
+     0.51,
+     -1.22,
+     -0.18,
+     -0.33,
+     2.89
+    ],
+    "desvio": 1.43,
+    "max_abs": 2.89
+   }
+  }
+ },
+ "valores": {
+  "llegada_coordinada_ms": [
+   83.3,
+   183.3,
+   183.3,
+   66.6,
+   183.3
+  ],
+  "arranque_coordinado_ms": [
+   228.71,
+   281.46,
+   204.19,
+   187.22,
+   304.41
+  ],
+  "hombro_90": [
+   103.67,
+   107.21,
+   95.1,
+   123.34,
+   102.84
+  ],
+  "codo_armado": [
+   66.21,
+   65.79,
+   66.83,
+   78.69,
+   66.27
+  ],
+  "tronco_quebrado": [
+   -3.49,
+   -5.46,
+   -6.08,
+   -6.52,
+   -3.27
+  ],
+  "cuerpo_inclinado": [
+   6.8,
+   8.26,
+   7.66,
+   8.0,
+   9.04
+  ],
+  "brazo_final": [
+   64.38,
+   58.15,
+   55.12,
+   56.51,
+   61.7
+  ],
+  "pierde_fuerza": [
+   117.04,
+   112.37,
+   111.1,
+   102.54,
+   102.64
+  ],
+  "codo_estirado": [
+   165.4,
+   171.23,
+   178.57,
+   170.27,
+   164.32
+  ],
+  "frente": [
+   0.12,
+   0.16,
+   0.12,
+   0.13,
+   0.13
+  ],
+  "pie_adelantado": [
+   4.5,
+   4.76,
+   5.47,
+   4.4,
+   4.11
+  ],
+  "antebrazo": [
+   -18.42,
+   -7.21,
+   -13.24,
+   -15.17,
+   -19.03
+  ],
+  "codo_cuerpo": [
+   8.06,
+   4.9,
+   10.86,
+   8.3,
+   5.22
+  ],
+  "brazo_aro": [
+   -7.12,
+   -11.51,
+   -7.33,
+   -11.39,
+   -13.78
+  ],
+  "apertura_pies": [
+   5.39,
+   -0.0,
+   0.97,
+   0.7,
+   1.2
+  ],
+  "apertura_lateral": [
+   1.12,
+   2.99,
+   2.51,
+   3.24,
+   2.61
+  ]
+ }
+}

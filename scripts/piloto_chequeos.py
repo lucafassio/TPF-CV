@@ -11,6 +11,8 @@ from spl_common import angle, signed
 PROFILE_VIEW = 'test1_perfil'
 BACK_VIEW = 'test1_trasera'
 FOLLOW_S = 0.2
+ONSET_SMOOTH_S = 0.1
+ONSET_SEARCH_S = 0.6
 OUT_DIR = pc.PILOT_DIR / 'revision'
 
 # tiro derecho: la mano de tiro es la derecha y el perfil se filma de ese lado, mirando a +x
@@ -277,20 +279,33 @@ def find_shots(series, times):
     return shots
 
 
-def find_onset(values, low, high):
+def find_onset(values, times, low, high):
     '''
-    Encuentra el primer cuadro con 20% de la mayor velocidad, igual que sobre SPL.
+    Encuentra cuando arranca la subida mas rapida, yendo hacia atras hasta el 20% de su velocidad.
         Args:
             values (np.ndarray): serie por cuadro.
+            times (np.ndarray): tiempos en segundos.
             low (int): primer cuadro de la ventana.
             high (int): ultimo cuadro de la ventana.
         Returns:
-            onset (int): cuadro de arranque, o None si la serie nunca sube.
+            onset_s (float): tiempo de arranque, o NaN si la serie nunca sube o el arranque queda antes de la ventana.
     '''
-    speed = np.gradient(smooth(values, 3))[low:high + 1]
-    if not np.isfinite(speed).any() or np.nanmax(speed) <= 0:
-        return None
-    return low + int(np.flatnonzero(speed >= 0.2 * np.nanmax(speed))[0])
+    # la ventana va en tiempo para que el numero no cambie con los cuadros por segundo
+    window = max(3, int(round(ONSET_SMOOTH_S / np.median(np.diff(times)))) | 1)
+    speed = np.gradient(smooth(values, window), times)
+    if not np.isfinite(speed[low:high + 1]).any() or np.nanmax(speed[low:high + 1]) <= 0:
+        return np.nan
+    index = low + int(np.nanargmax(speed[low:high + 1]))
+    threshold = 0.2 * speed[index]
+
+    while index > low and speed[index - 1] >= threshold:
+        index -= 1
+    if index == low:
+        return np.nan
+
+    # el cruce se interpola para no quedar atado al paso entre cuadros
+    fraction = (threshold - speed[index - 1]) / (speed[index] - speed[index - 1])
+    return times[index - 1] + fraction * (times[index] - times[index - 1])
 
 
 def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
@@ -312,10 +327,13 @@ def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
     launch, release, extended = shot['inicio_lanzamiento'], shot['liberacion_reemplazo'], shot['brazo_extendido']
     concentric, follow, bottom = shot['inicio_concentrico'], shot['fin_seguimiento'], shot['fondo']
     fps = 1 / np.median(np.diff(profile_times))
-    starts = [find_onset(profile[name], concentric, release) for name in ['rodilla', 'tronco', 'axila']]
+
+    # se busca desde antes del fondo: el brazo puede arrancar antes de que empiece la subida
+    search_start = max(bottom - int(ONSET_SEARCH_S * fps), 0)
+    starts = [find_onset(profile[name], profile_times, search_start, release) for name in ['rodilla', 'tronco', 'axila']]
     return {
         'llegada_coordinada_ms': 1000 * (profile_times[shot['rodilla_maxima']] - profile_times[release]),
-        'arranque_coordinado_ms': np.nan if None in starts else 1000 * (max(starts) - min(starts)) / fps,
+        'arranque_coordinado_ms': 1000 * (max(starts) - min(starts)),
         'hombro_90': profile['axila'][launch],
         'codo_armado': profile['codo'][launch],
         'tronco_quebrado': profile['tronco_quebrado'][shot['rodilla_maxima']],

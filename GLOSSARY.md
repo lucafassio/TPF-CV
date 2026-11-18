@@ -125,3 +125,40 @@ algo concreto (por ejemplo, el modelo sobre un zurdo). No se juntan para entrena
 se publican.
 
 _Evitar_: dataset propio, captura masiva.
+
+## Reconstruccion
+
+Esqueleto que el sistema estima para el tirador en cada cuadro, en 2D sobre la
+imagen o en 3D. Los chequeos se calculan sobre ella de forma deterministica: si
+la reconstruccion esta bien puesta, el numero del chequeo sale bien.
+
+_Evitar_: pose (ambiguo entre la postura del tirador y lo que estima el sistema).
+
+## Revision de la reconstruccion
+
+Juicio humano de si la reconstruccion esta bien puesta sobre el tirador: si el
+codo esta donde va, si la linea del brazo o del tronco sigue al cuerpo. Se hace
+en los eventos del tiro. No juzga la tecnica ni estima angulos a ojo.
+
+_Evitar_: etiquetar errores, tagear la tecnica.
+
+## Prueba de una camara
+
+Comparacion entre lo que el sistema mide con una sola vista (solo perfil o solo
+atras) y lo que mide con las dos. Pone a prueba si una camara alcanza para el
+corrector.
+
+## Referencia de dos camaras
+
+Reconstruccion 3D que sale de combinar dos vistas del mismo tiro. Solo existe en
+desarrollo, para entrenar y medir; el producto usa una sola camara.
+
+_Evitar_: verdad (la unica verdad exacta es SPL).
+
+## Error a proposito
+
+Tiro en que el tirador comete un error de tecnica a pedido, exagerado para que se
+vea sin medir. La consigna dada antes del tiro funciona como etiqueta: se espera
+que el chequeo correspondiente devuelva su correccion.
+
+_Evitar_: error simulado, tiro malo.

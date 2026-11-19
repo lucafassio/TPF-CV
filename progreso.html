@@ -179,8 +179,8 @@
 
   <header>
     <div class="meta-row">
-      <span class="stage-pill">Etapa: planificacion</span>
-      <span class="eyebrow">Actualizado 18 nov 2026</span>
+      <span class="stage-pill">Etapa: construccion</span>
+      <span class="eyebrow">Actualizado 19 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -204,7 +204,8 @@
         <p><b>Ya tenemos la lista de correcciones con sus valores.</b> Son 19 chequeos, cada uno mide un angulo, una distancia o un desfase desde una camara y lo compara con un rango fijado por Luca. Los mas importantes: codo en el armado, antebrazo alineado, piernas y brazo que arrancan y terminan juntos, y brazo derecho al aro visto desde atras.</p>
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
-        <p><b>Lo siguiente:</b> la planificacion esta completa. Toca repartir la implementacion; lo primero a mano es recortar los tiros libres de la NBA al tramo del tiro y preparar la sesion de grabacion.</p>
+        <p><b>Ya tenemos 51 tiros libres de la NBA recortados al tiro.</b> Salen de 39 partidos, cada uno con la camara en otro lugar. Sirven para que Luca revise si el esqueleto queda bien puesto.</p>
+        <p><b>Lo siguiente: construir.</b> La planificacion esta cerrada y el trabajo quedo repartido en tareas, abajo en "La ruta". Las de la computadora arrancan ya; las nuestras son revisar los 51 tiros y la sesion de grabacion.</p>
       </div>
     </div>
   </section>
@@ -246,7 +247,15 @@
       </div>
       <div class="stage">
         <div class="stage-label"><span class="eyebrow">Despues</span><h3>Construir</h3></div>
-        <div class="ticket">Especificacion completa, repartida en tareas de implementacion</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Red que pasa el esqueleto de 2D a 3D, entrenada con SPL</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Red que rellena cuadros del esqueleto</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Red de profundidad sobre nuestro video y los tiros de la NBA</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Combinar nuestras dos camaras para tener la referencia 3D</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Pagina para revisar el esqueleto tiro por tiro</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Bajar el analisis de un tiro a segundos</div>
+        <div class="ticket"><span class="chip blocked">Computadora</span>Prueba de una camara con las tres variantes de 3D<span class="why">Espera a las dos redes y a la referencia 3D.</span></div>
+        <div class="ticket"><span class="chip blocked">Nosotros</span>Revisar el esqueleto de los 51 tiros de la NBA<span class="why">Espera a la pagina de revision.</span></div>
+        <div class="ticket"><span class="chip blocked">Nosotros</span>Sesion de grabacion: tiros normales y seis errores a proposito<span class="why">Espera a saber como calibrar las dos camaras.</span></div>
         <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>
       </div>
     </div>

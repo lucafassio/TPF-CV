@@ -20,6 +20,11 @@ y los videos de `videos/`. Tarda unos 3 minutos. Guarda:
   barrido de focales fijas.
 - `docs/piloto/triangulacion_test1.png`: esqueleto 3D en cuatro momentos del primer tiro,
   error de reproyeccion mediano por cuadro en el tiempo y largos de huesos en el tiempo.
+- `data/piloto/revision/triangulacion_test1.mp4` (con
+  `.venv\Scripts\python scripts\piloto_triangulacion_video.py`, despues del anterior): las dos
+  camaras con lo que detecto el modelo (rojo) y el esqueleto 3D proyectado (verde), y al
+  costado el 3D girando. Es la forma de revisarlo a ojo. No se commitea (muestra a la
+  persona).
 - `data/piloto/<vista>/homografias.npz`: movimiento de cada camara, se reutiliza
   (`--rehacer-homografias` lo recalcula).
 
@@ -43,6 +48,17 @@ Las funciones estan en `scripts/triangulacion.py` y tienen tests en `tests/`
    usan puntos con puntaje >= 0,5 en ambas vistas (99% de las observaciones).
 4. **Triangular** cuadro por cuadro (metodo lineal) y medir el error de reproyeccion en
    cada vista.
+
+## Que mide el error
+
+No hay ground truth 3D: nadie midio donde estaba cada articulacion. El error de
+reproyeccion compara el punto 3D, proyectado a cada camara, contra el punto 2D que detecto
+el modelo en ese video. Mide si las dos vistas cuentan la misma historia, no si el modelo
+acerto: si el modelo pone mal un codo en las dos vistas de forma coherente, el error da
+bajo igual. Tampoco detecta una deformacion en profundidad que se vea igual desde las dos
+camaras (justo lo que deja abierto la focal, ver hallazgos). Los largos de huesos de
+control son un chequeo independiente de eso, y el video permite juzgarlo a ojo. Una
+referencia de verdad necesita el tablero de la sesion de grabacion.
 
 ## Resultados
 

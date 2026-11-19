@@ -11,6 +11,7 @@ PILOT_DIR = ROOT / 'data' / 'piloto'
 
 # indices de COCO-WholeBody, que es lo que devuelve rtmw
 NOSE, LEFT_EYE, RIGHT_EYE = 0, 1, 2
+LEFT_EAR, RIGHT_EAR = 3, 4
 LEFT_SHOULDER, RIGHT_SHOULDER = 5, 6
 LEFT_ELBOW, RIGHT_ELBOW = 7, 8
 LEFT_WRIST, RIGHT_WRIST = 9, 10

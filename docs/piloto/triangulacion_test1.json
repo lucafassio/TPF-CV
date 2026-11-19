@@ -1,0 +1,198 @@
+{
+ "estabilizado": {
+  "cuadros_emparejados": 1038,
+  "observaciones_usadas_pct": 99.0,
+  "focal_perfil_px": 943.0,
+  "focal_atras_px": 818.3,
+  "angulo_entre_camaras_grados": 79.3,
+  "costo_calibracion": 188076,
+  "reproyeccion_px": {
+   "perfil": {
+    "mediana": 3.4,
+    "p90": 12.08,
+    "peor_cuadro_mediana": 21.16
+   },
+   "atras": {
+    "mediana": 3.97,
+    "p90": 16.17,
+    "peor_cuadro_mediana": 23.99
+   }
+  },
+  "reproyeccion_mediana_por_articulacion_px": {
+   "nariz": 2.2,
+   "ojo_izq": 1.4,
+   "ojo_der": 1.7,
+   "oreja_izq": 1.3,
+   "oreja_der": 1.4,
+   "hombro_izq": 2.1,
+   "hombro_der": 1.8,
+   "codo_izq": 4.3,
+   "codo_der": 2.8,
+   "muneca_izq": 5.9,
+   "muneca_der": 5.6,
+   "cadera_izq": 3.9,
+   "cadera_der": 4.1,
+   "rodilla_izq": 5.7,
+   "rodilla_der": 4.3,
+   "tobillo_izq": 6.2,
+   "tobillo_der": 5.5,
+   "dedo_gordo_izq": 11.3,
+   "dedo_chico_izq": 9.8,
+   "talon_izq": 8.6,
+   "dedo_gordo_der": 8.2,
+   "dedo_chico_der": 9.3,
+   "talon_der": 8.8
+  },
+  "variacion_huesos_calibracion_pct": {
+   "muslo_izq": 5.2,
+   "pierna_izq": 6.1,
+   "muslo_der": 5.6,
+   "pierna_der": 4.1,
+   "hombros": 12.2,
+   "caderas": 8.7,
+   "costado_izq": 3.2,
+   "costado_der": 4.7,
+   "orejas": 8.6
+  },
+  "variacion_huesos_control_pct": {
+   "brazo_izq": 7.1,
+   "antebrazo_izq": 9.2,
+   "brazo_der": 5.5,
+   "antebrazo_der": 9.2,
+   "pie_izq": 19.8,
+   "pie_der": 5.3
+  },
+  "correlacion_error_velocidad": 0.02
+ },
+ "sin_estabilizar": {
+  "cuadros_emparejados": 1038,
+  "observaciones_usadas_pct": 99.0,
+  "focal_perfil_px": 1026.1,
+  "focal_atras_px": 1717.3,
+  "angulo_entre_camaras_grados": 94.1,
+  "costo_calibracion": 276098,
+  "reproyeccion_px": {
+   "perfil": {
+    "mediana": 5.34,
+    "p90": 20.04,
+    "peor_cuadro_mediana": 21.04
+   },
+   "atras": {
+    "mediana": 6.23,
+    "p90": 21.72,
+    "peor_cuadro_mediana": 23.45
+   }
+  },
+  "reproyeccion_mediana_por_articulacion_px": {
+   "nariz": 8.9,
+   "ojo_izq": 9.8,
+   "ojo_der": 9.2,
+   "oreja_izq": 10.6,
+   "oreja_der": 8.6,
+   "hombro_izq": 10.4,
+   "hombro_der": 7.4,
+   "codo_izq": 9.6,
+   "codo_der": 8.6,
+   "muneca_izq": 11.3,
+   "muneca_der": 13.3,
+   "cadera_izq": 6.9,
+   "cadera_der": 6.9,
+   "rodilla_izq": 5.0,
+   "rodilla_der": 5.0,
+   "tobillo_izq": 4.1,
+   "tobillo_der": 4.3,
+   "dedo_gordo_izq": 4.8,
+   "dedo_chico_izq": 6.3,
+   "talon_izq": 4.0,
+   "dedo_gordo_der": 3.3,
+   "dedo_chico_der": 3.0,
+   "talon_der": 3.9
+  },
+  "variacion_huesos_calibracion_pct": {
+   "muslo_izq": 3.3,
+   "pierna_izq": 4.1,
+   "muslo_der": 3.5,
+   "pierna_der": 3.7,
+   "hombros": 12.6,
+   "caderas": 14.0,
+   "costado_izq": 5.9,
+   "costado_der": 5.5,
+   "orejas": 13.5
+  },
+  "variacion_huesos_control_pct": {
+   "brazo_izq": 10.9,
+   "antebrazo_izq": 8.8,
+   "brazo_der": 6.9,
+   "antebrazo_der": 8.7,
+   "pie_izq": 17.7,
+   "pie_der": 3.3
+  },
+  "correlacion_error_velocidad": 0.05
+ },
+ "barrido_focal_fija": [
+  {
+   "focal_px": 500,
+   "costo": 203954,
+   "angulo_grados": 62.5,
+   "reproyeccion_mediana_px": 4.77,
+   "variacion_control_mediana_pct": 12.6
+  },
+  {
+   "focal_px": 700,
+   "costo": 190107,
+   "angulo_grados": 69.6,
+   "reproyeccion_mediana_px": 4.12,
+   "variacion_control_mediana_pct": 9.3
+  },
+  {
+   "focal_px": 900,
+   "costo": 220948,
+   "angulo_grados": 47.1,
+   "reproyeccion_mediana_px": 4.37,
+   "variacion_control_mediana_pct": 16.1
+  },
+  {
+   "focal_px": 1100,
+   "costo": 188456,
+   "angulo_grados": 86.7,
+   "reproyeccion_mediana_px": 3.89,
+   "variacion_control_mediana_pct": 8.0
+  },
+  {
+   "focal_px": 1400,
+   "costo": 189324,
+   "angulo_grados": 95.7,
+   "reproyeccion_mediana_px": 3.85,
+   "variacion_control_mediana_pct": 8.1
+  },
+  {
+   "focal_px": 1800,
+   "costo": 190458,
+   "angulo_grados": 104.2,
+   "reproyeccion_mediana_px": 3.84,
+   "variacion_control_mediana_pct": 9.2
+  }
+ ],
+ "desfase_vistas_s": 0.6,
+ "puntaje_minimo": 0.5,
+ "unidad_3d": "distancia entre camaras = 1; ejes de la camara de perfil",
+ "huesos_calibracion": [
+  "muslo_izq",
+  "pierna_izq",
+  "muslo_der",
+  "pierna_der",
+  "hombros",
+  "caderas",
+  "costado_izq",
+  "costado_der",
+  "orejas"
+ ],
+ "huesos_control": [
+  "brazo_izq",
+  "antebrazo_izq",
+  "brazo_der",
+  "antebrazo_der",
+  "pie_izq",
+  "pie_der"
+ ]
+}

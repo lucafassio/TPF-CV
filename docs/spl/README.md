@@ -30,6 +30,170 @@ Codigo: `scripts/spl_common.py` (carga y camaras) y `scripts/spl_cobertura.py`
 **Licencia.** SPL Open Data es CC BY-NC-SA 4.0 (MLSE Sport Performance Lab). Los
 archivos de esta carpeta son material derivado y se publican bajo la misma licencia.
 
+
+## Datos para entrenar la red monocular
+
+Desde la raíz del repo, con NumPy instalado y SPL descargado como arriba:
+
+```bash
+python scripts/spl_monocular.py --output data/spl_monocular
+python -m unittest discover -s tests -p test_spl_monocular.py
+```
+
+El generador escribe un archivo NPZ por tiro, vista y variante en una carpeta por
+tirador. El valor por defecto es tres proyecciones por vista: una a 15 pies de
+distancia y 4 de altura, más dos con giro relativo de ±5°, distancia de 10 a 25
+pies y altura de 2 a 6 pies. La semilla predeterminada es 17. La carpeta de
+salida debe estar vacía. Con los 583 tiros se esperan 3498 ejemplos.
+
+- `points_2d` y `points_2d_clean` contienen las secuencias con ruido y limpias
+  respectivamente, en orden COCO-WholeBody y en coordenadas normalizadas de
+  cámara (focal 1, eje vertical hacia abajo).
+- `pose_3d_camera_cm` contiene las articulaciones en centímetros (derecha,
+  abajo, adelante) desde el centro de cámara. `pose_3d_world_cm` y
+  `ball_3d_world_cm` conservan el sistema original de SPL en centímetros para
+  medir los chequeos. Los puntos ausentes se guardan como NaN.
+- `time_s` conserva el tiempo de cada cuadro de SPL (30 o 60 fps, según sesión).
+  El archivo también identifica tirador, sesión, tiro, vista y variante.
+- `folds.json` indica las carpetas de entrenamiento y la carpeta de prueba de
+  cada partición. Usar todas las variantes de un tirador en el mismo lado.
+
+El ruido gaussiano independiente usa el desvío por punto y vista medido en
+`docs/ruido-chequeos/video.json`, escalado por el largo nariz-tobillo proyectado.
+Se usa el mismo desvío para las articulaciones homólogas de ambos lados, el de
+la nariz para los ojos y el de la punta para ambos dedos del pie. Esta
+simulación reproduce la magnitud medida y deja pendiente reproducir la
+correlación temporal y las oclusiones. Los archivos generados en `data/` son
+derivados de SPL Open Data y conservan su licencia.
+
+
+
+### Prueba con MotionBERT Lite y VideoPose3D COCO
+
+Se compararon los pesos originales sobre 24 tiros de cinco tiradores. Se tomaron
+cuatro tiros espaciados por cada combinación de tirador y sesión, con una cámara
+nominal por vista y ruido simulado del piloto. Perfil y atrás se procesaron por
+separado. Se usaron los eventos de referencia de SPL para aislar el efecto de
+la pose. La flexión de rodilla se evaluó en el fondo de referencia y el codo
+estirado como máximo durante los 200 ms posteriores a la liberación.
+
+| Medida | 2D | MotionBERT Lite | VideoPose3D COCO |
+| --- | ---: | ---: | ---: |
+| Error medio 3D por articulación, perfil | — | 9,23 cm | 13,00 cm |
+| Error medio 3D por articulación, atrás | — | 14,07 cm | 17,41 cm |
+| Codo en el armado, veredictos distintos de SPL | 1/24 | 0/24 | 1/24 |
+| Codo estirado, veredictos distintos de SPL | 0/24 | 14/24 | 22/24 |
+| Flexión de rodilla, veredictos distintos de SPL | 0/24 | 0/24 | 1/24 |
+| Antebrazo alineado, veredictos distintos de SPL | 1/24 | 3/24 | 8/24 |
+| Codo cerca del cuerpo, veredictos distintos de SPL | 3/24 | 4/24 | 16/24 |
+
+El error 3D se centra en la pelvis y promedia 12 articulaciones observadas
+durante el gesto. Se ajustó una escala por red con los otros cuatro tiradores,
+sin rotar la predicción ni usar el 3D del tirador evaluado. Los dos métodos
+vieron secuencias remuestreadas a 50 Hz y se promedió su inferencia con espejo.
+MotionBERT usa recorte isotrópico, puntos centrales aproximados y confianza
+simulada. VideoPose3D usa una cámara virtual de focal 1145 px y ancho 1000 px,
+con orejas aproximadas a partir de ojos y nariz. El 2D aplica las fórmulas del
+catálogo sobre puntos proyectados con ruido. En los chequeos de atrás, la
+referencia es el plano frontal ortogonal de SPL. La prueba cubre cámara nominal,
+ruido simulado y eventos conocidos; falta medir con video real y su detección
+de fases.
+
+Para reproducir con NumPy, OpenCV y PyTorch, ubicar las implementaciones
+oficiales en `data/lifting/MotionBERT` (revisión `705d3a9`) y
+`data/lifting/VideoPose3D` (revisión `1afb1ca`). Guardar el [checkpoint MotionBERT
+Lite](https://huggingface.co/walterzhu/MotionBERT/blob/main/checkpoint/pose3d/FT_MB_lite_MB_ft_h36m_global_lite/best_epoch.bin)
+como `data/lifting/modelos/motionbert-lite.bin` y el [checkpoint VideoPose3D
+COCO](https://github.com/facebookresearch/VideoPose3D/blob/main/INFERENCE.md#step-1-downloading-the-pretrained-model)
+como `data/lifting/modelos/videopose3d-coco.bin`. El script verifica los hashes.
+
+```bash
+python scripts/comparar_lifting_spl.py
+```
+
+Resultados por tiro en `data/lifting/comparacion/chequeos.csv` y `poses.csv`.
+
+
+
+### Ajuste de la salida de MotionBERT Lite
+
+El experimento usa los tiros marcados como derechos por el detector de eventos
+de SPL. Se entrena con cuatro tiradores y se evalúa con el quinto, una vez por
+tirador. En entrenamiento se mezclan las dos vistas y dos posiciones de cámara
+por vista. Cada entrada sigue siendo monocular. En prueba se usa la cámara
+nominal por ambas vistas.
+
+El encoder queda congelado. Se ajusta la capa lineal de salida para predecir
+posiciones relativas a la pelvis en centímetros. Se inicializa con los pesos
+de la capa original, escalados usando los cuatro tiradores de entrenamiento.
+Esa misma versión escalada se usa para medir el modelo original. El ajuste
+tiene 60 pasos y una penalización que mantiene la capa cerca de la
+inicialización. Ambos modelos reciben la misma ventana de 81 cuadros a 50 Hz
+alrededor de la liberación. Se amplía hacia atrás si hace falta incluir el
+inicio del gesto indicado por SPL.
+Se ejecuta una sola inferencia por vista y se vuelven a usar los eventos SPL
+para medir los cinco chequeos. La corrida anterior entre arquitecturas tenía
+otra ventana y aplicaba espejo en inferencia.
+
+```bash
+python scripts/ajustar_motionbert_spl.py
+python scripts/graficar_ajuste_spl.py data/lifting/ajuste-spl
+```
+
+Con 568 tiros y cinco particiones, el error medio por articulación bajó
+de 8,92 a 6,89 cm de perfil y de 13,64 a 8,08 cm desde atrás. Mejoró el
+promedio de los cinco tiradores retenidos. En los 2840 chequeos por método,
+el cálculo 2D discrepó 107 veces con SPL, MotionBERT original 183 y la versión
+ajustada 197. El aumento de discrepancias se concentró en el codo en el
+armado (5 a 22). Se excluyeron los 15 tiros que el detector de SPL marcó como
+zurdos, ya que el evaluador aplica las reglas al brazo derecho. La prueba usa
+proyecciones y ruido simulado, con los eventos de SPL como referencia. Queda
+pendiente medir el rendimiento con video real.
+
+![Error 3D, curvas de entrenamiento y veredictos](motionbert_ajuste.png)
+
+La carpeta de salida guarda los pesos de las cinco capas ajustadas
+(`head-sin-P000N.pt`), la pérdida de entrenamiento (`curvas.csv`) y los
+resultados de prueba (`poses.csv` y `chequeos.csv`). Los pesos corresponden
+al encoder oficial Lite de la prueba anterior y se conservan en `data/`.
+Para usarlos, cargar el archivo en `model.head` e interpretar la salida
+después de centrarla en la pelvis. La gráfica requiere Matplotlib.
+
+
+
+### Tres chequeos con una cámara desde atrás
+
+Se retomaron los mismos 568 tiros de prueba, la cámara nominal trasera y la
+capa ajustada sin el tirador evaluado. A cada método se le dio solo la vista
+trasera. También se incluyó el cálculo 2D de perfil de los mismos tiros
+como referencia práctica. Los ángulos 3D se contrastaron con el esqueleto
+original de SPL, usando los eventos ya identificados para cada tiro.
+
+| Chequeo | 2D desde atrás | MotionBERT original, atrás | MotionBERT ajustado, atrás | 2D de perfil |
+| --- | ---: | ---: | ---: | ---: |
+| Codo en el armado | 48,14° / 519 | 6,52° / 26 | 9,18° / 62 | 2,42° / 7 |
+| Codo estirado | 9,64° / 15 | 32,19° / 533 | 36,20° / 534 | 3,38° / 12 |
+| Flexión de rodilla | 44,07° / 475 | 20,65° / 264 | 14,84° / 157 | 1,48° / 0 |
+
+Cada celda indica error angular absoluto medio y cantidad de veredictos
+distintos de SPL entre 568 tiros. En el codo en el armado, había solo cinco
+tiros fuera de rango y ambas versiones de MotionBERT los omitieron. En
+flexión de rodilla, la versión ajustada señaló los 93 tiros fuera de rango,
+con 157 correcciones extra. Ayuda a recuperar el ángulo de la rodilla desde
+atrás y todavía hace falta reducir esas falsas correcciones. Para extender
+el codo, el 2D desde atrás tuvo 15 omisiones y ninguna corrección extra.
+El 2D de perfil conservó el menor error angular en los tres chequeos.
+
+![Errores de ángulo y veredicto con una sola cámara trasera](motionbert_atras.png)
+
+```bash
+python scripts/chequear_spl_desde_atras.py
+```
+
+La salida queda en `data/lifting/chequeos-desde-atras/`, con los grados por
+tiro, las correcciones falsas y omitidas por método, y el gráfico comparativo.
+
+
 ## Que trae cada sesion
 
 | | 2024-08-28 | 2025-12-18 |

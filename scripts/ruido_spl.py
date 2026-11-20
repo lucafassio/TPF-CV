@@ -6,7 +6,8 @@ import numpy as np
 import piloto_chequeos as ch
 import piloto_common as pc
 from ruido_video import CROP_NAME, OUT_DIR, get_window_frames, measure_foot_opening
-from spl_common import cameras, load, mirror, signed, trial_files
+from spl_common import load, mirror, signed, trial_files
+from spl_wholebody import MAPPED, project
 from spl_cobertura import release
 
 SESSION = '2025-12-18'
@@ -14,7 +15,6 @@ REPEATS = 5
 RELEASE_FRAMES = 2
 SEED = 17
 RESIDUAL_WINDOW = 9
-MAPPED = {'NOSE': pc.NOSE, 'LEFT_EYE': pc.LEFT_EYE, 'RIGHT_EYE': pc.RIGHT_EYE, 'LEFT_SHOULDER': pc.LEFT_SHOULDER, 'RIGHT_SHOULDER': pc.RIGHT_SHOULDER, 'LEFT_ELBOW': pc.LEFT_ELBOW, 'RIGHT_ELBOW': pc.RIGHT_ELBOW, 'LEFT_WRIST': pc.LEFT_WRIST, 'RIGHT_WRIST': pc.RIGHT_WRIST, 'LEFT_HIP': pc.LEFT_HIP, 'RIGHT_HIP': pc.RIGHT_HIP, 'LEFT_KNEE': pc.LEFT_KNEE, 'RIGHT_KNEE': pc.RIGHT_KNEE, 'LEFT_ANKLE': pc.LEFT_ANKLE, 'RIGHT_ANKLE': pc.RIGHT_ANKLE, 'LEFT_BIG_TOE': pc.LEFT_BIG_TOE, 'LEFT_SMALL_TOE': pc.LEFT_SMALL_TOE, 'LEFT_HEEL': pc.LEFT_HEEL, 'RIGHT_BIG_TOE': pc.RIGHT_BIG_TOE, 'RIGHT_SMALL_TOE': pc.RIGHT_SMALL_TOE, 'RIGHT_HEEL': pc.RIGHT_HEEL}
 MAPPED_INDICES = sorted(MAPPED.values())
 # orbita: tirador o camara girados; rolido: camara torcida; cabeceo: camara mirando arriba o abajo
 CAMERA_ERRORS = {'orbita_5': {'orbit': 5}, 'orbita_-5': {'orbit': -5}, 'orbita_10': {'orbit': 10}, 'orbita_-10': {'orbit': -10}, 'rolido_3': {'roll': 3}, 'rolido_-3': {'roll': -3}, 'cabeceo_5': {'tilt': 5}, 'cabeceo_-5': {'tilt': -5}, 'camara_a_3_m': {'dist': 10}, 'camara_a_8_m': {'dist': 25}, 'camara_a_0.6_m_de_alto': {'height': 2}, 'camara_a_1.8_m_de_alto': {'height': 6}}
@@ -40,46 +40,6 @@ def load_trials():
         frame = event['rel_tip'] if event['rel_tip'] is not None else event['rel_palm']
         trials.append({'participant': meta['participant_id'], 'times': times, 'kp': kp, 'sign': 1 if np.nanmedian(kp['LEFT_HIP'][:, 0]) > 0 else -1, 'release': frame})
     return trials
-
-
-def project(kp, sign, orbit=0, roll=0, tilt=0, dist=15.0, height=4.0):
-    '''
-    Proyecta el tirador a las dos camaras con errores de ubicacion.
-        Args:
-            kp (dict): puntos 3D por nombre.
-            sign (int): signo del aro sobre x.
-            orbit (float): grados de giro del tirador alrededor de sus pies.
-            roll (float): grados de rolido de la camara.
-            tilt (float): grados de cabeceo de la camara.
-            dist (float): pies entre camara y tirador.
-            height (float): pies de altura de la camara.
-        Returns:
-            views (dict): arrays de 133 puntos con y hacia abajo, en proporcion arbitraria, por vista.
-    '''
-    profile, back = cameras(kp, sign, dist, height)
-    feet = np.nanmedian((kp['LEFT_ANKLE'] + kp['RIGHT_ANKLE']) / 2, 0)
-    turn = np.radians(orbit)
-    rotation = np.array([[np.cos(turn), -np.sin(turn), 0], [np.sin(turn), np.cos(turn), 0], [0, 0, 1]])
-    views = {}
-
-    for name, camera in [('perfil', profile), ('atras', back)]:
-        pitch = np.radians(tilt)
-        look = camera.l * np.cos(pitch) + camera.u * np.sin(pitch)
-        up = camera.u * np.cos(pitch) - camera.l * np.sin(pitch)
-        right = camera.r
-        spin = np.radians(roll)
-        right, up = right * np.cos(spin) + up * np.sin(spin), up * np.cos(spin) - right * np.sin(spin)
-        length = len(kp['NOSE'])
-        points = np.full((length, 133, 2), np.nan)
-
-        for key, index in MAPPED.items():
-            turned = (kp[key] - feet) @ rotation.T + feet
-            delta = turned - camera.c
-            depth = delta @ look
-            points[:, index, 0] = delta @ right / depth
-            points[:, index, 1] = -(delta @ up) / depth
-        views[name] = points
-    return views
 
 
 def build_body(points, times):

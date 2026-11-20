@@ -108,6 +108,42 @@ no son AP, mAP ni recall de todo BARD. E-BARD fue entrenado con transmisiones
 NBA y **no se comprobo que estos clips esten fuera de su entrenamiento**.
 Por eso no son una evaluacion independiente ni evidencia de generalizacion.
 
+
+### Ángulo del codo con MotionBERT sobre los clips 17 y 18
+
+Se reutilizaron las poses RTMW del tirador guardadas en los 66 cuadros
+muestreados a 15 Hz. Las dos variantes de MotionBERT recibieron la misma
+secuencia remuestreada a 50 Hz y la misma confianza de RTMW. La versión
+ajustada promedia las salidas de las cinco capas entrenadas con SPL. Los
+ángulos se vuelven a comparar en los cuadros observados. Se informa el
+máximo de los primeros 200 ms tras la liberación visual y se comprueban los
+dos extremos de la banda visual ya anotada. Se mide el brazo derecho.
+
+| Clip y recorte | Liberación visual | 2D | MotionBERT original | MotionBERT ajustado |
+| --- | ---: | ---: | ---: | ---: |
+| 17, original | 332 | 167,9° | 143,6° | 135,4° |
+| 18, original | 272 | 160,1° | 66,8° | 70,9° |
+| 18, ampliado arriba | 272 | 175,7° | 158,7° | 154,0° |
+
+En el clip 17 los tres máximos ocurren en el cuadro 344. La diferencia
+persiste al usar el otro extremo de la banda de liberación. En el clip 18,
+cuadro 272, RTMW ubicó la muñeca a la altura del torso con confianza 0,50.
+Ampliar la caja un 35% de su altura hacia arriba y repetir RTMW sobre el
+mismo video recuperó la muñeca visible. Los tres máximos de la repetición
+ocurren en el cuadro 284. Los ángulos de 2D y 3D se comparan como diagnóstico
+de discrepancia. Los clips carecen de una referencia 3D del mismo tiro.
+
+Con los [pesos de MotionBERT y SPL preparados](../spl/README.md), ejecutar con
+los dos archivos de detecciones del baseline. Para repetir el recorte del
+clip 18, añadir `--pad-clip18 <assets-del-baseline>` y usar un `--out` distinto.
+El script escribe los ángulos por cuadro en NPZ y los máximos en
+`veredictos.csv`.
+
+```bash
+python scripts/comparar_motionbert_bard.py <predicciones-17.json> <predicciones-18.json>
+```
+
+
 ## Costo observado en CPU
 
 Windows, Python 3.10, PyTorch 2.9.1 CPU, ONNX Runtime 1.23.2, cuatro hilos por

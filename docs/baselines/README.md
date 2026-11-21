@@ -3,6 +3,8 @@
 Medicion exploratoria, 28 de octubre de 2026. Resuelve la prueba sobre video
 publico; **no valida el setup de camaras fijas ni el corrector de tecnica**.
 
+Para la revisión visual del lote de 51 recortes, ver [Revisión local de la reconstrucción 2D de BARD](../bard/revision.md).
+
 ## Muestra y procedimiento
 
 Se revisaron cinco clips del partido `bkn-vs-det-0022400861` del dataset

@@ -243,12 +243,13 @@ def find_rise_start(values, low, high, fps):
     return start
 
 
-def find_shots(series, times):
+def find_shots(series, times, release_window=None):
     '''
     Ubica los eventos de cada tiro desde perfil; sin pelota, la liberacion es solo un reemplazo.
         Args:
             series (dict): series de perfil.
             times (np.ndarray): tiempos en segundos.
+            release_window (tuple, optional): rango de cuadros donde buscar la liberación de un recorte ya ubicado.
         Returns:
             shots (list): diccionarios con el cuadro de cada evento.
     '''
@@ -256,18 +257,21 @@ def find_shots(series, times):
     knee = smooth(series['rodilla'], max(3, int(0.08 * fps) | 1))
     elbow = smooth(series['codo'], max(3, int(0.08 * fps) | 1))
     low_knee = knee < 145
-    edges = np.flatnonzero(np.diff(np.int8(low_knee)))
-    starts = edges[np.int8(low_knee)[edges] == 0] + 1
+    edges = np.flatnonzero(np.diff(np.r_[False, low_knee, False]))
     shots = []
 
-    for start in starts:
-        ends = edges[edges > start]
-        end = int(ends[0]) if len(ends) else len(knee) - 1
-        bottom = start + int(np.nanargmin(knee[start:end + 1]))
-        limit = min(bottom + int(1.2 * fps), len(knee) - 2)
+    for start, end in zip(edges[::2], edges[1::2]):
+        bottom = start + int(np.nanargmin(knee[start:end]))
+        low = max(bottom, release_window[0]) if release_window else bottom
+        high = release_window[1] if release_window else bottom + int(1.2 * fps)
+        limit = min(high, len(knee) - 2)
+        if low > limit:
+            continue
         elbow_speed = np.gradient(elbow)
         # la mayor velocidad de apertura del codo reemplaza a la liberacion mientras no haya pelota
-        release = bottom + int(np.nanargmax(elbow_speed[bottom:limit + 1]))
+        release = low + int(np.nanargmax(elbow_speed[low:limit + 1]))
+        if release_window and elbow_speed[release] <= 0:
+            continue
         concentric = find_rise_start(series['muneca_y'], max(bottom - int(0.6 * fps), 0), release, fps)
         launch = find_rise_start(series['codo'], concentric, release, fps)
         follow = min(release + int(FOLLOW_S * fps), len(knee) - 1)

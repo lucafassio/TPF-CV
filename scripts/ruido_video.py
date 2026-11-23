@@ -4,11 +4,9 @@ import json
 
 import cv2
 import numpy as np
-from rtmlib import RTMPose
 
 import piloto_chequeos as ch
 import piloto_common as pc
-import piloto_inferencia as inf
 
 OUT_DIR = pc.ROOT / 'docs' / 'ruido-chequeos'
 RUNS_DIR = pc.PILOT_DIR / 'ruido'
@@ -245,6 +243,10 @@ def run_perturbations(analysis, threads):
             analysis (dict): resultado de piloto_chequeos.analyze.
             threads (int): hilos de onnx.
     '''
+    from rtmlib import RTMPose
+
+    import piloto_inferencia as inf
+
     inf.load_expected_hashes()
     inf.limit_threads(threads)
     pose = RTMPose(str(inf.get_model_path('rtmw')), model_input_size=(192, 256), backend='onnxruntime', device='cpu')

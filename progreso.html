@@ -180,7 +180,7 @@
   <header>
     <div class="meta-row">
       <span class="stage-pill">Etapa: construccion</span>
-      <span class="eyebrow">Actualizado 19 nov 2026</span>
+      <span class="eyebrow">Actualizado 23 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -391,7 +391,7 @@
         <ul class="plain-list">
           <li><b>Solo tiro estatico</b><span>Tiro desde posicion fija, sin salto. Foco en tiro libre.</span></li>
           <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
-          <li><b>Sin dataset propio</b><span>Usamos datos ya publicados (SPL y tiros libres de la NBA) y una sola sesion de grabacion con dos camaras: tiros normales de los tres y seis errores hechos a proposito. Luca revisa si el esqueleto esta bien puesto, nunca los angulos ni la tecnica a ojo.</span></li>
+          <li><b>Sin dataset propio</b><span>Usamos datos ya publicados (SPL y tiros libres de la NBA) y una sola sesion de grabacion con dos camaras (de perfil y desde atras, a mano porque no hay tripodes) y una tercera de extra en angulos distintos: tiros normales de los tres y seis errores hechos a proposito. Luca revisa si el esqueleto esta bien puesto, nunca los angulos ni la tecnica a ojo.</span></li>
           <li><b>Una camara en el producto</b><span>En el AI Fest usamos una sola camara; es la idea a probar y puede salir peor que con dos. Unico requisito: cuerpo completo en plano. No pedimos distancia ni modelo de camara. Si el angulo se corre, el programa avisa y orienta. Dos camaras solo para desarrollar y entrenar.</span></li>
           <li><b>Que entrenamos</b><span>La red que pasa el esqueleto de 2D a 3D (con SPL), la version que suma la red de profundidad (con nuestras dos camaras) y una red chica que rellena cuadros del esqueleto. Detectores y esqueleto 2D quedan preentrenados. Ajustar el modelo de mano no se hablo con el profe y sigue abierto.</span></li>
           <li><b>3D desde una camara</b><span>Comparamos tres caminos: red de profundidad, red que pasa de 2D a 3D y las dos juntas. La referencia sale de combinar nuestras dos camaras.</span></li>
@@ -413,7 +413,7 @@
           <li><b>Detectar si el tiro entra</b><span>No define la tecnica.</span></li>
           <li><b>Medir al tirador antes de tirar</b><span>Las distancias salen en proporcion al largo nariz-tobillo de la misma imagen.</span></li>
           <li><b>Entrenar detectores o esqueleto desde cero</b><span>Ya existen y estan bien entrenados.</span></li>
-          <li><b>Camara en cualquier angulo</b><span>El producto usa perfil o atras. Los tiros de la NBA con otros angulos solo sirven para revisar el esqueleto.</span></li>
+          <li><b>Camara en cualquier angulo</b><span>El producto usa perfil o atras. De extra, en la grabacion sumamos una tercera camara que vamos cambiando de lugar, para ver como responde con otros angulos; no cambia lo que el producto promete.</span></li>
         </ul>
       </div>
     </div>

@@ -195,9 +195,13 @@ def build_hand_series(p, hands, side):
     # si la muneca del modelo de mano se aleja de la del cuerpo, el modelo salto a otra cosa
     forearm_length = np.linalg.norm(wrist - elbow, axis=1)
     wrist_matches = np.linalg.norm(hand[:, 0] - wrist, axis=1) < 0.35 * forearm_length
+    scores = hands[side]['scores']
+    scored = wrist_matches & ~np.isnan(scores).all(axis=1)
+    mean_score = np.full(len(hand), np.nan)
+    mean_score[scored] = np.nanmean(scores[scored], axis=1)
     signals = {
         'mano_px': np.linalg.norm(hand[:, 12] - hand[:, 0], axis=1),
-        'mano_score': np.nanmean(hands[side]['scores'], axis=1),
+        'mano_score': mean_score,
         'mano_firme': 180 - signed(wrist - elbow, knuckles - wrist),
         'dedos_separados': angle(hand[:, 8] - hand[:, 5], hand[:, 20] - hand[:, 17]),
     }
@@ -328,8 +332,19 @@ def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
     def to_back(event):
         return int(np.argmin(np.abs(back_times - (profile_times[shot[event]] - offset_s))))
 
+    return {
+        **measure_profile_shot(shot, profile, profile_times),
+        'antebrazo': back['antebrazo'][to_back('inicio_lanzamiento')],
+        'codo_cuerpo': back['codo_cuerpo'][to_back('inicio_concentrico')],
+        'brazo_aro': back['brazo_aro'][to_back('brazo_extendido')],
+        'apertura_pies': back['apertura_pies'][to_back('fondo')],
+    }
+
+
+def measure_profile_shot(shot, profile, profile_times):
+    '''Calcula los chequeos que se pueden medir desde perfil.'''
     launch, release, extended = shot['inicio_lanzamiento'], shot['liberacion_reemplazo'], shot['brazo_extendido']
-    concentric, follow, bottom = shot['inicio_concentrico'], shot['fin_seguimiento'], shot['fondo']
+    follow, bottom = shot['fin_seguimiento'], shot['fondo']
     fps = 1 / np.median(np.diff(profile_times))
 
     # se busca desde antes del fondo: el brazo puede arrancar antes de que empiece la subida
@@ -347,10 +362,6 @@ def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
         'codo_estirado': np.nanmax(profile['codo'][release:follow + 1]),
         'frente': profile['frente'][release],
         'pie_adelantado': profile['pie_adelantado'][bottom],
-        'antebrazo': back['antebrazo'][to_back('inicio_lanzamiento')],
-        'codo_cuerpo': back['codo_cuerpo'][to_back('inicio_concentrico')],
-        'brazo_aro': back['brazo_aro'][to_back('brazo_extendido')],
-        'apertura_pies': back['apertura_pies'][to_back('fondo')],
     }
 
 

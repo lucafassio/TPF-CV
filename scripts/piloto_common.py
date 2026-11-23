@@ -54,7 +54,12 @@ def load_body(view):
         Returns:
             body (dict): frames, times, boxes, points y scores; cuadros sin persona quedan en NaN.
     '''
-    rows = read_jsonl(PILOT_DIR / view / 'cuerpo.jsonl')
+    return load_body_file(PILOT_DIR / view / 'cuerpo.jsonl')
+
+
+def load_body_file(path):
+    """Read the stored detections from a caller-supplied JSONL path."""
+    rows = read_jsonl(path)
     frames = sorted(rows)
     points = np.full((len(frames), 133, 2), np.nan)
     scores = np.full((len(frames), 133), np.nan)

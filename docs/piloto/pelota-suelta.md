@@ -31,6 +31,24 @@ Los cuadros se cuentan desde cero en el archivo procesado. Entre paréntesis fig
 - En T3-02 se perdió en 554–560 durante el contacto y en 563, justo al separarse.
 - En T5-04, las cajas falsas cubrían la cara en 112, 115, 116 y 117. En 112 y 115 reemplazaron a la detección de la pelota. En 116 y 117 aparecieron junto con una caja correcta.
 
+## Qué cambia cuando se pierde la pelota
+
+Volvimos a correr E-BARD en 16 cuadros de cuatro tiros con la pelota visible. Elegimos 13 fallos y tres aciertos de la prueba inicial. Comparamos cada variante en los mismos cuadros, con un umbral de confianza de 0,25 y una intersección sobre unión (IoU) de al menos 0,30 con una caja de referencia aproximada.
+
+| Variante | Cuadros con detección correcta |
+| --- | ---: |
+| Cuadro completo, tamaño de inferencia 1280 | 3/16 |
+| Cuadro completo aclarado digitalmente | 4/16 |
+| Cuadro completo oscurecido digitalmente | 2/16 |
+| Exterior de la región del tiro reemplazado por gris, sin cambiar la escala | 6/16 |
+| Cuadro completo, tamaño de inferencia 1920 | 4/16 |
+| Cuadro completo, tamaño de inferencia 960 | 3/16 |
+| Región del tiro recortada y ampliada a tamaño de inferencia 1280 | 0/16 |
+
+En T2-02, cuadro 122, la pelota ya estaba en el aire. Al reemplazar por gris el exterior de una región rectangular que incluía la pelota y su entorno inmediato, su puntaje pasó de 0,147 a 0,330. La pelota conservó sus píxeles, tamaño y posición. Con ese cambio se recuperaron tres detecciones en ese tiro. Subir el tamaño de inferencia a 1920 recuperó dos cuadros y perdió uno que antes se detectaba.
+
+El contexto de la imagen influyó en algunos fallos incluso con la pelota separada de la mano. Aclarar la imagen recuperó solo un cuadro de esta muestra, que se eligió para examinar fallos puntuales.
+
 ## Reproducir
 
 Instalá las dependencias del [piloto](requirements.txt) y Ultralytics 8.4.191. Colocá el peso E-BARD que figura en la [guía de baselines](../baselines/README.md) como `ebard.pt` junto a las subcarpetas `rtmw` y `yolox`. El script infiere a la frecuencia del video y guarda las detecciones y los puntos de pose en JSONL para revisarlos. Mantené los videos y las salidas del modelo en `data/`.

@@ -1,6 +1,7 @@
 """Medir la flexión de rodilla en el video de un solo tiro libre."""
 
 import argparse
+from functools import partial
 from pathlib import Path
 from time import perf_counter
 
@@ -106,11 +107,42 @@ def dibujar(imagen, pierna, grados, veredicto, motivo):
                     color if numero == 1 else (245, 245, 245), grosor, cv2.LINE_AA)
 
 
-def analizar(video, suelta, mano, vista, modelos, hilos):
+def cronometrar(tiempos, etapa, operacion, *args, **kwargs):
+    inicio = perf_counter()
+    resultado = operacion(*args, **kwargs)
+    tiempos[etapa] += perf_counter() - inicio
+    return resultado
+
+
+def cargar_modelos(modelos, hilos, dispositivo):
+    from piloto_inferencia import RTMPose, YOLOX, get_model_path, limit_threads, load_expected_hashes, ort
+
+    if dispositivo == 'cuda':
+        if 'CUDAExecutionProvider' not in ort.get_available_providers():
+            raise ValueError('CUDA requiere onnxruntime-gpu y un entorno NVIDIA compatible')
+        ort.preload_dlls()
+
+    load_expected_hashes()
+    limit_threads(hilos)
+    detector = YOLOX(str(get_model_path('yolox', modelos)), model_input_size=(640, 640),
+                     backend='onnxruntime', device=dispositivo)
+    pose = RTMPose(str(get_model_path('rtmw', modelos)), model_input_size=(192, 256),
+                   backend='onnxruntime', device=dispositivo)
+    if dispositivo == 'cuda':
+        for modelo in (detector, pose):
+            if modelo.session.get_providers()[0] != 'CUDAExecutionProvider':
+                raise ValueError('ONNX Runtime no pudo iniciar CUDA. Revisá las bibliotecas CUDA y cuDNN.')
+            modelo.session.disable_fallback()
+    return detector, pose
+
+
+def analizar(video, suelta, mano, vista, modelos, hilos, *, dispositivo='cpu', tiempos_etapas=None):
     from piloto_inferencia import (
-        RTMPose, YOLOX, get_model_path, infer_body, iterate_frames, limit_threads, load_expected_hashes,
+        infer_body, iterate_frames,
     )
 
+    if tiempos_etapas is None:
+        tiempos_etapas = dict.fromkeys(('carga', 'deteccion', 'pose'), 0.0)
     captura = cv2.VideoCapture(str(video))
     fps = captura.get(cv2.CAP_PROP_FPS)
     total = int(captura.get(cv2.CAP_PROP_FRAME_COUNT))
@@ -124,12 +156,9 @@ def analizar(video, suelta, mano, vista, modelos, hilos):
     cuadro, segundos, grados, pierna = cuadro_suelta, suelta, None, None
     veredicto, motivo = 'sin veredicto', 'Hace falta el perfil del lado de la mano de tiro'
     if vista == 'perfil':
-        load_expected_hashes()
-        limit_threads(hilos)
-        detector = YOLOX(str(get_model_path('yolox', modelos)), model_input_size=(640, 640),
-                         backend='onnxruntime', device='cpu')
-        pose = RTMPose(str(get_model_path('rtmw', modelos)), model_input_size=(192, 256),
-                       backend='onnxruntime', device='cpu')
+        detector, pose = cronometrar(tiempos_etapas, 'carga', cargar_modelos, modelos, hilos, dispositivo)
+        detectar = partial(cronometrar, tiempos_etapas, 'deteccion', detector)
+        estimar = partial(cronometrar, tiempos_etapas, 'pose', pose)
         salto = max(1, round(fps / 15))
         muestras = set(range(0, cuadro_suelta + 1, salto))
         inicio_ventana = suelta - BUSQUEDA_INICIO_S - ANTES_DEL_INICIO_S
@@ -137,7 +166,7 @@ def analizar(video, suelta, mano, vista, modelos, hilos):
         cuadros, tiempos, puntos = [], [], []
         for numero, tiempo, imagen in iterate_frames(video, muestras):
             if tiempo <= suelta:
-                _, _, pose_2d, puntajes = infer_body(imagen, detector, pose)
+                _, _, pose_2d, puntajes = infer_body(imagen, detectar, estimar)
                 cuadros.append(numero)
                 tiempos.append(tiempo)
                 puntos.append(puntos_visibles(pose_2d, puntajes, imagen.shape, PUNTOS[mano]))
@@ -163,17 +192,22 @@ def main():
     parser.add_argument('--salida', type=Path, required=True, help='imagen PNG del resultado')
     parser.add_argument('--modelos', type=Path, default=pc.MODELS_DIR, help='carpeta de pesos ONNX')
     parser.add_argument('--hilos', type=int, default=6, help='hilos de CPU')
+    parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu', help='motor de inferencia')
+    parser.add_argument('--tiempos', action='store_true', help='mostrar cuánto tardó cada etapa')
     args = parser.parse_args()
     if args.salida.suffix.lower() != '.png' or args.salida.resolve() == args.video.resolve():
         parser.error('La salida debe ser un archivo PNG distinto del video')
     if args.hilos < 1:
         parser.error('La cantidad de hilos debe ser positiva')
 
+    tiempos = dict.fromkeys(('carga', 'deteccion', 'pose'), 0.0)
     inicio = perf_counter()
     try:
         imagen, cuadro, segundos, grados, veredicto, motivo = analizar(
             args.video, args.suelta, args.mano, args.vista, args.modelos, args.hilos,
+            dispositivo=args.dispositivo, tiempos_etapas=tiempos,
         )
+        inicio_salida = perf_counter()
         ok, png = cv2.imencode('.png', imagen)
         if not ok:
             raise ValueError('No se pudo producir la imagen PNG')
@@ -182,6 +216,7 @@ def main():
     except (OSError, ValueError, cv2.error) as error:
         parser.error(str(error))
 
+    fin = perf_counter()
     if grados is not None:
         print(f'{veredicto} ({grados:.1f}°, cuadro {cuadro}, {segundos:.3f} s)')
     else:
@@ -189,7 +224,12 @@ def main():
     if motivo:
         print(motivo)
     print(f'Imagen: {args.salida}')
-    print(f'Tiempo total: {perf_counter() - inicio:.2f} s')
+    print(f'Tiempo total: {fin - inicio:.2f} s')
+    if args.tiempos:
+        resto = inicio_salida - inicio - sum(tiempos.values())
+        print(f'Modelos: {tiempos["carga"]:.2f} s | YOLOX: {tiempos["deteccion"]:.2f} s | '
+              f'RTMW: {tiempos["pose"]:.2f} s | Lectura, chequeo y dibujo: {resto:.2f} s | '
+              f'Guardar PNG: {fin - inicio_salida:.2f} s')
 
 
 if __name__ == '__main__':

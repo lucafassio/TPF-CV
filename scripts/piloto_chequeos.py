@@ -195,9 +195,13 @@ def build_hand_series(p, hands, side):
     # si la muneca del modelo de mano se aleja de la del cuerpo, el modelo salto a otra cosa
     forearm_length = np.linalg.norm(wrist - elbow, axis=1)
     wrist_matches = np.linalg.norm(hand[:, 0] - wrist, axis=1) < 0.35 * forearm_length
+    scores = hands[side]['scores']
+    scored = wrist_matches & ~np.isnan(scores).all(axis=1)
+    mean_score = np.full(len(hand), np.nan)
+    mean_score[scored] = np.nanmean(scores[scored], axis=1)
     signals = {
         'mano_px': np.linalg.norm(hand[:, 12] - hand[:, 0], axis=1),
-        'mano_score': np.nanmean(hands[side]['scores'], axis=1),
+        'mano_score': mean_score,
         'mano_firme': 180 - signed(wrist - elbow, knuckles - wrist),
         'dedos_separados': angle(hand[:, 8] - hand[:, 5], hand[:, 20] - hand[:, 17]),
     }
@@ -243,12 +247,13 @@ def find_rise_start(values, low, high, fps):
     return start
 
 
-def find_shots(series, times):
+def find_shots(series, times, release_window=None):
     '''
     Ubica los eventos de cada tiro desde perfil; sin pelota, la liberacion es solo un reemplazo.
         Args:
             series (dict): series de perfil.
             times (np.ndarray): tiempos en segundos.
+            release_window (tuple, optional): rango de cuadros donde buscar la liberación de un recorte ya ubicado.
         Returns:
             shots (list): diccionarios con el cuadro de cada evento.
     '''
@@ -256,18 +261,21 @@ def find_shots(series, times):
     knee = smooth(series['rodilla'], max(3, int(0.08 * fps) | 1))
     elbow = smooth(series['codo'], max(3, int(0.08 * fps) | 1))
     low_knee = knee < 145
-    edges = np.flatnonzero(np.diff(np.int8(low_knee)))
-    starts = edges[np.int8(low_knee)[edges] == 0] + 1
+    edges = np.flatnonzero(np.diff(np.r_[False, low_knee, False]))
     shots = []
 
-    for start in starts:
-        ends = edges[edges > start]
-        end = int(ends[0]) if len(ends) else len(knee) - 1
-        bottom = start + int(np.nanargmin(knee[start:end + 1]))
-        limit = min(bottom + int(1.2 * fps), len(knee) - 2)
+    for start, end in zip(edges[::2], edges[1::2]):
+        bottom = start + int(np.nanargmin(knee[start:end]))
+        low = max(bottom, release_window[0]) if release_window else bottom
+        high = release_window[1] if release_window else bottom + int(1.2 * fps)
+        limit = min(high, len(knee) - 2)
+        if low > limit:
+            continue
         elbow_speed = np.gradient(elbow)
         # la mayor velocidad de apertura del codo reemplaza a la liberacion mientras no haya pelota
-        release = bottom + int(np.nanargmax(elbow_speed[bottom:limit + 1]))
+        release = low + int(np.nanargmax(elbow_speed[low:limit + 1]))
+        if release_window and elbow_speed[release] <= 0:
+            continue
         concentric = find_rise_start(series['muneca_y'], max(bottom - int(0.6 * fps), 0), release, fps)
         launch = find_rise_start(series['codo'], concentric, release, fps)
         follow = min(release + int(FOLLOW_S * fps), len(knee) - 1)
@@ -324,8 +332,19 @@ def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
     def to_back(event):
         return int(np.argmin(np.abs(back_times - (profile_times[shot[event]] - offset_s))))
 
+    return {
+        **measure_profile_shot(shot, profile, profile_times),
+        'antebrazo': back['antebrazo'][to_back('inicio_lanzamiento')],
+        'codo_cuerpo': back['codo_cuerpo'][to_back('inicio_concentrico')],
+        'brazo_aro': back['brazo_aro'][to_back('brazo_extendido')],
+        'apertura_pies': back['apertura_pies'][to_back('fondo')],
+    }
+
+
+def measure_profile_shot(shot, profile, profile_times):
+    '''Calcula los chequeos que se pueden medir desde perfil.'''
     launch, release, extended = shot['inicio_lanzamiento'], shot['liberacion_reemplazo'], shot['brazo_extendido']
-    concentric, follow, bottom = shot['inicio_concentrico'], shot['fin_seguimiento'], shot['fondo']
+    follow, bottom = shot['fin_seguimiento'], shot['fondo']
     fps = 1 / np.median(np.diff(profile_times))
 
     # se busca desde antes del fondo: el brazo puede arrancar antes de que empiece la subida
@@ -343,10 +362,6 @@ def measure_shot(shot, profile, back, profile_times, back_times, offset_s):
         'codo_estirado': np.nanmax(profile['codo'][release:follow + 1]),
         'frente': profile['frente'][release],
         'pie_adelantado': profile['pie_adelantado'][bottom],
-        'antebrazo': back['antebrazo'][to_back('inicio_lanzamiento')],
-        'codo_cuerpo': back['codo_cuerpo'][to_back('inicio_concentrico')],
-        'brazo_aro': back['brazo_aro'][to_back('brazo_extendido')],
-        'apertura_pies': back['apertura_pies'][to_back('fondo')],
     }
 
 

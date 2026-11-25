@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisión de tiros libres · BARD</title>
+  <link rel="stylesheet" href="/revision/estilos.css">
+  <script type="module" src="/revision/pagina.mjs"></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor encabezado-contenido">
+      <div><p class="origen">BARD · NBA</p><h1>Revisión de tiros libres</h1></div>
+      <button id="exportar" class="boton-acento" disabled>Exportar revisión</button>
+    </div>
+  </header>
+  <main class="contenedor">
+    <p id="estado" class="mensaje" role="status">Cargando los recortes…</p>
+    <div id="espacio" class="columnas" hidden>
+      <section class="panel reproductor" aria-label="Video y esqueleto">
+        <div class="selector">
+          <label for="clip">Recorte</label><select id="clip"></select>
+          <div class="navegacion">
+            <button id="clip-anterior" type="button" aria-label="Recorte anterior">←</button>
+            <button id="clip-siguiente" type="button" aria-label="Recorte siguiente">→</button>
+          </div>
+        </div>
+        <div id="visor" class="visor">
+          <video id="video" playsinline muted preload="auto" aria-label="Recorte del tiro libre"></video>
+          <canvas id="capa" aria-label="Ubicación de las articulaciones sobre el cuadro actual"></canvas>
+          <p id="estado-video" class="estado-video" role="status" hidden></p>
+        </div>
+        <div class="controles">
+          <button id="reproducir" type="button">Reproducir</button>
+          <button id="cuadro-anterior" type="button" aria-label="Cuadro anterior">−1</button>
+          <input id="cuadro" type="range" min="0" value="0" aria-label="Cuadro del recorte">
+          <button id="cuadro-siguiente" type="button" aria-label="Cuadro siguiente">+1</button>
+          <output id="posicion" for="cuadro"></output>
+          <label class="opcion"><input id="esqueleto" type="checkbox" checked> Esqueleto 2D</label>
+        </div>
+        <p id="sin-esqueleto" class="sin-esqueleto" hidden>Sin esqueleto detectado en este cuadro.</p>
+        <div class="eventos">
+          <h2>Cuadros clave</h2>
+          <div id="eventos" class="tarjetas-evento"></div>
+        </div>
+        <details class="muestra" id="muestra">
+          <summary>Marcar articulaciones en la muestra <span id="cantidad-marcas"></span></summary>
+          <p id="ayuda-marca">Pausá el video en un cuadro clave para marcar.</p>
+          <div class="controles-marca">
+            <label for="articulacion">Articulación</label><select id="articulacion" disabled></select>
+          </div>
+          <ul id="marcas"></ul>
+        </details>
+      </section>
+      <form id="revision" class="panel formulario">
+        <div class="titulo-revision"><h2>Revisión del recorte</h2><span id="estado-clip" class="estado-clip"></span></div>
+        <label class="fila" for="vista">Vista de cámara<select id="vista" name="vista"></select></label>
+        <fieldset id="cobertura">
+          <legend>Cobertura</legend>
+          <div id="campos-cobertura" class="campos-cobertura"></div>
+        </fieldset>
+        <fieldset id="fallos">
+          <legend>Fallos visibles</legend>
+          <div id="campos-fallos" class="campos-fallos"></div>
+        </fieldset>
+        <label class="fila" for="nota">Observaciones<textarea id="nota" name="nota" rows="2"></textarea></label>
+        <label class="opcion exclusion"><input id="excluido" type="checkbox" name="excluido"> Excluir de la revisión</label>
+        <label id="campo-motivo" class="fila" for="motivo" hidden>Motivo de exclusión<textarea id="motivo" name="motivo" rows="2"></textarea></label>
+        <button class="boton-principal" type="submit">Guardar revisión</button>
+        <p id="respuesta" class="respuesta" role="status"></p>
+      </form>
+    </div>
+    <section id="resumen" class="panel resumen" aria-labelledby="titulo-resumen" hidden>
+      <div class="titulo-resumen"><div><h2 id="titulo-resumen">Resumen del lote</h2><p id="avance"></p></div><p id="error-muestra"></p></div>
+      <div class="tabla"><table>
+        <thead><tr><th scope="col">Vista</th><th scope="col">Recortes</th><th scope="col">Revisados</th><th scope="col">Excluidos</th><th scope="col">Esqueleto utilizable</th><th scope="col">Error de la muestra</th></tr></thead>
+        <tbody id="por-vista"></tbody>
+      </table></div>
+      <details><summary>Fallos registrados</summary><ul id="fallos-resumen"></ul></details>
+    </section>
+  </main>
+</body>
+</html>

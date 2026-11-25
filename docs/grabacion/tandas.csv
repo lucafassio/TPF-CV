@@ -1,0 +1,7 @@
+tanda,tirador,tipo,tiros,archivo_perfil,archivo_trasera,archivo_variable,posicion_variable,inicio_audio_perfil_s,inicio_audio_trasera_s,inicio_audio_variable_s,desfase_trasera_s,desfase_variable_s
+1,P1,Normal,10,20261124_135737.mp4,IMG_2959.MOV,IMG_5935.MOV,"Lateral opuesto a la vista de perfil principal, plano abierto",13,10.649,18.975,-2.351,5.976
+2,P2,Normal,10,20261124_135939.mp4,IMG_2960.MOV,IMG_5936.MOV,"Lateral opuesto a la vista de perfil principal, plano abierto",40,40.359,53.702,0.357,13.706
+3,P3,Normal,10,20261124_140137.mp4,IMG_2961.MOV,IMG_5937.MOV,"Lateral opuesto a la vista de perfil principal, plano abierto",7,8.914,20.812,1.914,13.811
+4,P3,Intencional,11,20261124_140438.mp4,IMG_2962.MOV,IMG_5938.MOV,"Lateral oblicua, edificio en cuadro",40,35.168,54.194,-4.845,14.192
+5,P2,Intencional,10,20261124_141503.mp4,IMG_2963.MOV,IMG_5940.MOV,"Desde una esquina de la cancha, plano abierto",40,37.677,49.446,-2.321,9.461
+6,P3,Intencional,10,20261124_141752.mp4,IMG_2964.MOV,IMG_5941.MOV,"Lateral oblicua, fondo de árboles",46,47.658,52.101,1.642,6.084

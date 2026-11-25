@@ -179,8 +179,8 @@
 
   <header>
     <div class="meta-row">
-      <span class="stage-pill">Etapa: construccion</span>
-      <span class="eyebrow">Actualizado 19 nov 2026</span>
+      <span class="stage-pill">Etapa: primeras pruebas del demo</span>
+      <span class="eyebrow">Actualizado 25 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -189,14 +189,16 @@
   <section aria-labelledby="estado">
     <div class="status">
       <div class="score">
-        <span class="eyebrow" id="estado">Decisiones de planificacion</span>
-        <span class="score-num">18<small> / 18</small></span>
-        <div class="bar" role="img" aria-label="18 de 18 resueltas"><span style="width: 100%"></span></div>
+        <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
+        <span class="score-num">19<small> / 19</small></span>
+        <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
+        <p>4 avances registrados para el demo</p>
       </div>
       <div class="status-text">
-        <p><b>Despues de hablar con el profe: una sola camara y 3D.</b> El AI Fest va a tener una camara, y probamos si alcanza: comparamos lo que mide el sistema solo de perfil y solo desde atras contra lo que mide con las dos. Para ver la profundidad con una camara probamos tres caminos: una red de profundidad (la que sugirio el profe), una red que pasa el esqueleto de 2D a 3D entrenada con SPL, y las dos juntas. Las dos camaras quedan solo para desarrollar y entrenar.</p>
-        <p><b>Ahora si entrenamos algo.</b> La red que pasa a 3D, la version combinada y una red chica que rellena cuadros del esqueleto (se esconden cuadros y aprende a reconstruirlos), sin marcar nada a mano. La pelota sigue con el detector que bajamos, sin tocarlo.</p>
-        <p><b>Como mostramos que funciona.</b> Primero con SPL, donde sabemos el valor real de cada chequeo. Despues, en una sola sesion de grabacion, tiros normales de los tres y seis errores hechos a proposito. Y Luca revisa si el esqueleto esta bien puesto (no los angulos) en nuestros videos y en tiros libres de la NBA recortados al tiro.</p>
+        <p><b>El demo ya mide la flexión de rodilla con una cámara de perfil.</b> Indicamos a mano cuándo se suelta la pelota y el comando genera una imagen con la rodilla marcada. En las primeras pruebas, un tiro normal dio 118,6° y uno con poca flexión dio 156,2°. Cada análisis tardó unos 31 segundos en CPU. Un tercer tiro quedó sin veredicto porque las lecturas cruzaron el límite del rango. <a href="docs/piloto/demo-rodilla.md">Ver cómo correrlo</a>.</p>
+        <p><b>La suelta sigue marcada a mano.</b> En seis tiros de perfil, el detector encontró la pelota en 59 de 102 cuadros donde se veía. Con la posición de la mano o la muñeca se pudo estimar la suelta en tres de los seis tiros. El operador indica ese momento en el demo. <a href="docs/piloto/pelota-suelta.md">Ver la prueba</a>.</p>
+        <p><b>Qué probamos con 3D.</b> Ya ajustamos la red que pasa de 2D a 3D con SPL y probamos profundidad e interpolación. La nueva grabación calibrada permitirá medir si el 3D mejora algún chequeo. Se puede preparar en paralelo al demo.</p>
+        <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Las tres vistas se alinearon por audio y ya se compararon los métodos de una cámara. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
         <p><b>Plan de datos cerrado: no armamos dataset ni marcamos nada a mano.</b> Grabamos pruebas de unos 5 tiros para ajustar y ver como reacciona: primero Luca, despues los tres en cancha con aro y pelota. Revisamos a ojo. Las camaras solo tienen que ver el cuerpo completo; si el angulo se corre, el programa avisa.</p>
         <p><b>El esqueleto alcanza para 7 de los 15 chequeos del cuerpo; 4 quedan justos y 2 no alcanzan.</b> Medimos cuanto se mueve cada numero al repetir la medicion, sobre nuestro video y sobre SPL. Es ruido, no precision: como no marcamos puntos a mano, la precision no se mide. Los otros 2 chequeos necesitan la pelota. <a href="docs/ruido-chequeos/README.md">Ver el detalle</a>.</p>
         <p><b>Primer test sobre video propio: el esqueleto funciona.</b> Grabamos a Luca haciendo el gesto cinco veces, sin pelota ni aro. Con los modelos sin entrenar, 13 de los 19 chequeos ya dan un numero; la mano todavia no alcanza para los dedos. <a href="piloto-test1.html">Ver el video y los resultados</a>.</p>
@@ -205,7 +207,8 @@
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
         <p><b>Ya tenemos 51 tiros libres de la NBA recortados al tiro.</b> Salen de 39 partidos, cada uno con la camara en otro lugar. Sirven para que Luca revise si el esqueleto queda bien puesto.</p>
-        <p><b>Lo siguiente: construir.</b> La planificacion esta cerrada y el trabajo quedo repartido en tareas, abajo en "La ruta". Las de la computadora arrancan ya; las nuestras son revisar los 51 tiros y la sesion de grabacion.</p>
+        <p><b>Lo siguiente.</b> Reducir el tiempo de análisis y ver si podemos medir la muñeca de perfil con los videos que tenemos. <a href="https://github.com/lucafassio/TPF-CV/issues/39">Ver el mapa del demo</a>.</p>
+        <p><b>Qué vimos con una cámara.</b> La rodilla de perfil y el codo abierto desde atrás respondieron a las consignas ensayadas. En la extensión del codo desde atrás, los métodos discreparon en 54 de 61 tiros. <a href="https://github.com/lucafassio/TPF-CV/blob/ecd2410/docs/piloto/monocular-exploratoria/README.md">Ver el informe</a>.</p>
       </div>
     </div>
   </section>
@@ -213,7 +216,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>Cada caja es una decision. Las de la derecha esperan a las de la izquierda. Al final de la ruta queda la especificacion completa del pipeline, lista para implementar.</p>
+      <p>El demo de rodilla ya corre con los videos existentes y usa la suelta marcada a mano. Las pruebas de tiempo, mano y 3D pueden avanzar en paralelo.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -235,7 +238,7 @@
         <div class="ticket"><span class="chip done">Hecho</span>Que red entrenamos nosotros</div>
         <div class="ticket"><span class="chip done">Hecho</span>Ver si los datos de SPL alcanzan para cada chequeo</div>
       </div>
-      <div class="stage is-now">
+      <div class="stage is-done">
         <div class="stage-label"><span class="eyebrow">Etapa 4</span><h3>Bajar a tierra</h3></div>
         <div class="ticket"><span class="chip done">Hecho</span>Investigar la tecnica objetivo de cada chequeo</div>
         <div class="ticket"><span class="chip done">Hecho</span>Fijar la tecnica objetivo con Luca</div>
@@ -245,17 +248,16 @@
         <div class="ticket"><span class="chip done">Hecho</span>Arquitectura del pipeline</div>
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
-      <div class="stage">
-        <div class="stage-label"><span class="eyebrow">Despues</span><h3>Construir</h3></div>
-        <div class="ticket"><span class="chip open">Computadora</span>Red que pasa el esqueleto de 2D a 3D, entrenada con SPL</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Red que rellena cuadros del esqueleto</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Red de profundidad sobre nuestro video y los tiros de la NBA</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Combinar nuestras dos camaras para tener la referencia 3D</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Pagina para revisar el esqueleto tiro por tiro</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Bajar el analisis de un tiro a segundos</div>
-        <div class="ticket"><span class="chip blocked">Computadora</span>Prueba de una camara con las tres variantes de 3D<span class="why">Espera a las dos redes y a la referencia 3D.</span></div>
-        <div class="ticket"><span class="chip blocked">Nosotros</span>Revisar el esqueleto de los 51 tiros de la NBA<span class="why">Espera a la pagina de revision.</span></div>
-        <div class="ticket"><span class="chip blocked">Nosotros</span>Sesion de grabacion: tiros normales y seis errores a proposito<span class="why">Espera a saber como calibrar las dos camaras.</span></div>
+      <div class="stage is-now">
+        <div class="stage-label"><span class="eyebrow">Etapa 5</span><h3>Armar el demo</h3></div>
+        <div class="ticket"><span class="chip done">Hecho</span>Grabación y análisis exploratorio de 61 tiros propios</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Pruebas de esqueleto 3D, interpolación y revisión de los tiros de la NBA</div>
+        <div class="ticket"><span class="chip done">Hecho</span>Elegir el primer chequeo del demo: flexión de rodilla de perfil</div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md">Integrar el demo con los videos existentes</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/pelota-suelta.md">Probar si la pelota permite ubicar la suelta</a></div>
+        <div class="ticket"><span class="chip open">Computadora</span>Evaluar si se puede medir la muñeca de perfil</div>
+        <div class="ticket"><span class="chip open">Computadora</span>Medir cuánto tarda el análisis de un tiro</div>
+        <div class="ticket"><span class="chip blocked">Equipo</span>Grabar una tanda calibrada y evaluar cuándo mejora el 3D</div>
         <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>
       </div>
     </div>
@@ -290,7 +292,7 @@
           <li>La pelota aparece en 10 de 14 cuadros revisados cerca de la salida; hay perdidas y dos detecciones falsas en la vista lejana.</li>
           <li>El procesamiento tarda alrededor de 1,4 segundos por cuadro. Sirve para trabajar con videos guardados; no es tiempo real.</li>
         </ul>
-        <p class="so"><b>Para nosotros:</b> ya elegimos ajustar la mano y hay evidencia inicial de los desafios. Una captura piloto de perfil y desde atras sigue siendo necesaria antes de validar el sistema.</p>
+        <p class="so"><b>Para nosotros.</b> Ya probamos la pelota cerca de la suelta en los videos propios. Queda por medir cuánto podemos ver de la muñeca de perfil.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
       </article>
 
@@ -391,7 +393,7 @@
         <ul class="plain-list">
           <li><b>Solo tiro estatico</b><span>Tiro desde posicion fija, sin salto. Foco en tiro libre.</span></li>
           <li><b>Corregimos tecnica, no resultado</b><span>Si entro o no da igual: un buen tiro corto sigue siendo buena tecnica.</span></li>
-          <li><b>Sin dataset propio</b><span>Usamos datos ya publicados (SPL y tiros libres de la NBA) y una sola sesion de grabacion con dos camaras: tiros normales de los tres y seis errores hechos a proposito. Luca revisa si el esqueleto esta bien puesto, nunca los angulos ni la tecnica a ojo.</span></li>
+          <li><b>Sin dataset propio</b><span>Usamos datos ya publicados (SPL y tiros libres de la NBA) y una sola sesion de grabacion con dos camaras (de perfil y desde atras, a mano porque no hay tripodes) y una tercera de extra en angulos distintos: tiros normales de los tres y seis errores hechos a proposito. Luca revisa si el esqueleto esta bien puesto, nunca los angulos ni la tecnica a ojo.</span></li>
           <li><b>Una camara en el producto</b><span>En el AI Fest usamos una sola camara; es la idea a probar y puede salir peor que con dos. Unico requisito: cuerpo completo en plano. No pedimos distancia ni modelo de camara. Si el angulo se corre, el programa avisa y orienta. Dos camaras solo para desarrollar y entrenar.</span></li>
           <li><b>Que entrenamos</b><span>La red que pasa el esqueleto de 2D a 3D (con SPL), la version que suma la red de profundidad (con nuestras dos camaras) y una red chica que rellena cuadros del esqueleto. Detectores y esqueleto 2D quedan preentrenados. Ajustar el modelo de mano no se hablo con el profe y sigue abierto.</span></li>
           <li><b>3D desde una camara</b><span>Comparamos tres caminos: red de profundidad, red que pasa de 2D a 3D y las dos juntas. La referencia sale de combinar nuestras dos camaras.</span></li>
@@ -413,7 +415,7 @@
           <li><b>Detectar si el tiro entra</b><span>No define la tecnica.</span></li>
           <li><b>Medir al tirador antes de tirar</b><span>Las distancias salen en proporcion al largo nariz-tobillo de la misma imagen.</span></li>
           <li><b>Entrenar detectores o esqueleto desde cero</b><span>Ya existen y estan bien entrenados.</span></li>
-          <li><b>Camara en cualquier angulo</b><span>El producto usa perfil o atras. Los tiros de la NBA con otros angulos solo sirven para revisar el esqueleto.</span></li>
+          <li><b>Camara en cualquier angulo</b><span>El producto usa perfil o atras. De extra, en la grabacion sumamos una tercera camara que vamos cambiando de lugar, para ver como responde con otros angulos; no cambia lo que el producto promete.</span></li>
         </ul>
       </div>
     </div>

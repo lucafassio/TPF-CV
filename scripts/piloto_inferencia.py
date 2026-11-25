@@ -3,7 +3,9 @@ import argparse
 import hashlib
 import io
 import json
+import tempfile
 import zipfile
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -39,16 +41,18 @@ def load_expected_hashes():
     MODELS['rtmw']['sha256'] = environment['model_sha256']['rtmw/end2end.onnx']
 
 
-def get_model_path(name):
+def get_model_path(name, models_dir=None):
     '''
     Devuelve la ruta local del modelo y lo descarga solo si todavia no esta.
         Args:
             name (str): clave del modelo en MODELS.
+            models_dir (Path): carpeta local de pesos.
         Returns:
             path (Path): ruta al onnx verificado.
     '''
     model = MODELS[name]
-    path = MODELS_DIR / name / 'end2end.onnx'
+    path = (MODELS_DIR if models_dir is None else models_dir) / name / 'end2end.onnx'
+    content = None
     if not path.exists():
         print(f'descargando {name}', flush=True)
         response = requests.get(model['url'], timeout=600)
@@ -57,14 +61,22 @@ def get_model_path(name):
         with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
             onnx_name = next(entry for entry in archive.namelist() if entry.endswith('.onnx'))
             content = archive.read(onnx_name)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(content)
 
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256(path.read_bytes() if content is None else content).hexdigest()
     if model['sha256'] is None:
         print(f'{name} sha256 sin fijar: {digest}', flush=True)
     elif digest != model['sha256']:
         raise ValueError(f'el modelo {name} no coincide con el hash esperado')
+    if content is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporal = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+        pendiente = Path(temporal.name)
+        try:
+            with temporal:
+                temporal.write(content)
+            pendiente.replace(path)
+        finally:
+            pendiente.unlink(missing_ok=True)
     return path
 
 
@@ -110,17 +122,32 @@ def iterate_frames(video_path, pending):
     capture = cv2.VideoCapture(str(video_path))
     frame = 0
 
-    while pending and capture.grab():
-        if frame in pending:
-            # el tiempo sale del contenedor para no asumir fps iguales entre vistas
-            time_s = capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
-            ok, image = capture.retrieve()
-            if not ok:
-                raise ValueError(f'no se pudo decodificar el cuadro {frame} de {video_path.name}')
-            pending = pending - {frame}
-            yield frame, time_s, image
-        frame += 1
-    capture.release()
+    try:
+        while pending and capture.grab():
+            if frame in pending:
+                # el tiempo sale del contenedor para no asumir fps iguales entre vistas
+                time_s = capture.get(cv2.CAP_PROP_POS_MSEC) / 1000
+                ok, image = capture.retrieve()
+                if not ok:
+                    raise ValueError(f'no se pudo decodificar el cuadro {frame} de {video_path.name}')
+                pending = pending - {frame}
+                yield frame, time_s, image
+            frame += 1
+    finally:
+        capture.release()
+
+
+def infer_body(image, detector, pose):
+    '''Localiza al tirador y devuelve su pose COCO-WholeBody.'''
+    boxes = np.asarray(detector(image)).reshape(-1, 4)
+    if not len(boxes):
+        return boxes, None, None, None
+
+    # En el piloto y en los recortes de un tiro, el tirador es la persona más grande.
+    areas = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
+    box = boxes[int(np.argmax(areas))]
+    points, scores = pose(image, bboxes=[box])
+    return boxes, box, points[0], scores[0]
 
 
 def run_body(video_path, out_dir, stride, detector, pose):
@@ -143,17 +170,13 @@ def run_body(video_path, out_dir, stride, detector, pose):
     with out_path.open('a', encoding='utf-8') as out:
 
         for frame, time_s, image in iterate_frames(video_path, pending):
-            person_boxes = np.asarray(detector(image)).reshape(-1, 4)
+            person_boxes, box, points, scores = infer_body(image, detector, pose)
             row = {'frame': frame, 'time_s': round(time_s, 4), 'person_boxes': np.round(person_boxes, 1).tolist(), 'box': None, 'points': None, 'scores': None}
 
-            if len(person_boxes):
-                # en el piloto el tirador es la persona mas grande del cuadro
-                areas = (person_boxes[:, 2] - person_boxes[:, 0]) * (person_boxes[:, 3] - person_boxes[:, 1])
-                box = person_boxes[int(np.argmax(areas))]
-                points, scores = pose(image, bboxes=[box])
+            if box is not None:
                 row['box'] = np.round(box, 1).tolist()
-                row['points'] = np.round(points[0], 2).tolist()
-                row['scores'] = np.round(scores[0], 3).tolist()
+                row['points'] = np.round(points, 2).tolist()
+                row['scores'] = np.round(scores, 3).tolist()
             out.write(json.dumps(row) + '\n')
             out.flush()
 

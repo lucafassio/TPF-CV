@@ -58,7 +58,7 @@ def load_body(view):
 
 
 def load_body_file(path):
-    """Lee las detecciones de cuerpo guardadas en un archivo JSONL."""
+    """Read the stored detections from a caller-supplied JSONL path."""
     rows = read_jsonl(path)
     frames = sorted(rows)
     points = np.full((len(frames), 133, 2), np.nan)

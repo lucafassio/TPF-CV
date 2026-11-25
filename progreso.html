@@ -196,7 +196,7 @@
       <div class="status-text">
         <p><b>Despues de hablar con el profe: una sola camara y 3D.</b> El AI Fest va a tener una camara, y probamos si alcanza: comparamos lo que mide el sistema solo de perfil y solo desde atras contra lo que mide con las dos. Para ver la profundidad con una camara probamos tres caminos: una red de profundidad (la que sugirio el profe), una red que pasa el esqueleto de 2D a 3D entrenada con SPL, y las dos juntas. Las dos camaras quedan solo para desarrollar y entrenar.</p>
         <p><b>Ahora si entrenamos algo.</b> La red que pasa a 3D, la version combinada y una red chica que rellena cuadros del esqueleto (se esconden cuadros y aprende a reconstruirlos), sin marcar nada a mano. La pelota sigue con el detector que bajamos, sin tocarlo.</p>
-        <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Tenemos tres vistas alineadas por audio para probar el corrector con una cámara a la vez. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
+        <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Las tres vistas se alinearon por audio y ya se compararon los métodos de una cámara. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
         <p><b>Plan de datos cerrado: no armamos dataset ni marcamos nada a mano.</b> Grabamos pruebas de unos 5 tiros para ajustar y ver como reacciona: primero Luca, despues los tres en cancha con aro y pelota. Revisamos a ojo. Las camaras solo tienen que ver el cuerpo completo; si el angulo se corre, el programa avisa.</p>
         <p><b>El esqueleto alcanza para 7 de los 15 chequeos del cuerpo; 4 quedan justos y 2 no alcanzan.</b> Medimos cuanto se mueve cada numero al repetir la medicion, sobre nuestro video y sobre SPL. Es ruido, no precision: como no marcamos puntos a mano, la precision no se mide. Los otros 2 chequeos necesitan la pelota. <a href="docs/ruido-chequeos/README.md">Ver el detalle</a>.</p>
         <p><b>Primer test sobre video propio: el esqueleto funciona.</b> Grabamos a Luca haciendo el gesto cinco veces, sin pelota ni aro. Con los modelos sin entrenar, 13 de los 19 chequeos ya dan un numero; la mano todavia no alcanza para los dedos. <a href="piloto-test1.html">Ver el video y los resultados</a>.</p>
@@ -205,7 +205,8 @@
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
         <p><b>Ya tenemos 51 tiros libres de la NBA recortados al tiro.</b> Salen de 39 partidos, cada uno con la camara en otro lugar. Sirven para que Luca revise si el esqueleto queda bien puesto.</p>
-        <p><b>Lo siguiente.</b> Probar los métodos de una cámara con las seis tandas y seguir con la revisión del esqueleto en los 51 tiros de la NBA.</p>
+        <p><b>Lo siguiente.</b> Decidir qué chequeos mostrar en el demo, probar SAM 3D Body por separado y seguir con la revisión del esqueleto en los 51 tiros de la NBA.</p>
+        <p><b>Qué vimos con una cámara.</b> La rodilla de perfil y el codo abierto desde atrás respondieron a las consignas ensayadas. En la extensión del codo desde atrás, los métodos discreparon en 54 de 61 tiros. <a href="https://github.com/lucafassio/TPF-CV/blob/ecd2410/docs/piloto/monocular-exploratoria/README.md">Ver el informe</a>.</p>
       </div>
     </div>
   </section>
@@ -253,7 +254,7 @@
         <div class="ticket"><span class="chip open">Computadora</span>Combinar nuestras dos camaras para tener la referencia 3D</div>
         <div class="ticket"><span class="chip open">Computadora</span>Pagina para revisar el esqueleto tiro por tiro</div>
         <div class="ticket"><span class="chip open">Computadora</span>Bajar el analisis de un tiro a segundos</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Prueba de una cámara con tiros propios<span class="why">La grabación permite comparar las vistas y los métodos de forma exploratoria.</span></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/blob/ecd2410/docs/piloto/monocular-exploratoria/README.md">Prueba exploratoria de una cámara con 61 tiros propios</a></div>
         <div class="ticket"><span class="chip blocked">Nosotros</span>Revisar el esqueleto de los 51 tiros de la NBA<span class="why">Espera a la pagina de revision.</span></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/grabacion/README.md">Grabación exploratoria: 61 tiros en tres vistas</a></div>
         <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>

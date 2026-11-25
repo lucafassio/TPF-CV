@@ -1,0 +1,265 @@
+﻿metodo,vista,chequeo,consigna,tiros,ok,corregir,sin_veredicto
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_armado,"Sin cargar el tiro, sin latigazo",5,1,2,2
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_armado,Sin flexionar las piernas,5,3,2,0
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_estirado,"Sin cargar el tiro, sin latigazo",5,2,3,0
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_estirado,Sin flexionar las piernas,5,3,2,0
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_armado,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_armado,Tirar con la pelota muy alta,5,0,4,1
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_estirado,Abrir mucho el codo,5,5,0,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_estirado,Tirar con la pelota muy alta,5,2,3,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Tirar con la pelota muy alta,5,1,4,0
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_armado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_armado,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar después de subir el cuerpo,5,0,4,1
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,Tiro normal,30,25,4,1
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,Tiro normal,30,4,25,1
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,Tiro normal,30,22,8,0
+MotionBERT Lite,atras,antebrazo,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,atras,antebrazo,"Sin cargar el tiro, sin latigazo",5,3,0,2
+MotionBERT Lite,atras,antebrazo,Sin flexionar las piernas,5,5,0,0
+MotionBERT Lite,atras,antebrazo,Soltar antes de terminar de subir,5,0,2,3
+MotionBERT Lite,atras,antebrazo,Soltar después de subir el cuerpo,5,2,3,0
+MotionBERT Lite,atras,antebrazo,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT Lite,atras,antebrazo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT Lite,atras,antebrazo,Tiro normal,30,10,15,5
+MotionBERT Lite,atras,codo_armado,Abrir mucho el codo,5,4,1,0
+MotionBERT Lite,atras,codo_armado,"Sin cargar el tiro, sin latigazo",5,3,0,2
+MotionBERT Lite,atras,codo_armado,Sin flexionar las piernas,5,4,1,0
+MotionBERT Lite,atras,codo_armado,Soltar antes de terminar de subir,5,2,0,3
+MotionBERT Lite,atras,codo_armado,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT Lite,atras,codo_armado,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT Lite,atras,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,atras,codo_armado,Tiro normal,30,23,2,5
+MotionBERT Lite,atras,codo_cuerpo,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,atras,codo_cuerpo,"Sin cargar el tiro, sin latigazo",5,1,4,0
+MotionBERT Lite,atras,codo_cuerpo,Sin flexionar las piernas,5,0,5,0
+MotionBERT Lite,atras,codo_cuerpo,Soltar antes de terminar de subir,5,3,2,0
+MotionBERT Lite,atras,codo_cuerpo,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT Lite,atras,codo_cuerpo,Tirar con la pelota muy alta,5,3,2,0
+MotionBERT Lite,atras,codo_cuerpo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,atras,codo_cuerpo,Tiro normal,30,17,13,0
+MotionBERT Lite,atras,codo_estirado,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,atras,codo_estirado,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT Lite,atras,codo_estirado,Sin flexionar las piernas,5,0,5,0
+MotionBERT Lite,atras,codo_estirado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT Lite,atras,codo_estirado,Soltar después de subir el cuerpo,5,0,5,0
+MotionBERT Lite,atras,codo_estirado,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT Lite,atras,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,atras,codo_estirado,Tiro normal,30,0,30,0
+MotionBERT Lite,atras,pierde_fuerza,Abrir mucho el codo,5,5,0,0
+MotionBERT Lite,atras,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,5,0,0
+MotionBERT Lite,atras,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT Lite,atras,pierde_fuerza,Soltar antes de terminar de subir,5,3,2,0
+MotionBERT Lite,atras,pierde_fuerza,Soltar después de subir el cuerpo,5,5,0,0
+MotionBERT Lite,atras,pierde_fuerza,Tirar con la pelota muy alta,5,5,0,0
+MotionBERT Lite,atras,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,atras,pierde_fuerza,Tiro normal,30,30,0,0
+MotionBERT Lite,perfil,codo_armado,Abrir mucho el codo,5,5,0,0
+MotionBERT Lite,perfil,codo_armado,"Sin cargar el tiro, sin latigazo",5,3,0,2
+MotionBERT Lite,perfil,codo_armado,Sin flexionar las piernas,5,5,0,0
+MotionBERT Lite,perfil,codo_armado,Soltar antes de terminar de subir,5,5,0,0
+MotionBERT Lite,perfil,codo_armado,Soltar después de subir el cuerpo,5,5,0,0
+MotionBERT Lite,perfil,codo_armado,Tirar con la pelota muy alta,5,5,0,0
+MotionBERT Lite,perfil,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT Lite,perfil,codo_armado,Tiro normal,30,30,0,0
+MotionBERT Lite,perfil,codo_estirado,Abrir mucho el codo,5,4,1,0
+MotionBERT Lite,perfil,codo_estirado,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT Lite,perfil,codo_estirado,Sin flexionar las piernas,5,3,2,0
+MotionBERT Lite,perfil,codo_estirado,Soltar antes de terminar de subir,5,5,0,0
+MotionBERT Lite,perfil,codo_estirado,Soltar después de subir el cuerpo,5,2,3,0
+MotionBERT Lite,perfil,codo_estirado,Tirar con la pelota muy alta,5,3,2,0
+MotionBERT Lite,perfil,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT Lite,perfil,codo_estirado,Tiro normal,30,14,16,0
+MotionBERT Lite,perfil,pierde_fuerza,Abrir mucho el codo,5,0,5,0
+MotionBERT Lite,perfil,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,5,0,0
+MotionBERT Lite,perfil,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT Lite,perfil,pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT Lite,perfil,pierde_fuerza,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT Lite,perfil,pierde_fuerza,Tirar con la pelota muy alta,5,2,3,0
+MotionBERT Lite,perfil,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT Lite,perfil,pierde_fuerza,Tiro normal,30,22,8,0
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_armado,"Sin cargar el tiro, sin latigazo",5,2,1,2
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_armado,Sin flexionar las piernas,5,3,2,0
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_estirado,"Sin cargar el tiro, sin latigazo",5,2,3,0
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_estirado,Sin flexionar las piernas,5,2,3,0
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_armado,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_armado,Tirar con la pelota muy alta,5,1,3,1
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_estirado,Abrir mucho el codo,5,5,0,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_estirado,Tirar con la pelota muy alta,5,1,4,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_armado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_armado,Soltar después de subir el cuerpo,5,2,3,0
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar después de subir el cuerpo,5,0,4,1
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,Tiro normal,30,28,1,1
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,Tiro normal,30,3,26,1
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,Tiro normal,30,26,4,0
+MotionBERT SPL,atras,antebrazo,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,atras,antebrazo,"Sin cargar el tiro, sin latigazo",5,3,0,2
+MotionBERT SPL,atras,antebrazo,Sin flexionar las piernas,5,4,1,0
+MotionBERT SPL,atras,antebrazo,Soltar antes de terminar de subir,5,0,2,3
+MotionBERT SPL,atras,antebrazo,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT SPL,atras,antebrazo,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT SPL,atras,antebrazo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT SPL,atras,antebrazo,Tiro normal,30,9,16,5
+MotionBERT SPL,atras,codo_armado,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,atras,codo_armado,"Sin cargar el tiro, sin latigazo",5,2,1,2
+MotionBERT SPL,atras,codo_armado,Sin flexionar las piernas,5,5,0,0
+MotionBERT SPL,atras,codo_armado,Soltar antes de terminar de subir,5,0,2,3
+MotionBERT SPL,atras,codo_armado,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT SPL,atras,codo_armado,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT SPL,atras,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,atras,codo_armado,Tiro normal,30,22,3,5
+MotionBERT SPL,atras,codo_cuerpo,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,atras,codo_cuerpo,"Sin cargar el tiro, sin latigazo",5,1,4,0
+MotionBERT SPL,atras,codo_cuerpo,Sin flexionar las piernas,5,0,5,0
+MotionBERT SPL,atras,codo_cuerpo,Soltar antes de terminar de subir,5,3,2,0
+MotionBERT SPL,atras,codo_cuerpo,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT SPL,atras,codo_cuerpo,Tirar con la pelota muy alta,5,3,2,0
+MotionBERT SPL,atras,codo_cuerpo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,atras,codo_cuerpo,Tiro normal,30,18,12,0
+MotionBERT SPL,atras,codo_estirado,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,atras,codo_estirado,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT SPL,atras,codo_estirado,Sin flexionar las piernas,5,0,5,0
+MotionBERT SPL,atras,codo_estirado,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,atras,codo_estirado,Soltar después de subir el cuerpo,5,0,5,0
+MotionBERT SPL,atras,codo_estirado,Tirar con la pelota muy alta,5,0,5,0
+MotionBERT SPL,atras,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,atras,codo_estirado,Tiro normal,30,0,30,0
+MotionBERT SPL,atras,pierde_fuerza,Abrir mucho el codo,5,4,1,0
+MotionBERT SPL,atras,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,3,2,0
+MotionBERT SPL,atras,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT SPL,atras,pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,atras,pierde_fuerza,Soltar después de subir el cuerpo,5,3,2,0
+MotionBERT SPL,atras,pierde_fuerza,Tirar con la pelota muy alta,5,3,2,0
+MotionBERT SPL,atras,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,atras,pierde_fuerza,Tiro normal,30,23,7,0
+MotionBERT SPL,perfil,codo_armado,Abrir mucho el codo,5,5,0,0
+MotionBERT SPL,perfil,codo_armado,"Sin cargar el tiro, sin latigazo",5,3,0,2
+MotionBERT SPL,perfil,codo_armado,Sin flexionar las piernas,5,5,0,0
+MotionBERT SPL,perfil,codo_armado,Soltar antes de terminar de subir,5,5,0,0
+MotionBERT SPL,perfil,codo_armado,Soltar después de subir el cuerpo,5,5,0,0
+MotionBERT SPL,perfil,codo_armado,Tirar con la pelota muy alta,5,4,1,0
+MotionBERT SPL,perfil,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT SPL,perfil,codo_armado,Tiro normal,30,30,0,0
+MotionBERT SPL,perfil,codo_estirado,Abrir mucho el codo,5,5,0,0
+MotionBERT SPL,perfil,codo_estirado,"Sin cargar el tiro, sin latigazo",5,0,5,0
+MotionBERT SPL,perfil,codo_estirado,Sin flexionar las piernas,5,3,2,0
+MotionBERT SPL,perfil,codo_estirado,Soltar antes de terminar de subir,5,5,0,0
+MotionBERT SPL,perfil,codo_estirado,Soltar después de subir el cuerpo,5,2,3,0
+MotionBERT SPL,perfil,codo_estirado,Tirar con la pelota muy alta,5,2,3,0
+MotionBERT SPL,perfil,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+MotionBERT SPL,perfil,codo_estirado,Tiro normal,30,11,19,0
+MotionBERT SPL,perfil,pierde_fuerza,Abrir mucho el codo,5,0,5,0
+MotionBERT SPL,perfil,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,5,0,0
+MotionBERT SPL,perfil,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+MotionBERT SPL,perfil,pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+MotionBERT SPL,perfil,pierde_fuerza,Soltar después de subir el cuerpo,5,1,4,0
+MotionBERT SPL,perfil,pierde_fuerza,Tirar con la pelota muy alta,5,2,3,0
+MotionBERT SPL,perfil,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+MotionBERT SPL,perfil,pierde_fuerza,Tiro normal,30,20,10,0
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_armado,"Sin cargar el tiro, sin latigazo",5,2,1,2
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_armado,Sin flexionar las piernas,5,4,1,0
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_estirado,"Sin cargar el tiro, sin latigazo",5,3,2,0
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_estirado,Sin flexionar las piernas,5,4,1,0
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,0,5,0
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_armado,Abrir mucho el codo,5,0,5,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_armado,Tirar con la pelota muy alta,5,0,4,1
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_estirado,Abrir mucho el codo,5,5,0,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_estirado,Tirar con la pelota muy alta,5,5,0,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Abrir mucho el codo,5,4,1,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",pierde_fuerza,Tirar con la pelota muy alta,5,1,4,0
+RTMW 2D,"Lateral oblicua, edificio en cuadro",pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_armado,Soltar antes de terminar de subir,5,2,3,0
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_armado,Soltar después de subir el cuerpo,5,0,5,0
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar antes de terminar de subir,5,5,0,0
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_estirado,Soltar después de subir el cuerpo,5,4,0,1
+RTMW 2D,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+RTMW 2D,"Lateral oblicua, fondo de árboles",pierde_fuerza,Soltar después de subir el cuerpo,5,4,1,0
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,Tiro normal,30,11,18,1
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,Tiro normal,30,20,9,1
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,Tiro normal,30,19,11,0
+RTMW 2D,atras,antebrazo,Abrir mucho el codo,5,0,5,0
+RTMW 2D,atras,antebrazo,"Sin cargar el tiro, sin latigazo",5,2,1,2
+RTMW 2D,atras,antebrazo,Sin flexionar las piernas,5,3,2,0
+RTMW 2D,atras,antebrazo,Soltar antes de terminar de subir,5,0,2,3
+RTMW 2D,atras,antebrazo,Soltar después de subir el cuerpo,5,0,5,0
+RTMW 2D,atras,antebrazo,Tirar con la pelota muy alta,5,0,5,0
+RTMW 2D,atras,antebrazo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+RTMW 2D,atras,antebrazo,Tiro normal,30,8,17,5
+RTMW 2D,atras,codo_armado,Abrir mucho el codo,5,3,2,0
+RTMW 2D,atras,codo_armado,"Sin cargar el tiro, sin latigazo",5,0,3,2
+RTMW 2D,atras,codo_armado,Sin flexionar las piernas,5,0,5,0
+RTMW 2D,atras,codo_armado,Soltar antes de terminar de subir,5,1,1,3
+RTMW 2D,atras,codo_armado,Soltar después de subir el cuerpo,5,1,4,0
+RTMW 2D,atras,codo_armado,Tirar con la pelota muy alta,5,0,5,0
+RTMW 2D,atras,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,atras,codo_armado,Tiro normal,30,2,23,5
+RTMW 2D,atras,codo_cuerpo,Abrir mucho el codo,5,0,5,0
+RTMW 2D,atras,codo_cuerpo,"Sin cargar el tiro, sin latigazo",5,2,3,0
+RTMW 2D,atras,codo_cuerpo,Sin flexionar las piernas,5,0,5,0
+RTMW 2D,atras,codo_cuerpo,Soltar antes de terminar de subir,5,5,0,0
+RTMW 2D,atras,codo_cuerpo,Soltar después de subir el cuerpo,5,4,1,0
+RTMW 2D,atras,codo_cuerpo,Tirar con la pelota muy alta,5,2,3,0
+RTMW 2D,atras,codo_cuerpo,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,atras,codo_cuerpo,Tiro normal,30,20,10,0
+RTMW 2D,atras,codo_estirado,Abrir mucho el codo,5,4,1,0
+RTMW 2D,atras,codo_estirado,"Sin cargar el tiro, sin latigazo",5,5,0,0
+RTMW 2D,atras,codo_estirado,Sin flexionar las piernas,5,5,0,0
+RTMW 2D,atras,codo_estirado,Soltar antes de terminar de subir,5,5,0,0
+RTMW 2D,atras,codo_estirado,Soltar después de subir el cuerpo,5,5,0,0
+RTMW 2D,atras,codo_estirado,Tirar con la pelota muy alta,5,1,4,0
+RTMW 2D,atras,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+RTMW 2D,atras,codo_estirado,Tiro normal,30,28,2,0
+RTMW 2D,atras,pierde_fuerza,Abrir mucho el codo,5,0,5,0
+RTMW 2D,atras,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,5,0,0
+RTMW 2D,atras,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+RTMW 2D,atras,pierde_fuerza,Soltar antes de terminar de subir,5,1,4,0
+RTMW 2D,atras,pierde_fuerza,Soltar después de subir el cuerpo,5,0,5,0
+RTMW 2D,atras,pierde_fuerza,Tirar con la pelota muy alta,5,0,5,0
+RTMW 2D,atras,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,atras,pierde_fuerza,Tiro normal,30,9,21,0
+RTMW 2D,perfil,codo_armado,Abrir mucho el codo,5,5,0,0
+RTMW 2D,perfil,codo_armado,"Sin cargar el tiro, sin latigazo",5,3,0,2
+RTMW 2D,perfil,codo_armado,Sin flexionar las piernas,5,5,0,0
+RTMW 2D,perfil,codo_armado,Soltar antes de terminar de subir,5,0,5,0
+RTMW 2D,perfil,codo_armado,Soltar después de subir el cuerpo,5,5,0,0
+RTMW 2D,perfil,codo_armado,Tirar con la pelota muy alta,5,5,0,0
+RTMW 2D,perfil,codo_armado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+RTMW 2D,perfil,codo_armado,Tiro normal,30,25,5,0
+RTMW 2D,perfil,codo_estirado,Abrir mucho el codo,5,3,2,0
+RTMW 2D,perfil,codo_estirado,"Sin cargar el tiro, sin latigazo",5,5,0,0
+RTMW 2D,perfil,codo_estirado,Sin flexionar las piernas,5,4,1,0
+RTMW 2D,perfil,codo_estirado,Soltar antes de terminar de subir,5,5,0,0
+RTMW 2D,perfil,codo_estirado,Soltar después de subir el cuerpo,5,4,1,0
+RTMW 2D,perfil,codo_estirado,Tirar con la pelota muy alta,5,2,3,0
+RTMW 2D,perfil,codo_estirado,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,1,0,0
+RTMW 2D,perfil,codo_estirado,Tiro normal,30,15,15,0
+RTMW 2D,perfil,pierde_fuerza,Abrir mucho el codo,5,0,5,0
+RTMW 2D,perfil,pierde_fuerza,"Sin cargar el tiro, sin latigazo",5,5,0,0
+RTMW 2D,perfil,pierde_fuerza,Sin flexionar las piernas,5,0,5,0
+RTMW 2D,perfil,pierde_fuerza,Soltar antes de terminar de subir,5,0,5,0
+RTMW 2D,perfil,pierde_fuerza,Soltar después de subir el cuerpo,5,2,3,0
+RTMW 2D,perfil,pierde_fuerza,Tirar con la pelota muy alta,5,1,4,0
+RTMW 2D,perfil,pierde_fuerza,"Tirar solo con la mano derecha, imitando a Jeremy Sochan",1,0,1,0
+RTMW 2D,perfil,pierde_fuerza,Tiro normal,30,24,6,0

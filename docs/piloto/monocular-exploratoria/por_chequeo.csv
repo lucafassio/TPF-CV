@@ -1,0 +1,61 @@
+﻿metodo,vista,chequeo,calidad_referencia,unidad,casos,error_abs_medio,error_pct_margen_medio,pares_con_medicion,falsas,base_falsas,omitidas,base_omitidas,sin_veredicto,sin_veredicto_referencia
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_armado,exploratoria,grados,10,,,,,,,,2,10
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",codo_estirado,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT Lite,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_armado,exploratoria,grados,11,,,,,,,,1,11
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",codo_estirado,exploratoria,grados,11,,,,,,,,0,11
+MotionBERT Lite,"Lateral oblicua, edificio en cuadro",pierde_fuerza,exploratoria,grados,11,,,,,,,,0,11
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_armado,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",codo_estirado,exploratoria,grados,10,,,,,,,,1,10
+MotionBERT Lite,"Lateral oblicua, fondo de árboles",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,exploratoria,grados,30,,,,,,,,1,30
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,exploratoria,grados,30,,,,,,,,1,30
+MotionBERT Lite,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,exploratoria,grados,30,,,,,,,,0,30
+MotionBERT Lite,atras,antebrazo,exploratoria,grados,61,,,,,,,,10,61
+MotionBERT Lite,atras,codo_armado,exploratoria,grados,61,,,,,,,,10,61
+MotionBERT Lite,atras,codo_cuerpo,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT Lite,atras,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT Lite,atras,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT Lite,perfil,codo_armado,exploratoria,grados,61,,,,,,,,2,61
+MotionBERT Lite,perfil,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT Lite,perfil,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_armado,exploratoria,grados,10,,,,,,,,2,10
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",codo_estirado,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT SPL,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_armado,exploratoria,grados,11,,,,,,,,1,11
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",codo_estirado,exploratoria,grados,11,,,,,,,,0,11
+MotionBERT SPL,"Lateral oblicua, edificio en cuadro",pierde_fuerza,exploratoria,grados,11,,,,,,,,0,11
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_armado,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",codo_estirado,exploratoria,grados,10,,,,,,,,1,10
+MotionBERT SPL,"Lateral oblicua, fondo de árboles",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,exploratoria,grados,30,,,,,,,,1,30
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,exploratoria,grados,30,,,,,,,,1,30
+MotionBERT SPL,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,exploratoria,grados,30,,,,,,,,0,30
+MotionBERT SPL,atras,antebrazo,exploratoria,grados,61,,,,,,,,10,61
+MotionBERT SPL,atras,codo_armado,exploratoria,grados,61,,,,,,,,10,61
+MotionBERT SPL,atras,codo_cuerpo,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT SPL,atras,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT SPL,atras,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT SPL,perfil,codo_armado,exploratoria,grados,61,,,,,,,,2,61
+MotionBERT SPL,perfil,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+MotionBERT SPL,perfil,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_armado,exploratoria,grados,10,,,,,,,,2,10
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",codo_estirado,exploratoria,grados,10,,,,,,,,0,10
+RTMW 2D,"Desde una esquina de la cancha, plano abierto",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_armado,exploratoria,grados,11,,,,,,,,1,11
+RTMW 2D,"Lateral oblicua, edificio en cuadro",codo_estirado,exploratoria,grados,11,,,,,,,,0,11
+RTMW 2D,"Lateral oblicua, edificio en cuadro",pierde_fuerza,exploratoria,grados,11,,,,,,,,0,11
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_armado,exploratoria,grados,10,,,,,,,,0,10
+RTMW 2D,"Lateral oblicua, fondo de árboles",codo_estirado,exploratoria,grados,10,,,,,,,,1,10
+RTMW 2D,"Lateral oblicua, fondo de árboles",pierde_fuerza,exploratoria,grados,10,,,,,,,,0,10
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_armado,exploratoria,grados,30,,,,,,,,1,30
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",codo_estirado,exploratoria,grados,30,,,,,,,,1,30
+RTMW 2D,"Lateral opuesto a la vista de perfil principal, plano abierto",pierde_fuerza,exploratoria,grados,30,,,,,,,,0,30
+RTMW 2D,atras,antebrazo,exploratoria,grados,61,,,,,,,,10,61
+RTMW 2D,atras,codo_armado,exploratoria,grados,61,,,,,,,,10,61
+RTMW 2D,atras,codo_cuerpo,exploratoria,grados,61,,,,,,,,0,61
+RTMW 2D,atras,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+RTMW 2D,atras,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61
+RTMW 2D,perfil,codo_armado,exploratoria,grados,61,,,,,,,,2,61
+RTMW 2D,perfil,codo_estirado,exploratoria,grados,61,,,,,,,,0,61
+RTMW 2D,perfil,pierde_fuerza,exploratoria,grados,61,,,,,,,,0,61

@@ -31,6 +31,11 @@ def paso_medio(tiempos):
 
 def medir(tiempos, puntos, eventos, mano, vista):
     """Medir los mismos chequeos en cada reconstrucción, en ejes x derecha / y abajo."""
+    if len(tiempos) < 2:
+        lecturas = dict(codo_armado=np.nan, codo_estirado=np.nan, pierde_fuerza=np.nan)
+        if vista == 'atras':
+            lecturas.update(antebrazo=np.nan, codo_cuerpo=np.nan)
+        return lecturas
     brazo, pierna = ARTICULACIONES[mano]
     hombro, codo, muneca = np.moveaxis(puntos[:, brazo], 1, 0)
     cadera, rodilla, tobillo = np.moveaxis(puntos[:, pierna], 1, 0)
@@ -146,7 +151,7 @@ def cargar_sam(path, ajuste):
 
 
 class MotionBERT:
-    def __init__(self, lab):
+    def __init__(self, lab, solo_original=False):
         import torch
         from ajustar_motionbert_spl import ADJUSTED, ORIGINAL
         from comparar_lifting_spl import load_models
@@ -154,7 +159,11 @@ class MotionBERT:
         torch.set_num_threads(4)
         modelos, self.crop_scale = load_models(lab, names=(ORIGINAL,))
         self.modelo = modelos[ORIGINAL]
-        self.nombres = (ORIGINAL, ADJUSTED)
+        self.nombres = (ORIGINAL,) if solo_original else (ORIGINAL, ADJUSTED)
+        self.cuadros = 81
+        self.pesos = []
+        if solo_original:
+            return
         carpeta = lab / 'ajuste-spl'
         self.cuadros = json.loads((carpeta / 'resumen.json').read_text(encoding='utf-8'))['frames_at_50hz']
         pesos = sorted(carpeta.glob('head-sin-*.pt'))
@@ -169,7 +178,7 @@ class MotionBERT:
 
         vacio = np.full((*puntos.shape[:2], 3), np.nan, dtype=np.float32)
         anclas = [eventos[clave] for clave in EVENTOS if eventos.get(clave) is not None]
-        if not anclas or not np.isfinite(puntos[:, REQUIRED]).all(axis=-1).any(axis=0).all():
+        if len(tiempos) < 2 or not anclas or not np.isfinite(puntos[:, REQUIRED]).all(axis=-1).any(axis=0).all():
             return dict.fromkeys(self.nombres, vacio)
         if anclas[-1] < tiempos[0] or anclas[-1] > tiempos[-1]:
             return dict.fromkeys(self.nombres, vacio)
@@ -190,11 +199,14 @@ class MotionBERT:
         with torch.inference_mode():
             representacion = self.modelo.get_representation(torch.from_numpy(entradas[None]))[0, :, H36M_JOINTS]
             original = centered(self.modelo.head(representacion).numpy())
-            ajustado = np.mean([centered((representacion @ peso.T).numpy()) for peso in self.pesos], axis=0)
+            reconstrucciones = [original]
+            if self.pesos:
+                ajustado = np.mean([centered((representacion @ peso.T).numpy()) for peso in self.pesos], axis=0)
+                reconstrucciones.append(ajustado)
 
         dentro = (tiempos >= ventana[0] - 1e-8) & (tiempos <= ventana[-1] + 1e-8)
         salidas = {}
-        for nombre, reconstruccion in zip(self.nombres, (original, ajustado)):
+        for nombre, reconstruccion in zip(self.nombres, reconstrucciones):
             salida = vacio.copy()
             salida[np.ix_(dentro, COCO_JOINTS)] = resample(reconstruccion, ventana, tiempos[dentro])
             salida[~np.isfinite(puntos).all(axis=-1)] = np.nan

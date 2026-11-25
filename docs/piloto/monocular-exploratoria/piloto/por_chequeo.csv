@@ -1,0 +1,25 @@
+﻿metodo,vista,chequeo,calidad_referencia,unidad,casos,error_abs_medio,error_pct_margen_medio,pares_con_medicion,falsas,base_falsas,omitidas,base_omitidas,sin_veredicto,sin_veredicto_referencia
+MotionBERT Lite,atras,antebrazo,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,atras,codo_armado,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,atras,codo_cuerpo,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,atras,codo_estirado,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,atras,pierde_fuerza,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,perfil,codo_armado,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,perfil,codo_estirado,piloto,grados,5,,,,,,,,0,0
+MotionBERT Lite,perfil,pierde_fuerza,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,atras,antebrazo,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,atras,codo_armado,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,atras,codo_cuerpo,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,atras,codo_estirado,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,atras,pierde_fuerza,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,perfil,codo_armado,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,perfil,codo_estirado,piloto,grados,5,,,,,,,,0,0
+MotionBERT SPL,perfil,pierde_fuerza,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,atras,antebrazo,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,atras,codo_armado,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,atras,codo_cuerpo,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,atras,codo_estirado,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,atras,pierde_fuerza,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,perfil,codo_armado,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,perfil,codo_estirado,piloto,grados,5,,,,,,,,0,0
+RTMW 2D,perfil,pierde_fuerza,piloto,grados,5,,,,,,,,0,0

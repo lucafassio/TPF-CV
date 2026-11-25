@@ -12,7 +12,20 @@ El comando recibe un video con un solo tiro libre, la mano de tiro y el segundo 
 python scripts/demo_rodilla.py data/demo-rodilla/clips/normal.mp4 --suelta 1.9 --mano derecha --vista perfil --salida data/demo-rodilla/normal.png
 ```
 
-La primera corrida descarga los pesos ONNX de YOLOX y RTMW en `data/modelos/` y comprueba sus hashes. Si ya están descargados, pasá `--modelos RUTA` a la carpeta que contiene `yolox/end2end.onnx` y `rtmw/end2end.onnx`. El análisis vuelve a inferir la pose a partir del video en cada corrida. Se ejecuta en CPU con seis hilos por defecto. Para un tirador zurdo filmado desde su izquierda, usá `--mano izquierda`. La persona que corre el demo verifica el encuadre. Para otro ángulo o lado, `--vista otra` genera una imagen con «sin veredicto».
+La primera corrida descarga los pesos ONNX de YOLOX y RTMW en `data/modelos/` y comprueba sus hashes. Si ya están descargados, pasá `--modelos RUTA` a la carpeta que contiene `yolox/end2end.onnx` y `rtmw/end2end.onnx`. El análisis vuelve a inferir la pose a partir del video en cada corrida. Se ejecuta en CPU con seis hilos por defecto. Agregá `--tiempos` para medir cada etapa. Para un tirador zurdo filmado desde su izquierda, usá `--mano izquierda`. La persona que corre el demo verifica el encuadre. Para otro ángulo o lado, `--vista otra` genera una imagen con «sin veredicto».
+
+## Correr en una GPU NVIDIA
+
+En Windows, partí de un entorno virtual con las dependencias del piloto y el controlador de NVIDIA instalado. En ese entorno, reemplazá ONNX Runtime por la edición GPU e instalá PyTorch con CUDA 12.8 para proporcionar las bibliotecas de CUDA y cuDNN.
+
+```powershell
+python -m pip uninstall -y onnxruntime
+python -m pip install onnxruntime-gpu==1.23.2
+python -m pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.9.1+cu128
+python scripts/demo_rodilla.py data/demo-rodilla/clips/normal.mp4 --suelta 1.9 --mano derecha --vista perfil --salida data/demo-rodilla/normal-cuda.png --dispositivo cuda --tiempos
+```
+
+El comando verifica que YOLOX y RTMW hayan iniciado con el proveedor CUDA. En el mismo entorno, `--dispositivo cpu` permite repetir la medición en CPU.
 
 ## Cómo se decide la devolución
 
@@ -39,3 +52,27 @@ En los tres recortes, usá `--suelta 1.9 --mano derecha --vista perfil` y un PNG
 | T5-01 | Flexionar poco | 32 | 0,533 s | 136,9° | Sin veredicto por cruce del límite | 30,01 s |
 
 Se procesaron los recortes de 1080 × 1920 a 60 fps en Windows con un Intel Core i7-13700H, seis hilos en ONNX Runtime 1.23.2, rtmlib 0.0.16 y OpenCV 5.0.0. Cada tiempo corresponde a un proceso nuevo e incluye verificar y cargar los pesos locales, leer el clip, inferir la pose y guardar el PNG. La descarga inicial de pesos queda fuera de estos tiempos.
+
+## Tiempo de análisis
+
+Repetimos cada recorte tres veces por dispositivo, en procesos nuevos y con los mismos pesos ya descargados. Usamos Windows, un Intel Core i7-13700H con seis hilos, una GeForce RTX 4060 Laptop de 8 GB con controlador 592.82, ONNX Runtime GPU 1.23.2, bibliotecas de PyTorch 2.9.1 con CUDA 12.8, rtmlib 0.0.16 y OpenCV 5.0.0. Ambos dispositivos usaron los mismos 26 cuadros por recorte, muestreados a 15 fps cerca de la suelta. Se usó la misma ejecución documentada arriba con `--tiempos` y `--dispositivo cpu` o `--dispositivo cuda`.
+
+| Recorte | Cuadro | Ángulo mostrado | Devolución | Mediana CPU | Mediana CUDA |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Normal | 100 | 118,6° | Dentro del rango | 11,24 s | 4,23 s |
+| Poca flexión | 44 | 156,2° | Flexiona poco | 12,59 s | 3,40 s |
+| Al límite | 32 | 136,9° | Sin veredicto por cruce del límite | 11,91 s | 3,25 s |
+
+Las 18 corridas dieron el mismo cuadro, ángulo mostrado y devolución por recorte. Los tres pares de PNG comparados con SHA-256 fueron idénticos entre CPU y CUDA. La mediana total bajó de 11,91 s a 3,40 s, unas 3,5 veces más rápido. Los tiempos individuales fueron de 10,90 a 17,00 s en CPU y de 3,17 a 4,64 s con CUDA.
+
+| Etapa | Mediana CPU | Mediana CUDA |
+| --- | ---: | ---: |
+| Verificar pesos e iniciar modelos | 1,16 s | 0,96 s |
+| Localizar al tirador con YOLOX | 7,78 s | 1,07 s |
+| Estimar pose con RTMW | 1,95 s | 0,41 s |
+| Leer el video, evaluar y dibujar | 1,02 s | 1,01 s |
+| Codificar y guardar el PNG | 0,07 s | 0,07 s |
+
+Las medianas por etapa se calculan por separado sobre las nueve corridas de cada dispositivo. El total empieza después de interpretar los argumentos y termina cuando se guarda el PNG. La lectura incluye el tiempo restante fuera de los modelos y del guardado, como la importación del módulo de inferencia. La descarga inicial queda fuera de la comparación.
+
+En una prueba exploratoria en CPU, reutilizar la primera caja de YOLOX en los 26 cuadros tardó de 3,68 a 3,84 s. Conservó las tres devoluciones, con variaciones en los ángulos y un cambio de cuatro cuadros en la medición de poca flexión. El demo conserva la detección por cuadro muestreado y usa CUDA de forma opcional para acelerar los mismos modelos.

@@ -179,7 +179,7 @@
 
   <header>
     <div class="meta-row">
-      <span class="stage-pill">Etapa: integración del demo</span>
+      <span class="stage-pill">Etapa: primeras pruebas del demo</span>
       <span class="eyebrow">Actualizado 25 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
@@ -192,9 +192,10 @@
         <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
         <span class="score-num">19<small> / 19</small></span>
         <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
+        <p>3 avances registrados para el demo</p>
       </div>
       <div class="status-text">
-        <p><b>Primer demo con una cámara de perfil.</b> Vamos a mostrar la flexión de rodilla con el esqueleto 2D. Usaremos recortes de lo que ya grabamos y, al principio, podemos indicar a mano cuándo se suelta la pelota. Si el encuadre o la lectura no alcanzan, el resultado queda sin veredicto.</p>
+        <p><b>El demo ya mide la flexión de rodilla con una cámara de perfil.</b> Indicamos a mano cuándo se suelta la pelota y el comando genera una imagen con la rodilla marcada. En las primeras pruebas, un tiro normal dio 118,6° y uno con poca flexión dio 156,2°. Cada análisis tardó unos 31 segundos en CPU. Un tercer tiro quedó sin veredicto porque las lecturas cruzaron el límite del rango. <a href="docs/piloto/demo-rodilla.md">Ver cómo correrlo</a>.</p>
         <p><b>Qué probamos con 3D.</b> Ya ajustamos la red que pasa de 2D a 3D con SPL y probamos profundidad e interpolación. La nueva grabación calibrada permitirá medir si el 3D mejora algún chequeo. Se puede preparar en paralelo al demo.</p>
         <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Las tres vistas se alinearon por audio y ya se compararon los métodos de una cámara. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
         <p><b>Plan de datos cerrado: no armamos dataset ni marcamos nada a mano.</b> Grabamos pruebas de unos 5 tiros para ajustar y ver como reacciona: primero Luca, despues los tres en cancha con aro y pelota. Revisamos a ojo. Las camaras solo tienen que ver el cuerpo completo; si el angulo se corre, el programa avisa.</p>
@@ -205,7 +206,7 @@
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
         <p><b>Ya tenemos 51 tiros libres de la NBA recortados al tiro.</b> Salen de 39 partidos, cada uno con la camara en otro lugar. Sirven para que Luca revise si el esqueleto queda bien puesto.</p>
-        <p><b>Lo siguiente.</b> Integrar el demo para que procese un clip desde cero. En paralelo, probar la detección de pelota cerca de la suelta y ver si podemos medir la muñeca de perfil con los videos que tenemos. <a href="https://github.com/lucafassio/TPF-CV/issues/39">Ver el mapa del demo</a>.</p>
+        <p><b>Lo siguiente.</b> Reducir el tiempo de análisis, probar la detección de pelota cerca de la suelta y ver si podemos medir la muñeca de perfil con los videos que tenemos. <a href="https://github.com/lucafassio/TPF-CV/issues/39">Ver el mapa del demo</a>.</p>
         <p><b>Qué vimos con una cámara.</b> La rodilla de perfil y el codo abierto desde atrás respondieron a las consignas ensayadas. En la extensión del codo desde atrás, los métodos discreparon en 54 de 61 tiros. <a href="https://github.com/lucafassio/TPF-CV/blob/ecd2410/docs/piloto/monocular-exploratoria/README.md">Ver el informe</a>.</p>
       </div>
     </div>
@@ -214,7 +215,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>La planificación está cerrada. La integración del demo y las pruebas de pelota, mano y 3D pueden avanzar en paralelo.</p>
+      <p>El demo de rodilla ya corre con los videos existentes. Las pruebas de tiempo, pelota, mano y 3D pueden avanzar en paralelo.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -251,7 +252,7 @@
         <div class="ticket"><span class="chip done">Hecho</span>Grabación y análisis exploratorio de 61 tiros propios</div>
         <div class="ticket"><span class="chip done">Hecho</span>Pruebas de esqueleto 3D, interpolación y revisión de los tiros de la NBA</div>
         <div class="ticket"><span class="chip done">Hecho</span>Elegir el primer chequeo del demo: flexión de rodilla de perfil</div>
-        <div class="ticket"><span class="chip open">Computadora</span>Integrar el demo con los videos existentes</div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md">Integrar el demo con los videos existentes</a></div>
         <div class="ticket"><span class="chip open">Computadora</span>Probar la pelota cerca de la suelta y evaluar si se puede medir la muñeca</div>
         <div class="ticket"><span class="chip open">Computadora</span>Medir cuánto tarda el análisis de un tiro</div>
         <div class="ticket"><span class="chip blocked">Equipo</span>Grabar una tanda calibrada y evaluar cuándo mejora el 3D</div>

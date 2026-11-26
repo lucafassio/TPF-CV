@@ -4,11 +4,11 @@ Se registraron **61 tiros de tres tiradores en seis tandas**. Los primeros 30 so
 
 ## Camaras
 
-| Vista | Celular | Archivos |
-| --- | --- | --- |
-| Perfil | Samsung Galaxy S24 | `2026*.mp4` |
-| Trasera | iPhone 17 Pro, HD a 60 fps | `IMG_29*.MOV` |
-| Variable | iPhone 15 Plus | `IMG_59*.MOV` |
+| Vista | Celular | Modo de grabacion | Archivos |
+| --- | --- | --- | --- |
+| Perfil | Samsung Galaxy S24 | Full HD a 60 fps | `2026*.mp4` |
+| Trasera | iPhone 17 Pro | HD a 60 fps | `IMG_29*.MOV` |
+| Variable | iPhone 15 Plus | HD a 60 fps | `IMG_59*.MOV` |
 
 ## Archivos
 

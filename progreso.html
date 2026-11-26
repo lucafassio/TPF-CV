@@ -192,12 +192,13 @@
         <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
         <span class="score-num">19<small> / 19</small></span>
         <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
-        <p>7 avances registrados para el demo</p>
+        <p>8 avances registrados para el demo</p>
       </div>
       <div class="status-text">
         <p><b>El demo de rodilla analiza un tiro en unos 3 a 4 segundos con la RTX 4060.</b> En los tres recortes probados, la placa de video dio la misma devolución, el mismo ángulo mostrado y el mismo cuadro que la CPU. La suelta se indica a mano y el comando guarda una imagen con la rodilla marcada. <a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Ver los tiempos y cómo correrlo</a>.</p>
         <p><b>La suelta sigue marcada a mano.</b> En seis tiros de perfil, el detector encontró la pelota en 59 de 102 cuadros donde se veía. Con la posición de la mano o la muñeca se pudo estimar la suelta en tres de los seis tiros. El operador indica ese momento en el demo. <a href="docs/piloto/pelota-suelta.md">Ver la prueba</a>.</p>
         <p><b>La base del dedo medio permite medir la muñeca en más cuadros.</b> Cerca de la suelta pudimos comparar el ángulo en 35 de 36 cuadros con el medio y en 6 con los tres nudillos. Los saltos del modelo todavía pueden generar correcciones falsas. <a href="docs/piloto/validacion-muneca-perfil.md">Ver la validación</a>.</p>
+        <p><b>Dos filtros detectaron los dos fallos grandes de seguimiento.</b> El de un recorte conservó 116 de 120 cuadros y el de tres recortes, 114. Vamos a comparar ambos en otros tiros. <a href="https://github.com/lucafassio/TPF-CV/blob/5f320a1941dd987f0f893aadc3774973c94c642b/docs/piloto/prototipo-seguimiento-muneca.md">Ver la comparación</a>.</p>
         <p><b>Qué probamos con 3D.</b> Ya ajustamos la red que pasa de 2D a 3D con SPL y probamos profundidad e interpolación. La nueva grabación calibrada permitirá medir si el 3D mejora algún chequeo. Se puede preparar en paralelo al demo.</p>
         <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Las tres vistas se alinearon por audio y ya se compararon los métodos de una cámara. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
         <p><b>Plan de datos cerrado: no armamos dataset ni marcamos nada a mano.</b> Grabamos pruebas de unos 5 tiros para ajustar y ver como reacciona: primero Luca, despues los tres en cancha con aro y pelota. Revisamos a ojo. Las camaras solo tienen que ver el cuerpo completo; si el angulo se corre, el programa avisa.</p>
@@ -217,7 +218,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>El demo de rodilla ya corre en CPU o en una placa NVIDIA. La primera prueba de muñeca terminó. Ahora se puede mejorar el seguimiento y definir cuándo corresponde corregir una apertura anticipada, en paralelo con la preparación de la grabación calibrada.</p>
+      <p>El demo de rodilla ya corre en CPU o en una placa NVIDIA. Ya comparamos dos filtros de seguimiento de la mano. Falta acordar cuándo la muñeca se abre antes de tiempo y evaluar ambos filtros en otros tiros. En paralelo se puede preparar la grabación calibrada.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -259,7 +260,7 @@
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/blob/4d2b860/docs/piloto/muneca-perfil.md">Evaluar si se puede medir la muñeca de perfil</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Medir y acelerar el análisis de un tiro</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/validacion-muneca-perfil.md">Validar el ángulo de muñeca para «mano firme»</a></div>
-        <div class="ticket"><span class="chip open">Computadora</span><a href="https://github.com/lucafassio/TPF-CV/issues/46">Estabilizar el seguimiento de la mano de tiro</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/blob/5f320a1941dd987f0f893aadc3774973c94c642b/docs/piloto/prototipo-seguimiento-muneca.md">Comparar filtros para el seguimiento de la mano de tiro</a></div>
         <div class="ticket"><span class="chip open">Equipo</span><a href="https://github.com/lucafassio/TPF-CV/issues/47">Definir cuándo la muñeca se abre antes de tiempo</a></div>
         <div class="ticket"><span class="chip blocked">Después</span><a href="https://github.com/lucafassio/TPF-CV/issues/48">Probar la devolución en otros tiros</a></div>
         <div class="ticket"><span class="chip blocked">Equipo</span>Grabar una tanda calibrada y evaluar cuándo mejora el 3D</div>
@@ -297,7 +298,7 @@
           <li>La pelota aparece en 10 de 14 cuadros revisados cerca de la salida; hay perdidas y dos detecciones falsas en la vista lejana.</li>
           <li>El procesamiento tarda alrededor de 1,4 segundos por cuadro. Sirve para trabajar con videos guardados; no es tiempo real.</li>
         </ul>
-        <p class="so"><b>Para nosotros.</b> El demo usa una marca manual de suelta. La prueba de muñeca de perfil favorece usar la base del medio. Primero hay que estabilizar el seguimiento y acordar qué cambio justifica corregir el gesto.</p>
+        <p class="so"><b>Para nosotros.</b> El demo usa una marca manual de suelta. La prueba de muñeca de perfil favorece usar la base del medio. Acordamos comparar los dos filtros de seguimiento en otros tiros. Todavía hay que definir qué cambio justifica corregir el gesto.</p>
         <a href="https://github.com/lucafassio/TPF-CV/blob/main/docs/baselines/README.md">Ver mediciones y videos</a>
       </article>
 

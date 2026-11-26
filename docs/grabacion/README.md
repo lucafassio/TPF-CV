@@ -2,6 +2,14 @@
 
 Se registraron **61 tiros de tres tiradores en seis tandas**. Los primeros 30 son tiros normales y los últimos 31 corresponden a consignas intencionales. Cada tanda tiene una vista de perfil del lado de la mano hábil, una vista trasera y una vista de ángulo variable. Los 18 clips utilizados rondan los 60 cuadros por segundo. El clip `IMG_5934.MOV` corresponde a la preparación.
 
+## Camaras
+
+| Vista | Celular | Archivos |
+| --- | --- | --- |
+| Perfil | Samsung Galaxy S24 | `2026*.mp4` |
+| Trasera | iPhone 17 Pro, HD a 60 fps | `IMG_29*.MOV` |
+| Variable | iPhone 15 Plus | `IMG_59*.MOV` |
+
 ## Archivos
 
 - [Tandas](tandas.csv) identifica los tres clips de cada tanda, la posición de la cámara variable, un segmento de audio común y los desfases estimados.

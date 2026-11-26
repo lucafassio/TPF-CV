@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento de la mano de tiro · Piloto</title>
+<style>
+  :root { color-scheme: light; --paper:#f5f5ee; --surface:#fffef8; --ink:#192619;
+    --muted:#4b5e4e; --line:#dce2d4; --green:#176654; --light:#e3f1e8; --warn:#873a1d; }
+  * { box-sizing:border-box; }
+  body { margin:0 auto; max-width:1180px; padding:clamp(18px,4vw,50px); background:var(--paper);
+    color:var(--ink); font:16px/1.5 system-ui,sans-serif; }
+  h1,h2 { margin:.25em 0 .35em; line-height:1.1; }
+  h1 { font-size:clamp(2rem,5vw,3.4rem); letter-spacing:-.06em; max-width:19ch; }
+  h2 { font-size:1.22rem; } p { margin:.5em 0; }
+  header p { max-width:68ch; color:var(--muted); }
+  section { margin-top:20px; padding:clamp(14px,2.75vw,24px); border:1px solid var(--line);
+    border-radius:15px; background:var(--surface); }
+  .guides,.controls,.stepper { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .controls { gap:10px 18px; margin-top:12px; }
+  label { display:grid; gap:4px; color:var(--muted); font-size:.85rem; font-weight:650; }
+  button,select { font:inherit; color:var(--ink); background:var(--surface); border:1px solid #a9b6a8;
+    border-radius:7px; min-height:38px; padding:4px 9px; }
+  button { cursor:pointer; }
+  button:hover:not(:disabled),button[aria-pressed=true] { border-color:var(--green); background:var(--light); }
+  button:disabled { opacity:.45; cursor:default; }
+  .stepper { margin-top:10px; }
+  .timeline { display:flex; overflow-x:auto; gap:4px; padding:8px 2px; }
+  .timeline button { font-size:.75rem; min-width:34px; padding:2px 5px; }
+  .timeline .gap { color:var(--warn); border-color:#e3bba8; background:#faece3; }
+  .timeline button[aria-current=true] { outline:2px solid var(--green); outline-offset:-2px; }
+  .detail { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:12px; }
+  .state { font-size:1.38rem; font-weight:750; color:var(--green); }
+  .state.gap { color:var(--warn); }
+  .math { font-variant-numeric:tabular-nums; }
+  dl { margin:10px 0 0; }
+  dl div { display:flex; justify-content:space-between; gap:12px; padding:4px 0; border-bottom:1px solid var(--line); }
+  dt, small { color:var(--muted); } dd { text-align:right; margin:0; }
+  canvas { display:block; width:100%; aspect-ratio:4 / 3; border:1px solid var(--line); background:#f5f8f1; border-radius:8px; }
+  figcaption { color:var(--muted); font-size:.84rem; margin:.35em 0; }
+  figure { margin:0; }
+  .scroll { overflow:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.87rem; font-variant-numeric:tabular-nums; }
+  th,td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; }
+  th { font-weight:650; }
+  td:first-child, th:first-child { text-align:left; }
+  tbody tr.on { background:var(--light); }
+  @media(max-width:650px) { .detail { grid-template-columns:1fr; } th,td { min-width:75px; } }
+</style>
+<header>
+  <h1>Seguimiento de la mano de tiro</h1>
+  <p>Prototipo del piloto. ¿En qué cuadros conviene mostrar el ángulo de muñeca y en cuáles conviene abstenerse por una pérdida de seguimiento?</p>
+</header>
+<main>
+  <section aria-labelledby="inspection">
+    <h2 id="inspection">Explorá un cuadro</h2>
+    <div id="guides" class="guides"></div>
+    <p id="guide-note"></p>
+    <div class="controls">
+      <label>Variante<select id="variant"></select></label>
+      <label>Tiro<select id="shot"></select></label>
+      <div class="stepper"><button id="previous">Cuadro anterior</button><button id="next">Cuadro siguiente</button></div>
+    </div>
+    <div id="timeline" class="timeline" aria-label="Cuadros relativos al inicio del latigazo"></div>
+    <small>0 marca el inicio visual del latigazo. El color señala cuadros que la variante descarta.</small>
+    <div class="detail">
+      <div aria-live="polite">
+        <div id="status" class="state"></div>
+        <p id="reason"></p>
+        <p id="change"></p>
+        <dl id="details" class="math"></dl>
+      </div>
+      <figure>
+        <canvas id="plot" width="480" height="360" role="img" aria-label="Comparación geométrica entre los puntos del modelo y las marcas manuales"></canvas>
+        <figcaption>Codo → muñeca → base del medio. Verde, modelo al 80 %. Gris, marca manual. Círculo hueco, muñeca de RTMW.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="comparison">
+    <h2 id="comparison">Comparación de variantes</h2>
+    <label>Ventana evaluada<select id="scope"></select></label>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Variante</th><th scope="col">Lecturas</th><th scope="col">Comparables</th><th scope="col">Útiles perdidos</th><th scope="col">Errores ≥30°</th><th scope="col">Saltos erróneos ≥30°</th><th scope="col">Pares consecutivos</th><th scope="col">Tiros sin huecos</th><th scope="col">P90 del error de cambio</th></tr></thead>
+        <tbody id="stats"></tbody>
+      </table>
+    </div>
+    <p id="lengths"></p>
+    <p id="flattened"></p>
+    <small>Para esta comparación, un cuadro útil tiene un error al 80 % de hasta 10°. Un salto erróneo es un error de al menos 30° al medir el cambio respecto de la marca manual. Un par necesita dos referencias y dos lecturas consecutivas. Estos umbrales describen el piloto.</small>
+    <p id="timing"></p>
+  </section>
+</main>
+<script id="pilot-data" type="application/json"><!--DATOS_DEL_PILOTO--></script>
+<script>
+  const data = JSON.parse(document.querySelector('#pilot-data').textContent);
+  const byId = (id) => document.getElementById(id);
+  const cases = [
+    ['Lectura disponible', 'T6-06', 2329, 'El 80 % y los recortes vecinos coinciden lo suficiente para mostrar una lectura.'],
+    ['Muñeca sobre los dedos', 'T6-06', 2315, 'El modelo ubicó la muñeca muy lejos de la marca en el primer cuadro del tramo.'],
+    ['Nudillo desplazado', 'T6-06', 2316, 'La muñeca de ambos modelos quedó cerca, pero el nudillo al 80 % se alejó de la marca.'],
+    ['Ángulo cercano, muñeca desplazada', 'T6-06', 2317, 'El ángulo se acercó a la marca aunque la muñeca al 80 % quedó desplazada. Ambas variantes de control descartan el cuadro.'],
+    ['Descarte con poco error', 'T3-02', 558, 'El 80 % se acercó a la referencia y el recorte al 88 % dio un ángulo distinto.'],
+    ['Movimiento subestimado', 'T5-01', 103, 'La lectura casi no se movió, aunque la marca manual cambió unos 10°. El filtro deja pasar los dos cuadros.'],
+  ];
+  const [variantInput, shotInput, scopeInput] = ['variant','shot','scope'].map(byId);
+  let frame = cases[0][2];
+  let selectedCase = 0;
+  const fmt = (number) => number.toLocaleString('es-AR', { maximumFractionDigits: 1 });
+  const degrees = (number) => number == null ? '—' : `${fmt(number)}°`;
+  const percent = (number) => number == null ? '—' : `${fmt(number * 100)} %`;
+  const ratio = ([n, d]) => d ? `${n}/${d}` : '—';
+  const signed = (n) => n > 0 ? `+${n}` : `${n}`;
+
+  function options(select, values) {
+    for (const value of values) select.add(new Option(value, value));
+  }
+  options(variantInput, Object.keys(data.variantes));
+  options(shotInput, [...new Set(data.cuadros.map((row) => row.tiro))]);
+  options(scopeInput, Object.keys(data.resumen));
+  variantInput.value = 'Recortes';
+  shotInput.value = cases[0][1];
+
+  const guideButtons = cases.map(([label, shot, target], index) => {
+    const button = document.createElement('button');
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      shotInput.value = shot;
+      frame = target;
+      selectedCase = index;
+      render();
+    });
+    byId('guides').append(button);
+    return button;
+  });
+
+  function measure(row, previous, variant) {
+    const rejected = row.rechazos[variant];
+    const adjacent = previous && previous.cuadro + 1 === row.cuadro;
+    const pair = adjacent && !previous.rechazos[variant].length && !rejected.length;
+    const referencePair = adjacent && previous.referencia != null && row.referencia != null;
+    return { rejected, delta: pair ? row.angulo - previous.angulo : null,
+             referenceDelta: referencePair ? row.referencia - previous.referencia : null };
+  }
+
+  function plot(row) {
+    const canvas = byId('plot');
+    const context = canvas.getContext('2d');
+    const groups = [[row.pose,'#176654'], [row.marcas,'#657468']];
+    const points = [...row.pose, ...row.marcas, row.muneca_rtmw].filter(Boolean);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (!points.length) return;
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+    const left = Math.min(...xs), right = Math.max(...xs);
+    const top = Math.min(...ys), bottom = Math.max(...ys);
+    const scale = Math.min((canvas.width - 70) / Math.max(right - left, 24),
+                           (canvas.height - 70) / Math.max(bottom - top, 24));
+    const screen = ([x, y]) => [canvas.width / 2 + (x - (left + right) / 2) * scale,
+                               canvas.height / 2 + (y - (top + bottom) / 2) * scale];
+    for (const [vertices, color] of groups) {
+      context.strokeStyle = color;
+      context.fillStyle = color;
+      context.lineWidth = 3;
+      for (let index = 0; index < vertices.length; index++) {
+        const vertex = vertices[index];
+        if (!vertex) continue;
+        if (vertices[index + 1]) {
+          context.beginPath();
+          context.moveTo(...screen(vertex));
+          context.lineTo(...screen(vertices[index + 1]));
+          context.stroke();
+        }
+        context.beginPath();
+        context.arc(...screen(vertex), 4, 0, 2 * Math.PI);
+        context.fill();
+      }
+    }
+    if (row.muneca_rtmw) {
+      context.beginPath();
+      context.strokeStyle = '#873a1d';
+      context.arc(...screen(row.muneca_rtmw), 7, 0, 2 * Math.PI);
+      context.stroke();
+    }
+  }
+
+  function render() {
+    const shot = shotInput.value;
+    const variant = variantInput.value;
+    const frames = data.cuadros.filter((row) => row.tiro === shot);
+    const index = frames.findIndex((row) => row.cuadro === frame);
+    const row = frames[index];
+    const state = measure(row, frames[index - 1], variant);
+    guideButtons.forEach((button, i) => button.setAttribute('aria-pressed', i === selectedCase));
+    byId('guide-note').textContent = selectedCase == null ? '' : cases[selectedCase][3];
+    byId('status').classList.toggle('gap', Boolean(state.rejected.length));
+    byId('status').textContent = state.rejected.length ? 'Se abstiene en este cuadro' : `Lectura al 80 % · ${degrees(row.angulo)}`;
+    byId('reason').textContent = state.rejected.join(' · ');
+    byId('change').textContent = state.delta == null ? 'Cambio sin lectura consecutiva.' : `Cambio desde el cuadro anterior · ${degrees(state.delta)}`;
+    const details = [
+      ['Cuadro y posición en el gesto', `${row.cuadro} (${signed(row.relativo)})`],
+      ['Ángulos al 72 / 80 / 88 %', ['72','80','88'].map((key) => degrees(row.angulos_recortes[key])).join(' / ')],
+      ['Marcas manuales', [row.referencia,row.segunda].filter((n) => n != null).map(degrees).join(' / ') || '—'],
+      ['Cambio desde la marca anterior', degrees(state.referenceDelta)],
+      ['Movimiento de muñeca / nudillo', row.movimiento.map(percent).join(' / ')],
+      ['Distancia entre muñecas', percent(row.senales.munecas)],
+      ['Diferencia entre recortes', degrees(row.senales.recortes)],
+      ['Distancia de la marca · muñeca / nudillo', row.errores_px.slice(1).map((n) => n == null ? '—' : `${fmt(n)} px`).join(' / ')],
+      ['Controles de la variante', data.variantes[variant].map((key) => {
+        const [label, limit] = data.senales[key];
+        return `${label} ≤ ${key === 'recortes' ? degrees(limit) : percent(limit)}`;
+      }).join(' · ') || 'Recorte al 80 %'],
+    ];
+    byId('details').replaceChildren(...details.map(([key, value]) => {
+      const line = document.createElement('div');
+      const term = document.createElement('dt');
+      const definition = document.createElement('dd');
+      term.textContent = key;
+      definition.textContent = value;
+      line.append(term, definition);
+      return line;
+    }));
+    byId('previous').disabled = index === 0;
+    byId('next').disabled = index === frames.length - 1;
+    byId('previous').onclick = () => jump(frames[index - 1].cuadro);
+    byId('next').onclick = () => jump(frames[index + 1].cuadro);
+    byId('timeline').replaceChildren(...frames.map((item) => {
+      const key = document.createElement('button');
+      key.textContent = signed(item.relativo);
+      const rejected = Boolean(item.rechazos[variant].length);
+      key.classList.toggle('gap', rejected);
+      key.setAttribute('aria-current', item.cuadro === frame);
+      key.setAttribute('aria-label', `Cuadro ${item.cuadro}. ${rejected ? 'Sin lectura' : 'Con lectura'}`);
+      key.onclick = () => { jump(item.cuadro); byId('timeline').children[frames.indexOf(item)].focus(); };
+      return key;
+    }));
+    plot(row);
+    renderStats();
+  }
+
+  function jump(target) {
+    frame = target;
+    selectedCase = null;
+    render();
+  }
+
+  function renderStats() {
+    const variant = variantInput.value;
+    const metrics = data.resumen[scopeInput.value];
+    const columns = ['lecturas','comparables','utiles_perdidos','errores_grandes','saltos_erroneos','pares_disponibles','tramos_completos'];
+    byId('stats').replaceChildren(...Object.entries(metrics).map(([name, stats]) => {
+      const row = document.createElement('tr');
+      row.classList.toggle('on', name === variant);
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = name;
+      row.append(label);
+      for (const value of [...columns.map((key) => ratio(stats[key])), degrees(stats.p90_cambio)]) {
+        row.insertCell().textContent = value;
+      }
+      return row;
+    }));
+    const runs = Object.entries(metrics[variant].tramos_por_tiro).map(([id, n]) => `${id} (${n})`);
+    byId('lengths').textContent = `Mayor tramo sin descartes de ${variant}, en cuadros · ${runs.join(' · ')}`;
+    byId('flattened').textContent = `Cambios de al menos 10° en las marcas que el modelo midió como 5° o menos · ${ratio(metrics[variant].cambios_aplanados)} pares conservados con ese nivel de cambio manual.`;
+  }
+
+  shotInput.onchange = () => jump(data.cuadros.find((row) => row.tiro === shotInput.value).cuadro);
+  variantInput.onchange = render;
+  scopeInput.onchange = renderStats;
+  if (data.tiempos) {
+    const [base, crops] = data.tiempos.modelos_ms_por_cuadro;
+    byId('timing').textContent = `RTMPose-hand en CPU, mediana de ${data.tiempos.muestra} cuadros · ${fmt(base.mediana)} ms con un recorte · ${fmt(crops.mediana)} ms con tres recortes.`;
+  }
+  render();
+</script>
+</html>

@@ -110,6 +110,17 @@ def smooth(values, window):
     return np.convolve(np.pad(values, window // 2, mode='edge'), np.ones(window) / window, 'valid')[:len(values)]
 
 
+def axilla_angle(torso, upper_arm):
+    """Ángulo del brazo superior respecto del tronco apuntando hacia abajo."""
+    return 180 - angle(torso, upper_arm)
+
+
+def arm_elevation(arm, *, either_direction=False):
+    """Inclinación hombro-muñeca con el eje vertical positivo hacia arriba."""
+    horizontal = np.abs(arm[..., 0]) if either_direction else arm[..., 0]
+    return np.degrees(np.arctan2(arm[..., 1], horizontal))
+
+
 def build_profile_series(body, hands):
     '''
     Calcula por cuadro cada numero medible desde perfil.
@@ -126,16 +137,15 @@ def build_profile_series(body, hands):
     nose_ankle = np.linalg.norm(p[:, pc.NOSE] - ankle, axis=1)
     eyes_y = middle(p, pc.LEFT_EYE, pc.RIGHT_EYE)[:, 1]
     vertical = np.tile([0, 1.0], (len(p), 1))
-    horizontal = np.tile([1.0, 0], (len(p), 1))
     series = {
         'rodilla': angle(p[:, pc.RIGHT_HIP] - p[:, pc.RIGHT_KNEE], p[:, pc.RIGHT_ANKLE] - p[:, pc.RIGHT_KNEE]),
         'codo': angle(r_shoulder - r_elbow, r_wrist - r_elbow),
         # angulo en la axila: el tronco hacia abajo contra el brazo, 90 con el brazo horizontal
-        'axila': 180 - angle(axis, r_elbow - r_shoulder),
+        'axila': axilla_angle(axis, r_elbow - r_shoulder),
         'tronco': angle(shoulder - hip, middle(p, pc.LEFT_KNEE, pc.RIGHT_KNEE) - hip),
         'tronco_quebrado': -signed(hip - ankle, shoulder - hip),
         'cuerpo_inclinado': -signed(vertical, shoulder - ankle),
-        'brazo_horizontal': signed(horizontal, r_wrist - r_shoulder),
+        'brazo_horizontal': arm_elevation(r_wrist - r_shoulder),
         'frente': (r_wrist[:, 1] - eyes_y) / nose_ankle - 0.046,
         'pie_adelantado': 100 * (p[:, pc.RIGHT_ANKLE, 0] - p[:, pc.LEFT_ANKLE, 0]) / nose_ankle,
         'muneca_y': r_wrist[:, 1],

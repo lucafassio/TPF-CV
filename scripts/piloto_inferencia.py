@@ -218,7 +218,7 @@ def get_hand_box(points, wrist, elbow, shoulder, hip, image_shape):
     return np.array([max(center[0] - side / 2, 0), max(center[1] - side / 2, 0), min(center[0] + side / 2, width), min(center[1] + side / 2, height)])
 
 
-def get_tight_hand_box(points, scores, hand_start, wrist, image_shape):
+def get_tight_hand_box(points, scores, hand_start, wrist, image_shape, margin=1.0):
     '''
     Arma un recorte ajustado desde los puntos de mano de rtmw, para que no entre la otra mano.
         Args:
@@ -227,8 +227,9 @@ def get_tight_hand_box(points, scores, hand_start, wrist, image_shape):
             hand_start (int): indice del primer punto de esa mano en rtmw.
             wrist (int): indice de la muneca, para centrar si rtmw no ve la mano.
             image_shape (tuple): forma de la imagen.
+            margin (float): factor de ampliacion de la caja ajustada.
         Returns:
-            box (np.ndarray): caja x1, y1, x2, y2 recortada al cuadro.
+            box (np.ndarray): caja x1, y1, x2, y2 con margen para la inferencia.
     '''
     hand_points = points[hand_start:hand_start + HAND_POINTS]
     visible = hand_points[scores[hand_start:hand_start + HAND_POINTS] >= 0.3]
@@ -240,7 +241,13 @@ def get_tight_hand_box(points, scores, hand_start, wrist, image_shape):
     # el piso evita recortes de pocos pixeles cuando rtmw colapsa la mano en un punto
     side = max(1.3 * float(np.max(high - low)), 40)
     height, width = image_shape[:2]
-    return np.array([max(center[0] - side / 2, 0), max(center[1] - side / 2, 0), min(center[0] + side / 2, width), min(center[1] + side / 2, height)])
+    box = np.array([max(center[0] - side / 2, 0), max(center[1] - side / 2, 0),
+                    min(center[0] + side / 2, width), min(center[1] + side / 2, height)])
+    if margin != 1.0:
+        # Se amplía la caja ya ajustada. El preprocesado rellena fuera del cuadro.
+        extension = (box[2:] - box[:2]) * (margin - 1) / 2
+        box += np.concatenate((-extension, extension))
+    return box
 
 
 def run_hands(video_path, out_dir, hand_model, crop_name):
@@ -257,6 +264,7 @@ def run_hands(video_path, out_dir, hand_model, crop_name):
     pending = set(body_rows) - set(read_jsonl(out_path))
     print(f'{video_path.stem} mano: faltan {len(pending)} cuadros', flush=True)
     sides = {'left': (LEFT_WRIST, LEFT_ELBOW, LEFT_SHOULDER, LEFT_HIP, LEFT_HAND_START), 'right': (RIGHT_WRIST, RIGHT_ELBOW, RIGHT_SHOULDER, RIGHT_HIP, RIGHT_HAND_START)}
+    tight_margins = {'ajustado': 1.0, 'ajustado-margen-15': 1.15}
 
     with out_path.open('a', encoding='utf-8') as out:
 
@@ -269,8 +277,9 @@ def run_hands(video_path, out_dir, hand_model, crop_name):
                 scores = np.array(body_row['scores'])
 
                 for side, (wrist, elbow, shoulder, hip, hand_start) in sides.items():
-                    if crop_name == 'ajustado':
-                        box = get_tight_hand_box(points, scores, hand_start, wrist, image.shape)
+                    if crop_name in tight_margins:
+                        box = get_tight_hand_box(points, scores, hand_start, wrist, image.shape,
+                                                 margin=tight_margins[crop_name])
                     else:
                         box = get_hand_box(points, wrist, elbow, shoulder, hip, image.shape)
                     hand_points, hand_scores = hand_model(image, bboxes=[box])
@@ -291,7 +300,7 @@ def main():
     parser.add_argument('--stride', type=int, default=1)
     # en cpu hibrida, con 16 hilos cada cuadro tarda seis veces mas que con 6
     parser.add_argument('--threads', type=int, default=6)
-    parser.add_argument('--crop-name', default='base')
+    parser.add_argument('--crop-name', default='base', help='base, ajustado o ajustado-margen-15')
     parser.add_argument('--only-models', action='store_true')
     etapas = parser.add_mutually_exclusive_group()
     etapas.add_argument('--only-hands', action='store_true')

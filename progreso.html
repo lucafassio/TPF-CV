@@ -191,7 +191,7 @@
 
   <header>
     <div class="meta-row">
-      <span class="stage-pill">Etapa: demo de rodilla y pruebas de muñeca</span>
+      <span class="stage-pill">Etapa: correcciones después del tiro</span>
       <span class="eyebrow">Actualizado 29 nov 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
@@ -204,9 +204,10 @@
         <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
         <span class="score-num">19<small> / 19</small></span>
         <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
-        <p>16 avances registrados para el demo</p>
+        <p>18 avances registrados para el demo</p>
       </div>
       <div class="status-text">
+        <p><b>El demo de perfil muestra seis devoluciones después del tiro.</b> Con la suelta marcada, un solo análisis permite revisar la rodilla, la muñeca en la carga, los dos ángulos de codo, el hombro al arrancar y la altura final del brazo. En los tiros de cancha, la altura del brazo quedó sensible a la lectura cerca de 45° y 60°. <a href="docs/piloto/demo-rodilla.md#varias-devoluciones-después-de-un-tiro">Ver cómo correrlo y qué se probó</a>.</p>
         <p><b>Ya vemos el esqueleto 3D de los 61 tiros, armado con dos camaras.</b> Juntamos la vista de perfil y la de atras de las seis tandas: en el video de revision el esqueleto cae sobre la persona en las dos vistas y el 3D tiene forma de persona. Es una referencia exploratoria: sirve para mirar, no para medir, hasta que tomemos las medidas de cancha. <a href="docs/grabacion/triangulacion.md">Ver los resultados</a>.</p>
         <p><b>El demo de rodilla analiza un tiro en unos 3 a 4 segundos con la RTX 4060.</b> En los tres recortes probados, la placa de video dio la misma devolución, el mismo ángulo mostrado y el mismo cuadro que la CPU. La suelta se indica a mano y el comando guarda una imagen con la rodilla marcada. <a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Ver los tiempos y cómo correrlo</a>.</p>
         <p><b>La suelta sigue marcada a mano.</b> En seis tiros de perfil, el detector encontró la pelota en 59 de 102 cuadros donde se veía. Con la posición de la mano o la muñeca se pudo estimar la suelta en tres de los seis tiros. El operador indica ese momento en el demo. <a href="docs/piloto/pelota-suelta.md">Ver la prueba</a>.</p>
@@ -235,7 +236,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>El demo de rodilla ya corre en CPU o en una placa NVIDIA. La prueba de muñeca de perfil terminó y el aviso queda pendiente. La nueva prueba de dedos desde atrás terminó y los avisos siguen pendientes. El kit de medición ya está listo. Falta tomar las medidas de cancha para calibrar la grabación existente.</p>
+      <p>El demo de perfil ya da seis devoluciones después del tiro. La apertura anticipada de la muñeca y los avisos de dedos desde atrás siguen pendientes. El kit de medición ya está listo. Falta tomar las medidas de cancha para calibrar la grabación existente.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -276,6 +277,8 @@
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/pelota-suelta.md">Probar si la pelota permite ubicar la suelta</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/blob/4d2b860/docs/piloto/muneca-perfil.md">Evaluar si se puede medir la muñeca de perfil</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Medir y acelerar el análisis de un tiro</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md#pruebas-de-las-cuatro-devoluciones-de-perfil">Mostrar rodilla, muñeca en la carga y dos medidas de codo después del tiro</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/demo-rodilla.md#comparación-visual-en-cancha">Mostrar el ángulo del hombro y la altura del brazo al terminar</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/validacion-muneca-perfil.md">Validar el ángulo de muñeca para «mano firme»</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/blob/5f320a1941dd987f0f893aadc3774973c94c642b/docs/piloto/prototipo-seguimiento-muneca.md">Comparar filtros para el seguimiento de la mano de tiro</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/47#issuecomment-7207003703">Definir cuándo la muñeca se abre antes de tiempo</a></div>

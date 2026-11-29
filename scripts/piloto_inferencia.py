@@ -80,7 +80,7 @@ def get_model_path(name, models_dir=None):
     return path
 
 
-def limit_threads(threads):
+def limit_threads(threads, directml=False):
     '''
     Fija los hilos de cada sesion de onnx para que los tiempos sean comparables.
         Args:
@@ -92,6 +92,9 @@ def limit_threads(threads):
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
+        if directml:
+            options.enable_mem_pattern = False
+            kwargs['providers'] = ['DmlExecutionProvider', 'CPUExecutionProvider']
         kwargs['sess_options'] = options
         return original_session(*args, **kwargs)
     ort.InferenceSession = session
@@ -150,7 +153,7 @@ def infer_body(image, detector, pose):
     return boxes, box, points[0], scores[0]
 
 
-def run_body(video_path, out_dir, stride, detector, pose):
+def run_body(video_path, out_dir, stride, detector, pose, ventanas=None):
     '''
     Guarda personas detectadas y pose de cuerpo; retoma lo que falte si ya hubo una corrida.
         Args:
@@ -163,8 +166,14 @@ def run_body(video_path, out_dir, stride, detector, pose):
     out_path = out_dir / 'cuerpo.jsonl'
     capture = cv2.VideoCapture(str(video_path))
     frame_total = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
+    fps = capture.get(cv2.CAP_PROP_FPS)
     capture.release()
+    if frame_total <= 0 or not np.isfinite(fps) or fps <= 0:
+        raise ValueError(f'No se pudo leer la cadencia o duración de {video_path.name}')
     pending = get_pending_frames(set(read_jsonl(out_path)), frame_total, stride)
+    if ventanas is not None:
+        pending = {cuadro for cuadro in pending
+                   if any(inicio <= cuadro / fps <= fin for inicio, fin in ventanas)}
     print(f'{video_path.stem} cuerpo: faltan {len(pending)} cuadros', flush=True)
 
     with out_path.open('a', encoding='utf-8') as out:
@@ -284,20 +293,24 @@ def main():
     parser.add_argument('--threads', type=int, default=6)
     parser.add_argument('--crop-name', default='base')
     parser.add_argument('--only-models', action='store_true')
-    parser.add_argument('--only-hands', action='store_true')
+    etapas = parser.add_mutually_exclusive_group()
+    etapas.add_argument('--only-hands', action='store_true')
+    etapas.add_argument('--only-body', action='store_true', help='guardar solo cuerpo.jsonl')
     args = parser.parse_args()
 
     load_expected_hashes()
     yolox_path = get_model_path('yolox')
     rtmw_path = get_model_path('rtmw')
-    hand_path = get_model_path('rtmpose_hand')
+    hand_path = None if args.only_body else get_model_path('rtmpose_hand')
     if args.only_models:
         return
 
     limit_threads(args.threads)
     detector = YOLOX(str(yolox_path), model_input_size=(640, 640), backend='onnxruntime', device='cpu')
     pose = RTMPose(str(rtmw_path), model_input_size=(192, 256), backend='onnxruntime', device='cpu')
-    hand_model = RTMPose(str(hand_path), model_input_size=(256, 256), backend='onnxruntime', device='cpu')
+    hand_model = None
+    if hand_path is not None:
+        hand_model = RTMPose(str(hand_path), model_input_size=(256, 256), backend='onnxruntime', device='cpu')
     views = args.views or sorted(path.stem for path in VIDEOS_DIR.glob('*.mp4'))
 
     for view in views:
@@ -306,7 +319,8 @@ def main():
         video_path = VIDEOS_DIR / f'{view}.mp4'
         if not args.only_hands:
             run_body(video_path, out_dir, args.stride, detector, pose)
-        run_hands(video_path, out_dir, hand_model, args.crop_name)
+        if hand_model is not None:
+            run_hands(video_path, out_dir, hand_model, args.crop_name)
 
 
 if __name__ == '__main__':

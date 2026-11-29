@@ -57,6 +57,49 @@ Representar las articulaciones que no se pudieron reconstruir con `NaN`.
 
 ## Tanda con pelota
 
+[Resultados de la sesión exploratoria y del piloto](monocular-exploratoria/README.md).
+
+Para evaluar la sesión exploratoria completa, usar el registro de
+`docs/grabacion/` de la rama principal. Copiar `tandas.csv` y `tiros.csv` a
+`data/grabacion/` y los clips originales a `data/grabacion/clips/`.
+Crear un JSON con la mano de tiro observada para cada identificador de
+tirador. Ejecutar desde la raíz del repositorio:
+
+```powershell
+python scripts/extraer_grabacion_rtmw.py data/grabacion
+python scripts/evaluar_grabacion_monocular.py data/grabacion `
+  --manos data/grabacion/manos.json --lifting data/lifting `
+  --out data/grabacion/evaluacion
+```
+
+La extracción usa uno de cada cuatro cuadros, entre 1,75 s antes y 0,55 s
+después de la suelta registrada. La mano observada, la consigna y los tiempos
+de los eventos se conservan en `por_tiro.csv`. Para ejecutar solamente RTMW,
+omitir `--lifting`. Si están disponibles los pesos originales de MotionBERT
+Lite, usar `--lifting data/lifting --solo-original` para compararlos con RTMW.
+El archivo `concordancia.csv` cuenta desacuerdos entre veredictos disponibles
+en ambos métodos, por vista y chequeo. `por_consigna.csv` conserva los conteos
+de veredictos por consigna. En ángulo libre, se informan los tres chequeos de
+ángulos internos y se agrupan por posición de cámara.
+
+La suelta es la aproximación del registro de grabación. Se estima el inicio
+concéntrico con la subida de la muñeca y el inicio del lanzamiento con la
+apertura del codo, ambos sobre RTMW de perfil. Se trasladan a las otras
+vistas usando los tiempos anotados para ese tiro. Cada método estima la pose
+con una vista. Los eventos se comparten para aislar la comparación de pose.
+
+Para generar solo las detecciones corporales, colocar los videos de trabajo
+en `videos/` en formato MP4. Conservar la cadencia y el inicio de cada clip
+al convertir los originales. Usar el nombre sin extensión para cada vista.
+
+```powershell
+python scripts/piloto_inferencia.py --only-body --views tanda01_perfil tanda01_atras
+```
+
+Pasar los `cuerpo.jsonl` que quedan en `data/piloto/<vista>/` a la evaluación.
+Si el registro de sincronización expresa el desfase como tiempo de atrás
+menos tiempo de perfil, invertir su signo para `--desfase-s`.
+
 Cambiar `--eventos` por un JSON como el siguiente. Los tiempos son ejemplos.
 Incluir la consigna registrada para cada tiro. Usar `null` en los eventos que
 no se pudieron ubicar.

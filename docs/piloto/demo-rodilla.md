@@ -10,9 +10,42 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado y codo estirado. Muestra un renglón por chequeo en el PNG y en la terminal. Para elegir un subconjunto, agregá `--chequeos rodilla muneca` o elegí entre `rodilla`, `muneca`, `codo-armado` y `codo-estirado`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar y altura del brazo al terminar. Muestra un renglón por chequeo en el PNG y en la terminal. Para medir solo los dos últimos, agregá `--chequeos hombro-90 brazo-final`. Las otras opciones son `rodilla`, `muneca`, `codo-armado` y `codo-estirado`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
+
+### Pruebas de las cuatro devoluciones de perfil
+
+| Caso | Rodilla | Muñeca en la carga | Codo en el armado | Codo estirado |
+| --- | --- | --- | --- | --- |
+| T2-02 de cancha, normal | 118,6°, en rango | Sin veredicto por visibilidad | 67,5°, en rango | 166,3°, en rango |
+| T5-04 de cancha, poca flexión | 156,2°, flexiona poco | Fuera de la selección | 72,0°, en rango | 166,9°, en rango |
+| Toma complementaria, tiro 1 habitual | Sin veredicto para el inicio del empuje | 30,6°, en rango | 54,3°, codo muy cerrado | 160,4°, en rango |
+| Toma complementaria, tiro 2 con muñeca abierta | 172,2°, flexiona poco | −19,2°, cargar más la muñeca | 49,4°, codo muy cerrado | 167,1°, en rango |
+
+Para los dos casos de cancha se usaron los recortes de abajo con `--suelta 1.9 --mano derecha`. En T5-04 se seleccionaron rodilla y codos. También se probó un recorte que termina sin completar el seguimiento y produjo «Sin veredicto» para codo estirado. El 54,3° del tiro habitual queda muy cerca del mínimo de 55° y los dos tiros de la toma complementaria se hicieron con consignas de muñeca. Los avisos de codo de esa toma quedan como lecturas exploratorias.
+
+### Hombro y altura del brazo
+
+Los dos chequeos nuevos reutilizan la pose corporal y los ángulos del [catálogo](../tecnica-objetivo/tabla.md). El PNG muestra el cuadro de suelta como referencia del tiro.
+
+- `hombro-90` mide la apertura de la axila entre el brazo de tiro y el eje del tronco, con 80° a 100° inclusive. Busca una sola apertura clara del codo después de que empieza a subir la muñeca. El cuadro medido es el primero de esa apertura. Se pide una apertura de al menos 15° a partir de un 30 % de la velocidad máxima registrada. Si hay dos aperturas posibles, el movimiento ya venía desde el borde de la búsqueda o faltan puntos para medir, devuelve «Sin veredicto».
+- `brazo-final` mide la inclinación de hombro a muñeca en el cuadro de mayor extensión del codo entre la suelta y los 200 ms siguientes. El rango inicial va de 45° a 60° inclusive y requiere una cámara nivelada. Si falta cubrir la ventana o algún cuadro muestreado no permite leer hombro, codo o muñeca, devuelve «Sin veredicto».
+
+### Comparación visual en cancha
+
+Se revisaron cuatro tiros de la [sesión exploratoria](../grabacion/README.md). En los originales de perfil se ubicaron la primera apertura clara del codo y un cuadro con el codo cerca de su máxima extensión. Los ángulos visuales se estimaron con los puntos visibles en esos cuadros. Los números son índices desde cero en los videos originales, grabados a unos 60 fps. El demo leyó pose a unos 15 fps.
+
+| Tiro | Suelta usada (s) | Hombro visual | Hombro del demo | Brazo final visual | Brazo final del demo |
+| --- | ---: | --- | --- | --- | --- |
+| T1-01, izquierda | 6,198678 | 367 · 130–140° | 364 · 119,5° | 374 · 60–65° | 376 · 58,8° |
+| T2-02, derecha | 9,981078 | 594 · cerca de 100° | 592 · 96,7° | 600 · 43–47° | 600 · 47,1° |
+| T3-02, derecha | 9,381144 | 558 · cerca de 110° | 556 · 101,5° | 565 · 49–54° | 572 · 52,8° |
+| T5-01, derecha | 4,799222 | 282 · 100–110° | 280 · 102,6° | 289 · 52–57° | 292 · 57,7° |
+
+En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros de video antes de la lectura visual. En T3-02 el brazo ya se veía casi extendido en el cuadro 565 y siguió así hasta el 572, que fue el máximo entre los cuadros muestreados.
+
+**Altura cerca de los límites.** Alrededor de 45°, T2-02 coincide en el cuadro elegido y la lectura visual cruza el límite inferior. Alrededor de 60°, T1-01 muestra el brazo algo más alto en la lectura visual que en el demo. En T5-01, la lectura visual y la del demo se mantienen dentro del rango, con el demo más cerca de 60°. La comparación es exploratoria y el resultado cerca de los límites queda sensible al cuadro elegido y a dónde se ubican el hombro y la muñeca.
 
 ## Correr el demo
 

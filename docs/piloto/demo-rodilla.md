@@ -2,6 +2,18 @@
 
 El comando recibe un video con un solo tiro libre, la mano de tiro y el segundo en que se suelta la pelota. Guarda un PNG del cuadro de máxima flexión con la cadera, la rodilla y el tobillo unidos. En la terminal muestra la devolución, el ángulo, el cuadro y el tiempo total.
 
+## Varias devoluciones después de un tiro
+
+Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñeca visibles. El clip tiene que incluir alrededor de dos segundos antes de la suelta y al menos 0,2 s después. Marcá en segundos la liberación de la pelota y ejecutá el análisis del clip.
+
+```sh
+python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
+```
+
+El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado y codo estirado. Muestra un renglón por chequeo en el PNG y en la terminal. Para elegir un subconjunto, agregá `--chequeos rodilla muneca` o elegí entre `rodilla`, `muneca`, `codo-armado` y `codo-estirado`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+
+Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
+
 ## Correr el demo
 
 1. Instalá los paquetes con `python -m pip install -r docs/piloto/requirements.txt`.

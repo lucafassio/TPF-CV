@@ -342,7 +342,7 @@ def usable(x1, x2, valid):
     return x1, x2, np.asarray(valid, bool) & np.isfinite(x1).all(-1) & np.isfinite(x2).all(-1)
 
 
-def calibrate(x1, x2, valid, size1, size2, bones, focal_guess=None, refine_focal=True):
+def calibrate(x1, x2, valid, size1, size2, bones, focal_guess=None, refine_focal=True, focal_range=None):
     '''
     Calibra las dos camaras con el esqueleto: las mismas articulaciones en las dos vistas y huesos de largo constante.
         Args:
@@ -352,8 +352,9 @@ def calibrate(x1, x2, valid, size1, size2, bones, focal_guess=None, refine_focal
             size1 (tuple): ancho y alto de la camara 1.
             size2 (tuple): ancho y alto de la camara 2.
             bones (list): pares de articulaciones de largo constante.
-            focal_guess (float): focal inicial en px, None usa la de un telefono.
+            focal_guess (float | tuple): focal inicial en px, comun a las dos camaras o un par (focal1, focal2); None usa la de un telefono.
             refine_focal (bool): si se ajustan las focales o quedan en focal_guess.
+            focal_range (tuple): limites de la focal en multiplos de la inicial de cada camara; None usa FOCAL_RANGE.
         Returns:
             calibration (dict): K1, K2, R, t (|t| = 1), P1, P2, focales y costo final.
     '''
@@ -361,18 +362,24 @@ def calibrate(x1, x2, valid, size1, size2, bones, focal_guess=None, refine_focal
     # se usan a lo sumo CALIBRATION_FRAMES cuadros repartidos en todo el video para que el ajuste sea rapido
     keep = np.unique(np.linspace(0, len(x1) - 1, min(len(x1), CALIBRATION_FRAMES)).round().astype(int))
     x1, x2, valid = x1[keep], x2[keep], valid[keep]
-    focal1 = PHONE_FOCAL_RATIO * np.hypot(*size1) if focal_guess is None else focal_guess
-    focal2 = PHONE_FOCAL_RATIO * np.hypot(*size2) if focal_guess is None else focal_guess
+    if focal_guess is None:
+        focal1, focal2 = PHONE_FOCAL_RATIO * np.hypot(*size1), PHONE_FOCAL_RATIO * np.hypot(*size2)
+    else:
+        focal1, focal2 = np.broadcast_to(np.asarray(focal_guess, float), 2)
+    focal_range = FOCAL_RANGE if focal_range is None else focal_range
     fixed = {'focal1': focal1, 'focal2': focal2, 'size1': size1, 'size2': size2, 'refine_focal': refine_focal}
     best = None
     bounds = (-np.inf, np.inf)
     if refine_focal:
         low, high = np.full(7, -np.inf), np.full(7, np.inf)
-        low[:2], high[:2] = np.log(FOCAL_RANGE[0] * np.array([focal1, focal2])), np.log(FOCAL_RANGE[1] * np.array([focal1, focal2]))
+        low[:2], high[:2] = np.log(focal_range[0] * np.array([focal1, focal2])), np.log(focal_range[1] * np.array([focal1, focal2]))
         bounds = (low, high)
 
-    # el costo tiene minimos locales segun de donde arranca la pose: se prueban varias focales iniciales y queda la de menor costo
-    for factor in FOCAL_STARTS if refine_focal else [1.0]:
+    # el costo tiene minimos locales segun de donde arranca la pose: se prueban varias focales iniciales y queda la de menor costo.
+    # los arranques se llevan apenas adentro del rango, porque el optimizador no acepta empezar afuera
+    starts = list(dict.fromkeys(np.clip(FOCAL_STARTS, focal_range[0] * (1 + 1e-6), focal_range[1] * (1 - 1e-6)))) if refine_focal else [1.0]
+
+    for factor in starts:
         rotation, direction = initial_pose(x1[valid], x2[valid], intrinsics(factor * focal1, *size1), intrinsics(factor * focal2, *size2))
         start = np.concatenate([[np.log(factor * focal1), np.log(factor * focal2)] if refine_focal else [], rotation, direction])
         fit = least_squares(calibration_residuals, start, args=(x1, x2, valid, bones, fixed), bounds=bounds, loss='soft_l1', f_scale=ROBUST_SCALE_PX, x_scale='jac')

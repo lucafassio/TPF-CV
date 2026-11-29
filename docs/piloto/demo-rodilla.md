@@ -14,6 +14,18 @@ python scripts/demo_rodilla.py data/demo-rodilla/clips/normal.mp4 --suelta 1.9 -
 
 La primera corrida descarga los pesos ONNX de YOLOX y RTMW en `data/modelos/` y comprueba sus hashes. Si ya están descargados, pasá `--modelos RUTA` a la carpeta que contiene `yolox/end2end.onnx` y `rtmw/end2end.onnx`. El análisis vuelve a inferir la pose a partir del video en cada corrida. Se ejecuta en CPU con seis hilos por defecto. Agregá `--tiempos` para medir cada etapa. Para un tirador zurdo filmado desde su izquierda, usá `--mano izquierda`. La persona que corre el demo verifica el encuadre. Para otro ángulo o lado, `--vista otra` genera una imagen con «sin veredicto».
 
+## Aviso de muñeca en la carga
+
+Agregá `--mano-firme` para medir la muñeca. Usá un video de perfil sin reflejar, filmado del lado de la mano de tiro, con el codo, la muñeca y la base del dedo medio visibles. El comando también acepta el video de la tanda completa si indicás el segundo de suelta del tiro a evaluar.
+
+```sh
+python scripts/demo_rodilla.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --vista perfil --mano-firme --salida data/demo-mano/carga.png
+```
+
+El PNG ilumina el codo, la muñeca y la base del dedo medio en el cuadro medido. Con una carga abierta, también muestra «Cargá un poco más la muñeca antes de soltar». Si faltan cuadros claros o la medida queda cerca del límite, muestra «Sin veredicto». La primera ejecución de este modo verifica los pesos `rtmpose_hand/end2end.onnx` además de los otros dos modelos.
+
+El criterio inicial usa los cuadros entre 550 y 250 ms antes de la suelta marcada. El ángulo mide cuánto se desvía la palma de la alineación con el antebrazo, con signo positivo hacia la carga. Una mediana de hasta 12° produce el aviso y una de 20° o más indica carga dentro del criterio. Se necesita al menos un 75 % de cuadros con lectura y 100 ms consecutivos del mismo lado del umbral. Estos parámetros vienen de la tanda de perfil de un tirador y describen la postura de carga. Detectar el momento en que la muñeca se abre después de esa postura requiere medir otro evento.
+
 ## Correr en una GPU NVIDIA
 
 En Windows, partí de un entorno virtual con las dependencias del piloto y el controlador de NVIDIA instalado. En ese entorno, reemplazá ONNX Runtime por la edición GPU e instalá PyTorch con CUDA 12.8 para proporcionar las bibliotecas de CUDA y cuDNN.

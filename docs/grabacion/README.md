@@ -14,6 +14,7 @@ Se registraron **61 tiros de tres tiradores en seis tandas**. Los primeros 30 so
 
 - [Tandas](tandas.csv) identifica los tres clips de cada tanda, la posición de la cámara variable, un segmento de audio común y los desfases estimados.
 - [Tiros](tiros.csv) registra el ID, el tirador, la consigna y el tiempo aproximado de suelta en cada archivo. Los tiempos están en segundos desde el inicio del archivo, con punto decimal.
+- [Triangulacion](triangulacion.md) reconstruye el esqueleto 3D de los 61 tiros con las vistas de perfil y trasera. Es exploratoria.
 
 Los originales están en la carpeta compartida del equipo **CV TP final - Grabaciones**. Para reproducir el análisis, usar los archivos de las tres subcarpetas y conservar sus nombres.
 

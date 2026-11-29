@@ -1,0 +1,571 @@
+{
+ "referencia": "exploratoria",
+ "unidad_3d": "distancia entre camaras = 1; ejes de la camara de perfil",
+ "huesos_calibracion": [
+  "muslo_izq",
+  "pierna_izq",
+  "muslo_der",
+  "pierna_der",
+  "hombros",
+  "caderas",
+  "costado_izq",
+  "costado_der",
+  "orejas"
+ ],
+ "huesos_control": [
+  "brazo_izq",
+  "antebrazo_izq",
+  "brazo_der",
+  "antebrazo_der",
+  "pie_izq",
+  "pie_der"
+ ],
+ "tandas": {
+  "1": {
+   "tanda": 1,
+   "tiros": 10,
+   "desfase_atras_s": -2.351,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 834,
+   "observaciones_usadas_pct": 99.0,
+   "focal_perfil_px": 1766.1,
+   "focal_atras_px": 1700.7,
+   "angulo_entre_camaras_grados": 94.0,
+   "costo_calibracion": 114091,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 2.37,
+     "p90": 7.27,
+     "peor_cuadro_mediana": 9.39
+    },
+    "atras": {
+     "mediana": 3.66,
+     "p90": 11.13,
+     "peor_cuadro_mediana": 11.41
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 3.8,
+    "ojo_izq": 3.2,
+    "ojo_der": 3.8,
+    "oreja_izq": 1.8,
+    "oreja_der": 3.4,
+    "hombro_izq": 2.1,
+    "hombro_der": 2.4,
+    "codo_izq": 2.6,
+    "codo_der": 6.6,
+    "muneca_izq": 5.0,
+    "muneca_der": 6.9,
+    "cadera_izq": 7.5,
+    "cadera_der": 5.0,
+    "rodilla_izq": 5.1,
+    "rodilla_der": 5.2,
+    "tobillo_izq": 3.3,
+    "tobillo_der": 3.0,
+    "dedo_gordo_izq": 3.0,
+    "dedo_chico_izq": 2.8,
+    "talon_izq": 2.5,
+    "dedo_gordo_der": 4.8,
+    "dedo_chico_der": 6.4,
+    "talon_der": 3.2
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 4.5,
+    "pierna_izq": 3.4,
+    "muslo_der": 4.9,
+    "pierna_der": 4.1,
+    "hombros": 7.5,
+    "caderas": 7.1,
+    "costado_izq": 4.8,
+    "costado_der": 3.4,
+    "orejas": 3.5
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 3.5,
+    "antebrazo_izq": 7.2,
+    "brazo_der": 5.4,
+    "antebrazo_der": 16.4,
+    "pie_izq": 6.2,
+    "pie_der": 17.5
+   },
+   "correlacion_error_velocidad": 0.18
+  },
+  "2": {
+   "tanda": 2,
+   "tiros": 10,
+   "desfase_atras_s": 0.357,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 835,
+   "observaciones_usadas_pct": 98.9,
+   "focal_perfil_px": 1748.3,
+   "focal_atras_px": 1638.7,
+   "angulo_entre_camaras_grados": 93.7,
+   "costo_calibracion": 159398,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 2.88,
+     "p90": 9.02,
+     "peor_cuadro_mediana": 22.68
+    },
+    "atras": {
+     "mediana": 4.61,
+     "p90": 14.11,
+     "peor_cuadro_mediana": 51.01
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 4.9,
+    "ojo_izq": 5.1,
+    "ojo_der": 3.5,
+    "oreja_izq": 3.9,
+    "oreja_der": 2.3,
+    "hombro_izq": 2.9,
+    "hombro_der": 2.8,
+    "codo_izq": 7.0,
+    "codo_der": 3.9,
+    "muneca_izq": 6.1,
+    "muneca_der": 7.1,
+    "cadera_izq": 4.1,
+    "cadera_der": 9.3,
+    "rodilla_izq": 8.6,
+    "rodilla_der": 6.9,
+    "tobillo_izq": 3.7,
+    "tobillo_der": 3.9,
+    "dedo_gordo_izq": 5.5,
+    "dedo_chico_izq": 5.8,
+    "talon_izq": 4.0,
+    "dedo_gordo_der": 5.7,
+    "dedo_chico_der": 4.7,
+    "talon_der": 2.9
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 3.5,
+    "pierna_izq": 2.8,
+    "muslo_der": 4.2,
+    "pierna_der": 2.4,
+    "hombros": 6.1,
+    "caderas": 6.2,
+    "costado_izq": 2.4,
+    "costado_der": 3.6,
+    "orejas": 4.9
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 5.5,
+    "antebrazo_izq": 12.1,
+    "brazo_der": 4.0,
+    "antebrazo_der": 12.0,
+    "pie_izq": 7.8,
+    "pie_der": 5.7
+   },
+   "correlacion_error_velocidad": 0.12
+  },
+  "3": {
+   "tanda": 3,
+   "tiros": 10,
+   "desfase_atras_s": 1.914,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 828,
+   "observaciones_usadas_pct": 98.9,
+   "focal_perfil_px": 1996.8,
+   "focal_atras_px": 1624.2,
+   "angulo_entre_camaras_grados": 87.1,
+   "costo_calibracion": 232407,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 4.04,
+     "p90": 12.12,
+     "peor_cuadro_mediana": 14.37
+    },
+    "atras": {
+     "mediana": 6.53,
+     "p90": 18.72,
+     "peor_cuadro_mediana": 21.95
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 10.0,
+    "ojo_izq": 9.1,
+    "ojo_der": 7.9,
+    "oreja_izq": 5.6,
+    "oreja_der": 5.9,
+    "hombro_izq": 6.8,
+    "hombro_der": 4.6,
+    "codo_izq": 9.4,
+    "codo_der": 5.7,
+    "muneca_izq": 16.6,
+    "muneca_der": 13.3,
+    "cadera_izq": 5.1,
+    "cadera_der": 6.0,
+    "rodilla_izq": 6.4,
+    "rodilla_der": 8.0,
+    "tobillo_izq": 4.9,
+    "tobillo_der": 4.1,
+    "dedo_gordo_izq": 7.8,
+    "dedo_chico_izq": 6.3,
+    "talon_izq": 5.8,
+    "dedo_gordo_der": 4.9,
+    "dedo_chico_der": 4.9,
+    "talon_der": 4.6
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 4.7,
+    "pierna_izq": 4.2,
+    "muslo_der": 3.4,
+    "pierna_der": 3.4,
+    "hombros": 4.9,
+    "caderas": 5.6,
+    "costado_izq": 4.8,
+    "costado_der": 3.5,
+    "orejas": 5.1
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 6.7,
+    "antebrazo_izq": 14.9,
+    "brazo_der": 6.1,
+    "antebrazo_der": 12.4,
+    "pie_izq": 12.4,
+    "pie_der": 6.8
+   },
+   "correlacion_error_velocidad": 0.36
+  },
+  "4": {
+   "tanda": 4,
+   "tiros": 11,
+   "desfase_atras_s": -4.845,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 922,
+   "observaciones_usadas_pct": 99.2,
+   "focal_perfil_px": 1996.8,
+   "focal_atras_px": 1531.7,
+   "angulo_entre_camaras_grados": 88.9,
+   "costo_calibracion": 171970,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 3.1,
+     "p90": 9.07,
+     "peor_cuadro_mediana": 13.04
+    },
+    "atras": {
+     "mediana": 5.42,
+     "p90": 15.35,
+     "peor_cuadro_mediana": 20.33
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 6.7,
+    "ojo_izq": 6.1,
+    "ojo_der": 5.4,
+    "oreja_izq": 3.6,
+    "oreja_der": 4.6,
+    "hombro_izq": 5.8,
+    "hombro_der": 3.3,
+    "codo_izq": 8.3,
+    "codo_der": 5.1,
+    "muneca_izq": 13.6,
+    "muneca_der": 9.2,
+    "cadera_izq": 4.5,
+    "cadera_der": 4.9,
+    "rodilla_izq": 6.5,
+    "rodilla_der": 6.0,
+    "tobillo_izq": 4.8,
+    "tobillo_der": 4.3,
+    "dedo_gordo_izq": 5.6,
+    "dedo_chico_izq": 5.3,
+    "talon_izq": 5.3,
+    "dedo_gordo_der": 5.3,
+    "dedo_chico_der": 5.1,
+    "talon_der": 4.6
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 6.1,
+    "pierna_izq": 3.2,
+    "muslo_der": 4.5,
+    "pierna_der": 3.5,
+    "hombros": 5.8,
+    "caderas": 4.8,
+    "costado_izq": 4.8,
+    "costado_der": 4.1,
+    "orejas": 4.8
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 7.2,
+    "antebrazo_izq": 14.4,
+    "brazo_der": 7.0,
+    "antebrazo_der": 9.9,
+    "pie_izq": 10.0,
+    "pie_der": 6.9
+   },
+   "correlacion_error_velocidad": 0.18
+  },
+  "5": {
+   "tanda": 5,
+   "tiros": 10,
+   "desfase_atras_s": -2.321,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 838,
+   "observaciones_usadas_pct": 99.4,
+   "focal_perfil_px": 1996.8,
+   "focal_atras_px": 1570.4,
+   "angulo_entre_camaras_grados": 96.1,
+   "costo_calibracion": 211735,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 3.6,
+     "p90": 11.48,
+     "peor_cuadro_mediana": 14.12
+    },
+    "atras": {
+     "mediana": 5.66,
+     "p90": 17.92,
+     "peor_cuadro_mediana": 19.96
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 5.2,
+    "ojo_izq": 6.0,
+    "ojo_der": 4.4,
+    "oreja_izq": 4.8,
+    "oreja_der": 3.4,
+    "hombro_izq": 4.2,
+    "hombro_der": 3.4,
+    "codo_izq": 8.9,
+    "codo_der": 7.2,
+    "muneca_izq": 8.6,
+    "muneca_der": 10.5,
+    "cadera_izq": 5.1,
+    "cadera_der": 9.4,
+    "rodilla_izq": 8.0,
+    "rodilla_der": 7.4,
+    "tobillo_izq": 5.0,
+    "tobillo_der": 4.5,
+    "dedo_gordo_izq": 5.9,
+    "dedo_chico_izq": 9.3,
+    "talon_izq": 4.7,
+    "dedo_gordo_der": 5.7,
+    "dedo_chico_der": 5.8,
+    "talon_der": 4.2
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 4.6,
+    "pierna_izq": 3.3,
+    "muslo_der": 4.4,
+    "pierna_der": 2.9,
+    "hombros": 5.3,
+    "caderas": 7.0,
+    "costado_izq": 2.9,
+    "costado_der": 3.5,
+    "orejas": 4.9
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 6.0,
+    "antebrazo_izq": 11.2,
+    "brazo_der": 5.0,
+    "antebrazo_der": 10.7,
+    "pie_izq": 8.0,
+    "pie_der": 5.4
+   },
+   "correlacion_error_velocidad": 0.15
+  },
+  "6": {
+   "tanda": 6,
+   "tiros": 10,
+   "desfase_atras_s": 1.642,
+   "calibracion": {
+    "referencia": "exploratoria",
+    "metodo": "esqueleto",
+    "nota": "calibrada con el propio esqueleto y la focal de ficha de cada celular, sin medidas de cancha: no es una referencia cuantitativa",
+    "focal_equivalente_mm": {
+     "perfil": 24.0,
+     "atras": 24.0
+    },
+    "focal_ficha_px": {
+     "perfil": 1331.2,
+     "atras": 1331.2
+    },
+    "rango_focal_ficha": [
+     0.8,
+     1.5
+    ]
+   },
+   "ventana_s": {
+    "antes_suelta": 2.0,
+    "despues_suelta": 0.8
+   },
+   "stride": 2,
+   "puntaje_minimo": 0.5,
+   "cuadros_emparejados": 837,
+   "observaciones_usadas_pct": 99.1,
+   "focal_perfil_px": 1996.8,
+   "focal_atras_px": 1708.2,
+   "angulo_entre_camaras_grados": 91.9,
+   "costo_calibracion": 265984,
+   "reproyeccion_px": {
+    "perfil": {
+     "mediana": 5.08,
+     "p90": 13.76,
+     "peor_cuadro_mediana": 16.8
+    },
+    "atras": {
+     "mediana": 7.39,
+     "p90": 20.03,
+     "peor_cuadro_mediana": 23.73
+    }
+   },
+   "reproyeccion_mediana_por_articulacion_px": {
+    "nariz": 6.8,
+    "ojo_izq": 6.6,
+    "ojo_der": 6.1,
+    "oreja_izq": 5.0,
+    "oreja_der": 5.3,
+    "hombro_izq": 6.2,
+    "hombro_der": 5.5,
+    "codo_izq": 9.8,
+    "codo_der": 7.7,
+    "muneca_izq": 12.7,
+    "muneca_der": 14.2,
+    "cadera_izq": 6.8,
+    "cadera_der": 5.8,
+    "rodilla_izq": 10.6,
+    "rodilla_der": 6.1,
+    "tobillo_izq": 7.6,
+    "tobillo_der": 8.3,
+    "dedo_gordo_izq": 9.5,
+    "dedo_chico_izq": 7.6,
+    "talon_izq": 7.6,
+    "dedo_gordo_der": 8.6,
+    "dedo_chico_der": 8.1,
+    "talon_der": 7.2
+   },
+   "variacion_huesos_calibracion_pct": {
+    "muslo_izq": 4.6,
+    "pierna_izq": 3.7,
+    "muslo_der": 3.5,
+    "pierna_der": 3.7,
+    "hombros": 6.2,
+    "caderas": 6.5,
+    "costado_izq": 4.1,
+    "costado_der": 3.7,
+    "orejas": 4.5
+   },
+   "variacion_huesos_control_pct": {
+    "brazo_izq": 5.9,
+    "antebrazo_izq": 14.4,
+    "brazo_der": 4.4,
+    "antebrazo_der": 10.1,
+    "pie_izq": 14.8,
+    "pie_der": 6.9
+   },
+   "correlacion_error_velocidad": 0.11
+  }
+ }
+}

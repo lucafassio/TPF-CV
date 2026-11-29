@@ -172,6 +172,18 @@
   dd { margin: 0; color: var(--muted); }
   @media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); } dd { margin-bottom: 8px; } }
 
+  /* video de revision por tanda */
+  [hidden] { display: none !important; }
+  .tanda-video { width: 100%; display: block; background: #000; border-radius: 8px; }
+  .tanda-picker { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tanda-picker button {
+    font-family: var(--font-mono); font-size: 0.8rem; padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+  }
+  .tanda-picker button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .tanda-picker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .video-missing { color: var(--muted); font-size: 0.92rem; }
+
   footer { color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 6px; }
 </style>
 
@@ -192,9 +204,10 @@
         <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
         <span class="score-num">19<small> / 19</small></span>
         <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
-        <p>13 avances registrados para el demo</p>
+        <p>14 avances registrados para el demo</p>
       </div>
       <div class="status-text">
+        <p><b>Ya vemos el esqueleto 3D de los 61 tiros, armado con dos camaras.</b> Juntamos la vista de perfil y la de atras de las seis tandas: en el video de revision el esqueleto cae sobre la persona en las dos vistas y el 3D tiene forma de persona. Es una referencia exploratoria: sirve para mirar, no para medir, hasta que tomemos las medidas de cancha. <a href="docs/grabacion/triangulacion.md">Ver los resultados</a>.</p>
         <p><b>El demo de rodilla analiza un tiro en unos 3 a 4 segundos con la RTX 4060.</b> En los tres recortes probados, la placa de video dio la misma devolución, el mismo ángulo mostrado y el mismo cuadro que la CPU. La suelta se indica a mano y el comando guarda una imagen con la rodilla marcada. <a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Ver los tiempos y cómo correrlo</a>.</p>
         <p><b>La suelta sigue marcada a mano.</b> En seis tiros de perfil, el detector encontró la pelota en 59 de 102 cuadros donde se veía. Con la posición de la mano o la muñeca se pudo estimar la suelta en tres de los seis tiros. El operador indica ese momento en el demo. <a href="docs/piloto/pelota-suelta.md">Ver la prueba</a>.</p>
         <p><b>La base del dedo medio permite medir la muñeca en más cuadros.</b> Cerca de la suelta pudimos comparar el ángulo en 35 de 36 cuadros con el medio y en 6 con los tres nudillos. Los saltos del modelo todavía pueden generar correcciones falsas. <a href="docs/piloto/validacion-muneca-perfil.md">Ver la validación</a>.</p>
@@ -269,6 +282,7 @@
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/50">Evaluar los dedos desde atrás y posponer ambos avisos</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/48#issuecomment-7251075426">Revisar la muñeca de perfil y posponer el aviso</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/54">Preparar los cuadros y la planilla para medir en cancha</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/grabacion/triangulacion.md">Esqueleto 3D de los 61 tiros desde dos camaras (exploratorio)</a></div>
         <div class="ticket"><span class="chip blocked">Equipo</span><a href="https://github.com/lucafassio/TPF-CV/issues/38#issuecomment-7248179718">Medir la cancha para calibrar los videos existentes y evaluar cuándo mejora el 3D</a></div>
         <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>
       </div>
@@ -281,6 +295,29 @@
       <p>Resumen de cada investigacion. El documento completo, con referencias, esta en el link de cada tarjeta.</p>
     </div>
     <div class="findings">
+
+      <article class="finding wide">
+        <span class="eyebrow">Grabacion con dos camaras</span>
+        <h3>El esqueleto 3D de los 61 tiros ya se puede mirar</h3>
+        <div class="tanda-picker" role="group" aria-label="Elegir tanda">
+          <button type="button" data-tanda="1" aria-pressed="true">Tanda 1</button>
+          <button type="button" data-tanda="2" aria-pressed="false">Tanda 2</button>
+          <button type="button" data-tanda="3" aria-pressed="false">Tanda 3</button>
+          <button type="button" data-tanda="4" aria-pressed="false">Tanda 4</button>
+          <button type="button" data-tanda="5" aria-pressed="false">Tanda 5</button>
+          <button type="button" data-tanda="6" aria-pressed="false">Tanda 6</button>
+        </div>
+        <video id="tanda-video" class="tanda-video" controls preload="metadata" src="data/grabacion/revision/tanda_1.mp4"></video>
+        <p id="tanda-video-missing" class="video-missing" hidden>Video no disponible: no se sube al repo; se genera con <code>scripts/triangulacion_tandas.py</code>.</p>
+        <ul>
+          <li>Las dos camaras de cada tanda (perfil y atras) se juntan en un solo esqueleto 3D por cuadro: 5094 cuadros, con el 99 % de los puntos usables en las dos vistas.</li>
+          <li>El esqueleto 3D, vuelto a dibujar sobre cada video, cae a 2 a 5 pixeles de lo que vio el modelo de perfil y a 4 a 7 de atras: menos del 1 % de la altura de la persona, como en el primer test.</li>
+          <li>El brazo de tiro, que no se usa para ajustar, cambia de largo entre 3,5 y 7 % a lo largo de cada tanda (en el primer test, 5,5 %).</li>
+          <li>En cuatro de las seis tandas el zoom de la camara de perfil queda en el maximo que permitimos: sin medidas de cancha, las profundidades y los anchos son lo menos confiable.</li>
+        </ul>
+        <p class="so"><b>Para nosotros:</b> es una referencia para mirar, no para medir. Con las medidas de cancha se recalibra y recien ahi sirve para comparar numeros.</p>
+        <a href="docs/grabacion/triangulacion.md">Ver la tabla por tanda y los hallazgos</a>
+      </article>
 
       <article class="finding wide">
         <span class="eyebrow">Primer test propio</span>
@@ -478,3 +515,22 @@
   </footer>
 
 </div>
+
+<script>
+  // video de revision por tanda: si el archivo no esta (no se sube al repo), se avisa
+  const tandaVideo = document.getElementById('tanda-video');
+  const tandaMissing = document.getElementById('tanda-video-missing');
+  const showTandaMissing = () => { tandaVideo.hidden = true; tandaMissing.hidden = false; };
+  tandaVideo.addEventListener('error', showTandaMissing);
+  // la carga pudo fallar antes de que corra este script
+  if (tandaVideo.error) { showTandaMissing(); }
+  document.querySelectorAll('.tanda-picker button').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.tanda-picker button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      tandaVideo.hidden = false;
+      tandaMissing.hidden = true;
+      tandaVideo.src = `data/grabacion/revision/tanda_${button.dataset.tanda}.mp4`;
+      tandaVideo.load();
+    });
+  });
+</script>

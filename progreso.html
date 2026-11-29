@@ -204,7 +204,7 @@
         <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
         <span class="score-num">19<small> / 19</small></span>
         <div class="bar" role="img" aria-label="19 de 19 resueltas"><span style="width: 100%"></span></div>
-        <p>14 avances registrados para el demo</p>
+        <p>15 avances registrados para el demo</p>
       </div>
       <div class="status-text">
         <p><b>Ya vemos el esqueleto 3D de los 61 tiros, armado con dos camaras.</b> Juntamos la vista de perfil y la de atras de las seis tandas: en el video de revision el esqueleto cae sobre la persona en las dos vistas y el 3D tiene forma de persona. Es una referencia exploratoria: sirve para mirar, no para medir, hasta que tomemos las medidas de cancha. <a href="docs/grabacion/triangulacion.md">Ver los resultados</a>.</p>
@@ -213,7 +213,7 @@
         <p><b>La base del dedo medio permite medir la muñeca en más cuadros.</b> Cerca de la suelta pudimos comparar el ángulo en 35 de 36 cuadros con el medio y en 6 con los tres nudillos. Los saltos del modelo todavía pueden generar correcciones falsas. <a href="docs/piloto/validacion-muneca-perfil.md">Ver la validación</a>.</p>
         <p><b>Ya elegimos los recortes para medir la mano.</b> De perfil, el recorte adelantado permitió usar 76 de 77 cuadros en seis tiros reservados. Desde atrás, el recorte con 15 % de margen abarcó las 41 puntas visibles. Falta validar cuándo esas mediciones justifican una corrección. <a href="docs/piloto/configuracion-mano.md">Ver la configuración y cómo usarla</a>.</p>
         <p><b>Dos filtros detectaron los dos fallos grandes de seguimiento.</b> El de un recorte conservó 116 de 120 cuadros y el de tres recortes, 114. Vamos a comparar ambos en otros tiros. <a href="https://github.com/lucafassio/TPF-CV/blob/5f320a1941dd987f0f893aadc3774973c94c642b/docs/piloto/prototipo-seguimiento-muneca.md">Ver la comparación</a>.</p>
-        <p><b>Se pospone la devolución de «mano firme» de perfil.</b> Entre los 61 tiros revisados no se confirmó una apertura anticipada de la muñeca. En seis tiros reservados, el error mediano al medir el giro desde la carga fue de 6,78°. Para saber si el aviso funciona hacen falta aperturas anticipadas confirmadas en video. <a href="https://github.com/lucafassio/TPF-CV/issues/48#issuecomment-7251075426">Ver el resultado</a>.</p>
+        <p><b>El aviso de «mano firme» sigue pendiente.</b> En diez tiros nuevos de un tirador, los cinco intentos empezaron con la muñeca más abierta. El modelo distinguió esa diferencia de postura. Todavía falta confirmar una apertura sostenida después de la carga y antes del latigazo. Al medir el giro, el modelo tuvo un error mediano de 8,1° y dejó huecos en nueve tiros. <a href="https://github.com/lucafassio/TPF-CV/issues/57#issuecomment-7263330020">Ver la comparación de los diez tiros</a>.</p>
         <p><b>Se posponen los dos avisos sobre los dedos desde atrás.</b> En 21 tiros pudimos comprobar ambas separaciones en 11 y la posición del dedo medio respecto de la pelota en 15. En dos tiros, el modelo confundió el índice con el medio aunque el índice estaba visible. Faltan ejemplos con el gesto confirmado para medir cuántos avisos acertarían. <a href="https://github.com/lucafassio/TPF-CV/issues/50">Ver la evaluación</a>.</p>
         <p><b>Qué probamos con 3D.</b> Ya ajustamos la red que pasa de 2D a 3D con SPL y probamos profundidad e interpolación. Medir la cancha permitirá calibrar las dos cámaras de la grabación existente y evaluar si el 3D mejora algún chequeo.</p>
         <p><b>Ya grabamos 61 tiros con pelota.</b> Son seis tandas, con 30 tiros normales y 31 con consignas intencionales. Las tres vistas se alinearon por audio y ya se compararon los métodos de una cámara. La sesión es exploratoria porque faltan la calibración independiente y una distancia de verificación. <a href="docs/grabacion/README.md">Ver el registro de la grabación</a>.</p>
@@ -234,7 +234,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>El demo de rodilla ya corre en CPU o en una placa NVIDIA. Se posponen la devolución de muñeca de perfil y los dos avisos de dedos desde atrás. El kit de medición ya está listo. Falta tomar las medidas de cancha para calibrar la grabación existente.</p>
+      <p>El demo de rodilla ya corre en CPU o en una placa NVIDIA. La prueba de muñeca de perfil terminó y el aviso queda pendiente. También siguen pendientes los dos avisos de dedos desde atrás. El kit de medición ya está listo. Falta tomar las medidas de cancha para calibrar la grabación existente.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -281,6 +281,7 @@
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/configuracion-mano.md">Elegir los recortes para medir la muñeca y los dedos</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/50">Evaluar los dedos desde atrás y posponer ambos avisos</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/48#issuecomment-7251075426">Revisar la muñeca de perfil y posponer el aviso</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/57#issuecomment-7263330020">Comparar la muñeca en diez tiros nuevos de perfil</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/54">Preparar los cuadros y la planilla para medir en cancha</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/grabacion/triangulacion.md">Esqueleto 3D de los 61 tiros desde dos camaras (exploratorio)</a></div>
         <div class="ticket"><span class="chip blocked">Equipo</span><a href="https://github.com/lucafassio/TPF-CV/issues/38#issuecomment-7248179718">Medir la cancha para calibrar los videos existentes y evaluar cuándo mejora el 3D</a></div>

@@ -1,4 +1,4 @@
-"""Dar varias devoluciones después de un tiro filmado con una cámara de perfil."""
+"""Dar devoluciones después de un tiro filmado de perfil o desde atrás."""
 
 import argparse
 from math import ceil
@@ -17,9 +17,12 @@ from demo_rodilla import (
 )
 from evaluar_grabacion_monocular import eventos_perfil
 from evaluar_muneca import LADOS
-from piloto_chequeos import CHECK_RULES, FOLLOW_S, arm_elevation, axilla_angle, judge_check, middle, to_up
+from piloto_chequeos import (
+    CHECK_RULES, FOLLOW_S, arm_elevation, axilla_angle, find_onset, judge_check,
+    middle, onset_speed, to_up,
+)
 from piloto_inferencia import infer_body
-from prueba_una_camara import ARTICULACIONES, medir as medir_codos
+from prueba_una_camara import ARTICULACIONES, angulo_codo_cuerpo, medir as medir_codos
 from spl_common import angle
 
 
@@ -30,7 +33,10 @@ NOMBRES = {
     'codo-estirado': 'Codo estirado',
     'hombro-90': 'Hombro a 90 grados',
     'brazo-final': 'Altura del brazo al terminar',
+    'codo-cuerpo': 'Codo cerca del cuerpo',
 }
+CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave != 'codo-cuerpo'),
+                     'atras': ('codo-cuerpo',)}
 REGLAS = {regla['key']: regla for regla in CHECK_RULES}
 CORRECCIONES_BRAZO = {
     'hombro-90': ('Subí un poco el codo al arrancar', 'Bajá un poco el codo al arrancar'),
@@ -38,13 +44,17 @@ CORRECCIONES_BRAZO = {
 }
 FRACCION_VELOCIDAD_LANZAMIENTO = 0.3
 MIN_APERTURA_LANZAMIENTO = 15
+MIN_SUBIDA_CODO = 0.25  # Como fracción de la longitud del torso.
+MIN_BRAZO_VISIBLE = 0.40  # Fracción de su longitud aparente en cuadros claros.
+MARGEN_BORDE_TRASERO = 0.01  # Fracción del ancho de la imagen.
 
 
-def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano):
+def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil'):
     detector, cuerpo, *manos = modelos
     tiempos, poses, lecturas = [], [], []
     anterior = None
     indices_brazo = list(LADOS[mano][:4])
+    _, codo, _ = ARTICULACIONES[mano][0]
     captura.set(cv2.CAP_PROP_POS_FRAMES, primero)
     for cuadro in range(primero, ultimo + 1):
         if not captura.grab() or round(captura.get(cv2.CAP_PROP_POS_FRAMES)) != cuadro + 1:
@@ -54,10 +64,17 @@ def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, m
         ok, imagen = captura.retrieve()
         if not ok:
             raise ValueError(f'No se pudo decodificar el cuadro {cuadro}')
-        _, _, puntos, puntajes = infer_body(imagen, detector, cuerpo)
+        _, caja, puntos, puntajes = infer_body(imagen, detector, cuerpo)
         if cuadro in cuadros_cuerpo:
             tiempos.append(captura.get(cv2.CAP_PROP_POS_MSEC) / 1000)
-            poses.append(puntos_visibles(puntos, puntajes, imagen.shape, list(range(17))))
+            pose = puntos_visibles(puntos, puntajes, imagen.shape, list(range(17)))
+            if vista == 'atras' and caja is not None:
+                ancho = imagen.shape[1]
+                distancia = ancho - caja[2] if mano == 'derecha' else caja[0]
+                # RTMW puede ubicar el codo dentro de la imagen aunque esté recortado.
+                if distancia < MARGEN_BORDE_TRASERO * ancho:
+                    pose[codo] = np.nan
+            poses.append(pose)
         if cuadro in cuadros_mano:
             brazo = puntos_visibles(puntos, puntajes, imagen.shape, indices_brazo)
             actual = mf.medir(imagen, manos[0], brazo, mano) if mf.en_carga(brazo) else None
@@ -134,14 +151,81 @@ def medir_brazo_final(tiempos, poses, suelta, mano, paso):
     return int(ventana[maximo]), float(arm_elevation(brazo, either_direction=True)), ''
 
 
-def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo):
+def medir_codo_cuerpo(tiempos, poses, suelta, mano, paso):
+    """Devolver el inicio estimado y la devolución de codo para la vista trasera."""
+    antes = (tiempos >= suelta - BUSQUEDA_INICIO_S - 1e-8) & (tiempos <= suelta + 1e-8)
+    t, pose = tiempos[antes], poses[antes]
+    intervalos = np.diff(t)
+    if (len(t) < 5 or t[0] - (suelta - BUSQUEDA_INICIO_S) > 1.05 * paso
+            or suelta - t[-1] > 1.05 * paso or np.any((intervalos <= 0) | (intervalos > 1.5 * paso))):
+        return None, ('NA', None, 'Faltan cuadros previos a la suelta')
+
+    hombro, codo, _ = ARTICULACIONES[mano][0]
+    altura = -pose[:, codo, 1]
+    visible = np.isfinite(altura)
+    if not (visible[0] and visible[-1]) or np.count_nonzero(~visible) > 2:
+        return None, ('NA', None, 'Faltan cuadros claros del codo antes de soltar')
+
+    # Se rellenan huecos cortos para detectar el evento. El ángulo usa la pose original.
+    altura = np.interp(t, t[visible], altura[visible])
+    inicio = find_onset(altura, t, 0, len(t) - 1)
+    inicio_ambiguo = (None, ('NA', None, 'No se distingue el inicio del empuje'))
+    if not np.isfinite(inicio):
+        return inicio_ambiguo
+    indice = int(np.argmin(abs(t - inicio)))
+    if not 0 < indice < len(t) - 2:
+        return inicio_ambiguo
+
+    eje = middle(pose, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER) - middle(pose, pc.LEFT_HIP, pc.RIGHT_HIP)
+    torso = np.linalg.norm(eje, axis=1)
+    torso_claro = np.isfinite(torso) & (torso > 0)
+    if not torso_claro.any():
+        return inicio, ('NA', None, 'No se ven bien los hombros y la cadera')
+    if altura[indice:].max() - altura[indice] < MIN_SUBIDA_CODO * np.median(torso[torso_claro]):
+        return inicio_ambiguo
+
+    velocidad = onset_speed(altura, t)
+    pico = velocidad.max()
+    subidas = np.flatnonzero(np.diff(np.r_[False, velocidad >= 0.2 * pico, False]))
+    fuertes = sum(velocidad[i:j].max() >= 0.6 * pico for i, j in zip(subidas[::2], subidas[1::2]))
+    if fuertes > 1:
+        return inicio_ambiguo
+
+    # El inicio interpolado cae entre dos cuadros. Ambos deben sostener la devolución.
+    despues = int(np.searchsorted(t, inicio))
+    entorno = [despues] if t[despues] == inicio else [despues - 1, despues]
+    if not torso_claro[entorno].all():
+        return inicio, ('NA', None, 'No se ven bien los hombros y la cadera')
+
+    brazo = pose[:, codo] - pose[:, hombro]
+    longitud = np.linalg.norm(brazo, axis=1)
+    proporcion = np.divide(longitud, torso, out=np.full_like(torso, np.nan), where=torso_claro)
+    referencia = proporcion[np.isfinite(proporcion) & (proporcion > 0)]
+    if (not len(referencia) or not np.isfinite(proporcion[entorno]).all()
+            or np.any(proporcion[entorno] < MIN_BRAZO_VISIBLE * np.percentile(referencia, 90))):
+        return inicio, ('NA', None, 'Se ve muy poco del brazo al inicio del empuje')
+
+    angulos = angulo_codo_cuerpo(eje, brazo, mano)
+    regla = REGLAS['codo_cuerpo']
+    resultado = judge_check(regla, {'codo_cuerpo': angulos[indice]})
+    otro = entorno[-1] if indice == entorno[0] else entorno[0]
+    if judge_check(regla, {'codo_cuerpo': angulos[otro]})['text'] != resultado['text']:
+        return inicio, ('NA', None, 'El ángulo cruza un límite cerca del inicio')
+    detalle = resultado['text'].capitalize() or 'Dentro del rango'
+    return inicio, (resultado['state'], resultado['value'], detalle)
+
+
+def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil'):
+    if any(clave not in CHEQUEOS_POR_VISTA[vista] for clave in chequeos):
+        raise ValueError('Algún chequeo no corresponde a la vista de la cámara')
     captura = cv2.VideoCapture(str(video))
     try:
         fps, cuadro_suelta = datos_video(captura, suelta)
         total = int(captura.get(cv2.CAP_PROP_FRAME_COUNT))
         salto = max(1, round(fps / 15))
-        inicio = max(0, ceil((suelta - BUSQUEDA_INICIO_S - ANTES_DEL_INICIO_S) * fps / salto - 1) * salto)
-        fin_estimado = (suelta + FOLLOW_S) * fps
+        previo = BUSQUEDA_INICIO_S + (ANTES_DEL_INICIO_S if vista == 'perfil' else 0)
+        inicio = max(0, ceil((suelta - previo) * fps / salto - 1) * salto)
+        fin_estimado = (suelta + (FOLLOW_S if vista == 'perfil' else 0)) * fps
         if 'brazo-final' in chequeos:
             # Redondear hacia un cuadro posterior aunque la marca esté en la grilla de muestreo.
             fin_estimado += 1
@@ -160,7 +244,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo):
             cargados = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=bool(cuadros_mano))
             tiempos, poses, lecturas_mano = leer_pose(
                 captura, min(c[0] for c in activos), max(c[-1] for c in activos),
-                cuadros_cuerpo, cuadros_mano, cargados, mano,
+                cuadros_cuerpo, cuadros_mano, cargados, mano, vista=vista,
             )
 
         resultados = {}
@@ -174,7 +258,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo):
             estado = 'NA' if veredicto == mf.SIN_VEREDICTO else 'corregir' if veredicto == mf.AVISO else 'ok'
             detalle = mf.INDICACION if estado == 'corregir' else motivo or veredicto
             resultados['muneca'] = (estado, marca.grados if marca else None, detalle)
-        codos = [clave for clave in chequeos if clave.startswith('codo-')]
+        codos = [clave for clave in chequeos if clave in ('codo-armado', 'codo-estirado')]
         if codos or 'hombro-90' in chequeos:
             eventos = eventos_perfil(tiempos, poses, suelta, mano)
         if codos:
@@ -193,6 +277,8 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo):
         if 'brazo-final' in chequeos:
             _, grados, motivo = medir_brazo_final(tiempos, poses, suelta, mano, salto / fps)
             resultados['brazo-final'] = juzgar_brazo('brazo-final', grados, motivo)
+        if 'codo-cuerpo' in chequeos:
+            _, resultados['codo-cuerpo'] = medir_codo_cuerpo(tiempos, poses, suelta, mano, salto / fps)
 
         captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro_suelta)
         return leer_cuadro(captura, cuadro_suelta), {clave: resultados[clave] for clave in chequeos}
@@ -210,7 +296,7 @@ def juzgar_brazo(chequeo, grados, motivo):
     return resultado['state'], resultado['value'], resultado['text'] or 'Dentro del rango'
 
 
-def dibujar(imagen, resultados):
+def dibujar(imagen, resultados, vista='perfil'):
     alto, ancho = imagen.shape[:2]
     escala_foto = min(710 / alto, 600 / ancho)
     foto = cv2.resize(imagen, (round(ancho * escala_foto), round(alto * escala_foto)), interpolation=cv2.INTER_AREA)
@@ -224,7 +310,7 @@ def dibujar(imagen, resultados):
         cv2.putText(panel, letra, (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, color, grosor, cv2.LINE_AA)
 
     escribir('Tiro libre', 38, 75, 1.65, texto, 3)
-    escribir('Una camara de perfil', 40, 115, 0.65, tenue)
+    escribir('Una cámara de perfil' if vista == 'perfil' else 'Una cámara desde atrás', 40, 115, 0.65, tenue)
     for numero, (chequeo, (estado, valor, detalle)) in enumerate(resultados.items()):
         base = 175 + numero * 124
         cv2.line(panel, (39, base - 22), (650, base - 22), (57, 61, 64), 1, cv2.LINE_AA)
@@ -243,10 +329,11 @@ def dibujar(imagen, resultados):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('video', type=Path, help='video fijo de perfil del lado de la mano de tiro')
+    parser.add_argument('video', type=Path, help='video de una cámara fija')
     parser.add_argument('--suelta', type=float, required=True, help='segundo de la suelta desde el inicio del video')
     parser.add_argument('--mano', choices=PUNTOS, required=True)
-    parser.add_argument('--chequeos', choices=NOMBRES, nargs='+', default=list(NOMBRES))
+    parser.add_argument('--vista', choices=CHEQUEOS_POR_VISTA, default='perfil')
+    parser.add_argument('--chequeos', choices=NOMBRES, nargs='+', help='por defecto, los chequeos de la vista indicada')
     parser.add_argument('--salida', type=Path, required=True, help='PNG con las devoluciones del tiro')
     parser.add_argument('--modelos', type=Path, default=pc.MODELS_DIR)
     parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu')
@@ -254,11 +341,12 @@ def main():
     args = parser.parse_args()
     if args.hilos < 1 or args.salida.suffix.lower() != '.png' or args.video.resolve() == args.salida.resolve():
         parser.error('Usá al menos un hilo y una salida PNG distinta del video')
+    chequeos = tuple(dict.fromkeys(args.chequeos or CHEQUEOS_POR_VISTA[args.vista]))
     inicio = perf_counter()
     try:
-        imagen, resultados = analizar(args.video, args.mano, args.suelta, tuple(dict.fromkeys(args.chequeos)),
-                                      args.modelos, args.hilos, args.dispositivo)
-        ok, png = cv2.imencode('.png', dibujar(imagen, resultados))
+        imagen, resultados = analizar(args.video, args.mano, args.suelta, chequeos,
+                                      args.modelos, args.hilos, args.dispositivo, vista=args.vista)
+        ok, png = cv2.imencode('.png', dibujar(imagen, resultados, args.vista))
         if not ok:
             raise ValueError('No se pudo producir la imagen PNG')
         args.salida.parent.mkdir(parents=True, exist_ok=True)
@@ -268,7 +356,7 @@ def main():
     for clave, (estado, valor, detalle) in resultados.items():
         grados = f' ({valor:.1f}°)' if valor is not None else ''
         prefijo = 'Sin veredicto. ' if estado == 'NA' else ''
-        if estado == 'corregir' and clave in CORRECCIONES_BRAZO:
+        if estado == 'corregir' and (clave in CORRECCIONES_BRAZO or clave == 'codo-cuerpo'):
             prefijo = 'Corregir. '
         print(f'{NOMBRES[clave]} — {prefijo}{detalle}{grados}')
     print(f'Imagen: {args.salida}')

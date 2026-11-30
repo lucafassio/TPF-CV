@@ -47,6 +47,59 @@ En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros d
 
 **Altura cerca de los límites.** Alrededor de 45°, T2-02 coincide en el cuadro elegido y la lectura visual cruza el límite inferior. Alrededor de 60°, T1-01 muestra el brazo algo más alto en la lectura visual que en el demo. En T5-01, la lectura visual y la del demo se mantienen dentro del rango, con el demo más cerca de 60°. La comparación es exploratoria y el resultado cerca de los límites queda sensible al cuadro elegido y a dónde se ubican el hombro y la muñeca.
 
+### Codo cerca del cuerpo desde atrás
+
+Usá una cámara fija directamente detrás del tirador, con el video sin espejar. Dejá visibles el torso y el brazo de tiro durante al menos 1,15 s antes de soltar. Marcá la suelta en segundos desde el inicio del archivo. El comando toma tanto recortes como videos de una tanda completa.
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/IMG_2962.MOV --vista atras --mano derecha --suelta 2.6 --salida data/demo-atras/T4-01.png
+```
+
+El PNG muestra el cuadro de suelta. La terminal y el PNG muestran el ángulo firmado del segmento hombro–codo respecto del eje del torso en el inicio estimado del empuje. El [catálogo](../tecnica-objetivo/tabla.md) fija el rango de −5° a +10° inclusive. Por encima aparece «Codo abierto» y por debajo, «Codo muy adentro».
+
+El demo usa la subida del codo desde atrás para aproximar el inicio concéntrico. En esta vista la muñeca suele quedar tapada antes del empuje. Busca el arranque de la subida más rápida en los 1,15 s previos a la suelta, con un desplazamiento de al menos un cuarto de la longitud visible del torso. Se pueden interpolar hasta dos cuadros interiores para ubicar el inicio. El ángulo se toma del cuadro real más cercano. Ambos cuadros que encierran el inicio tienen que dar la misma devolución y permitir medir el brazo. Para detectar un brazo apenas visible, se pide que su longitud proyectada alcance el 40 % del percentil 90 de las longitudes visibles de esa ventana, normalizadas por el torso. Se descarta el punto del codo si la detección del tirador queda a menos del 1 % del ancho del cuadro del borde del lado de tiro. Si hay dos subidas comparables, se cruza un límite o faltan puntos claros, el demo muestra «Sin veredicto» con el motivo.
+
+#### Prueba con los videos de cancha
+
+Se corrió el demo en CPU con YOLOX y RTMW 2D sobre los originales traseros de las tandas 3 y 4, con la mano derecha y las marcas de [tiros.csv](../grabacion/tiros.csv). El [inicio registrado en el piloto](monocular-exploratoria/por_tiro.csv) viene de la subida de la muñeca en la vista de perfil, trasladada a la trasera por la diferencia entre las marcas de suelta. La diferencia absoluta con el inicio del demo tuvo una mediana de 23 ms y un máximo de 53 ms. La prueba compara ambas aproximaciones sobre tomas de un solo tirador.
+
+| Tiro | Suelta (s) | Inicio del registro (s) | Inicio desde atrás (s) | Resultado |
+| --- | ---: | ---: | ---: | --- |
+| T3-01 | 3,6 | 3,114 | 3,120 | 2,3°, en rango |
+| T3-02 | 11,3 | 10,778 | 10,747 | 5,7°, en rango |
+| T3-03 | 18,3 | 17,715 | 17,735 | 2,8°, en rango |
+| T3-04 | 24,8 | 24,170 | 24,221 | Sin veredicto, cambia entre 1,0° y −12,3° |
+| T3-05 | 32,0 | 31,546 | 31,564 | 6,3°, en rango |
+| T3-06 | 39,6 | 38,956 | 38,965 | 7,3°, en rango |
+| T3-07 | 44,1 | 43,557 | 43,598 | −2,4°, en rango |
+| T3-08 | 51,1 | 50,513 | 50,529 | 2,1°, en rango |
+| T3-09 | 60,3 | 59,679 | 59,732 | Sin veredicto, cambia entre −2,3° y −12,8° |
+| T3-10 | 67,1 | 66,450 | 66,473 | 2,2°, en rango |
+| T4-01 | 2,6 | 2,027 | 2,021 | 34,8°, codo abierto |
+| T4-02 | 9,8 | 9,206 | 9,178 | 31,0°, codo abierto |
+| T4-03 | 16,6 | 16,079 | 16,054 | 19,6°, codo abierto |
+| T4-04 | 24,1 | 23,401 | 23,372 | 21,2°, codo abierto |
+| T4-05 | 33,4 | 32,704 | 32,694 | 19,7°, codo abierto |
+
+En los cinco tiros con consigna hubo cinco avisos correctos. En los diez tiros normales hubo ocho resultados dentro del rango, cero avisos falsos y dos sin veredicto.
+
+Para el control de visibilidad se repitió T4-01 con los primeros 3 s del video y solo los 640 píxeles de la izquierda. Ese recorte deja el codo de tiro fuera de cuadro alrededor del empuje. Con la misma suelta de 2,6 s, el demo devolvió «Sin veredicto. Faltan cuadros claros del codo antes de soltar».
+
+#### Prueba con los otros tiradores
+
+Se corrieron en CPU los 30 tiros de P1 (mano izquierda) y P2 (mano derecha), desde los videos traseros originales de las tandas 1, 2 y 5 y con las sueltas registradas.
+
+| Tirador y consigna | Tiros | En rango | Codo abierto | Sin veredicto |
+| --- | ---: | ---: | ---: | ---: |
+| P1, tiro habitual | 10 | 4 | 4 | 2 |
+| P2, tiro habitual | 10 | 4 | 0 | 6 |
+| P2, sin flexionar las piernas | 5 | 0 | 3 | 2 |
+| P2, sin cargar el tiro ni hacer latigazo | 5 | 2 | 2 | 1 |
+
+Los cuatro avisos habituales de P1 fueron de 11,2° a 13,6° y coincidieron con el piloto. Entre los 20 tiros habituales, siete quedaron sin veredicto por cruzar un límite entre los cuadros alrededor del inicio y uno porque el inicio era ambiguo. En los 12 tiros habituales con veredicto, el demo y el piloto coincidieron en 10. «Habitual» describe la consigna del tiro y la sesión carece de etiquetas visuales de codo para estos 20 casos. La sensibilidad en otros tiradores sigue pendiente porque solo P3 grabó la consigna de abrir el codo.
+
+En los tiros habituales con inicio estimado, la diferencia absoluta mediana frente al registro fue de 116 ms para P1 (10 tiros, máximo de 122 ms) y de 65 ms para P2 (9 tiros, máximo de 143 ms). En T2-04 se revisaron los dos cuadros desde atrás. En el cuadro del piloto a 23,878 s el codo se ve más separado (12,2°). En el cuadro elegido por el demo a 24,012 s ya se acercó al torso (−1,0°). En las dos consignas de P2, los siete tiros con veredicto coincidieron con el piloto.
+
 ## Correr el demo
 
 1. Instalá los paquetes con `python -m pip install -r docs/piloto/requirements.txt`.

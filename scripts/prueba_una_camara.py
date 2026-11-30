@@ -29,6 +29,14 @@ def paso_medio(tiempos):
     return float(np.median(np.diff(tiempos)))
 
 
+def angulo_codo_cuerpo(eje, brazo_superior, mano):
+    """Ángulo desde el eje del tronco hacia abajo al hombro-codo, positivo hacia afuera."""
+    signo = -1 if mano == 'derecha' else 1
+    angulo = signo * signed(-eje, brazo_superior)
+    validos = (np.linalg.norm(eje, axis=-1) > 0) & (np.linalg.norm(brazo_superior, axis=-1) > 0)
+    return np.where(validos, angulo, np.nan)
+
+
 def medir(tiempos, puntos, eventos, mano, vista):
     """Medir los mismos chequeos en cada reconstrucción, en ejes x derecha / y abajo."""
     if len(tiempos) < 2:
@@ -73,14 +81,10 @@ def medir(tiempos, puntos, eventos, mano, vista):
         antebrazo = (muneca - codo)[:, :2]
         brazo_superior = (codo - hombro)[:, :2]
         signo = 1 if mano == 'derecha' else -1
-        for chequeo, vector_a, vector_b, evento, direccion in (
-            ('antebrazo', eje, antebrazo, lanzamiento, signo),
-            ('codo_cuerpo', -eje, brazo_superior, concentrico, -signo),
-        ):
-            angulo = direccion * signed(vector_a, vector_b)
-            angulo[(np.linalg.norm(vector_a, axis=1) == 0) |
-                   (np.linalg.norm(vector_b, axis=1) == 0)] = np.nan
-            lecturas[chequeo] = en_evento(angulo, evento)
+        angulo_antebrazo = signo * signed(eje, antebrazo)
+        angulo_antebrazo[(np.linalg.norm(eje, axis=1) == 0) | (np.linalg.norm(antebrazo, axis=1) == 0)] = np.nan
+        lecturas['antebrazo'] = en_evento(angulo_antebrazo, lanzamiento)
+        lecturas['codo_cuerpo'] = en_evento(angulo_codo_cuerpo(eje, brazo_superior, mano), concentrico)
     return lecturas
 
 

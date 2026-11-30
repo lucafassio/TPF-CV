@@ -297,6 +297,12 @@ def find_shots(series, times, release_window=None):
     return shots
 
 
+def onset_speed(values, times):
+    # La ventana se expresa en tiempo para adaptarse a la cadencia de muestreo.
+    window = max(3, int(round(ONSET_SMOOTH_S / np.median(np.diff(times)))) | 1)
+    return np.gradient(smooth(values, window), times)
+
+
 def find_onset(values, times, low, high):
     '''
     Encuentra cuando arranca la subida mas rapida, yendo hacia atras hasta el 20% de su velocidad.
@@ -308,9 +314,7 @@ def find_onset(values, times, low, high):
         Returns:
             onset_s (float): tiempo de arranque, o NaN si la serie nunca sube o el arranque queda antes de la ventana.
     '''
-    # la ventana va en tiempo para que el numero no cambie con los cuadros por segundo
-    window = max(3, int(round(ONSET_SMOOTH_S / np.median(np.diff(times)))) | 1)
-    speed = np.gradient(smooth(values, window), times)
+    speed = onset_speed(values, times)
     if not np.isfinite(speed[low:high + 1]).any() or np.nanmax(speed[low:high + 1]) <= 0:
         return np.nan
     index = low + int(np.nanargmax(speed[low:high + 1]))

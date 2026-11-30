@@ -98,6 +98,14 @@ def middle(points, a, b):
     return (points[:, a] + points[:, b]) / 2
 
 
+def forehead_height(points):
+    """Estimar la altura de la frente y el largo nariz–tobillos, con y hacia arriba."""
+    ankles = middle(points, pc.LEFT_ANKLE, pc.RIGHT_ANKLE)
+    length = np.linalg.norm(points[:, pc.NOSE] - ankles, axis=1)
+    eyes = middle(points, pc.LEFT_EYE, pc.RIGHT_EYE)
+    return eyes[:, 1] + 0.046 * length, length
+
+
 def smooth(values, window):
     '''
     Suaviza una serie con media movil solo para ubicar eventos, nunca para medir.
@@ -134,8 +142,7 @@ def build_profile_series(body, hands):
     shoulder, hip, ankle = middle(p, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER), middle(p, pc.LEFT_HIP, pc.RIGHT_HIP), middle(p, pc.LEFT_ANKLE, pc.RIGHT_ANKLE)
     axis = shoulder - hip
     r_shoulder, r_elbow, r_wrist = p[:, pc.RIGHT_SHOULDER], p[:, pc.RIGHT_ELBOW], p[:, pc.RIGHT_WRIST]
-    nose_ankle = np.linalg.norm(p[:, pc.NOSE] - ankle, axis=1)
-    eyes_y = middle(p, pc.LEFT_EYE, pc.RIGHT_EYE)[:, 1]
+    forehead, nose_ankle = forehead_height(p)
     vertical = np.tile([0, 1.0], (len(p), 1))
     series = {
         'rodilla': angle(p[:, pc.RIGHT_HIP] - p[:, pc.RIGHT_KNEE], p[:, pc.RIGHT_ANKLE] - p[:, pc.RIGHT_KNEE]),
@@ -146,7 +153,7 @@ def build_profile_series(body, hands):
         'tronco_quebrado': -signed(hip - ankle, shoulder - hip),
         'cuerpo_inclinado': -signed(vertical, shoulder - ankle),
         'brazo_horizontal': arm_elevation(r_wrist - r_shoulder),
-        'frente': (r_wrist[:, 1] - eyes_y) / nose_ankle - 0.046,
+        'frente': (r_wrist[:, 1] - forehead) / nose_ankle,
         'pie_adelantado': 100 * (p[:, pc.RIGHT_ANKLE, 0] - p[:, pc.LEFT_ANKLE, 0]) / nose_ankle,
         'muneca_y': r_wrist[:, 1],
         'muneca_relativa': (r_wrist[:, 1] - r_shoulder[:, 1]) / np.linalg.norm(axis, axis=1),

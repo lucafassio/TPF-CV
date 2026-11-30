@@ -18,8 +18,8 @@ from demo_rodilla import (
 from evaluar_grabacion_monocular import eventos_perfil
 from evaluar_muneca import LADOS
 from piloto_chequeos import (
-    CHECK_RULES, FOLLOW_S, arm_elevation, axilla_angle, find_onset, judge_check,
-    middle, onset_speed, to_up,
+    CHECK_RULES, FOLLOW_S, MARGINS, arm_elevation, axilla_angle, find_onset,
+    forehead_height, judge_check, middle, onset_speed, smooth, to_up,
 )
 from piloto_inferencia import infer_body
 from prueba_una_camara import ARTICULACIONES, angulo_codo_cuerpo, medir as medir_codos
@@ -33,6 +33,8 @@ NOMBRES = {
     'codo-estirado': 'Codo estirado',
     'hombro-90': 'Hombro a 90 grados',
     'brazo-final': 'Altura del brazo al terminar',
+    'llegada-coordinada': 'Llegada coordinada',
+    'liberacion-frente': 'Altura de liberación',
     'codo-cuerpo': 'Codo cerca del cuerpo',
 }
 CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave != 'codo-cuerpo'),
@@ -47,6 +49,10 @@ MIN_APERTURA_LANZAMIENTO = 15
 MIN_SUBIDA_CODO = 0.25  # Como fracción de la longitud del torso.
 MIN_BRAZO_VISIBLE = 0.40  # Fracción de su longitud aparente en cuadros claros.
 MARGEN_BORDE_TRASERO = 0.01  # Fracción del ancho de la imagen.
+LLEGADA_PREVIA_S = 0.75
+LLEGADA_SEGUIMIENTO_S = 0.40
+MIN_APERTURA_RODILLA = 10
+TOLERANCIA_PICO_RODILLA = 3
 
 
 def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil'):
@@ -151,6 +157,56 @@ def medir_brazo_final(tiempos, poses, suelta, mano, paso):
     return int(ventana[maximo]), float(arm_elevation(brazo, either_direction=True)), ''
 
 
+def medir_llegada(tiempos, poses, indice_suelta, mano, paso):
+    """Medir los milisegundos de la suelta a la máxima extensión de rodilla."""
+    suelta = tiempos[indice_suelta]
+    if indice_suelta < 3 or tiempos[-1] - suelta < FOLLOW_S - 0.5 * paso:
+        return 'NA', None, 'El recorte no cubre la extensión de rodilla'
+
+    cadera, rodilla, tobillo = np.moveaxis(poses[:, PUNTOS[mano][1:]], 1, 0)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        apertura = angle(cadera - rodilla, tobillo - rodilla)
+    intervalos = np.diff(tiempos)
+    if not np.isfinite(apertura).all() or np.any((intervalos <= 0) | (intervalos > 1.5 * paso)):
+        return 'NA', None, 'Faltan cuadros claros de la pierna de tiro'
+
+    apertura = smooth(apertura, 3)
+    fondo = int(np.argmin(apertura[:indice_suelta + 1]))
+    pico = apertura[fondo:].max()
+    if pico - apertura[fondo] < MIN_APERTURA_RODILLA:
+        return 'NA', None, 'No se distingue una extensión clara de rodilla'
+
+    # Dos máximos que difieren por pocos grados pueden ser la misma extensión sostenida.
+    centro = apertura[1:-1]
+    picos = np.flatnonzero((centro >= apertura[:-2]) & (centro >= apertura[2:])
+                           & (centro >= pico - TOLERANCIA_PICO_RODILLA)) + 1
+    picos = picos[(picos > fondo) & (picos < len(tiempos) - 2)]
+    if not len(picos):
+        return 'NA', None, 'La rodilla sigue extendiéndose al final'
+    maximo = picos[0]
+
+    desfase = 1000 * (tiempos[maximo] - suelta)
+    margen = MARGINS['llegada_coordinada_ms']
+    if abs(desfase) <= margen + 1e-8:
+        return 'ok', desfase, 'La rodilla y la suelta llegan coordinadas'
+    orden = 'después' if desfase > 0 else 'antes'
+    return 'corregir', desfase, f'La rodilla termina de extenderse {orden} de soltar'
+
+
+def medir_liberacion(pose, mano):
+    """Comparar la muñeca de tiro con la frente en el cuadro marcado."""
+    puntos = to_up(pose[None])
+    frente, largo = forehead_height(puntos)
+    muneca_y = puntos[0, PUNTOS[mano][0], 1]
+    if not np.isfinite([frente[0], largo[0], muneca_y]).all() or largo[0] <= 0 or frente[0] > 0:
+        return 'NA', None, 'Faltan referencias visibles de frente o muñeca'
+
+    diferencia = float(100 * (muneca_y - frente[0]) / largo[0])
+    if diferencia > 0:
+        return 'ok', diferencia, 'La muñeca supera la frente estimada'
+    return 'corregir', diferencia, 'La muñeca no supera la frente estimada'
+
+
 def medir_codo_cuerpo(tiempos, poses, suelta, mano, paso):
     """Devolver el inicio estimado y la devolución de codo para la vista trasera."""
     antes = (tiempos >= suelta - BUSQUEDA_INICIO_S - 1e-8) & (tiempos <= suelta + 1e-8)
@@ -235,9 +291,22 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
         cuadros_mano = range(0)
         if 'muneca' in chequeos and primero_mano >= 0 and ultimo_mano - primero_mano >= 3:
             cuadros_mano = range(primero_mano, ultimo_mano + 1)
-        cuadros_cuerpo = range(0) if chequeos == ('muneca',) else range(inicio, fin + 1, salto)
-        if 'brazo-final' in chequeos and cuadros_cuerpo[-1] < fin:
-            cuadros_cuerpo = (*cuadros_cuerpo, fin)
+        cuadros_base = range(0)
+        if any(clave not in ('muneca', 'llegada-coordinada', 'liberacion-frente') for clave in chequeos):
+            cuadros_base = range(inicio, fin + 1, salto)
+            if 'brazo-final' in chequeos and cuadros_base[-1] < fin:
+                cuadros_base = (*cuadros_base, fin)
+
+        cuadros_llegada = range(0)
+        salto_llegada = max(1, round(fps / 30))
+        if 'llegada-coordinada' in chequeos:
+            previos = ceil(LLEGADA_PREVIA_S * fps / salto_llegada)
+            posteriores = ceil(LLEGADA_SEGUIMIENTO_S * fps / salto_llegada)
+            primero = cuadro_suelta - min(previos, cuadro_suelta // salto_llegada) * salto_llegada
+            ultimo = min(total - 1, cuadro_suelta + posteriores * salto_llegada)
+            cuadros_llegada = range(primero, ultimo + 1, salto_llegada)
+        cuadros_liberacion = (cuadro_suelta,) if 'liberacion-frente' in chequeos else ()
+        cuadros_cuerpo = sorted(set(cuadros_base).union(cuadros_llegada, cuadros_liberacion))
         tiempos, poses, lecturas_mano = np.empty(0), np.empty((0, 17, 2)), []
         if cuadros_cuerpo or cuadros_mano:
             activos = [cuadros for cuadros in (cuadros_cuerpo, cuadros_mano) if cuadros]
@@ -248,6 +317,17 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             )
 
         resultados = {}
+        if 'llegada-coordinada' in chequeos:
+            indices = np.searchsorted(cuadros_cuerpo, cuadros_llegada)
+            resultados['llegada-coordinada'] = medir_llegada(
+                tiempos[indices], poses[indices], cuadros_llegada.index(cuadro_suelta), mano, salto_llegada / fps,
+            )
+        if 'liberacion-frente' in chequeos:
+            indice = np.searchsorted(cuadros_cuerpo, cuadro_suelta)
+            resultados['liberacion-frente'] = medir_liberacion(poses[indice], mano)
+
+        indices = np.searchsorted(cuadros_cuerpo, cuadros_base)
+        tiempos, poses = tiempos[indices], poses[indices]
         if 'rodilla' in chequeos:
             antes = tiempos <= suelta
             _, grados, veredicto, motivo = evaluar_rodilla(tiempos[antes], poses[antes][:, PUNTOS[mano]], suelta, salto / fps)
@@ -296,6 +376,16 @@ def juzgar_brazo(chequeo, grados, motivo):
     return resultado['state'], resultado['value'], resultado['text'] or 'Dentro del rango'
 
 
+def formatear_medida(chequeo, valor, *, en_panel=False):
+    if valor is None:
+        return ''
+    if chequeo == 'llegada-coordinada':
+        return f'{valor:+.1f} ms'
+    if chequeo == 'liberacion-frente':
+        return f'{valor:+.1f} % del largo'
+    return f'{valor:.1f} grados' if en_panel else f'{valor:.1f}°'
+
+
 def dibujar(imagen, resultados, vista='perfil'):
     alto, ancho = imagen.shape[:2]
     escala_foto = min(710 / alto, 600 / ancho)
@@ -316,9 +406,11 @@ def dibujar(imagen, resultados, vista='perfil'):
         cv2.line(panel, (39, base - 22), (650, base - 22), (57, 61, 64), 1, cv2.LINE_AA)
         escribir(NOMBRES[chequeo], 40, base + 11, 0.78, texto, 2)
         estado_texto = {'ok': 'En rango', 'corregir': 'Corregir', 'NA': 'Sin veredicto'}[estado]
-        grados = '' if valor is None else f'  |  {valor:.1f} grados'
-        escribir(f'{estado_texto}{grados}', 40, base + 45, 0.68, colores[estado], 2)
-        if estado != 'ok':
+        medida = formatear_medida(chequeo, valor, en_panel=True)
+        if medida:
+            estado_texto += f'  |  {medida}'
+        escribir(estado_texto, 40, base + 45, 0.68, colores[estado], 2)
+        if estado != 'ok' or chequeo in ('llegada-coordinada', 'liberacion-frente'):
             escribir(detalle, 40, base + 76, 0.61, tenue)
 
     margen = (alto_panel - foto.shape[0]) // 2
@@ -354,11 +446,13 @@ def main():
     except (OSError, ValueError, cv2.error) as error:
         parser.error(str(error))
     for clave, (estado, valor, detalle) in resultados.items():
-        grados = f' ({valor:.1f}°)' if valor is not None else ''
+        medida = formatear_medida(clave, valor)
         prefijo = 'Sin veredicto. ' if estado == 'NA' else ''
-        if estado == 'corregir' and (clave in CORRECCIONES_BRAZO or clave == 'codo-cuerpo'):
+        if estado == 'corregir' and (clave in CORRECCIONES_BRAZO
+                                     or clave in ('codo-cuerpo', 'llegada-coordinada', 'liberacion-frente')):
             prefijo = 'Corregir. '
-        print(f'{NOMBRES[clave]} — {prefijo}{detalle}{grados}')
+        sufijo = f' ({medida})' if medida else ''
+        print(f'{NOMBRES[clave]} — {prefijo}{detalle}{sufijo}')
     print(f'Imagen: {args.salida}')
     print(f'Tiempo total: {perf_counter() - inicio:.2f} s')
 

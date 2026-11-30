@@ -1,0 +1,26 @@
+{
+  "1": {
+    "perfil": {"tiro": {"cuadro": 762, "xy": [535, 1380]}, "circulo": {"cuadro": 762, "xy": [296, 1392]}},
+    "atras": {"tiro": {"cuadro": 618, "xy": [612, 1554]}, "circulo": {"cuadro": 2046, "xy": [588, 1407]}}
+  },
+  "2": {
+    "perfil": {"tiro": {"cuadro": 534, "xy": [412, 1357]}, "circulo": {"cuadro": 534, "xy": [712, 1363]}},
+    "atras": {"tiro": {"cuadro": 558, "xy": [547, 1686]}, "circulo": {"cuadro": 526, "xy": [564, 1506]}}
+  },
+  "3": {
+    "perfil": {"tiro": {"cuadro": 504, "xy": [345, 1325]}, "circulo": {"cuadro": 504, "xy": [725, 1326]}},
+    "atras": {"tiro": {"cuadro": 618, "xy": [466, 1772]}, "circulo": {"cuadro": 688, "xy": [510, 1510]}}
+  },
+  "4": {
+    "perfil": {"tiro": {"cuadro": 816, "xy": [505, 1203]}, "circulo": {"cuadro": 816, "xy": [783, 1208]}},
+    "atras": {"tiro": {"cuadro": 528, "xy": [547, 1624]}, "circulo": {"cuadro": 528, "xy": [539, 1462]}}
+  },
+  "5": {
+    "perfil": {"tiro": {"cuadro": 684, "xy": [454, 1328]}, "circulo": {"cuadro": 684, "xy": [730, 1332]}},
+    "atras": {"tiro": {"cuadro": 546, "xy": [485, 1670]}, "circulo": {"cuadro": 3024, "xy": [497, 1463]}}
+  },
+  "6": {
+    "perfil": {"tiro": {"cuadro": 564, "xy": [498, 1340]}, "circulo": {"cuadro": 564, "xy": [792, 1348]}},
+    "atras": {"tiro": {"cuadro": 660, "xy": [588, 1635]}, "circulo": {"cuadro": 660, "xy": [585, 1485]}}
+  }
+}

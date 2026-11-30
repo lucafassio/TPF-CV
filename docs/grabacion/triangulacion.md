@@ -6,6 +6,9 @@ estabilizar cada camara con el fondo, calibrar con el propio esqueleto y triangu
 por cuadro. **Es exploratoria**: no hay medidas de cancha ni patron de calibracion, asi que
 no sirve como referencia cuantitativa hasta que se calibre con medidas.
 
+El flujo con [medidas de cancha y verificación independiente](calibracion_cancha.md)
+reutiliza las poses y homografías de este proceso.
+
 ## Como correrlo
 
 Necesita los clips de perfil (`2026*.mp4`) y de atras (`IMG_29*.MOV`) en

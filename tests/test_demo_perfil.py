@@ -8,7 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
-from demo_perfil import analizar, juzgar_brazo, medir_brazo_final, medir_hombro
+from demo_perfil import analizar, juzgar_brazo, medir_brazo_final, medir_codo_cuerpo, medir_hombro
 from prueba_una_camara import ARTICULACIONES
 
 
@@ -79,7 +79,7 @@ class DemoPerfilTests(unittest.TestCase):
         aperturas = np.full(len(self.tiempos), 160.0)
         poses = self.pose_de_perfil('derecha', aperturas, 40)
 
-        def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano):
+        def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista):
             cuadros = np.asarray(cuadros_cuerpo)
             return cuadros / fps - 0.001, poses[cuadros], []
 
@@ -99,6 +99,62 @@ class DemoPerfilTests(unittest.TestCase):
                 self.assertEqual(juzgar_brazo(clave, alto, '')[0], 'ok')
                 self.assertEqual(juzgar_brazo(clave, bajo - 1, '')[0], 'corregir')
                 self.assertEqual(juzgar_brazo(clave, alto + 1, '')[0], 'corregir')
+
+
+class DemoTraseraTests(unittest.TestCase):
+    paso = 0.05
+    tiempos = np.arange(25) * paso
+    suelta = 1.2
+
+    def pose_trasera(self, mano, grados, subida):
+        poses = np.full((len(self.tiempos), 17, 2), np.nan)
+        poses[:, [5, 6]] = [(80, 130), (120, 130)]
+        poses[:, [11, 12]] = [(85, 210), (115, 210)]
+        hombro, codo, _ = ARTICULACIONES[mano][0]
+        sentido = 1 if mano == 'derecha' else -1
+        radianes = np.deg2rad(grados)
+        poses[:, codo] = poses[:, hombro] + 40 * np.array([sentido * np.sin(radianes), np.cos(radianes)])
+        poses[:, :, 1] -= subida[:, None]
+        return poses
+
+    def test_codo_abierto_mantiene_el_signo_para_ambas_manos_sin_ver_la_muneca(self):
+        subida = 48 * np.clip((self.tiempos - 0.5) / 0.25, 0, 1)
+        for mano in ARTICULACIONES:
+            with self.subTest(mano=mano):
+                poses = self.pose_trasera(mano, 20, subida)
+                inicio, resultado = medir_codo_cuerpo(self.tiempos, poses, self.suelta, mano, self.paso)
+                self.assertAlmostEqual(inicio, 0.45, delta=self.paso)
+                self.assertEqual(resultado, ('corregir', 20.0, 'Codo abierto'))
+
+    def test_codo_sin_veredicto_si_hay_dos_subidas_posibles(self):
+        primera = 48 * np.clip((self.tiempos - 0.15) / 0.2, 0, 1)
+        segunda = 48 * np.clip((self.tiempos - 0.65) / 0.2, 0, 1)
+        poses = self.pose_trasera('derecha', 20, primera + segunda)
+        inicio, resultado = medir_codo_cuerpo(self.tiempos, poses, self.suelta, 'derecha', self.paso)
+        self.assertIsNone(inicio)
+        self.assertEqual(resultado[:2], ('NA', None))
+        self.assertIn('inicio del empuje', resultado[2])
+
+    def test_codo_sin_veredicto_si_falta_el_brazo_en_un_cuadro_que_encierra_el_inicio(self):
+        subida = 48 * np.clip((self.tiempos - 0.5) / 0.25, 0, 1)
+        poses = self.pose_trasera('derecha', 20, subida)
+        inicio, _ = medir_codo_cuerpo(self.tiempos, poses, self.suelta, 'derecha', self.paso)
+        cuadro = int(np.searchsorted(self.tiempos, inicio))
+        poses[cuadro, 8, 0] = np.nan
+        inicio, resultado = medir_codo_cuerpo(self.tiempos, poses, self.suelta, 'derecha', self.paso)
+        self.assertIsNotNone(inicio)
+        self.assertEqual(resultado[:2], ('NA', None))
+        self.assertIn('poco del brazo', resultado[2])
+
+    def test_codo_sin_veredicto_si_los_cuadros_alrededor_del_inicio_cruzan_el_rango(self):
+        subida = 48 * np.clip((self.tiempos - 0.5) / 0.25, 0, 1)
+        poses = self.pose_trasera('derecha', 20, subida)
+        inicio, _ = medir_codo_cuerpo(self.tiempos, poses, self.suelta, 'derecha', self.paso)
+        cuadro = int(np.searchsorted(self.tiempos, inicio))
+        poses[cuadro, 8, 0] = poses[cuadro, 6, 0]
+        _, resultado = medir_codo_cuerpo(self.tiempos, poses, self.suelta, 'derecha', self.paso)
+        self.assertEqual(resultado[:2], ('NA', None))
+        self.assertIn('cruza un límite', resultado[2])
 
 
 if __name__ == '__main__':

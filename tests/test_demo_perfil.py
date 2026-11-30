@@ -8,7 +8,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
-from demo_perfil import analizar, juzgar_brazo, medir_brazo_final, medir_codo_cuerpo, medir_hombro
+from demo_perfil import (
+    analizar, juzgar_brazo, medir_brazo_final, medir_codo_cuerpo, medir_hombro,
+    medir_liberacion, medir_llegada,
+)
+from demo_rodilla import PUNTOS
 from prueba_una_camara import ARTICULACIONES
 
 
@@ -99,6 +103,76 @@ class DemoPerfilTests(unittest.TestCase):
                 self.assertEqual(juzgar_brazo(clave, alto, '')[0], 'ok')
                 self.assertEqual(juzgar_brazo(clave, bajo - 1, '')[0], 'corregir')
                 self.assertEqual(juzgar_brazo(clave, alto + 1, '')[0], 'corregir')
+
+
+class DemoSueltaTests(unittest.TestCase):
+    def pose_de_rodilla(self, grados, mano):
+        radianes = np.deg2rad(grados)
+        poses = np.full((len(grados), 17, 2), np.nan)
+        cadera, rodilla, tobillo = PUNTOS[mano][1:]
+        poses[:, cadera] = (0, 0)
+        poses[:, rodilla] = (0, 1)
+        poses[:, tobillo] = np.stack((np.sin(radianes), 1 - np.cos(radianes)), axis=1)
+        return poses
+
+    def test_llegada_devuelve_desfase_firmado_e_incluye_los_limites(self):
+        paso = 0.025
+        tiempos = np.arange(-30, 17) * paso
+        for maximo, estado in [(-0.15, 'corregir'), (-0.10, 'ok'), (0.10, 'ok'), (0.15, 'corregir')]:
+            with self.subTest(maximo=maximo):
+                grados = 130 + 50 * np.clip(1 - np.abs(tiempos - maximo) / 0.3, 0, 1)
+                poses = self.pose_de_rodilla(grados, 'izquierda')
+                veredicto, desfase, _ = medir_llegada(tiempos, poses, 30, 'izquierda', paso)
+                self.assertEqual(veredicto, estado)
+                self.assertAlmostEqual(desfase, maximo * 1000)
+
+    def test_llegada_sin_veredicto_si_el_recorte_termina_durante_la_extension(self):
+        paso = 0.025
+        tiempos = np.arange(-30, 9) * paso
+        poses = self.pose_de_rodilla(np.linspace(110, 175, len(tiempos)), 'derecha')
+        self.assertEqual(medir_llegada(tiempos, poses, 30, 'derecha', paso)[:2], ('NA', None))
+
+    def test_llegada_elige_el_primer_pico_si_la_rodilla_permanece_extendida(self):
+        paso = 0.025
+        tiempos = np.arange(-20, 17) * paso
+        grados = np.interp(tiempos, [-0.5, 0.05, 0.15, 0.3, 0.4], [110, 175, 173, 177, 176])
+        poses = self.pose_de_rodilla(grados, 'derecha')
+        estado, desfase, _ = medir_llegada(tiempos, poses, 20, 'derecha', paso)
+        self.assertEqual(estado, 'ok')
+        self.assertAlmostEqual(desfase, 75)
+
+    def test_liberacion_usa_la_frente_estimada_y_la_muneca_de_tiro(self):
+        pose = np.full((17, 2), np.nan)
+        pose[0] = (25, 105)
+        pose[1:3] = [(23, 100), (27, 100)]
+        pose[15:17] = [(22, 205), (28, 205)]
+        pose[9], pose[10] = (25, 95), (25, 96)
+        self.assertEqual(medir_liberacion(pose, 'izquierda')[0], 'ok')
+        self.assertEqual(medir_liberacion(pose, 'derecha')[0], 'corregir')
+        pose[1] = np.nan
+        self.assertEqual(medir_liberacion(pose, 'izquierda')[:2], ('NA', None))
+
+    def test_cuadro_exacto_y_veredictos_independientes_en_una_sola_lectura(self):
+        fps, cuadro_suelta = 60, 61
+        captura = MagicMock()
+        captura.get.side_effect = {cv2.CAP_PROP_FPS: fps, cv2.CAP_PROP_FRAME_COUNT: 100}.__getitem__
+
+        def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista):
+            cuadros = np.asarray(cuadros_cuerpo)
+            poses = np.full((len(cuadros), 17, 2), np.nan)
+            fila = poses[np.searchsorted(cuadros, cuadro_suelta)]
+            fila[[0, 1, 2, 10, 15, 16]] = [(25, 105), (23, 100), (27, 100), (25, 90), (22, 205), (28, 205)]
+            return cuadros / fps, poses, []
+
+        with (patch('demo_perfil.cv2.VideoCapture', return_value=captura),
+              patch('demo_perfil.cargar_modelos'), patch('demo_perfil.leer_cuadro') as leer_suelta,
+              patch('demo_perfil.leer_pose', side_effect=leer_pose) as leer):
+            _, resultados = analizar('tiro.mp4', 'derecha', cuadro_suelta / fps,
+                                     ('llegada-coordinada', 'liberacion-frente'), None, 1, 'cpu')
+        leer.assert_called_once()
+        leer_suelta.assert_called_once_with(captura, cuadro_suelta)
+        self.assertEqual(resultados['llegada-coordinada'][:2], ('NA', None))
+        self.assertEqual(resultados['liberacion-frente'][0], 'ok')
 
 
 class DemoTraseraTests(unittest.TestCase):

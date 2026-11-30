@@ -4,13 +4,13 @@ El comando recibe un video con un solo tiro libre, la mano de tiro y el segundo 
 
 ## Varias devoluciones después de un tiro
 
-Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñeca visibles. El clip tiene que incluir alrededor de dos segundos antes de la suelta y al menos 0,2 s después. Marcá en segundos la liberación de la pelota y ejecutá el análisis del clip.
+Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñeca visibles. El clip tiene que incluir alrededor de dos segundos antes de la suelta y 0,4 s después. Marcá en segundos la liberación de la pelota y ejecutá el análisis del clip.
 
 ```sh
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar y altura del brazo al terminar. Muestra un renglón por chequeo en el PNG y en la terminal. Para medir solo los dos últimos, agregá `--chequeos hombro-90 brazo-final`. Las otras opciones son `rodilla`, `muneca`, `codo-armado` y `codo-estirado`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra un renglón por chequeo en el PNG y en la terminal. Para elegir qué medir, pasá `--chequeos` con una o varias opciones de entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
@@ -46,6 +46,38 @@ Se revisaron cuatro tiros de la [sesión exploratoria](../grabacion/README.md). 
 En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros de video antes de la lectura visual. En T3-02 el brazo ya se veía casi extendido en el cuadro 565 y siguió así hasta el 572, que fue el máximo entre los cuadros muestreados.
 
 **Altura cerca de los límites.** Alrededor de 45°, T2-02 coincide en el cuadro elegido y la lectura visual cruza el límite inferior. Alrededor de 60°, T1-01 muestra el brazo algo más alto en la lectura visual que en el demo. En T5-01, la lectura visual y la del demo se mantienen dentro del rango, con el demo más cerca de 60°. La comparación es exploratoria y el resultado cerca de los límites queda sensible al cuadro elegido y a dónde se ubican el hombro y la muñeca.
+
+### Llegada coordinada y altura de liberación
+
+Marcá el último contacto aparente entre la mano de tiro y la pelota. Incluí al menos 0,75 s antes y 0,4 s después de la suelta para cubrir toda la búsqueda de extensión.
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/20261124_141752.mp4 --suelta 38.857525 --mano derecha --chequeos llegada-coordinada liberacion-frente --salida data/demo-perfil/T6-06.png
+```
+
+- **Llegada coordinada** muestra el tiempo desde la suelta hasta la máxima extensión de la rodilla de tiro. Un valor positivo indica que la rodilla terminó de extenderse después de soltar. El rango inicial es de −100 a +100 ms inclusive. Se lee la pierna a unos 30 cuadros por segundo, se suaviza el ángulo de cadera–rodilla–tobillo con tres cuadros y se elige el primer pico a no más de 3° del máximo después del fondo de la flexión. Si faltan puntos claros, se abre menos de 10° o el recorte termina durante la extensión, muestra «Sin veredicto».
+- **Altura de liberación** compara la muñeca de tiro con la frente estimada en el cuadro exacto de la marca, el mismo que muestra el PNG. Según el [catálogo](../tecnica-objetivo/tabla.md), la frente se estima 4,6 % del largo nariz–punto medio de tobillos por encima del punto medio de los ojos. El porcentaje que informa el demo es la distancia vertical de la muñeca por encima o por debajo de esa frente, medida respecto al mismo largo. Si falta alguna referencia, el chequeo muestra «Sin veredicto».
+
+#### Validación en cancha
+
+Se revisaron cuadro a cuadro tres tiros habituales, uno de cada tirador, y los cinco tiros de la consigna «Soltar antes de terminar de subir». Los cuadros de suelta se marcaron en los originales de perfil de la [sesión exploratoria](../grabacion/README.md). La extensión visual se anotó como tramo porque la rodilla se mantiene casi recta durante varios cuadros. Los índices empiezan en cero.
+
+| Tiro | Suelta (cuadro · s) | Rodilla casi extendida en video (cuadros) | Llegada del demo | Muñeca respecto de la frente |
+| --- | --- | --- | --- | --- |
+| T1-01, izquierda | 371 · 6,184620 | 374–380 | +100,0 ms, en rango | +12,6 %, por encima |
+| T2-02, derecha | 598 · 9,964346 | 600–607 | +100,0 ms, en rango | +5,1 %, por encima |
+| T3-02, derecha | 562 · 9,364471 | 564–570 | +66,6 ms, en rango | +9,5 %, por encima |
+| T6-06, derecha | 2332 · 38,857525 | 2344–2352 | +333,3 ms, corregir | +7,4 %, por encima |
+| T6-07, derecha | 2900 · 48,321966 | 2912–2920 | +299,9 ms, corregir | +5,1 %, por encima |
+| T6-08, derecha | 3410 · 56,819966 | 3422–3430 | +299,9 ms, corregir | +3,9 %, por encima |
+| T6-09, derecha | 3927 · 65,434606 | 3940–3948 | +333,3 ms, corregir | +4,0 %, por encima |
+| T6-10, derecha | 4479 · 74,632443 | 4492–4500 | +333,3 ms, corregir | +8,2 %, por encima |
+
+La rodilla siguió extendiéndose después de soltar en los cinco tiros de la consigna y el demo avisó en los cinco. Los tres tiros habituales quedaron en rango. T1-01 y T2-02 dieron algo menos de 100 ms antes de redondear y quedan como casos límite. Mover la marca un cuadro, unos 17 ms, puede cambiar esa devolución. El pico de pose quedó hacia el final del tramo visual en los tiros de la consigna. En esta muestra hubo cero falsos avisos confirmados.
+
+En los ocho cuadros, la muñeca se veía por encima de la frente estimada. La muestra carece de tiros con la muñeca por debajo de esa referencia. Ese resultado y el caso de referencias ausentes se prueban con poses controladas.
+
+También se probaron tres recortes de esos videos. Al cortar T6-06 unos 117 ms después de soltar, la llegada quedó «Sin veredicto» y la altura se pudo medir. Al recortar la frente y la muñeca en T2-02, la altura quedó «Sin veredicto» y la llegada subió de +100,0 a +133,3 ms. Ese aviso es dudoso porque el encuadre cambió la estimación en un tiro habitual al límite. Al recortar la rodilla y los tobillos de T2-02, ambos chequeos quedaron «Sin veredicto».
 
 ### Codo cerca del cuerpo desde atrás
 

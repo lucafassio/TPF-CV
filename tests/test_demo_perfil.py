@@ -114,16 +114,38 @@ class DemoArranqueTests(unittest.TestCase):
         return {
             'rodilla': np.interp(t, [0.8, 1.05, 1.25, 1.6], [160, 115, 115, 175]),
             'tronco': np.interp(t, [1.13, 1.5], [110, 160]),
-            'axila': np.interp(t, [0.99, 1.4], [50, 155]),
+            'brazo': np.interp(t, [0.99, 1.4], [50, 155]),
         }
+
+    def test_inclinar_el_tronco_no_adelanta_el_arranque_del_brazo(self):
+        t = self.tiempos
+        poses = np.full((len(t), 17, 2), np.nan)
+        inclinacion = np.deg2rad(np.interp(t, [0.7, 1.15, 1.23, 1.58], [5, 48, 48, 7]))
+        hombros = np.column_stack((np.sin(inclinacion), -np.cos(inclinacion)))
+        poses[:, [5, 6]] = hombros[:, None]
+        poses[:, [11, 12]] = (0, 0)
+        poses[:, [13, 14]] = (0, 1)
+        rodilla = np.deg2rad(self.angulos()['rodilla'])
+        tobillos = np.column_stack((np.sin(rodilla), 1 - np.cos(rodilla)))
+        poses[:, [15, 16]] = tobillos[:, None]
+        elevacion = np.deg2rad(np.interp(t, [1.16, 1.65], [-70, 45]))
+        brazo = np.column_stack((np.cos(elevacion), -np.sin(elevacion)))
+        for mano, sentido in (('izquierda', -1), ('derecha', 1)):
+            with self.subTest(mano=mano):
+                hombro, codo, _ = ARTICULACIONES[mano][0]
+                poses[:, codo] = poses[:, hombro] + brazo
+                vista = poses * [sentido, 1]
+                estado, desfase, detalle = evaluar_arranque(t, vista, mano, self.paso)
+                self.assertEqual(estado, 'prueba')
+                self.assertLess(desfase, 100, detalle)
 
     def test_busca_el_brazo_antes_del_fondo_y_mide_los_tres_instantes(self):
         arranques, motivo = medir_arranque(self.tiempos, self.angulos(), self.tiempos[-1], self.paso)
         self.assertEqual(motivo, '')
-        self.assertLess(arranques['axila'], 1.05)
-        self.assertLess(arranques['axila'], arranques['tronco'])
+        self.assertLess(arranques['brazo'], 1.05)
+        self.assertLess(arranques['brazo'], arranques['tronco'])
         self.assertLess(arranques['tronco'], arranques['rodilla'])
-        with patch('demo_perfil.profile_onset_angles', return_value=self.angulos()):
+        with patch('demo_perfil.angulos_arranque', return_value=self.angulos()):
             estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'izquierda', self.paso)
         self.assertEqual(estado, 'prueba')
         self.assertAlmostEqual(desfase, 260, delta=20)
@@ -132,16 +154,16 @@ class DemoArranqueTests(unittest.TestCase):
     def test_deja_sin_veredicto_un_arranque_invisible_o_sin_apertura(self):
         for relleno in (np.nan, 150):
             with self.subTest(relleno=relleno):
-                angulos = dict(self.angulos(), axila=np.full(len(self.tiempos), relleno))
-                with patch('demo_perfil.profile_onset_angles', return_value=angulos):
+                angulos = dict(self.angulos(), brazo=np.full(len(self.tiempos), relleno))
+                with patch('demo_perfil.angulos_arranque', return_value=angulos):
                     estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'derecha', self.paso)
                 self.assertEqual((estado, desfase), ('NA', None))
                 self.assertIn('No se distingue el arranque de brazo', detalle)
 
     def test_marca_como_prueba_si_cruza_el_margen_con_la_mitad_de_cuadros(self):
-        principal = {'rodilla': 1.32, 'tronco': 1.18, 'axila': 1.12}
-        alternativa = dict(principal, axila=1.10)
-        with (patch('demo_perfil.profile_onset_angles', return_value=self.angulos()),
+        principal = {'rodilla': 1.32, 'tronco': 1.18, 'brazo': 1.12}
+        alternativa = dict(principal, brazo=1.10)
+        with (patch('demo_perfil.angulos_arranque', return_value=self.angulos()),
               patch('demo_perfil.medir_arranque', side_effect=[(principal, ''), (alternativa, '')])):
             estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'derecha', self.paso)
         self.assertEqual(estado, 'prueba')

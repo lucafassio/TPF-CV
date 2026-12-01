@@ -19,7 +19,7 @@ from evaluar_grabacion_monocular import eventos_perfil
 from evaluar_muneca import LADOS
 from piloto_chequeos import (
     CHECK_RULES, FOLLOW_S, MARGINS, ONSET_SEARCH_S, arm_elevation, axilla_angle, find_onset,
-    forehead_height, judge_check, middle, onset_speed, profile_onset_angles, smooth, to_up,
+    forehead_height, judge_check, middle, onset_speed, profile_leg_trunk_angles, smooth, to_up,
 )
 from piloto_inferencia import infer_body
 from prueba_una_camara import ARTICULACIONES, angulo_codo_cuerpo, medir as medir_codos
@@ -55,7 +55,7 @@ LLEGADA_SEGUIMIENTO_S = 0.40
 MIN_APERTURA_RODILLA = 10
 TOLERANCIA_PICO_RODILLA = 3
 MIN_SUBIDA_ARRANQUE = 5  # Grados de apertura para distinguir el movimiento del ruido de pose.
-ANGULOS_ARRANQUE = {'rodilla': 'Rodilla', 'tronco': 'Tronco', 'axila': 'Brazo'}
+ANGULOS_ARRANQUE = {'rodilla': 'Rodilla', 'tronco': 'Tronco', 'brazo': 'Brazo'}
 
 
 def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil'):
@@ -196,6 +196,15 @@ def medir_llegada(tiempos, poses, indice_suelta, mano, paso):
     return 'corregir', desfase, f'La rodilla termina de extenderse {orden} de soltar'
 
 
+def angulos_arranque(poses, mano):
+    hombro, codo, _ = ARTICULACIONES[mano][0]
+    brazo = to_up(poses[:, codo] - poses[:, hombro])
+    elevacion = arm_elevation(brazo, either_direction=True)
+    elevacion[~np.any(brazo, axis=1)] = np.nan
+    # La inclinación del tronco no debe contar como elevación del brazo.
+    return dict(profile_leg_trunk_angles(poses, mano), brazo=elevacion)
+
+
 def medir_arranque(tiempos, series, suelta, paso):
     """Estimar los tres arranques con la ventana del piloto y la suelta marcada."""
     limite_fondo = suelta - BUSQUEDA_INICIO_S
@@ -239,7 +248,7 @@ def medir_arranque(tiempos, series, suelta, paso):
 def evaluar_arranque(tiempos, poses, mano, paso):
     """Comparar el desfase con el margen provisional y controlar su sensibilidad a la cadencia."""
     suelta = tiempos[-1]
-    series = profile_onset_angles(poses, mano)
+    series = angulos_arranque(poses, mano)
     arranques, motivo = medir_arranque(tiempos, series, suelta, paso)
     instantes = '  |  '.join(f'{ANGULOS_ARRANQUE[clave]} {t:.3f} s' for clave, t in arranques.items())
     if motivo:

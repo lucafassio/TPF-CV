@@ -55,27 +55,32 @@ python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --suelta 
 
 El demo muestra los milisegundos entre el primero y el último de los tres arranques. Informa cada instante en segundos desde el inicio del video para poder buscarlo en el original. El margen del [catálogo](../tecnica-objetivo/tabla.md) es de 200 ms inclusive y sigue en prueba.
 
-El fondo de la carga se estima por la mayor flexión de la rodilla de tiro en los 1,15 s previos a la suelta. Se busca desde 0,6 s antes de ese fondo hasta el cuadro marcado de suelta. El piloto mide la apertura de rodilla, el ángulo entre el tronco y la línea de cadera a rodillas, y la apertura de la axila del brazo de tiro. Suaviza cada señal unos 100 ms y retrocede desde su mayor velocidad de apertura hasta el 20 % de ese pico. El demo pide una apertura posterior de al menos 5° y muestra «Sin veredicto» si falta un arranque claro o la ventana de búsqueda queda cortada.
+El fondo de la carga se estima por la mayor flexión de la rodilla de tiro en los 1,15 s previos a la suelta. Se busca desde 0,6 s antes de ese fondo hasta el cuadro marcado de suelta. Se mide la apertura de rodilla, el ángulo entre el tronco y la línea de cadera a rodillas, y la elevación del segmento hombro–codo respecto de la horizontal de la cámara nivelada. Así, inclinar el tronco durante la carga por sí solo deja fija la elevación del brazo si el segmento mantiene su dirección. Se suaviza cada señal unos 100 ms y se retrocede desde su mayor velocidad de subida hasta el 20 % de ese pico. El demo pide una subida posterior de al menos 5° y muestra «Sin veredicto» si falta un arranque claro o la ventana de búsqueda queda cortada.
 
 Se mide a unos 30 cuadros por segundo. El demo comprueba la mitad de esa cadencia con los cuadros pares e impares de la misma secuencia de poses. Indica «Cambia con la cadencia» si en alguna de esas muestras cambia el orden, se cruza el margen, la diferencia en el desfase supera un intervalo de la muestra principal o falta un arranque. Los desfases medibles quedan como «Resultado de prueba» mientras se revisa el margen.
 
 #### Comparación en cancha
 
-Se revisaron los originales de perfil de la [sesión exploratoria](../grabacion/README.md) a unos 60 fps y se ubicaron tramos donde se empieza a abrir cada ángulo. Son lecturas visuales aproximadas sobre el video. Los cuadros empiezan en cero y se muestran siempre en orden rodilla, tronco, brazo. Los cuadros del demo son los más cercanos a los instantes interpolados. Las dos muestras de 15 fps mantienen el mismo cuadro marcado de suelta.
+Se revisaron los originales de perfil de la [sesión exploratoria](../grabacion/README.md) a unos 60 fps y se ubicaron tramos donde comienza cada movimiento. Son lecturas visuales aproximadas sobre el video. Los cuadros empiezan en cero y se muestran en orden rodilla, tronco, brazo. Cada cuadro del demo es el más cercano al instante interpolado. Se repitió el cálculo con las mismas poses y marcas de suelta para comparar el ángulo de axila del piloto y la elevación del brazo.
 
-| Tiro | Suelta (cuadro) | Arranques visuales (cuadros) | Arranques a 30 fps (cuadros) | Desfase a 30 fps (ms) | Desfase a 15 fps, dos muestras (ms) |
-| --- | ---: | --- | --- | ---: | --- |
-| T1-01, habitual | 371 | 350–356 / 347–353 / 347–350 | 352 / 346 / 344 | 123,7 | 159,9 / 151,4 |
-| T1-04, habitual | 1752 | 1737–1743 / 1734–1743 / 1728–1731 | 1739 / 1738 / 1725 | 226,1 | 249,6 / 254,7 |
-| T2-02, habitual | 598 | 581–587 / 581–587 / 568–574 | 581 / 580 / 565 | 260,8 | 274,3 / 282,9 |
-| T3-02, habitual | 562 | 547–553 / 541–547 / 532–538 | 545 / 539 / 525 | 323,5 | 336,2 / 336,0 |
-| T5-10, pelota alta | 4313 | 4297–4303 / 4300–4306 / 4291–4297 | 4300 / 4296 / 4289 | 195,0 | 233,5 / 226,1 |
-| T6-06, suelta antes de terminar de subir | 2332 | 2322–2328 / 2317–2323 / 2305–2311 | 2322 / 2315 / 2301 | 353,6 | 345,1 / 346,8 |
-| T6-07, suelta antes de terminar de subir | 2900 | 2891–2897 / 2884–2891 / 2873–2879 | 2889 / 2882 / 2869 | 332,9 | 336,2 / 329,6 |
+| Tiro | Suelta (cuadro) | Arranques visuales (cuadros) | Brazo con axila (cuadro) | Arranques con elevación (cuadros) | Desfase a 30 fps (ms) | Desfase a 15 fps, dos muestras (ms) |
+| --- | ---: | --- | ---: | --- | ---: | --- |
+| T1-01, habitual | 371 | 350–356 / 347–353 / 347–350 | 344 | 352 / 346 / 347 | 90,6 | 102,3 / 98,3 |
+| T1-04, habitual | 1752 | 1737–1743 / 1734–1743 / 1728–1731 | 1725 | 1739 / 1738 / 1728 | 180,4 | 197,3 / 197,5 |
+| T2-02, habitual | 598 | 581–587 / 581–587 / 568–574 | 565 | 581 / 580 / 573 | 136,8 | 158,9 / 163,0 |
+| T3-02, habitual | 562 | 547–553 / 541–547 / 532–538 | 525 | 545 / 539 / 532 | 222,5 | 231,7 / 229,3 |
+| T5-10, pelota alta | 4313 | 4297–4303 / 4300–4306 / 4291–4297 | 4289 | 4300 / 4296 / 4292 | 130,6 | 155,7 / 153,8 |
+| T6-06, suelta adelantada | 2332 | 2322–2328 / 2317–2323 / 2305–2311 | 2301 | 2322 / 2315 / 2310 | 190,3 | 175,7 / 187,4 |
+| T6-07, suelta adelantada | 2900 | 2891–2897 / 2884–2891 / 2873–2879 | 2869 | 2889 / 2882 / 2878 | 176,7 | 175,1 / 176,1 |
+| T6-08, suelta adelantada | 3410 | 3403–3409 / 3395–3401 / 3386–3392 | 3381 | 3400 / 3394 / 3389 | 176,9 | 176,1 / 180,5 |
+| T6-09, suelta adelantada | 3927 | 3918–3924 / 3912–3918 / 3903–3909 | 3899 | 3916 / 3910 / 3906 | 180,9 | 171,6 / 183,3 |
+| T6-10, suelta adelantada | 4479 | 4470–4476 / 4464–4470 / 4455–4461 | 4447 | 4468 / 4461 / 4455 | 222,0 | 210,3 / 216,1 |
 
-En los tiros con suelta adelantada se ve que el brazo ya se levantó cuando la pierna todavía está flexionada. El demo también encontró esa separación. La apertura del brazo estimada tendió a adelantarse respecto de la primera subida clara en el original. T1-04, T2-02 y T3-02 quedaron por encima de 200 ms a 30 fps pese a ser tiros habituales.
+El ángulo de axila tendía a subir durante la carga a medida que cambiaba la postura del tronco. A 30 fps, la elevación del brazo ubicó el arranque dentro del tramo visual en los siete tiros con marcas previas al ajuste. En T3-02, por ejemplo, el arranque del brazo pasó del cuadro 525 al 532. La rodilla y el tronco todavía quedan algunos cuadros por delante de la lectura visual en parte de la muestra.
 
-T5-10 cruzó los 200 ms en ambas muestras de 15 fps. En T1-01 el cambio entre 30 y 15 fps fue de hasta 36,1 ms. Al tomar uno de cada tres cuadros de la muestra de 30 fps, las tres fases de 10 fps dieron 197,7, 192,0 y 202,3 ms para ese tiro. En T1-02, al repetir la prueba sobre poses archivadas de perfil, una fase de 15 fps invirtió el orden de rodilla y tronco respecto de 30 fps, con 142,1 ms frente a 150,9 ms. Estos cambios quedan pendientes de revisar antes de convertir la lectura en una corrección.
+Con el ángulo de axila, T5-10 había pasado de 195,0 ms a 30 fps a 226,1–233,5 ms a 15 fps. Con la elevación del brazo, las tres mediciones quedan por debajo del margen y los diez tiros de la tabla quedan del mismo lado de los 200 ms a 30 y 15 fps. A 10 fps, T5-10 volvió a cruzar el margen en dos fases, con 219,6 y 201,9 ms. A 15 fps se invirtió el orden de brazo y tronco en T1-01 y el de rodilla y tronco en una muestra de poses archivadas de T1-02.
+
+Para calibrar el margen hacen falta ejemplos con el arranque de las tres partes marcado en más tiros, incluidos tiros con arranques deliberadamente separados. La consigna de la tanda 6 modifica el momento de la suelta. Los desfases de esos tiros se superponen con los de los tiros habituales y el demo mantiene la medición como resultado de prueba.
 
 ### Llegada coordinada y altura de liberación
 

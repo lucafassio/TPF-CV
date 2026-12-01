@@ -525,7 +525,8 @@ def main():
     parser.add_argument('--suelta', type=float, required=True, help='segundo de la suelta desde el inicio del video')
     parser.add_argument('--mano', choices=PUNTOS, required=True)
     parser.add_argument('--vista', choices=CHEQUEOS_POR_VISTA, default='perfil')
-    parser.add_argument('--chequeos', choices=NOMBRES, nargs='+', help='por defecto, los chequeos de la vista indicada')
+    parser.add_argument('--chequeos', choices=NOMBRES, nargs='+',
+                        help='por defecto, las devoluciones habituales de la vista. Seleccioná arranque-coordinado para probarlo')
     parser.add_argument('--salida', type=Path, required=True, help='PNG con las devoluciones del tiro')
     parser.add_argument('--modelos', type=Path, default=pc.MODELS_DIR)
     parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu')
@@ -533,7 +534,10 @@ def main():
     args = parser.parse_args()
     if args.hilos < 1 or args.salida.suffix.lower() != '.png' or args.video.resolve() == args.salida.resolve():
         parser.error('Usá al menos un hilo y una salida PNG distinta del video')
-    chequeos = tuple(dict.fromkeys(args.chequeos or CHEQUEOS_POR_VISTA[args.vista]))
+    if args.chequeos:
+        chequeos = tuple(dict.fromkeys(args.chequeos))
+    else:
+        chequeos = tuple(clave for clave in CHEQUEOS_POR_VISTA[args.vista] if clave != 'arranque-coordinado')
     inicio = perf_counter()
     try:
         imagen, resultados = analizar(args.video, args.mano, args.suelta, chequeos,

@@ -10,7 +10,7 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, arranque y llegada coordinados, y altura de liberación. Muestra cada chequeo en el PNG y en la terminal. Para elegir qué medir, pasá `--chequeos` con una o varias opciones de entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `arranque-coordinado`, `llegada-coordinada` y `liberacion-frente`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El análisis habitual devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra cada chequeo en el PNG y en la terminal. Con `--chequeos` podés elegir entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Para probar el arranque coordinado, agregá `arranque-coordinado` a la selección explícita. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
@@ -49,6 +49,8 @@ En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros d
 
 ### Arranque coordinado
 
+Este chequeo experimental se ejecuta al seleccionarlo con `--chequeos`.
+
 ```sh
 python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --suelta 9.964346 --mano derecha --chequeos arranque-coordinado --salida data/demo-perfil/T2-02-arranque.png
 ```
@@ -77,6 +79,8 @@ Se revisaron los originales de perfil de la [sesión exploratoria](../grabacion/
 | T6-10, suelta adelantada | 4479 | 4470–4476 / 4464–4470 / 4455–4461 | 4447 | 4468 / 4461 / 4455 | 222,0 | 210,3 / 216,1 |
 
 El ángulo de axila tendía a subir durante la carga a medida que cambiaba la postura del tronco. A 30 fps, la elevación del brazo ubicó el arranque dentro del tramo visual en los siete tiros con marcas previas al ajuste. En T3-02, por ejemplo, el arranque del brazo pasó del cuadro 525 al 532. La rodilla y el tronco todavía quedan algunos cuadros por delante de la lectura visual en parte de la muestra.
+
+En los diez tiros, el brazo cayó dentro del tramo anotado en 10 de 10, la rodilla en 5 de 10 y el tronco en 1 de 10. Los tres coincidieron en 1 de 10. Las marcas por fuera se adelantaron entre 1 y 4 cuadros respecto del inicio del tramo visual, unos 17 a 67 ms. Los tramos visuales son aproximados y la precisión del desfase completo sigue pendiente de validar.
 
 Con el ángulo de axila, T5-10 había pasado de 195,0 ms a 30 fps a 226,1–233,5 ms a 15 fps. Con la elevación del brazo, las tres mediciones quedan por debajo del margen y los diez tiros de la tabla quedan del mismo lado de los 200 ms a 30 y 15 fps. A 10 fps, T5-10 volvió a cruzar el margen en dos fases, con 219,6 y 201,9 ms. A 15 fps se invirtió el orden de brazo y tronco en T1-01 y el de rodilla y tronco en una muestra de poses archivadas de T1-02.
 

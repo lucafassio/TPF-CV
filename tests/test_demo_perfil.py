@@ -1,6 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import MagicMock, patch
 
 import cv2
@@ -9,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from demo_perfil import (
-    analizar, evaluar_arranque, juzgar_brazo, medir_arranque, medir_brazo_final,
+    analizar, evaluar_arranque, juzgar_brazo, main, medir_arranque, medir_brazo_final,
     medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
 )
 from demo_rodilla import PUNTOS
@@ -116,6 +117,23 @@ class DemoArranqueTests(unittest.TestCase):
             'tronco': np.interp(t, [1.13, 1.5], [110, 160]),
             'brazo': np.interp(t, [0.99, 1.4], [50, 155]),
         }
+
+    def test_cli_requiere_seleccion_explicita_para_el_arranque(self):
+        chequeo = 'arranque-coordinado'
+        imagen = np.zeros((24, 24, 3), dtype=np.uint8)
+        with TemporaryDirectory() as carpeta:
+            salida = str(Path(carpeta) / 'demo.png')
+            argumentos = ['demo_perfil.py', 'tiro.mp4', '--suelta', '1.5', '--mano', 'derecha', '--salida', salida]
+            with (patch('demo_perfil.analizar', return_value=(imagen, {})) as analizar_cli,
+                  patch('builtins.print')):
+                with patch.object(sys, 'argv', argumentos):
+                    main()
+                habituales = analizar_cli.call_args.args[3]
+                self.assertNotIn(chequeo, habituales)
+                self.assertIn('llegada-coordinada', habituales)
+                with patch.object(sys, 'argv', argumentos + ['--chequeos', chequeo]):
+                    main()
+                self.assertEqual(analizar_cli.call_args.args[3], (chequeo,))
 
     def test_inclinar_el_tronco_no_adelanta_el_arranque_del_brazo(self):
         t = self.tiempos

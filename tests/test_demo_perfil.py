@@ -9,8 +9,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from demo_perfil import (
-    analizar, juzgar_brazo, medir_brazo_final, medir_codo_cuerpo, medir_hombro,
-    medir_liberacion, medir_llegada,
+    analizar, evaluar_arranque, juzgar_brazo, medir_arranque, medir_brazo_final,
+    medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
 )
 from demo_rodilla import PUNTOS
 from prueba_una_camara import ARTICULACIONES
@@ -105,6 +105,50 @@ class DemoPerfilTests(unittest.TestCase):
                 self.assertEqual(juzgar_brazo(clave, alto + 1, '')[0], 'corregir')
 
 
+class DemoArranqueTests(unittest.TestCase):
+    paso = 1 / 30
+    tiempos = np.arange(54) * paso
+
+    def angulos(self):
+        t = self.tiempos
+        return {
+            'rodilla': np.interp(t, [0.8, 1.05, 1.25, 1.6], [160, 115, 115, 175]),
+            'tronco': np.interp(t, [1.13, 1.5], [110, 160]),
+            'axila': np.interp(t, [0.99, 1.4], [50, 155]),
+        }
+
+    def test_busca_el_brazo_antes_del_fondo_y_mide_los_tres_instantes(self):
+        arranques, motivo = medir_arranque(self.tiempos, self.angulos(), self.tiempos[-1], self.paso)
+        self.assertEqual(motivo, '')
+        self.assertLess(arranques['axila'], 1.05)
+        self.assertLess(arranques['axila'], arranques['tronco'])
+        self.assertLess(arranques['tronco'], arranques['rodilla'])
+        with patch('demo_perfil.profile_onset_angles', return_value=self.angulos()):
+            estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'izquierda', self.paso)
+        self.assertEqual(estado, 'prueba')
+        self.assertAlmostEqual(desfase, 260, delta=20)
+        self.assertTrue(all(nombre in detalle for nombre in ('Rodilla', 'Tronco', 'Brazo', 'Sobre 200 ms')))
+
+    def test_deja_sin_veredicto_un_arranque_invisible_o_sin_apertura(self):
+        for relleno in (np.nan, 150):
+            with self.subTest(relleno=relleno):
+                angulos = dict(self.angulos(), axila=np.full(len(self.tiempos), relleno))
+                with patch('demo_perfil.profile_onset_angles', return_value=angulos):
+                    estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'derecha', self.paso)
+                self.assertEqual((estado, desfase), ('NA', None))
+                self.assertIn('No se distingue el arranque de brazo', detalle)
+
+    def test_marca_como_prueba_si_cruza_el_margen_con_la_mitad_de_cuadros(self):
+        principal = {'rodilla': 1.32, 'tronco': 1.18, 'axila': 1.12}
+        alternativa = dict(principal, axila=1.10)
+        with (patch('demo_perfil.profile_onset_angles', return_value=self.angulos()),
+              patch('demo_perfil.medir_arranque', side_effect=[(principal, ''), (alternativa, '')])):
+            estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'derecha', self.paso)
+        self.assertEqual(estado, 'prueba')
+        self.assertAlmostEqual(desfase, 200)
+        self.assertIn('Hasta 200 ms. Cambia con la cadencia', detalle)
+
+
 class DemoSueltaTests(unittest.TestCase):
     def pose_de_rodilla(self, grados, mano):
         radianes = np.deg2rad(grados)
@@ -168,9 +212,11 @@ class DemoSueltaTests(unittest.TestCase):
               patch('demo_perfil.cargar_modelos'), patch('demo_perfil.leer_cuadro') as leer_suelta,
               patch('demo_perfil.leer_pose', side_effect=leer_pose) as leer):
             _, resultados = analizar('tiro.mp4', 'derecha', cuadro_suelta / fps,
-                                     ('llegada-coordinada', 'liberacion-frente'), None, 1, 'cpu')
+                                     ('arranque-coordinado', 'llegada-coordinada', 'liberacion-frente'),
+                                     None, 1, 'cpu')
         leer.assert_called_once()
         leer_suelta.assert_called_once_with(captura, cuadro_suelta)
+        self.assertEqual(resultados['arranque-coordinado'][:2], ('NA', None))
         self.assertEqual(resultados['llegada-coordinada'][:2], ('NA', None))
         self.assertEqual(resultados['liberacion-frente'][0], 'ok')
 

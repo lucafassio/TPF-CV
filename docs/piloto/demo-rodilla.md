@@ -10,7 +10,7 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra un renglón por chequeo en el PNG y en la terminal. Para elegir qué medir, pasá `--chequeos` con una o varias opciones de entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, arranque y llegada coordinados, y altura de liberación. Muestra cada chequeo en el PNG y en la terminal. Para elegir qué medir, pasá `--chequeos` con una o varias opciones de entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `arranque-coordinado`, `llegada-coordinada` y `liberacion-frente`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
@@ -46,6 +46,36 @@ Se revisaron cuatro tiros de la [sesión exploratoria](../grabacion/README.md). 
 En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros de video antes de la lectura visual. En T3-02 el brazo ya se veía casi extendido en el cuadro 565 y siguió así hasta el 572, que fue el máximo entre los cuadros muestreados.
 
 **Altura cerca de los límites.** Alrededor de 45°, T2-02 coincide en el cuadro elegido y la lectura visual cruza el límite inferior. Alrededor de 60°, T1-01 muestra el brazo algo más alto en la lectura visual que en el demo. En T5-01, la lectura visual y la del demo se mantienen dentro del rango, con el demo más cerca de 60°. La comparación es exploratoria y el resultado cerca de los límites queda sensible al cuadro elegido y a dónde se ubican el hombro y la muñeca.
+
+### Arranque coordinado
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --suelta 9.964346 --mano derecha --chequeos arranque-coordinado --salida data/demo-perfil/T2-02-arranque.png
+```
+
+El demo muestra los milisegundos entre el primero y el último de los tres arranques. Informa cada instante en segundos desde el inicio del video para poder buscarlo en el original. El margen del [catálogo](../tecnica-objetivo/tabla.md) es de 200 ms inclusive y sigue en prueba.
+
+El fondo de la carga se estima por la mayor flexión de la rodilla de tiro en los 1,15 s previos a la suelta. Se busca desde 0,6 s antes de ese fondo hasta el cuadro marcado de suelta. El piloto mide la apertura de rodilla, el ángulo entre el tronco y la línea de cadera a rodillas, y la apertura de la axila del brazo de tiro. Suaviza cada señal unos 100 ms y retrocede desde su mayor velocidad de apertura hasta el 20 % de ese pico. El demo pide una apertura posterior de al menos 5° y muestra «Sin veredicto» si falta un arranque claro o la ventana de búsqueda queda cortada.
+
+Se mide a unos 30 cuadros por segundo. El demo comprueba la mitad de esa cadencia con los cuadros pares e impares de la misma secuencia de poses. Indica «Cambia con la cadencia» si en alguna de esas muestras cambia el orden, se cruza el margen, la diferencia en el desfase supera un intervalo de la muestra principal o falta un arranque. Los desfases medibles quedan como «Resultado de prueba» mientras se revisa el margen.
+
+#### Comparación en cancha
+
+Se revisaron los originales de perfil de la [sesión exploratoria](../grabacion/README.md) a unos 60 fps y se ubicaron tramos donde se empieza a abrir cada ángulo. Son lecturas visuales aproximadas sobre el video. Los cuadros empiezan en cero y se muestran siempre en orden rodilla, tronco, brazo. Los cuadros del demo son los más cercanos a los instantes interpolados. Las dos muestras de 15 fps mantienen el mismo cuadro marcado de suelta.
+
+| Tiro | Suelta (cuadro) | Arranques visuales (cuadros) | Arranques a 30 fps (cuadros) | Desfase a 30 fps (ms) | Desfase a 15 fps, dos muestras (ms) |
+| --- | ---: | --- | --- | ---: | --- |
+| T1-01, habitual | 371 | 350–356 / 347–353 / 347–350 | 352 / 346 / 344 | 123,7 | 159,9 / 151,4 |
+| T1-04, habitual | 1752 | 1737–1743 / 1734–1743 / 1728–1731 | 1739 / 1738 / 1725 | 226,1 | 249,6 / 254,7 |
+| T2-02, habitual | 598 | 581–587 / 581–587 / 568–574 | 581 / 580 / 565 | 260,8 | 274,3 / 282,9 |
+| T3-02, habitual | 562 | 547–553 / 541–547 / 532–538 | 545 / 539 / 525 | 323,5 | 336,2 / 336,0 |
+| T5-10, pelota alta | 4313 | 4297–4303 / 4300–4306 / 4291–4297 | 4300 / 4296 / 4289 | 195,0 | 233,5 / 226,1 |
+| T6-06, suelta antes de terminar de subir | 2332 | 2322–2328 / 2317–2323 / 2305–2311 | 2322 / 2315 / 2301 | 353,6 | 345,1 / 346,8 |
+| T6-07, suelta antes de terminar de subir | 2900 | 2891–2897 / 2884–2891 / 2873–2879 | 2889 / 2882 / 2869 | 332,9 | 336,2 / 329,6 |
+
+En los tiros con suelta adelantada se ve que el brazo ya se levantó cuando la pierna todavía está flexionada. El demo también encontró esa separación. La apertura del brazo estimada tendió a adelantarse respecto de la primera subida clara en el original. T1-04, T2-02 y T3-02 quedaron por encima de 200 ms a 30 fps pese a ser tiros habituales.
+
+T5-10 cruzó los 200 ms en ambas muestras de 15 fps. En T1-01 el cambio entre 30 y 15 fps fue de hasta 36,1 ms. Al tomar uno de cada tres cuadros de la muestra de 30 fps, las tres fases de 10 fps dieron 197,7, 192,0 y 202,3 ms para ese tiro. En T1-02, al repetir la prueba sobre poses archivadas de perfil, una fase de 15 fps invirtió el orden de rodilla y tronco respecto de 30 fps, con 142,1 ms frente a 150,9 ms. Estos cambios quedan pendientes de revisar antes de convertir la lectura en una corrección.
 
 ### Llegada coordinada y altura de liberación
 

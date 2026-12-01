@@ -208,7 +208,8 @@
       </div>
       <div class="status-text">
         <p><b>El demo ya avisa cuando el codo se abre desde atrás.</b> Identificó los cinco tiros con esa consigna. En los veinte tiros habituales de los otros dos tiradores, ocho quedaron sin una devolución clara. Falta afinar el momento en que se mide el codo. <a href="docs/piloto/demo-rodilla.md#codo-cerca-del-cuerpo-desde-atrás">Ver cómo correrlo y qué se probó</a>.</p>
-        <p><b>El demo de perfil muestra seis devoluciones después del tiro.</b> Con la suelta marcada, un solo análisis permite revisar la rodilla, la muñeca en la carga, los dos ángulos de codo, el hombro al arrancar y la altura final del brazo. En los tiros de cancha, la altura del brazo quedó sensible a la lectura cerca de 45° y 60°. <a href="docs/piloto/demo-rodilla.md#varias-devoluciones-después-de-un-tiro">Ver cómo correrlo y qué se probó</a>.</p>
+        <p><b>El demo de perfil reúne las mediciones en una imagen.</b> Con la suelta marcada, se revisan la rodilla, la muñeca en la carga, los dos ángulos de codo, el hombro al arrancar, la altura final del brazo, la llegada de la rodilla y la altura de liberación. En los tiros de cancha, la altura del brazo quedó sensible a la lectura cerca de 45° y 60°. <a href="docs/piloto/demo-rodilla.md#varias-devoluciones-después-de-un-tiro">Ver cómo correrlo y qué se probó</a>.</p>
+        <p><b>El arranque coordinado ya se puede medir de perfil.</b> El demo muestra cuándo arrancan la rodilla, el tronco y el brazo, y cuánto tiempo pasa entre el primero y el último. En un mismo tiro, el desfase pasó de 195 ms a más de 226 ms al usar la mitad de los cuadros. Queda como resultado de prueba mientras revisamos el margen de 200 ms. <a href="docs/piloto/demo-rodilla.md#arranque-coordinado">Ver la medición y las pruebas</a>.</p>
         <p><b>Calibramos perfil y atrás en las seis tandas.</b> Dos pasaron la verificación del piso cerca del tiro. La precisión de los ángulos del cuerpo sigue pendiente de validación. <a href="docs/grabacion/calibracion_cancha.md">Ver el informe de calibración</a>.</p>
         <p><b>El demo de rodilla analiza un tiro en unos 3 a 4 segundos con la RTX 4060.</b> En los tres recortes probados, la placa de video dio la misma devolución, el mismo ángulo mostrado y el mismo cuadro que la CPU. La suelta se indica a mano y el comando guarda una imagen con la rodilla marcada. <a href="docs/piloto/demo-rodilla.md#tiempo-de-análisis">Ver los tiempos y cómo correrlo</a>.</p>
         <p><b>La suelta sigue marcada a mano.</b> En seis tiros de perfil, el detector encontró la pelota en 59 de 102 cuadros donde se veía. Con la posición de la mano o la muñeca se pudo estimar la suelta en tres de los seis tiros. El operador indica ese momento en el demo. <a href="docs/piloto/pelota-suelta.md">Ver la prueba</a>.</p>
@@ -228,7 +229,6 @@
         <p><b>Los datos de SPL alcanzan para casi todos los chequeos.</b> Pasamos los 583 tiros a camaras virtuales de perfil y de atras y medimos cada chequeo. Sale todo menos "mano firme": SPL no registra bien como se dobla la muneca, asi que ese rango tiene que salir de otro lado.</p>
         <p><b>Cambio de enfoque: tecnica objetivo.</b> El corrector compara cada tiro contra la tecnica que se ensena como correcta, no contra el promedio de buenos tiradores. Todo desvio es una correccion, aunque el tirador sea bueno. SPL queda para comprobar que cada chequeo se puede medir y para el margen de tolerancia.</p>
         <p><b>Ya tenemos 51 tiros libres de la NBA recortados al tiro.</b> Salen de 39 partidos, cada uno con la camara en otro lugar. Sirven para que Luca revise si el esqueleto queda bien puesto.</p>
-        <p>El próximo paso es medir la coordinación del arranque de rodilla, tronco y brazo con los videos de perfil que ya tenemos. <a href="https://github.com/lucafassio/TPF-CV/issues/62">Ver la tarea de coordinación</a>.</p>
         <p><b>Qué vimos con una cámara.</b> La rodilla de perfil y el codo abierto desde atrás respondieron a las consignas ensayadas. En la extensión del codo desde atrás, los métodos discreparon en 54 de 61 tiros. <a href="docs/piloto/monocular-exploratoria/README.md">Ver el informe</a>.</p>
       </div>
     </div>
@@ -237,7 +237,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>El demo ya da seis devoluciones de perfil y el aviso de codo abierto desde atrás después del tiro. El alcance del primer demo de perfil está completo. La apertura anticipada de la muñeca y los avisos de dedos desde atrás siguen pendientes. La prueba de profundidad quedó documentada y la validación de los ángulos del cuerpo se pospuso.</p>
+      <p>El alcance del primer demo de perfil está completo. El arranque de rodilla, tronco y brazo se muestra como resultado de prueba y el codo abierto se puede revisar desde atrás. La apertura anticipada de la muñeca y los avisos de dedos desde atrás siguen pendientes. La prueba de profundidad quedó documentada y la validación de los ángulos del cuerpo se pospuso.</p>
     </div>
     <div class="route">
       <div class="stage is-done">

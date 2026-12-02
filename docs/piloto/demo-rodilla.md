@@ -118,7 +118,7 @@ También se probaron tres recortes de esos videos. Al cortar T6-06 unos 117 ms d
 
 ### Codo cerca del cuerpo desde atrás
 
-Usá una cámara fija directamente detrás del tirador, con el video sin espejar. Dejá visibles el torso y el brazo de tiro durante al menos 1,15 s antes de soltar. Marcá la suelta en segundos desde el inicio del archivo. El comando toma tanto recortes como videos de una tanda completa.
+Usá una cámara fija directamente detrás del tirador, con el video sin espejar. Dejá visibles el torso y el brazo de tiro durante al menos 1,15 s antes de soltar. Marcá la suelta en segundos desde el inicio del archivo. El comando toma tanto recortes como videos de una tanda completa. Por defecto muestra los tres chequeos traseros. Para ver solo el codo, agregá `--chequeos codo-cuerpo`.
 
 ```sh
 python scripts/demo_perfil.py data/grabacion/clips/IMG_2962.MOV --vista atras --mano derecha --suelta 2.6 --salida data/demo-atras/T4-01.png
@@ -168,6 +168,42 @@ Se corrieron en CPU los 30 tiros de P1 (mano izquierda) y P2 (mano derecha), des
 Los cuatro avisos habituales de P1 fueron de 11,2° a 13,6° y coincidieron con el piloto. Entre los 20 tiros habituales, siete quedaron sin veredicto por cruzar un límite entre los cuadros alrededor del inicio y uno porque el inicio era ambiguo. En los 12 tiros habituales con veredicto, el demo y el piloto coincidieron en 10. «Habitual» describe la consigna del tiro y la sesión carece de etiquetas visuales de codo para estos 20 casos. La sensibilidad en otros tiradores sigue pendiente porque solo P3 grabó la consigna de abrir el codo.
 
 En los tiros habituales con inicio estimado, la diferencia absoluta mediana frente al registro fue de 116 ms para P1 (10 tiros, máximo de 122 ms) y de 65 ms para P2 (9 tiros, máximo de 143 ms). En T2-04 se revisaron los dos cuadros desde atrás. En el cuadro del piloto a 23,878 s el codo se ve más separado (12,2°). En el cuadro elegido por el demo a 24,012 s ya se acercó al torso (−1,0°). En las dos consignas de P2, los siete tiros con veredicto coincidieron con el piloto.
+
+### Antebrazo alineado y brazo derecho al aro desde atrás
+
+Usá el mismo video trasero sin espejar, indicá la mano de tiro y dejá al menos 200 ms de video después de la suelta marcada. El PNG conserva el cuadro de suelta y muestra una devolución por chequeo. Para pedir solo estas dos devoluciones:
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/IMG_2962.MOV --vista atras --mano derecha --suelta 2.6 --chequeos antebrazo brazo-aro --salida data/demo-atras/T4-01-alineacion.png
+```
+
+El eje del cuerpo va del punto medio de las caderas al de los hombros. En ambos chequeos, un número negativo va hacia adentro y uno positivo hacia afuera, para cualquiera de las dos manos. Los rangos del [catálogo](../tecnica-objetivo/tabla.md) incluyen ambos límites.
+
+| Chequeo | Cuadro de medición | Segmento contra el eje del cuerpo | Rango |
+| --- | --- | --- | ---: |
+| Antebrazo alineado | Inicio de lanzamiento | Codo–muñeca | −25° a +3° |
+| Brazo derecho al aro | Máxima extensión del codo en los 200 ms desde la suelta | Hombro–muñeca | −5° a +10° |
+
+Se usa RTMW 2D a aproximadamente 30 cuadros por segundo. Para el antebrazo, el demo busca en los últimos 450 ms antes de la suelta una única apertura rápida del codo de al menos 15° y dos intervalos consecutivos, que llegue a los últimos 170 ms. Mide en el primer cuadro de esa apertura. Si en ese cuadro el codo proyectado está por debajo de 25° o por encima de 135°, la vista trasera no alcanza para distinguir el inicio. Para el brazo al aro, hace falta cubrir todo el seguimiento y ver con claridad el hombro, codo y muñeca en los cuadros usados para elegir la máxima extensión. Se devuelve «Sin veredicto» si faltan referencias del cuerpo, se invierten hombros o caderas, la muñeca se superpone al tronco o a la cabeza estimada a partir de las orejas, o salta más de un cuarto del largo del torso entre cuadros vecinos al cuadro medido.
+
+#### Validación en las seis tandas traseras
+
+Se procesaron los 61 tiros originales con las marcas de [tiros.csv](../grabacion/tiros.csv), incluida la tanda zurda. Se revisaron cuadros vecinos a ambos eventos en 20 tiros. «Corregir» indica que la medición salió del rango. Las tandas no incluyen etiquetas manuales específicas para estos dos chequeos.
+
+| Chequeo | En rango | Corregir | Sin veredicto |
+| --- | ---: | ---: | ---: |
+| Antebrazo alineado | 1 | 6 | 54 |
+| Brazo derecho al aro | 17 | 42 | 2 |
+
+El antebrazo solo tuvo veredictos en la tanda 4. En los siete tiros comparables con [RTMW 2D del piloto](monocular-exploratoria/por_tiro.csv), seis devoluciones coincidieron. La diferencia absoluta mediana fue de 63 ms en el inicio y 4,9° en el ángulo. En T4-09 el demo eligió el cuadro 4134, 82 ms después del inicio estimado en el piloto, y midió −24,3° frente a −38,1°. La diferencia cambió la devolución. La comparación exploratoria de los 61 tiros no incluye «Brazo derecho al aro». Para ese chequeo se contrastaron los cuadros de máxima extensión con el video.
+
+| Tiro | Revisión de los cuadros originales, desde cero |
+| --- | --- |
+| T4-01 | El codo empieza a abrirse entre 148 y 150. El demo mide −52,5° de antebrazo en 148 y −3,7° de brazo al aro en 158, con el brazo extendido tras la suelta. |
+| T1-04 | En 1597 la reconstrucción pone la muñeca zurda junto a la cabeza durante el armado. El ángulo bruto de −58,0° habría disparado un aviso basado en un punto oculto. Queda sin veredicto. El brazo ya se ve en 1617 y queda en rango. |
+| T3-02 | En 662–664 la muñeca derecha estimada pasa por encima de la cabeza hacia el lado opuesto al hombro de tiro. La secuencia no sostiene un inicio visible. |
+| T5-09 y T5-10 | En 3818 y 4178, respectivamente, la mano de tiro y la de apoyo se superponen cerca de la cabeza. Los ángulos brutos de brazo al aro (−14,3° y −31,5°) habrían generado avisos con la muñeca ambigua. Los dos quedan sin veredicto. |
+| T5-07 | En el cuadro 3017 la pelota aún toca la mano aunque la marca ya pasó. La devolución de brazo al aro en 3025 es sensible a esa marca y queda como caso dudoso de la revisión. |
 
 ## Correr el demo
 

@@ -31,9 +31,14 @@ def paso_medio(tiempos):
 
 def angulo_codo_cuerpo(eje, brazo_superior, mano):
     """Ángulo desde el eje del tronco hacia abajo al hombro-codo, positivo hacia afuera."""
-    signo = -1 if mano == 'derecha' else 1
-    angulo = signo * signed(-eje, brazo_superior)
-    validos = (np.linalg.norm(eje, axis=-1) > 0) & (np.linalg.norm(brazo_superior, axis=-1) > 0)
+    return -angulo_lateral(-eje, brazo_superior, mano)
+
+
+def angulo_lateral(eje, segmento, mano):
+    """Ángulo en la imagen trasera, positivo hacia afuera de la mano de tiro."""
+    signo = 1 if mano == 'derecha' else -1
+    angulo = signo * signed(eje, segmento)
+    validos = (np.linalg.norm(eje, axis=-1) > 0) & (np.linalg.norm(segmento, axis=-1) > 0)
     return np.where(validos, angulo, np.nan)
 
 
@@ -80,10 +85,7 @@ def medir(tiempos, puntos, eventos, mano, vista):
         eje = plano[:, [5, 6]].mean(axis=1) - plano[:, [11, 12]].mean(axis=1)
         antebrazo = (muneca - codo)[:, :2]
         brazo_superior = (codo - hombro)[:, :2]
-        signo = 1 if mano == 'derecha' else -1
-        angulo_antebrazo = signo * signed(eje, antebrazo)
-        angulo_antebrazo[(np.linalg.norm(eje, axis=1) == 0) | (np.linalg.norm(antebrazo, axis=1) == 0)] = np.nan
-        lecturas['antebrazo'] = en_evento(angulo_antebrazo, lanzamiento)
+        lecturas['antebrazo'] = en_evento(angulo_lateral(eje, antebrazo, mano), lanzamiento)
         lecturas['codo_cuerpo'] = en_evento(angulo_codo_cuerpo(eje, brazo_superior, mano), concentrico)
     return lecturas
 

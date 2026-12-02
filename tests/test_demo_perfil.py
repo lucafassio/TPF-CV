@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from demo_perfil import (
     analizar, evaluar_arranque, juzgar_brazo, main, medir_arranque, medir_brazo_final,
-    medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
+    medir_alineacion_trasera, medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
 )
 from demo_rodilla import PUNTOS
 from prueba_una_camara import ARTICULACIONES
@@ -104,6 +104,86 @@ class DemoPerfilTests(unittest.TestCase):
                 self.assertEqual(juzgar_brazo(clave, alto, '')[0], 'ok')
                 self.assertEqual(juzgar_brazo(clave, bajo - 1, '')[0], 'corregir')
                 self.assertEqual(juzgar_brazo(clave, alto + 1, '')[0], 'corregir')
+
+
+class DemoAlineacionTraseraTests(unittest.TestCase):
+    paso = 1 / 30
+    suelta = 1.0
+    tiempos = np.arange(38) * paso
+
+    def pose_trasera(self, mano, grados):
+        poses = np.full((len(self.tiempos), 17, 2), np.nan)
+        poses[:, 5] = (80, 100)
+        poses[:, 6] = (120, 100)
+        poses[:, 11] = (84, 200)
+        poses[:, 12] = (116, 200)
+        hombro, codo, muneca = ARTICULACIONES[mano][0]
+        sentido = 1 if mano == 'derecha' else -1
+        # El codo se abre desde el cuadro 26. El brazo queda estirado en el 34.
+        aperturas = np.interp(self.tiempos / self.paso, [0, 26, 34, 37], [100, 100, 180, 145])
+        orientacion = np.deg2rad(grados + 180 - aperturas)
+        antebrazo = np.deg2rad(grados)
+        poses[:, codo] = poses[:, hombro] + 36 * np.stack((sentido * np.sin(orientacion), -np.cos(orientacion)), axis=-1)
+        poses[:, muneca] = poses[:, codo] + 36 * np.array([sentido * np.sin(antebrazo), -np.cos(antebrazo)])
+        return poses
+
+    def medir(self, poses, mano, chequeo):
+        return medir_alineacion_trasera(self.tiempos, poses, self.suelta, mano, self.paso, chequeo)
+
+    def test_mide_los_eventos_correctos_y_conserva_el_signo_para_ambas_manos(self):
+        for mano in ARTICULACIONES:
+            for grados in (-12, 12):
+                poses = self.pose_trasera(mano, grados)
+                for chequeo, esperado in [('antebrazo', 26), ('brazo-aro', 34)]:
+                    with self.subTest(mano=mano, grados=grados, chequeo=chequeo):
+                        indice, angulo, motivo = self.medir(poses, mano, chequeo)
+                        self.assertEqual((indice, motivo), (esperado, ''))
+                        self.assertAlmostEqual(angulo, grados)
+
+    def test_sin_veredicto_si_falta_el_seguimiento_o_cambia_de_lado_el_cuerpo(self):
+        poses = self.pose_trasera('derecha', 0)
+        indice, angulo, motivo = medir_alineacion_trasera(
+            self.tiempos[:34], poses[:34], self.suelta, 'derecha', self.paso, 'brazo-aro',
+        )
+        self.assertEqual((indice, angulo), (None, None))
+        self.assertIn('seguimiento', motivo)
+        poses[26, [11, 12]] = poses[26, [12, 11]]
+        indice, angulo, motivo = self.medir(poses, 'derecha', 'antebrazo')
+        self.assertEqual((indice, angulo), (26, None))
+        self.assertIn('de lado', motivo)
+
+    def test_sin_veredicto_si_la_muneca_queda_detras_de_la_cabeza(self):
+        poses = self.pose_trasera('derecha', 0)
+        muneca = poses[26, 10]
+        poses[26, [3, 4]] = muneca + [(-9, 8), (9, 8)]
+        indice, angulo, motivo = self.medir(poses, 'derecha', 'antebrazo')
+        self.assertEqual((indice, angulo), (26, None))
+        self.assertIn('cabeza', motivo)
+
+    def test_usa_limites_inclusivos_y_las_correcciones_del_catalogo(self):
+        for chequeo, bajo, alto in [('antebrazo', -25, 3), ('brazo-aro', -5, 10)]:
+            with self.subTest(chequeo=chequeo):
+                self.assertEqual(juzgar_brazo(chequeo, bajo, '')[0], 'ok')
+                self.assertEqual(juzgar_brazo(chequeo, alto, '')[0], 'ok')
+                self.assertIn('adentro', juzgar_brazo(chequeo, bajo - 1, '')[2])
+                self.assertIn('afuera', juzgar_brazo(chequeo, alto + 1, '')[2])
+
+    def test_analizar_lee_los_dos_eventos_desde_atras_en_una_pasada(self):
+        captura = MagicMock()
+        captura.get.side_effect = {cv2.CAP_PROP_FPS: 30, cv2.CAP_PROP_FRAME_COUNT: len(self.tiempos)}.__getitem__
+        poses = self.pose_trasera('izquierda', -12)
+
+        def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista):
+            return self.tiempos[cuadros_cuerpo], poses[cuadros_cuerpo], []
+
+        with (patch('demo_perfil.cv2.VideoCapture', return_value=captura),
+              patch('demo_perfil.cargar_modelos'), patch('demo_perfil.leer_cuadro'),
+              patch('demo_perfil.leer_pose', side_effect=leer_pose) as leer):
+            _, resultados = analizar('tiro.mp4', 'izquierda', self.suelta, ('antebrazo', 'brazo-aro'),
+                                     None, 1, 'cpu', vista='atras')
+        leer.assert_called_once()
+        self.assertEqual(resultados['antebrazo'][:2], ('ok', -12.0))
+        self.assertEqual(resultados['brazo-aro'][:2], ('corregir', -12.0))
 
 
 class DemoArranqueTests(unittest.TestCase):

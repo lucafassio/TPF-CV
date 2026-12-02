@@ -145,6 +145,22 @@ def profile_leg_trunk_angles(points, side):
         }
 
 
+def profile_posture_series(points, side, forward=1):
+    """Medir la postura de perfil con y hacia arriba y signo positivo hacia el aro."""
+    shoulder = middle(points, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER)
+    hip = middle(points, pc.LEFT_HIP, pc.RIGHT_HIP)
+    ankle = middle(points, pc.LEFT_ANKLE, pc.RIGHT_ANKLE)
+    torso, legs, body = shoulder - hip, hip - ankle, shoulder - ankle
+    length = np.linalg.norm(points[:, pc.NOSE] - ankle, axis=1)
+    lead, other = (pc.LEFT_ANKLE, pc.RIGHT_ANKLE) if side == 'izquierda' else (pc.RIGHT_ANKLE, pc.LEFT_ANKLE)
+    advance = 100 * forward * (points[:, lead, 0] - points[:, other, 0])
+    return {
+        'tronco_quebrado': np.where((torso[:, 1] > 0) & (legs[:, 1] > 0), -forward * signed(legs, torso), np.nan),
+        'cuerpo_inclinado': np.where(body[:, 1] > 0, -forward * signed(np.array([0, 1]), body), np.nan),
+        'pie_adelantado': np.divide(advance, length, out=np.full_like(length, np.nan), where=length > 0),
+    }
+
+
 def build_profile_series(body, hands):
     '''
     Calcula por cuadro cada numero medible desde perfil.
@@ -155,20 +171,17 @@ def build_profile_series(body, hands):
             series (dict): serie por nombre de chequeo o senal.
     '''
     p = to_up(body['points'])
-    shoulder, hip, ankle = middle(p, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER), middle(p, pc.LEFT_HIP, pc.RIGHT_HIP), middle(p, pc.LEFT_ANKLE, pc.RIGHT_ANKLE)
+    shoulder, hip = middle(p, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER), middle(p, pc.LEFT_HIP, pc.RIGHT_HIP)
     axis = shoulder - hip
     r_shoulder, r_elbow, r_wrist = p[:, pc.RIGHT_SHOULDER], p[:, pc.RIGHT_ELBOW], p[:, pc.RIGHT_WRIST]
     forehead, nose_ankle = forehead_height(p)
-    vertical = np.tile([0, 1.0], (len(p), 1))
     series = {
         **profile_leg_trunk_angles(p, 'derecha'),
+        **profile_posture_series(p, 'derecha'),
         'codo': angle(r_shoulder - r_elbow, r_wrist - r_elbow),
         'axila': axilla_angle(axis, r_elbow - r_shoulder),
-        'tronco_quebrado': -signed(hip - ankle, shoulder - hip),
-        'cuerpo_inclinado': -signed(vertical, shoulder - ankle),
         'brazo_horizontal': arm_elevation(r_wrist - r_shoulder),
         'frente': (r_wrist[:, 1] - forehead) / nose_ankle,
-        'pie_adelantado': 100 * (p[:, pc.RIGHT_ANKLE, 0] - p[:, pc.LEFT_ANKLE, 0]) / nose_ankle,
         'muneca_y': r_wrist[:, 1],
         'muneca_relativa': (r_wrist[:, 1] - r_shoulder[:, 1]) / np.linalg.norm(axis, axis=1),
     }

@@ -10,7 +10,7 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El análisis habitual devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra cada chequeo en el PNG y en la terminal. Con `--chequeos` podés elegir entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Para probar el arranque coordinado, agregá `arranque-coordinado` a la selección explícita. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El análisis habitual muestra cada chequeo en el PNG y en la terminal. Con `--chequeos` podés seleccionar `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada`, `liberacion-frente`, `tronco-quebrado`, `cuerpo-inclinado` y `pie-adelantado`. Para probar el arranque coordinado, agregá `arranque-coordinado` a la selección explícita. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
@@ -115,6 +115,37 @@ La rodilla siguió extendiéndose después de soltar en los cinco tiros de la co
 En los ocho cuadros, la muñeca se veía por encima de la frente estimada. La muestra carece de tiros con la muñeca por debajo de esa referencia. Ese resultado y el caso de referencias ausentes se prueban con poses controladas.
 
 También se probaron tres recortes de esos videos. Al cortar T6-06 unos 117 ms después de soltar, la llegada quedó «Sin veredicto» y la altura se pudo medir. Al recortar la frente y la muñeca en T2-02, la altura quedó «Sin veredicto» y la llegada subió de +100,0 a +133,3 ms. Ese aviso es dudoso porque el encuadre cambió la estimación en un tiro habitual al límite. Al recortar la rodilla y los tobillos de T2-02, ambos chequeos quedaron «Sin veredicto».
+
+### Tronco, inclinación y pie adelantado
+
+Usá un perfil fijo y nivelado, con la cabeza, los hombros, la cadera y ambos tobillos en cuadro. El demo lee la misma pose corporal a unos 30 cuadros por segundo para los tres chequeos. Usa la dirección de las orejas a la nariz para ubicar el aro en la imagen y la mano indicada para elegir el pie de tiro. Un valor positivo indica adelante, hacia el aro. El PNG conserva la foto de la suelta y cada devolución identifica el cuadro donde se pudo medir.
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --mano derecha --suelta 9.964346 --chequeos tronco-quebrado cuerpo-inclinado pie-adelantado --salida data/demo-perfil/T2-02-postura.png
+```
+
+| Chequeo | Cuadro y medida | Rango del [catálogo](../tecnica-objetivo/tabla.md) |
+| --- | --- | ---: |
+| Quiebre del tronco | Máxima extensión de rodilla, la misma que usa llegada coordinada. Ángulo entre tobillos–cadera y cadera–hombros, con los puntos medios de cada par. | −5° a +5° |
+| Inclinación del cuerpo | Mayor inclinación en valor absoluto entre el inicio del empuje estimado por la subida de la muñeca y la suelta. Conserva el signo del ángulo de tobillos–hombros respecto de la vertical. | −5° a +7,5° |
+| Pie adelantado | Fondo de la carga, en la máxima flexión suavizada de la rodilla de tiro antes de soltar. Diferencia horizontal entre el tobillo de tiro y el otro, como porcentaje del largo de la nariz al punto medio de los tobillos. | +3,9 % a +6,6 % |
+
+Si faltan puntos o el evento queda fuera del recorte, solo se omite el veredicto que depende de esa lectura. Si la pose de la cara no permite distinguir hacia dónde mira el tirador, los tres chequeos quedan sin signo y sin veredicto. Para el pie se usa un umbral provisional del 3,5 % del largo nariz–tobillos. Si la distancia entre los centros proyectados de los tobillos es igual o menor, la pose no alcanza para distinguir la separación con confianza. En un perfil cerrado, una zapatilla puede tapar parte del otro pie aunque el modelo dibuje dos tobillos.
+
+#### Contrastación con la grabación
+
+Se compararon los cuadros del demo con fotogramas vecinos de los originales de la [sesión exploratoria](../grabacion/README.md), a unos 60 cuadros por segundo. Los índices empiezan en cero. Se revisó el sentido del aro, el gesto en el cuadro elegido y el orden de magnitud visible. Los puntos medios estimados a ojo tienen más incertidumbre cuando una articulación queda detrás de la otra.
+
+| Tiro | Suelta usada (s) | Quiebre del tronco | Inclinación del cuerpo | Pie adelantado |
+| --- | ---: | --- | --- | --- |
+| T1-01, aro a la izquierda | 6,184620 | 377 · −2,0° | 345 · +7,0° | 349 · sin veredicto por superposición |
+| T1-04, aro a la izquierda | 29,206075 | 1760 · −1,3° | 1752 · +6,7° | 1736 · +7,4 % |
+| T2-02, aro a la derecha | 9,964346 | 604 · +3,3° | 592 · +4,8° | 580 · +5,4 % |
+| T3-02, aro a la derecha | 9,364471 | 566 · −1,3° | 534 · +2,8° | 542 · +8,3 % |
+
+En T1-01, la línea de tobillos a hombros se inclina hacia el aro alrededor de 7° a 9° en el cuadro 345. Cerca del 377, el tronco y las piernas se ven casi en línea. En el fondo de la carga, un tobillo queda parcialmente detrás del otro pie y el modelo apenas separa los dos centros en la imagen (3,1 % del largo). En T1-04, ambos tobillos se distinguen en el fondo y el de tiro está por delante hacia la izquierda. La separación horizontal visible ronda 7 % a 10 %. En T2-02, el tobillo de tiro está por delante hacia la derecha (aproximadamente 5 % a 6 % en el cuadro 580), el cuerpo se inclina unos 4° a 6° hacia el aro en el 592 y el tronco se ve casi alineado con la pierna extendida alrededor del 604. El signo de un quiebre de pocos grados es difícil de confirmar a ojo. Se comprobó también por reflexión horizontal de la misma pose, con ambas manos de tiro.
+
+En T6-06, al cortar el video alrededor de 117 ms después de soltar, el quiebre quedó «Sin veredicto» y se mantuvieron las dos lecturas previas a la suelta. En un recorte de T2-02 sin tobillos no se emitió veredicto de postura.
 
 ### Codo cerca del cuerpo desde atrás
 

@@ -10,7 +10,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from demo_perfil import (
-    analizar, evaluar_arranque, juzgar_brazo, main, medir_arranque, medir_brazo_final,
+    CHEQUEOS_POSTURA, analizar, evaluar_arranque, evaluar_postura, formatear_medida, juzgar_brazo,
+    main, medir_arranque, medir_brazo_final,
     medir_alineacion_trasera, medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
 )
 from demo_rodilla import PUNTOS
@@ -211,6 +212,7 @@ class DemoArranqueTests(unittest.TestCase):
                 habituales = analizar_cli.call_args.args[3]
                 self.assertNotIn(chequeo, habituales)
                 self.assertIn('llegada-coordinada', habituales)
+                self.assertTrue(set(CHEQUEOS_POSTURA).issubset(habituales))
                 with patch.object(sys, 'argv', argumentos + ['--chequeos', chequeo]):
                     main()
                 self.assertEqual(analizar_cli.call_args.args[3], (chequeo,))
@@ -348,6 +350,75 @@ class DemoSueltaTests(unittest.TestCase):
         self.assertEqual(resultados['arranque-coordinado'][:2], ('NA', None))
         self.assertEqual(resultados['llegada-coordinada'][:2], ('NA', None))
         self.assertEqual(resultados['liberacion-frente'][0], 'ok')
+
+
+class DemoPosturaTests(unittest.TestCase):
+    paso = 1 / 30
+    tiempos = np.arange(-36, 13) * paso
+    cuadros = range(200, 298, 2)
+    suelta = 36
+
+    def pose_de_perfil(self):
+        t = self.tiempos
+        grados = np.interp(t, [-0.8, -0.3, 0.1, 0.4], [155, 110, 175, 160])
+        rodilla = np.deg2rad(grados)
+        poses = np.full((len(t), 17, 2), np.nan)
+        poses[:, [11, 12]] = (300, 300)
+        poses[:, [13, 14]] = (300, 400)
+        poses[:, 16] = np.column_stack((300 + 100 * np.sin(rodilla), 400 - 100 * np.cos(rodilla)))
+        poses[:, 15] = poses[:, 16] - [15, 0]
+        tobillos = poses[:, [15, 16]].mean(axis=1)
+        inclinacion = np.deg2rad(np.interp(t, [-0.6, -0.3, -0.1, 0, 0.1], [-25, 2, -12, 4, 10]))
+        hombros = tobillos + np.column_stack((245 * np.tan(inclinacion), np.full(len(t), -245)))
+        poses[:, [5, 6]] = hombros[:, None]
+        poses[:, 0] = hombros + [10, -55]
+        poses[:, 3] = poses[:, 0] - [10, 0]
+        return poses
+
+    def evaluar(self, poses, mano):
+        with patch('demo_perfil.eventos_perfil', return_value={'inicio_concentrico': -0.25}):
+            return evaluar_postura(self.cuadros, self.tiempos, poses, self.suelta, mano, self.paso, CHEQUEOS_POSTURA)
+
+    def test_cuadros_y_signos_con_la_camara_de_cada_lado(self):
+        poses = self.pose_de_perfil()
+        resultados = self.evaluar(poses, 'derecha')
+        for chequeo, cuadro in zip(CHEQUEOS_POSTURA, (280, 266, 254)):
+            self.assertIn(f'Cuadro {cuadro}', resultados[chequeo][2])
+        self.assertEqual(resultados['cuerpo-inclinado'][:2], ('corregir', -12))
+        self.assertGreater(resultados['tronco-quebrado'][1], 0)
+        self.assertEqual(resultados['pie-adelantado'][:2], ('ok', 5))
+        self.assertEqual(formatear_medida('pie-adelantado', 5), '+5.0 % del largo')
+
+        reflejo = poses * [-1, 1]
+        reflejo[:, [15, 16, 13, 14, 11, 12]] = reflejo[:, [16, 15, 14, 13, 12, 11]]
+        self.assertEqual(self.evaluar(reflejo, 'izquierda'), resultados)
+        self.assertEqual(self.evaluar(poses * [-1, 1], 'derecha'), resultados)
+
+        poses[:, 15, 0] += 30
+        self.assertEqual(self.evaluar(poses, 'derecha')['pie-adelantado'][:2], ('corregir', -5))
+
+    def test_solo_el_chequeo_afectado_queda_sin_veredicto(self):
+        poses = self.pose_de_perfil()
+        poses[27, 15] = poses[27, 16]
+        resultados = self.evaluar(poses, 'derecha')
+        self.assertEqual(resultados['pie-adelantado'][:2], ('NA', None))
+        self.assertIn('superponen', resultados['pie-adelantado'][2])
+        self.assertEqual(resultados['cuerpo-inclinado'][1], -12)
+
+        poses = self.pose_de_perfil()
+        poses[40, 11] = np.nan
+        resultados = self.evaluar(poses, 'derecha')
+        self.assertEqual(resultados['tronco-quebrado'][:2], ('NA', None))
+        self.assertEqual(resultados['cuerpo-inclinado'][1], -12)
+        self.assertEqual(resultados['pie-adelantado'][1], 5)
+
+    def test_sin_inicio_del_empuje_solo_falta_la_inclinacion(self):
+        resultados = evaluar_postura(self.cuadros, self.tiempos, self.pose_de_perfil(),
+                                     self.suelta, 'derecha', self.paso, CHEQUEOS_POSTURA)
+        self.assertEqual(resultados['cuerpo-inclinado'][:2], ('NA', None))
+        self.assertIn('empuje', resultados['cuerpo-inclinado'][2])
+        self.assertIsNotNone(resultados['tronco-quebrado'][1])
+        self.assertIsNotNone(resultados['pie-adelantado'][1])
 
 
 class DemoTraseraTests(unittest.TestCase):

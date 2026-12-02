@@ -153,9 +153,10 @@ class DemoArranqueTests(unittest.TestCase):
                 hombro, codo, _ = ARTICULACIONES[mano][0]
                 poses[:, codo] = poses[:, hombro] + brazo
                 vista = poses * [sentido, 1]
-                estado, desfase, detalle = evaluar_arranque(t, vista, mano, self.paso)
+                estado, _, detalle = evaluar_arranque(t, vista, mano, self.paso)
                 self.assertEqual(estado, 'prueba')
-                self.assertLess(desfase, 100, detalle)
+                arranque = float(detalle.rsplit('Brazo ', 1)[-1].split()[0])
+                self.assertAlmostEqual(arranque, 1.16 - self.paso, delta=0.01)
 
     def test_busca_el_brazo_antes_del_fondo_y_mide_los_tres_instantes(self):
         arranques, motivo = medir_arranque(self.tiempos, self.angulos(), self.tiempos[-1], self.paso)
@@ -166,8 +167,16 @@ class DemoArranqueTests(unittest.TestCase):
         with patch('demo_perfil.angulos_arranque', return_value=self.angulos()):
             estado, desfase, detalle = evaluar_arranque(self.tiempos, None, 'izquierda', self.paso)
         self.assertEqual(estado, 'prueba')
-        self.assertAlmostEqual(desfase, 260, delta=20)
+        diferencia = 1000 * (arranques['rodilla'] - arranques['brazo'])
+        self.assertAlmostEqual(desfase, diferencia)
         self.assertTrue(all(nombre in detalle for nombre in ('Rodilla', 'Tronco', 'Brazo', 'Sobre 200 ms')))
+
+    def test_fecha_el_arranque_visible_despues_de_la_apertura_minima(self):
+        angulos = self.angulos()
+        arranques, motivo = medir_arranque(self.tiempos, angulos, self.tiempos[-1], self.paso)
+        self.assertEqual(motivo, '')
+        self.assertAlmostEqual(arranques['rodilla'], 1.25 + (1.6 - 1.25) * 5 / 60, delta=0.01)
+        self.assertAlmostEqual(arranques['tronco'], 1.13 + (1.5 - 1.13) * 5 / 50, delta=0.01)
 
     def test_deja_sin_veredicto_un_arranque_invisible_o_sin_apertura(self):
         for relleno in (np.nan, 150):

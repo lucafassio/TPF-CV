@@ -237,7 +237,13 @@ def medir_arranque(tiempos, series, suelta, paso):
             arranque = find_onset(valores, t, 0, len(t) - 1)
         if np.isfinite(arranque) and arranque >= inicio - 1e-8:
             apertura = np.interp(arranque, t, valores)
-            if valores[t > arranque].max() - apertura >= MIN_SUBIDA_ARRANQUE:
+            umbral = apertura + MIN_SUBIDA_ARRANQUE
+            subidas = np.flatnonzero((t > arranque) & (valores >= umbral))
+            if len(subidas):
+                if clave != 'brazo':
+                    # La pendiente suavizada se adelanta a la apertura visible de rodilla y tronco.
+                    cuadro = subidas[0]
+                    arranque = np.interp(umbral, valores[cuadro - 1:cuadro + 1], t[cuadro - 1:cuadro + 1])
                 arranques[clave] = arranque
                 continue
         faltan.append(nombre.lower())

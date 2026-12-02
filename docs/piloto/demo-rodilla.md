@@ -10,7 +10,7 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El mismo análisis devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra un renglón por chequeo en el PNG y en la terminal. Para elegir qué medir, pasá `--chequeos` con una o varias opciones de entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El análisis habitual devuelve rodilla, muñeca en la carga, codo en el armado, codo estirado, hombro al arrancar, altura del brazo al terminar, llegada coordinada y altura de liberación. Muestra cada chequeo en el PNG y en la terminal. Con `--chequeos` podés elegir entre `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada` y `liberacion-frente`. Para probar el arranque coordinado, agregá `arranque-coordinado` a la selección explícita. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
@@ -46,6 +46,43 @@ Se revisaron cuatro tiros de la [sesión exploratoria](../grabacion/README.md). 
 En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros de video antes de la lectura visual. En T3-02 el brazo ya se veía casi extendido en el cuadro 565 y siguió así hasta el 572, que fue el máximo entre los cuadros muestreados.
 
 **Altura cerca de los límites.** Alrededor de 45°, T2-02 coincide en el cuadro elegido y la lectura visual cruza el límite inferior. Alrededor de 60°, T1-01 muestra el brazo algo más alto en la lectura visual que en el demo. En T5-01, la lectura visual y la del demo se mantienen dentro del rango, con el demo más cerca de 60°. La comparación es exploratoria y el resultado cerca de los límites queda sensible al cuadro elegido y a dónde se ubican el hombro y la muñeca.
+
+### Arranque coordinado
+
+Este chequeo experimental se ejecuta al seleccionarlo con `--chequeos`.
+
+```sh
+python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --suelta 9.964346 --mano derecha --chequeos arranque-coordinado --salida data/demo-perfil/T2-02-arranque.png
+```
+
+El demo muestra los milisegundos entre el primero y el último de los tres arranques. Informa cada instante en segundos desde el inicio del video para poder buscarlo en el original. El margen del [catálogo](../tecnica-objetivo/tabla.md) es de 200 ms inclusive y sigue en prueba.
+
+El fondo de la carga se estima por la mayor flexión de la rodilla de tiro en los 1,15 s previos a la suelta. Se busca desde 0,6 s antes de ese fondo hasta el cuadro marcado de suelta. Se mide la apertura de rodilla, el ángulo entre el tronco y la línea de cadera a rodillas, y la elevación del segmento hombro–codo respecto de la horizontal de la cámara nivelada. Así, inclinar el tronco durante la carga por sí solo deja fija la elevación del brazo si el segmento mantiene su dirección. Se suaviza cada señal unos 100 ms y se retrocede desde su mayor velocidad de subida hasta el 20 % de ese pico. Ese cruce marca el arranque del brazo si después se eleva al menos 5°. En rodilla y tronco, la marca se ubica cuando el ángulo abre 5° respecto de su valor en el cruce, para registrar la primera apertura visible. El demo muestra «Sin veredicto» si falta un arranque claro o la ventana de búsqueda queda cortada.
+
+Se mide a unos 30 cuadros por segundo. El demo comprueba la mitad de esa cadencia con los cuadros pares e impares de la misma secuencia de poses. Indica «Cambia con la cadencia» si en alguna de esas muestras cambia el orden, se cruza el margen, la diferencia en el desfase supera un intervalo de la muestra principal o falta un arranque. Los desfases medibles quedan como «Resultado de prueba» mientras se revisa el margen.
+
+#### Comparación en cancha
+
+Se revisaron los originales de perfil de la [sesión exploratoria](../grabacion/README.md) a unos 60 fps y se ubicaron tramos donde comienza cada movimiento. Son lecturas visuales aproximadas sobre el video. Los cuadros empiezan en cero y se muestran en orden rodilla, tronco, brazo. Cada cuadro del demo es el más cercano al instante interpolado. Se repitió el cálculo con las mismas poses y marcas de suelta para comparar el ángulo de axila del piloto y la elevación del brazo.
+
+| Tiro | Suelta (cuadro) | Arranques visuales (cuadros) | Brazo con axila (cuadro) | Arranques del demo (cuadros) | Desfase a 30 fps (ms) | Desfase a 15 fps, dos muestras (ms) |
+| --- | ---: | --- | ---: | --- | ---: | --- |
+| T1-01, habitual | 371 | 350–356 / 347–353 / 347–350 | 344 | 356 / 350 / 347 | 139,7 | 167,8 / 172,2 |
+| T1-04, habitual | 1752 | 1737–1743 / 1734–1743 / 1728–1731 | 1725 | 1742 / 1743 / 1728 | 239,5 | 272,7 / 263,3 |
+| T2-02, habitual | 598 | 581–587 / 581–587 / 568–574 | 565 | 583 / 583 / 573 | 174,4 | 192,7 / 216,0 |
+| T3-02, habitual | 562 | 547–553 / 541–547 / 532–538 | 525 | 548 / 543 / 532 | 272,0 | 287,3 / 289,1 |
+| T5-10, pelota alta | 4313 | 4297–4303 / 4300–4306 / 4291–4297 | 4289 | 4303 / 4301 / 4292 | 181,4 | 215,9 / 206,8 |
+| T6-06, suelta adelantada | 2332 | 2322–2328 / 2317–2323 / 2305–2311 | 2301 | 2325 / 2319 / 2310 | 247,8 | 255,6 / 260,9 |
+| T6-07, suelta adelantada | 2900 | 2891–2897 / 2884–2891 / 2873–2879 | 2869 | 2892 / 2887 / 2878 | 225,2 | 261,0 / 238,4 |
+| T6-08, suelta adelantada | 3410 | 3403–3409 / 3395–3401 / 3386–3392 | 3381 | 3403 / 3398 / 3389 | 239,0 | 254,3 / 257,9 |
+| T6-09, suelta adelantada | 3927 | 3918–3924 / 3912–3918 / 3903–3909 | 3899 | 3920 / 3914 / 3906 | 237,3 | 255,3 / 253,9 |
+| T6-10, suelta adelantada | 4479 | 4470–4476 / 4464–4470 / 4455–4461 | 4447 | 4472 / 4466 / 4455 | 288,4 | 290,5 / 290,6 |
+
+El ángulo de axila tendía a subir durante la carga a medida que cambiaba la postura del tronco. En T3-02, medir la elevación del brazo movió el arranque del cuadro 525 al 532. Con el brazo ya ajustado, la marca de velocidad adelantaba la rodilla o el tronco entre 1 y 4 cuadros en parte de la muestra. En esos diez tiros que usamos para ajustar la regla, la coincidencia de los tres arranques a 30 fps pasó de 1 de 10 a 10 de 10 al usar la apertura de 5° para rodilla y tronco. En un control adicional sobre las poses archivadas de T1-02, los tres arranques también cayeron en sus tramos visuales.
+
+Al bajar de 30 a 15 fps, T2-02 y T5-10 cruzaron los 200 ms en al menos una fase. En T1-01 se invirtió el orden de rodilla y tronco en una fase de 15 fps. A 10 fps se observaron más cruces, entre ellos T1-01. Los tramos visuales son aproximados y la comparación principal usa la misma muestra que motivó el ajuste.
+
+Para calibrar el margen hacen falta ejemplos con el arranque de las tres partes marcado en más tiros, incluidos tiros con arranques deliberadamente separados. La consigna de la tanda 6 modifica el momento de la suelta. Los desfases de esos tiros se superponen con los de los tiros habituales y el demo mantiene la medición como resultado de prueba.
 
 ### Llegada coordinada y altura de liberación
 

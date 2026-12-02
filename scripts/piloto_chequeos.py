@@ -129,6 +129,22 @@ def arm_elevation(arm, *, either_direction=False):
     return np.degrees(np.arctan2(arm[..., 1], horizontal))
 
 
+def profile_leg_trunk_angles(points, side):
+    """Ángulos de rodilla de tiro y tronco vistos de perfil."""
+    if side == 'izquierda':
+        hip, knee, ankle = pc.LEFT_HIP, pc.LEFT_KNEE, pc.LEFT_ANKLE
+    else:
+        hip, knee, ankle = pc.RIGHT_HIP, pc.RIGHT_KNEE, pc.RIGHT_ANKLE
+    hips = middle(points, pc.LEFT_HIP, pc.RIGHT_HIP)
+    knees = middle(points, pc.LEFT_KNEE, pc.RIGHT_KNEE)
+    torso = middle(points, pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER) - hips
+    with np.errstate(invalid='ignore', divide='ignore'):
+        return {
+            'rodilla': angle(points[:, hip] - points[:, knee], points[:, ankle] - points[:, knee]),
+            'tronco': angle(torso, knees - hips),
+        }
+
+
 def build_profile_series(body, hands):
     '''
     Calcula por cuadro cada numero medible desde perfil.
@@ -145,11 +161,9 @@ def build_profile_series(body, hands):
     forehead, nose_ankle = forehead_height(p)
     vertical = np.tile([0, 1.0], (len(p), 1))
     series = {
-        'rodilla': angle(p[:, pc.RIGHT_HIP] - p[:, pc.RIGHT_KNEE], p[:, pc.RIGHT_ANKLE] - p[:, pc.RIGHT_KNEE]),
+        **profile_leg_trunk_angles(p, 'derecha'),
         'codo': angle(r_shoulder - r_elbow, r_wrist - r_elbow),
-        # angulo en la axila: el tronco hacia abajo contra el brazo, 90 con el brazo horizontal
         'axila': axilla_angle(axis, r_elbow - r_shoulder),
-        'tronco': angle(shoulder - hip, middle(p, pc.LEFT_KNEE, pc.RIGHT_KNEE) - hip),
         'tronco_quebrado': -signed(hip - ankle, shoulder - hip),
         'cuerpo_inclinado': -signed(vertical, shoulder - ankle),
         'brazo_horizontal': arm_elevation(r_wrist - r_shoulder),

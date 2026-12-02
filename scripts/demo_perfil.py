@@ -22,7 +22,7 @@ from piloto_chequeos import (
     forehead_height, judge_check, middle, onset_speed, profile_leg_trunk_angles, smooth, to_up,
 )
 from piloto_inferencia import infer_body
-from prueba_una_camara import ARTICULACIONES, angulo_codo_cuerpo, medir as medir_codos
+from prueba_una_camara import ARTICULACIONES, angulo_codo_cuerpo, angulo_lateral, medir as medir_codos
 from spl_common import angle
 
 
@@ -37,9 +37,12 @@ NOMBRES = {
     'llegada-coordinada': 'Llegada coordinada',
     'liberacion-frente': 'Altura de liberación',
     'codo-cuerpo': 'Codo cerca del cuerpo',
+    'antebrazo': 'Antebrazo alineado',
+    'brazo-aro': 'Brazo derecho al aro',
 }
-CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave != 'codo-cuerpo'),
-                     'atras': ('codo-cuerpo',)}
+CHEQUEOS_TRASEROS = ('codo-cuerpo', 'antebrazo', 'brazo-aro')
+CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave not in CHEQUEOS_TRASEROS),
+                     'atras': CHEQUEOS_TRASEROS}
 REGLAS = {regla['key']: regla for regla in CHECK_RULES}
 CORRECCIONES_BRAZO = {
     'hombro-90': ('Subí un poco el codo al arrancar', 'Bajá un poco el codo al arrancar'),
@@ -50,6 +53,10 @@ MIN_APERTURA_LANZAMIENTO = 15
 MIN_SUBIDA_CODO = 0.25  # Como fracción de la longitud del torso.
 MIN_BRAZO_VISIBLE = 0.40  # Fracción de su longitud aparente en cuadros claros.
 MARGEN_BORDE_TRASERO = 0.01  # Fracción del ancho de la imagen.
+BUSQUEDA_LANZAMIENTO_TRASERO_S = 0.45
+CIERRE_LANZAMIENTO_TRASERO_S = 0.17
+SALTO_MUNECA_TRASERA = 0.25  # Fracción del torso entre dos cuadros a 30 Hz.
+APERTURA_INICIAL_VISIBLE_TRASERA = (25, 135)  # Codo proyectado al inicio, antes de la extensión.
 LLEGADA_PREVIA_S = 0.75
 LLEGADA_SEGUIMIENTO_S = 0.40
 MIN_APERTURA_RODILLA = 10
@@ -139,25 +146,33 @@ def medir_hombro(tiempos, poses, eventos, mano, paso):
 
 def medir_brazo_final(tiempos, poses, suelta, mano, paso):
     """Devolver el índice y la altura del brazo en su máxima extensión."""
+    indice, motivo = cuadro_brazo_extendido(tiempos, poses, suelta, mano, paso)
+    if indice is None:
+        return None, None, motivo
+    hombro, _, muneca = ARTICULACIONES[mano][0]
+    brazo = to_up(poses[indice, muneca] - poses[indice, hombro])
+    if not np.any(brazo):
+        return None, None, 'No se distingue la altura del brazo'
+    return indice, float(arm_elevation(brazo, either_direction=True)), ''
+
+
+def cuadro_brazo_extendido(tiempos, poses, suelta, mano, paso):
+    """Buscar la máxima apertura visible del codo dentro del seguimiento."""
     fin = suelta + FOLLOW_S
     ventana = np.flatnonzero((tiempos >= suelta - 1e-8) & (tiempos <= fin + 1e-8))
     if (len(ventana) < 2 or tiempos[-1] < fin - 1e-8
             or tiempos[ventana[0]] - suelta > 1.05 * paso
             or fin - tiempos[ventana[-1]] > 1.05 * paso):
-        return None, None, 'El recorte no cubre 200 ms de seguimiento'
+        return None, 'El recorte no cubre 200 ms de seguimiento'
 
     hombro, codo, muneca = np.moveaxis(poses[ventana][:, ARTICULACIONES[mano][0]], 1, 0)
     with np.errstate(invalid='ignore', divide='ignore'):
         extension = angle(hombro - codo, muneca - codo)
     intervalos = np.diff(tiempos[ventana])
     if not np.isfinite(extension).all() or np.any((intervalos <= 0) | (intervalos > 1.5 * paso)):
-        return None, None, 'Faltan cuadros claros del brazo después de soltar'
+        return None, 'Faltan cuadros claros del brazo después de soltar'
 
-    maximo = int(np.argmax(extension))
-    brazo = to_up(muneca[maximo] - hombro[maximo])
-    if not np.any(brazo):
-        return None, None, 'No se distingue la altura del brazo'
-    return int(ventana[maximo]), float(arm_elevation(brazo, either_direction=True)), ''
+    return int(ventana[np.argmax(extension)]), ''
 
 
 def medir_llegada(tiempos, poses, indice_suelta, mano, paso):
@@ -361,6 +376,86 @@ def medir_codo_cuerpo(tiempos, poses, suelta, mano, paso):
     return inicio, (resultado['state'], resultado['value'], detalle)
 
 
+def cuadro_lanzamiento_trasero(tiempos, poses, suelta, mano, paso):
+    """Ubicar el cuadro anterior a la apertura rápida del codo de tiro."""
+    desde = suelta - BUSQUEDA_LANZAMIENTO_TRASERO_S
+    ventana = np.flatnonzero((tiempos >= desde - 1e-8) & (tiempos <= suelta + 1e-8))
+    t = tiempos[ventana]
+    intervalos = np.diff(t)
+    if (len(t) < 5 or t[0] - desde > 1.05 * paso or suelta - t[-1] > 1.05 * paso
+            or np.any((intervalos <= 0) | (intervalos > 1.5 * paso))):
+        return None, 'Faltan cuadros previos al lanzamiento'
+
+    hombro, codo, muneca = np.moveaxis(poses[ventana][:, ARTICULACIONES[mano][0]], 1, 0)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        apertura = angle(hombro - codo, muneca - codo)
+    velocidad = np.diff(apertura) / intervalos
+    velocidad_final = velocidad[t[1:] >= suelta - CIERRE_LANZAMIENTO_TRASERO_S]
+    velocidad_final = velocidad_final[np.isfinite(velocidad_final)]
+    if not len(velocidad_final):
+        return None, 'Faltan cuadros claros del brazo antes de soltar'
+
+    rapida = (velocidad > 0) & (velocidad >= FRACCION_VELOCIDAD_LANZAMIENTO * velocidad_final.max())
+    bordes = np.flatnonzero(np.diff(np.r_[False, rapida, False]))
+    arranques = [(i, j) for i, j in zip(bordes[::2], bordes[1::2])
+                 if (t[j] >= suelta - CIERRE_LANZAMIENTO_TRASERO_S
+                     and apertura[j] - apertura[i] >= MIN_APERTURA_LANZAMIENTO)]
+    if len(arranques) != 1:
+        return None, 'No se distingue el inicio del lanzamiento'
+    inicio, fin = arranques[0]
+    if inicio == 0 or fin - inicio < 2 or not np.isfinite(apertura[inicio - 1:]).all():
+        return None, 'No se distingue el inicio del lanzamiento'
+    return int(ventana[inicio]), ''
+
+
+def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
+    """Devolver el índice, el ángulo lateral y el motivo si no se puede medir."""
+    if chequeo == 'antebrazo':
+        indice, motivo = cuadro_lanzamiento_trasero(tiempos, poses, suelta, mano, paso)
+    else:
+        indice, motivo = cuadro_brazo_extendido(tiempos, poses, suelta, mano, paso)
+    if indice is None:
+        return None, None, motivo
+
+    hombro, codo, muneca = ARTICULACIONES[mano][0]
+    cuerpo = poses[indice, [pc.LEFT_SHOULDER, pc.RIGHT_SHOULDER, pc.RIGHT_HIP, pc.LEFT_HIP]]
+    if not np.isfinite(cuerpo).all():
+        return indice, None, 'Faltan puntos claros del tronco'
+    if cuerpo[0, 0] >= cuerpo[1, 0] or cuerpo[3, 0] >= cuerpo[2, 0]:
+        return indice, None, 'La reconstrucción del cuerpo cambia de lado'
+    eje = cuerpo[:2].mean(axis=0) - cuerpo[2:].mean(axis=0)
+    torso = np.linalg.norm(eje)
+    mu = poses[indice, muneca]
+    if cv2.pointPolygonTest(cuerpo.astype(np.float32), tuple(map(float, mu)), False) >= 0:
+        return indice, None, 'La muñeca se superpone al tronco'
+
+    # Las orejas delimitan la cabeza que puede ocultar la muñeca en la vista trasera.
+    orejas = poses[indice, [pc.LEFT_EAR, pc.RIGHT_EAR]]
+    if np.isfinite(orejas).all() and np.all(
+        (orejas.min(axis=0) - [0.10 * torso, 0.20 * torso] <= mu)
+        & (mu <= orejas.max(axis=0) + [0.10 * torso, 0.14 * torso])
+    ):
+        return indice, None, 'La muñeca se superpone a la cabeza'
+
+    cerca = poses[max(0, indice - 1):indice + 2]
+    muneca_relativa = cerca[:, muneca] - cerca[:, hombro]
+    if np.any(np.linalg.norm(np.diff(muneca_relativa, axis=0), axis=1) > SALTO_MUNECA_TRASERA * torso):
+        return indice, None, 'La reconstrucción de la muñeca salta cerca del cuadro medido'
+
+    brazo = mu - poses[indice, hombro]
+    if chequeo == 'antebrazo':
+        brazo = mu - poses[indice, codo]
+        with np.errstate(invalid='ignore', divide='ignore'):
+            apertura = angle(poses[indice, hombro] - poses[indice, codo], brazo)
+        minimo, maximo = APERTURA_INICIAL_VISIBLE_TRASERA
+        if not minimo <= apertura <= maximo:
+            return indice, None, 'El codo no se distingue en el inicio del lanzamiento'
+    grados = angulo_lateral(eje, brazo, mano)
+    if not np.isfinite(grados):
+        return indice, None, 'No se distingue la dirección del brazo'
+    return indice, float(grados), ''
+
+
 def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil'):
     if any(clave not in CHEQUEOS_POR_VISTA[vista] for clave in chequeos):
         raise ValueError('Algún chequeo no corresponde a la vista de la cámara')
@@ -382,7 +477,8 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
         if 'muneca' in chequeos and primero_mano >= 0 and ultimo_mano - primero_mano >= 3:
             cuadros_mano = range(primero_mano, ultimo_mano + 1)
         cuadros_base = range(0)
-        if any(clave not in ('muneca', 'arranque-coordinado', 'llegada-coordinada', 'liberacion-frente')
+        if any(clave not in ('muneca', 'arranque-coordinado', 'llegada-coordinada', 'liberacion-frente',
+                             'antebrazo', 'brazo-aro')
                for clave in chequeos):
             cuadros_base = range(inicio, fin + 1, salto)
             if 'brazo-final' in chequeos and cuadros_base[-1] < fin:
@@ -390,6 +486,16 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
 
         cuadros_llegada = range(0)
         salto_30 = max(1, round(fps / 30))
+        alineaciones = [c for c in chequeos if c in ('antebrazo', 'brazo-aro')]
+        cuadros_alineacion = ()
+        if alineaciones:
+            previos = ceil(BUSQUEDA_LANZAMIENTO_TRASERO_S * fps / salto_30) + 1 if 'antebrazo' in chequeos else 1
+            posteriores = ceil(FOLLOW_S * fps / salto_30) + 1 if 'brazo-aro' in chequeos else 1
+            primero = cuadro_suelta - min(previos, cuadro_suelta // salto_30) * salto_30
+            ultimo = min(total - 1, cuadro_suelta + posteriores * salto_30)
+            cuadros_alineacion = tuple(range(primero, ultimo + 1, salto_30))
+            if cuadros_alineacion[-1] < ultimo:
+                cuadros_alineacion = (*cuadros_alineacion, ultimo)
         if 'llegada-coordinada' in chequeos:
             previos = ceil(LLEGADA_PREVIA_S * fps / salto_30)
             posteriores = ceil(LLEGADA_SEGUIMIENTO_S * fps / salto_30)
@@ -402,7 +508,9 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             primero = cuadro_suelta - min(previos, cuadro_suelta // salto_30) * salto_30
             cuadros_arranque = range(primero, cuadro_suelta + 1, salto_30)
         cuadros_liberacion = (cuadro_suelta,) if 'liberacion-frente' in chequeos else ()
-        cuadros_cuerpo = sorted(set(cuadros_base).union(cuadros_arranque, cuadros_llegada, cuadros_liberacion))
+        cuadros_cuerpo = sorted(set(cuadros_base).union(
+            cuadros_arranque, cuadros_llegada, cuadros_liberacion, cuadros_alineacion,
+        ))
         tiempos, poses, lecturas_mano = np.empty(0), np.empty((0, 17, 2)), []
         if cuadros_cuerpo or cuadros_mano:
             activos = [cuadros for cuadros in (cuadros_cuerpo, cuadros_mano) if cuadros]
@@ -413,6 +521,13 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             )
 
         resultados = {}
+        if alineaciones:
+            indices = np.searchsorted(cuadros_cuerpo, cuadros_alineacion)
+            for chequeo in alineaciones:
+                _, grados, motivo = medir_alineacion_trasera(
+                    tiempos[indices], poses[indices], suelta, mano, salto_30 / fps, chequeo,
+                )
+                resultados[chequeo] = juzgar_brazo(chequeo, grados, motivo)
         if 'arranque-coordinado' in chequeos:
             indices = np.searchsorted(cuadros_cuerpo, cuadros_arranque)
             resultados['arranque-coordinado'] = evaluar_arranque(
@@ -471,10 +586,15 @@ def juzgar_brazo(chequeo, grados, motivo):
     if grados is None:
         return 'NA', None, motivo
     clave = chequeo.replace('-', '_')
-    bajo, alto = CORRECCIONES_BRAZO[chequeo]
-    regla = dict(REGLAS[clave], low_text=bajo, high_text=alto)
+    regla = REGLAS[clave]
+    if chequeo in CORRECCIONES_BRAZO:
+        bajo, alto = CORRECCIONES_BRAZO[chequeo]
+        regla = dict(regla, low_text=bajo, high_text=alto)
     resultado = judge_check(regla, {clave: grados})
-    return resultado['state'], resultado['value'], resultado['text'] or 'Dentro del rango'
+    detalle = resultado['text'] or 'Dentro del rango'
+    if chequeo in CHEQUEOS_TRASEROS:
+        detalle = detalle.capitalize()
+    return resultado['state'], resultado['value'], detalle
 
 
 def formatear_medida(chequeo, valor, *, en_panel=False):
@@ -486,6 +606,8 @@ def formatear_medida(chequeo, valor, *, en_panel=False):
         return f'{valor:.1f} ms'
     if chequeo == 'liberacion-frente':
         return f'{valor:+.1f} % del largo'
+    if chequeo in ('antebrazo', 'brazo-aro'):
+        return f'{valor:+.1f} grados' if en_panel else f'{valor:+.1f}°'
     return f'{valor:.1f} grados' if en_panel else f'{valor:.1f}°'
 
 
@@ -559,7 +681,8 @@ def main():
         medida = formatear_medida(clave, valor)
         prefijo = {'NA': 'Sin veredicto. ', 'prueba': 'Resultado de prueba. '}.get(estado, '')
         if estado == 'corregir' and (clave in CORRECCIONES_BRAZO
-                                     or clave in ('codo-cuerpo', 'llegada-coordinada', 'liberacion-frente')):
+                                     or clave in CHEQUEOS_TRASEROS
+                                     or clave in ('llegada-coordinada', 'liberacion-frente')):
             prefijo = 'Corregir. '
         sufijo = f' ({medida})' if medida else ''
         resumen, *instantes = detalle.splitlines() or ['']

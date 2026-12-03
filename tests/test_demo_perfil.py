@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from demo_perfil import (
-    CHEQUEOS_POSTURA, analizar, evaluar_arranque, evaluar_postura, formatear_medida, juzgar_brazo,
+    CHEQUEOS_POSTURA, NOMBRES, analizar, evaluar_arranque, evaluar_postura, formatear_medida, juzgar_brazo,
     main, medir_arranque, medir_brazo_final,
     medir_alineacion_trasera, medir_codo_cuerpo, medir_hombro, medir_liberacion, medir_llegada,
 )
@@ -199,7 +199,7 @@ class DemoArranqueTests(unittest.TestCase):
             'brazo': np.interp(t, [0.99, 1.4], [50, 155]),
         }
 
-    def test_cli_requiere_seleccion_explicita_para_el_arranque(self):
+    def test_cli_muestra_el_catalogo_completo_y_permite_seleccion_explicita(self):
         chequeo = 'arranque-coordinado'
         imagen = np.zeros((24, 24, 3), dtype=np.uint8)
         with TemporaryDirectory() as carpeta:
@@ -209,13 +209,24 @@ class DemoArranqueTests(unittest.TestCase):
                   patch('builtins.print')):
                 with patch.object(sys, 'argv', argumentos):
                     main()
-                habituales = analizar_cli.call_args.args[3]
-                self.assertNotIn(chequeo, habituales)
-                self.assertIn('llegada-coordinada', habituales)
-                self.assertTrue(set(CHEQUEOS_POSTURA).issubset(habituales))
+                predeterminados = analizar_cli.call_args.args[3]
+                self.assertEqual(len(predeterminados), 19)
+                self.assertEqual(predeterminados, tuple(NOMBRES))
                 with patch.object(sys, 'argv', argumentos + ['--chequeos', chequeo]):
                     main()
                 self.assertEqual(analizar_cli.call_args.args[3], (chequeo,))
+
+    def test_el_informe_motiva_la_abstencion_por_vista_y_pies(self):
+        imagen = np.zeros((24, 24, 3), dtype=np.uint8)
+        with (patch('demo_perfil.cv2.VideoCapture'),
+              patch('demo_perfil.datos_video', return_value=(60, 90)),
+              patch('demo_perfil.leer_cuadro', return_value=imagen),
+              patch('demo_perfil.cargar_modelos') as cargar):
+            _, resultados = analizar('tiro.mp4', 'derecha', 1.5, ('muneca', 'apertura-pies'),
+                                      None, 1, 'cpu', vista='atras')
+        cargar.assert_not_called()
+        self.assertEqual(resultados['muneca'], ('NA', None, 'Requiere una vista de perfil'))
+        self.assertIn('talón y punta', resultados['apertura-pies'][2])
 
     def test_inclinar_el_tronco_no_adelanta_el_arranque_del_brazo(self):
         t = self.tiempos

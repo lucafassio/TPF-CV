@@ -76,6 +76,35 @@ def continua(actual, anterior):
     return salto <= SALTO_MAXIMO * (largo + largo_anterior) / 2
 
 
+def medir_cambio(lecturas, fps, cuadro_suelta):
+    """Estimar el giro proyectado desde la carga hasta 50 ms antes de soltar."""
+    ultimo_carga = cuadro_suelta - round(VENTANA_CARGA[1] * fps)
+    fin = cuadro_suelta - max(1, round(0.05 * fps))
+    carga, despues = [], []
+    esperado_carga = round(VENTANA_CARGA[0] * fps) - round(VENTANA_CARGA[1] * fps) + 1
+    for lectura in lecturas:
+        if lectura is not None:
+            if lectura.cuadro <= ultimo_carga:
+                carga.append(lectura.grados)
+            elif lectura.cuadro <= fin:
+                despues.append(lectura)
+    if len(carga) < COBERTURA_MINIMA * esperado_carga:
+        return 'NA', None, 'Faltan cuadros claros de la muñeca en la carga'
+    if len(despues) < max(3, COBERTURA_MINIMA * (fin - ultimo_carga)):
+        return 'NA', None, 'Faltan cuadros claros de la muñeca después de la carga'
+    base = float(np.median(carga))
+    series = []
+    for a, b, c in zip(despues, despues[1:], despues[2:]):
+        if c.cuadro - a.cuadro == 2:
+            giros = (base - np.array([a.grados, b.grados, c.grados]) + 180) % 360 - 180
+            series.append((float(np.median(giros)), b.cuadro, float(np.ptp(giros))))
+    if not series:
+        return 'NA', None, 'La muñeca no se distingue en cuadros consecutivos'
+    giro, cuadro, variacion = max(series, key=lambda fila: fila[0])
+    return 'prueba', giro, (f'Carga {base:+.1f} grados · cuadro {cuadro}\n'
+                           f'Variación vecina {variacion:.1f} grados')
+
+
 def seleccionar(lecturas, fps):
     """Devolver una marca representativa y el aviso de la ventana de carga."""
     validas = [lectura for lectura in lecturas if lectura is not None]

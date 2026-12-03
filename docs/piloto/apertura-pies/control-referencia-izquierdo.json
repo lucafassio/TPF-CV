@@ -1,0 +1,198 @@
+{
+  "T2-01": {
+    "cuadro_variable": 932,
+    "tiempo_variable": 15.55,
+    "desfase_variable": 13.704421317279659,
+    "cuadro_trasera": 131,
+    "tiempo_trasera": 2.185,
+    "desfase_trasera": 0.335,
+    "marcas_talon_punta_px": {
+      "atras": [
+        [
+          520,
+          1681
+        ],
+        [
+          426,
+          1647
+        ]
+      ],
+      "variable": [
+        [
+          519,
+          1099
+        ],
+        [
+          587,
+          1100
+        ]
+      ]
+    },
+    "homografia_cuadro_atras": 131,
+    "homografia_cuadro_variable": 932,
+    "angulo_izquierdo_deg": 30.557872709317262,
+    "p05_p95_marcado_deg": [
+      26.966203285533652,
+      34.39371080060202
+    ],
+    "rango_simulado_deg": [
+      23.986137351630163,
+      37.78077592726799
+    ],
+    "reproyeccion_max_atras_variable_px": [
+      25.9799974739285,
+      13.278427609606648
+    ],
+    "altura_talon_punta_m": [
+      -0.002069026023559628,
+      -0.04549095886210863
+    ]
+  },
+  "T2-04": {
+    "cuadro_variable": 2248,
+    "tiempo_variable": 37.5067,
+    "desfase_variable": 13.698403587082499,
+    "cuadro_trasera": 1449,
+    "tiempo_trasera": 24.1617,
+    "desfase_trasera": 0.335,
+    "marcas_talon_punta_px": {
+      "atras": [
+        [
+          575,
+          1680
+        ],
+        [
+          468,
+          1653
+        ]
+      ],
+      "variable": [
+        [
+          570,
+          1097
+        ],
+        [
+          634,
+          1100
+        ]
+      ]
+    },
+    "homografia_cuadro_atras": 1449,
+    "homografia_cuadro_variable": 2248,
+    "angulo_izquierdo_deg": 32.914568316023534,
+    "p05_p95_marcado_deg": [
+      29.27608120118595,
+      36.593295653221666
+    ],
+    "rango_simulado_deg": [
+      25.873024302871727,
+      39.26605308722982
+    ],
+    "reproyeccion_max_atras_variable_px": [
+      39.026931760419814,
+      20.788909206282927
+    ],
+    "altura_talon_punta_m": [
+      0.0025093634124417896,
+      -0.04953342950041639
+    ]
+  },
+  "T2-08": {
+    "cuadro_variable": 4176,
+    "tiempo_variable": 69.6733,
+    "desfase_variable": 13.698403587082499,
+    "cuadro_trasera": 3376,
+    "tiempo_trasera": 56.2933,
+    "desfase_trasera": 0.335,
+    "marcas_talon_punta_px": {
+      "atras": [
+        [
+          535,
+          1625
+        ],
+        [
+          428,
+          1610
+        ]
+      ],
+      "variable": [
+        [
+          530,
+          1088
+        ],
+        [
+          589,
+          1100
+        ]
+      ]
+    },
+    "homografia_cuadro_atras": 3376,
+    "homografia_cuadro_variable": 4176,
+    "angulo_izquierdo_deg": 35.692515137563184,
+    "p05_p95_marcado_deg": [
+      31.743497143173204,
+      39.50014877459233
+    ],
+    "rango_simulado_deg": [
+      29.19774619524849,
+      41.70786924751586
+    ],
+    "reproyeccion_max_atras_variable_px": [
+      37.44653418840671,
+      19.157662973287504
+    ],
+    "altura_talon_punta_m": [
+      0.02510258670509491,
+      -0.050027326966424424
+    ]
+  },
+  "T2-10": {
+    "cuadro_variable": 4868,
+    "tiempo_variable": 81.2183,
+    "desfase_variable": 13.698403587082499,
+    "cuadro_trasera": 4070,
+    "tiempo_trasera": 67.865,
+    "desfase_trasera": 0.335,
+    "marcas_talon_punta_px": {
+      "atras": [
+        [
+          610,
+          1644
+        ],
+        [
+          506,
+          1629
+        ]
+      ],
+      "variable": [
+        [
+          549,
+          1091
+        ],
+        [
+          606,
+          1104
+        ]
+      ]
+    },
+    "homografia_cuadro_atras": 4070,
+    "homografia_cuadro_variable": 4868,
+    "angulo_izquierdo_deg": 34.6853785378252,
+    "p05_p95_marcado_deg": [
+      30.498862562013482,
+      39.12809831251023
+    ],
+    "rango_simulado_deg": [
+      26.98692280172472,
+      41.53175055771248
+    ],
+    "reproyeccion_max_atras_variable_px": [
+      43.450962819639315,
+      22.76657279907712
+    ],
+    "altura_talon_punta_m": [
+      0.0226671900526787,
+      -0.0514890088420652
+    ]
+  }
+}

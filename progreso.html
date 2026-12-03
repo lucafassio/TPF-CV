@@ -191,8 +191,8 @@
 
   <header>
     <div class="meta-row">
-      <span class="stage-pill">Etapa: correcciones después del tiro</span>
-      <span class="eyebrow">Actualizado 2 dic 2026</span>
+      <span class="stage-pill">Validación para la defensa</span>
+      <span class="eyebrow">Actualizado 3 dic 2026</span>
     </div>
     <h1>Corrector de tecnica de tiro libre</h1>
     <p class="lede">Un sistema que mira el video de una persona tirando un tiro libre y le dice que corregir de su tecnica. Este tablero resume en que punto esta el TP, que aprendimos y que falta decidir.</p>
@@ -201,12 +201,13 @@
   <section aria-labelledby="estado">
     <div class="status">
       <div class="score">
-        <span class="eyebrow" id="estado">Decisiones hasta el alcance del demo</span>
-        <span class="score-num">21<small> / 21</small></span>
-        <div class="bar" role="img" aria-label="21 de 21 avances registrados"><span style="width: 100%"></span></div>
-        <p>21 avances registrados para el demo</p>
+        <span class="eyebrow" id="estado">Validación para la defensa</span>
+        <span class="score-num">1<small> / 4</small></span>
+        <div class="bar" role="img" aria-label="1 de 4 tareas de validación completas"><span style="width: 25%"></span></div>
+        <p>1 de 4 tareas de validación completas</p>
       </div>
       <div class="status-text">
+        <p><b>Probamos la estabilidad de tres avisos en los 61 tiros.</b> Al mover la marca de suelta hasta dos cuadros a la cadencia habitual, la flexión de rodilla conservó su resultado en todos los tiros, la llegada coordinada cambió en 20 y el codo abierto desde atrás cambió en uno. Al pasar de 15 a 30 cuadros por segundo, el codo ganó una devolución en diez tiros y la perdió en nueve. <a href="docs/piloto/estabilidad-demo/README.md">Ver la cobertura y los casos límite</a>.</p>
         <p><b>Dos nuevas devoluciones desde atrás.</b> El brazo al aro se pudo medir en 59 de 61 tiros y el antebrazo al arrancar en 7 de 61. La cámara suele perder la muñeca o el inicio de la apertura del codo durante el armado. <a href="docs/piloto/demo-rodilla.md#antebrazo-alineado-y-brazo-derecho-al-aro-desde-atrás">Ver qué se probó</a>.</p>
         <p><b>El demo ya avisa cuando el codo se abre desde atrás.</b> Identificó los cinco tiros con esa consigna. En los veinte tiros habituales de los otros dos tiradores, ocho quedaron sin una devolución clara. Falta afinar el momento en que se mide el codo. <a href="docs/piloto/demo-rodilla.md#codo-cerca-del-cuerpo-desde-atrás">Ver cómo correrlo y qué se probó</a>.</p>
         <p><b>El demo de perfil reúne las mediciones en una imagen.</b> Con la suelta marcada, se revisan la rodilla, la muñeca en la carga, los dos ángulos de codo, el hombro al arrancar, la altura final del brazo, la llegada de la rodilla y la altura de liberación. En los tiros de cancha, la altura del brazo quedó sensible a la lectura cerca de 45° y 60°. <a href="docs/piloto/demo-rodilla.md#varias-devoluciones-después-de-un-tiro">Ver cómo correrlo y qué se probó</a>.</p>
@@ -239,7 +240,7 @@
   <section aria-labelledby="ruta">
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
-      <p>El alcance del primer demo de perfil está completo. El arranque de rodilla, tronco y brazo se puede activar para probarlo. Desde atrás se pueden revisar el codo abierto, la alineación del antebrazo y la dirección final del brazo. La apertura anticipada de la muñeca y los avisos de dedos desde atrás siguen pendientes. La prueba de profundidad quedó documentada y la validación de los ángulos del cuerpo se pospuso.</p>
+      <p>El primer demo ya funciona. Completamos la prueba de estabilidad de sus tres avisos principales. Quedan por reunir la evidencia de los 19 chequeos, probar la apertura de pies con una y dos cámaras y repetir la instalación en la computadora de la defensa.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -272,7 +273,11 @@
         <div class="ticket"><span class="chip done">Hecho</span>Como se muestra la correccion</div>
       </div>
       <div class="stage is-now">
-        <div class="stage-label"><span class="eyebrow">Etapa 5</span><h3>Armar el demo</h3></div>
+        <div class="stage-label"><span class="eyebrow">Etapa 5</span><h3>Armar y validar el demo</h3></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/estabilidad-demo/README.md">Medir cuánto cambian tres avisos al mover la suelta y la cadencia</a></div>
+        <div class="ticket"><span class="chip open">Pendiente</span>Reunir la evidencia de los 19 chequeos para la defensa</div>
+        <div class="ticket"><span class="chip open">Pendiente</span>Comparar la apertura de pies con una y dos cámaras</div>
+        <div class="ticket"><span class="chip open">Pendiente</span>Reproducir el demo en la computadora de la defensa</div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/monocular-exploratoria/README.md">Grabación y análisis exploratorio de 61 tiros propios</a></div>
         <div class="ticket"><span class="chip done">Hecho</span>Pruebas de esqueleto 3D, interpolación y revisión de los tiros de la NBA</div>
         <div class="ticket"><span class="chip done">Hecho</span>Elegir el primer chequeo del demo: flexión de rodilla de perfil</div>

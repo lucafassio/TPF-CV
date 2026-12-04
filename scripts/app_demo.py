@@ -512,6 +512,14 @@ def crear_analizador(dispositivo='cpu', hilos=6):
     return analizador
 
 
+def _prioridad_baja():
+    """El precalculo corre de fondo: en Windows baja su prioridad (la heredan ffmpeg y los modelos)."""
+    if sys.platform == 'win32':
+        import ctypes
+
+        ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
+
+
 def main():
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     if len(sys.argv) > 1 and sys.argv[1] == 'precalcular':
@@ -521,10 +529,12 @@ def main():
         parser.add_argument('--vistas', nargs='+', choices=VISTAS, default=list(VISTAS))
         parser.add_argument('--rehacer', action='store_true')
         parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu')
+        parser.add_argument('--hilos', type=int, default=3, help='hilos de inferencia; pocos para no trabar la compu')
         args = parser.parse_args(sys.argv[2:])
+        _prioridad_baja()
         tiros = leer_tiros(TIROS_CSV, TANDAS_CSV)
         inicio = perf_counter()
-        hechos = precalcular(tiros, CLIPS, DATOS, crear_analizador(args.dispositivo), convertir, ids=args.ids,
+        hechos = precalcular(tiros, CLIPS, DATOS, crear_analizador(args.dispositivo, args.hilos), convertir, ids=args.ids,
                              vistas=args.vistas, rehacer=args.rehacer,
                              aviso=lambda texto: print(f'[{perf_counter() - inicio:7.1f} s] {texto}', flush=True))
         print(f'Listo: {len(hechos)} analisis en {perf_counter() - inicio:.0f} s')

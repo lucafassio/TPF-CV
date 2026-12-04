@@ -38,9 +38,8 @@ def main():
               "{headers:{'Content-Type':'application/json'}})):f(u,o)}</script>\n")
     html = html.replace('</head>', puente + '</head>', 1)
 
-    # scripts y enlaces a la otra version
+    # scripts
     html = html.replace('<script src="viaje.js"></script>', '<script>\n' + viaje.replace('</script', '<\\/script') + '\n</script>')
-    html = re.sub(r' · <a href="clasica\.html"[^>]*>[^<]*</a>', '', html)
 
     for falta in ('src="img/', 'href="img/', 'src="viaje.js"'):
         assert falta not in html, falta

@@ -2,7 +2,7 @@
 
 Para la defensa (unos 15 minutos más preguntas). Se recorre `index.html` de arriba hacia abajo; cada bloque es una sección de la página. Los números salen de `datos/pruebas.json`, de [la evaluación de los 19 chequeos](../piloto/evaluacion-19.md) y de [la auditoría de la suelta](../piloto/suelta-impacto/README.md).
 
-Para abrirla: doble clic en `presentacion.html`, que trae todo adentro y no necesita servidor ni internet (sin internet solo cambia la tipografía). Si se cambia algo de la carpeta, volver a armarla con `python scripts/empaquetar_presentacion.py`. `index.html` y `clasica.html` son las versiones por partes, para servir la carpeta con `python -m http.server`.
+Para abrirla: doble clic en `presentacion.html`, que trae todo adentro y no necesita servidor ni internet (sin internet solo cambia la tipografía). Si se cambia algo de la carpeta, volver a armarla con `python scripts/empaquetar_presentacion.py`. `index.html` es la misma presentación por partes, para servir la carpeta con `python -m http.server`.
 
 ---
 

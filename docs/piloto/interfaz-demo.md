@@ -36,7 +36,7 @@ que marcar nada:
 La pagina no scrollea: encabezado y monitor quedan fijos y, si la pantalla es chica, solo
 scrollea la lista de la derecha. Esa lista dice "Esperando un tiro" hasta que hay un
 resultado; despues muestra tres secciones: **Correcciones** (cruz roja), **Notas** (tick
-verde, lo que esta bien) y **Dudosas** (sin veredicto, experimental o falta esa camara).
+verde, lo que esta bien) y **Sin confirmar** (sin veredicto, experimental o falta esa camara).
 Cada fila indica si sale de la camara lateral o de la trasera.
 
 **Video.** Monitor grande (con bordes negros si el video no tiene su forma) y debajo la

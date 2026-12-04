@@ -26,32 +26,34 @@
       <div class="columna-monitor">
         <div class="monitor" id="monitor-video">
           <div class="vacio" id="vacio-video">
-            <p class="vacio-titulo">Subi un video</p>
+            <p class="vacio-titulo">Subir video</p>
           </div>
           <p class="grabando" id="grabando" hidden>Grabando <span id="reloj-grabacion">0:00</span></p>
         </div>
         <div class="controles-video" id="controles-video" hidden></div>
 
         <div class="configuracion">
-          <fieldset class="opcion">
-            <legend>Camaras</legend>
-            <div class="segmentos">
-              <label><input type="radio" name="camaras" value="1" checked><span>Una</span></label>
-              <label><input type="radio" name="camaras" value="2"><span>Dos</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="opcion">
-            <legend>Mano de tiro</legend>
-            <div class="segmentos">
-              <label><input type="radio" name="mano" value="derecha" checked><span>Derecha</span></label>
-              <label><input type="radio" name="mano" value="izquierda"><span>Izquierda</span></label>
-            </div>
-          </fieldset>
+          <div class="apiladas">
+            <fieldset class="opcion compacta">
+              <legend>Camaras</legend>
+              <div class="segmentos">
+                <label><input type="radio" name="camaras" value="1" checked><span>Una</span></label>
+                <label><input type="radio" name="camaras" value="2"><span>Dos</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="opcion compacta">
+              <legend>Mano de tiro</legend>
+              <div class="segmentos">
+                <label><input type="radio" name="mano" value="derecha" checked><span>Derecha</span></label>
+                <label><input type="radio" name="mano" value="izquierda"><span>Izquierda</span></label>
+              </div>
+            </fieldset>
+          </div>
           <fieldset class="opcion dispositivo" id="opcion-dispositivo-1">
             <legend>Camara 1</legend>
             <select id="dispositivo-1" aria-label="Camara 1"></select>
           </fieldset>
-          <fieldset class="opcion dispositivo" id="opcion-dispositivo-2" hidden>
+          <fieldset class="opcion dispositivo invisible" id="opcion-dispositivo-2">
             <legend>Camara 2</legend>
             <select id="dispositivo-2" aria-label="Camara 2"></select>
           </fieldset>

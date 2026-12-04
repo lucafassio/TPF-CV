@@ -238,7 +238,7 @@ class Monitor {
 
 // grupos: {perfil: {lista}, atras: {lista}} (sin grupo = esa camara no esta)
 // Sin resultados muestra solo "Esperando un tiro"; con resultados, tres secciones:
-// correcciones (cruz roja), notas (tick verde) y dudosas (lo que no se pudo medir).
+// correcciones (cruz roja), notas (tick verde) y sin confirmar (lo que no se pudo medir).
 function renderLista(panel, { grupos = {}, esperado = {} } = {}) {
   panel.replaceChildren();
   if (!Object.values(grupos).some((g) => g && g.lista)) {
@@ -271,7 +271,7 @@ function renderLista(panel, { grupos = {}, esperado = {} } = {}) {
   panel.append(crear('h2', { clase: 'seccion', texto: 'Correcciones:' }),
     filas.corregir.length ? crear('ul', { clase: 'chequeos' }, filas.corregir) : crear('p', { clase: 'ninguna', texto: 'Ninguna' }));
   if (filas.ok.length) panel.append(crear('h2', { clase: 'seccion', texto: 'Notas:' }), crear('ul', { clase: 'chequeos' }, filas.ok));
-  if (filas.dudosa.length) panel.append(crear('h2', { clase: 'seccion', texto: 'Dudosas:' }), crear('ul', { clase: 'chequeos' }, filas.dudosa));
+  if (filas.dudosa.length) panel.append(crear('h2', { clase: 'seccion', texto: 'Sin confirmar:' }), crear('ul', { clase: 'chequeos' }, filas.dudosa));
 }
 
 const ICONO = { corregir: '✕', ok: '✓', dudosa: '?' };
@@ -310,7 +310,9 @@ const Video = (() => {
     const listos = estado.subidos.length === camaras();
     $('#analizar').disabled = !listos || estado.analizando || estado.grabadores.length > 0;
     $('#reiniciar').disabled = !estado.subidos.length && !estado.grabadores.length;
-    $('#opcion-dispositivo-2').hidden = camaras() < 2 || !estado.hayDispositivos;
+    // el lugar de la camara 2 queda reservado para que el monitor no cambie de tamano
+    $('#opcion-dispositivo-2').hidden = !estado.hayDispositivos;
+    $('#opcion-dispositivo-2').classList.toggle('invisible', camaras() < 2);
   }
 
   function previa() {

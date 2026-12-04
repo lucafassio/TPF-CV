@@ -193,7 +193,13 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
 .conmutador button[aria-pressed="true"] { background: var(--linea); color: var(--pintura); font-weight: 600; }
 
 /* ---------- configuracion debajo del monitor */
-.configuracion { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; }
+.configuracion { display: flex; align-items: flex-end; gap: 10px 18px; }
+.apiladas { display: grid; gap: 6px; flex: none; }
+.compacta { display: flow-root; }
+.compacta legend { float: left; width: 92px; margin: 0; padding-top: 4px; }
+.compacta .segmentos span { padding: 3px 12px; font-size: 0.88rem; }
+.dispositivo { flex: none; }
+.invisible { visibility: hidden; }
 .opcion { border: none; margin: 0; padding: 0; }
 .opcion legend { padding: 0; margin-bottom: 6px; color: var(--tenue); font-size: 0.85rem; }
 .segmentos { display: inline-flex; border: 2px solid var(--pintura-3); border-radius: 6px; overflow: hidden; }
@@ -203,13 +209,14 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
 .segmentos input:checked + span { background: var(--linea); color: var(--pintura); font-weight: 600; }
 .segmentos input:focus-visible + span { outline: 3px solid var(--arce); outline-offset: -3px; }
 .dispositivo select {
-  max-width: 220px;
-  padding: 7px 10px;
+  max-width: 180px;
+  padding: 5px 8px;
   border: 2px solid var(--pintura-3);
   border-radius: 6px;
   background: var(--pintura);
 }
-.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.acciones { display: grid; grid-template-columns: auto auto; gap: 6px; margin-left: auto; }
+.acciones .boton { padding: 3px 14px; font-size: 0.9rem; }
 .boton {
   display: inline-flex;
   align-items: center;
@@ -277,7 +284,7 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
 .esperado-nota { grid-column: 2 / -1; color: var(--arce); font-size: 0.76rem; }
 
 /* ---------- pruebas: selector de tiros en dos columnas, del ancho del monitor */
-.selector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.selector { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0 24px; }
 .tanda {
   display: flex;
   align-items: center;
@@ -320,7 +327,7 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
   line-height: 14px;
 }
 .tiro[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--pintura), 0 0 0 4px var(--linea); }
-.leyenda { grid-column: 1 / -1; margin: 4px 0 0; color: var(--tenue); font-size: 0.74rem; line-height: 1.35; }
+.leyenda { grid-row: 4; grid-column: 1 / -1; margin: 4px 0 0; color: var(--tenue); font-size: 0.74rem; line-height: 1.35; }
 
 /* pantallas chicas: vuelve el scroll normal de la pagina */
 @media (max-width: 1100px), (max-height: 560px) {
@@ -329,6 +336,7 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
   .vista { height: auto; grid-template-columns: 1fr; gap: 18px; }
   .columna-monitor { grid-template-rows: 60vh; }
   .chequeos-panel { overflow: visible; }
+  .configuracion { flex-wrap: wrap; }
 }
 @media (max-width: 720px) {
   :root { --alto-portada: auto; }

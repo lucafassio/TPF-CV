@@ -17,7 +17,8 @@ CHEQUEOS_VISTA = {
 CHEQUEOS_VISTA['oblicua'] = CHEQUEOS_VISTA['perfil']
 CHEQUEOS_VISTA['frente'] = CHEQUEOS_VISTA['atras']
 
-RAZON_PERFIL, RAZON_ANCHA = 0.30, 0.60
+# Medido en la grabacion: de perfil 0,16 a 0,33 y desde atras 0,41 a 0,54 (50 videos).
+RAZON_PERFIL, RAZON_ANCHA = 0.35, 0.40
 DISTANCIA_CON_PELOTA = 0.5  # Centro de la pelota a la caja agrandada, en altos de caja.
 IOU_MINIMO = 0.2
 CERCA, LEJOS = 2.5, 3.0  # Pelota a la muneca, en radios de la pelota.
@@ -47,8 +48,10 @@ def clasificar_vista(poses):
     if razon < RAZON_PERFIL:
         return 'perfil'
     if razon > RAZON_ANCHA:
-        cara = np.isfinite(p[:, [0, 1, 2]]).all(axis=(1, 2))
-        return 'frente' if cara.mean() >= 0.5 else 'atras'
+        # Desde atras el lado derecho del cuerpo queda a la derecha de la imagen; de frente, al reves.
+        # (La cara no sirve: el modelo ubica nariz y ojos aunque el tirador este de espaldas.)
+        orden = np.sign(p[:, 6, 0] - p[:, 5, 0]) + np.sign(p[:, 12, 0] - p[:, 11, 0])
+        return 'atras' if np.median(orden) > 0 else 'frente'
     return 'oblicua'
 
 

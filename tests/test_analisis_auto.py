@@ -14,7 +14,7 @@ from demo_perfil import CHEQUEOS_POR_VISTA
 
 
 class ClasificarVistaTests(unittest.TestCase):
-    def poses(self, razones, caras=()):
+    def poses(self, razones, caras=(), ordenes=None):
         poses = np.full((len(razones), 17, 2), np.nan)
         for i, razon in enumerate(razones):
             ancho = razon * 100
@@ -22,22 +22,36 @@ class ClasificarVistaTests(unittest.TestCase):
             poses[i, 6] = (ancho / 2, 0)
             poses[i, 11] = (-ancho / 2, 100)
             poses[i, 12] = (ancho / 2, 100)
+        if ordenes is not None:
+            for i, (hombros, caderas) in enumerate(ordenes):
+                poses[i, [5, 6], 0] *= hombros
+                poses[i, [11, 12], 0] *= caderas
         for i in caras:
             poses[i, [0, 1, 2]] = ((0, -30), (-5, -35), (5, -35))
         return poses
 
     def test_vistas_y_bordes_de_razon(self):
-        for razon, cara, esperado in (
-            (0.2999, False, 'perfil'),
-            (0.30, False, 'oblicua'),
-            (0.45, False, 'oblicua'),
-            (0.60, True, 'oblicua'),
-            (0.6001, False, 'atras'),
-            (0.6001, True, 'frente'),
+        for razon, esperado in (
+            (0.16, 'perfil'),
+            (0.30, 'perfil'),
+            (0.33, 'perfil'),
+            (0.3499, 'perfil'),
+            (0.35, 'oblicua'),
+            (0.3501, 'oblicua'),
+            (0.375, 'oblicua'),
+            (0.3999, 'oblicua'),
+            (0.40, 'oblicua'),
+            (0.4001, 'atras'),
+            (0.41, 'atras'),
+            (0.54, 'atras'),
+            (0.60, 'atras'),
+            (0.6001, 'atras'),
         ):
-            with self.subTest(razon=razon, cara=cara):
-                poses = self.poses([razon] * 3, range(3) if cara else ())
-                self.assertEqual(clasificar_vista(poses), esperado)
+            for orden, vista_ancha in (((1, 1), 'atras'), ((-1, -1), 'frente')):
+                with self.subTest(razon=razon, orden=orden):
+                    poses = self.poses([razon] * 3, ordenes=[orden] * 3)
+                    self.assertEqual(clasificar_vista(poses),
+                                     vista_ancha if razon > 0.40 else esperado)
 
     def test_usa_mediana_y_no_promedio(self):
         self.assertEqual(clasificar_vista(self.poses([0.2, 0.2, 2])), 'perfil')
@@ -56,18 +70,50 @@ class ClasificarVistaTests(unittest.TestCase):
         poses[:, [11, 12], 1] = 160
         self.assertEqual(clasificar_vista(poses), 'perfil')
 
-    def test_frente_con_exactamente_la_mitad_de_caras(self):
-        for caras, esperado in (((0, 1), 'frente'), ((0,), 'atras')):
-            with self.subTest(caras=caras):
-                self.assertEqual(clasificar_vista(self.poses([0.8] * 4, caras)), esperado)
+    def test_orden_de_hombros_y_caderas_distingue_atras_de_frente_sin_usar_cara(self):
+        for orden, esperado in (((1, 1), 'atras'), ((-1, -1), 'frente')):
+            for caras in ((), (0,), (0, 1), (0, 1, 2, 3)):
+                with self.subTest(orden=orden, caras=caras):
+                    poses = self.poses([0.8] * 4, caras, [orden] * 4)
+                    self.assertEqual(clasificar_vista(poses), esperado)
 
-    def test_cara_necesita_nariz_y_ambos_ojos_con_ambas_coordenadas(self):
-        for punto in (0, 1, 2):
-            for coordenada in (0, 1):
-                with self.subTest(punto=punto, coordenada=coordenada):
-                    poses = self.poses([0.8] * 3, range(3))
-                    poses[:, punto, coordenada] = np.nan
-                    self.assertEqual(clasificar_vista(poses), 'atras')
+    def test_cara_incompleta_no_cambia_la_vista(self):
+        for orden, esperado in (((1, 1), 'atras'), ((-1, -1), 'frente')):
+            for punto in (0, 1, 2):
+                for coordenada in (0, 1):
+                    with self.subTest(orden=orden, punto=punto, coordenada=coordenada):
+                        poses = self.poses([0.8] * 3, range(3), [orden] * 3)
+                        poses[:, punto, coordenada] = np.nan
+                        self.assertEqual(clasificar_vista(poses), esperado)
+
+    def test_suma_signos_de_ambos_pares_y_cero_es_frente(self):
+        for orden, esperado in (
+            ((1, -1), 'frente'), ((-1, 1), 'frente'),
+            ((0, 1), 'atras'), ((1, 0), 'atras'),
+            ((0, -1), 'frente'), ((-1, 0), 'frente'),
+        ):
+            with self.subTest(orden=orden):
+                poses = self.poses([1.6] * 3, ordenes=[orden] * 3)
+                self.assertEqual(clasificar_vista(poses), esperado)
+
+    def test_usa_mediana_de_suma_de_signos_por_cuadro(self):
+        for ordenes, esperado in (
+            ([(1, 1), (-1, -1), (1, 1)], 'atras'),
+            ([(-1, -1), (1, 1), (-1, -1)], 'frente'),
+            ([(1, 1), (1, 1), (-1, -1), (-1, -1)], 'frente'),
+            ([(1, 1), (1, -1), (-1, 1)], 'frente'),
+        ):
+            with self.subTest(ordenes=ordenes):
+                poses = self.poses([0.8] * len(ordenes), ordenes=ordenes)
+                self.assertEqual(clasificar_vista(poses), esperado)
+
+    def test_orden_usa_signos_y_no_magnitud_de_las_diferencias(self):
+        poses = self.poses([0.8] * 3)
+        poses[:, 5, 0] = -100
+        poses[:, 6, 0] = 100
+        poses[:, 11, 0] = 10
+        poses[:, 12, 0] = -10
+        self.assertEqual(clasificar_vista(poses), 'frente')
 
     def test_ignora_cuadros_sin_hombros_o_caderas(self):
         for punto in (5, 6, 11, 12):
@@ -77,10 +123,16 @@ class ClasificarVistaTests(unittest.TestCase):
                     poses[3:, punto, coordenada] = np.nan
                     self.assertEqual(clasificar_vista(poses), 'perfil')
 
-    def test_fraccion_de_caras_solo_cuenta_cuadros_usables(self):
-        poses = self.poses([0.8] * 6, (0, 1))
-        poses[4:, 5] = np.nan
-        self.assertEqual(clasificar_vista(poses), 'frente')
+    def test_mediana_de_orden_solo_cuenta_cuadros_usables(self):
+        for orden, esperado in (((1, 1), 'atras'), ((-1, -1), 'frente')):
+            for punto in (5, 6, 11, 12):
+                for coordenada in (0, 1):
+                    with self.subTest(orden=orden, punto=punto, coordenada=coordenada):
+                        opuesto = tuple(-signo for signo in orden)
+                        poses = self.poses([0.8] * 7,
+                                           ordenes=[orden] * 3 + [opuesto] * 4)
+                        poses[3:, punto, coordenada] = np.nan
+                        self.assertEqual(clasificar_vista(poses), esperado)
 
     def test_menos_de_tres_cuadros_usables_es_error(self):
         for cantidad in (0, 1, 2):

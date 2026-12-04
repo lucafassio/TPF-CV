@@ -559,7 +559,8 @@ def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
     return indice, float(grados), ''
 
 
-def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil'):
+def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None):
+    """Si `registro` es un dict, se completa con los tiempos y las poses leidas, para dibujarlas."""
     if any(clave not in CHEQUEOS_POR_VISTA[vista] for clave in chequeos):
         raise ValueError('Algún chequeo no corresponde a la vista de la cámara')
     captura = cv2.VideoCapture(str(video))
@@ -630,6 +631,8 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
                 captura, min(c[0] for c in activos), max(c[-1] for c in activos),
                 cuadros_cuerpo, cuadros_mano, cargados, mano, vista=vista,
             )
+        if registro is not None:
+            registro.update(tiempos=tiempos.copy(), poses=poses.copy())
 
         resultados = {}
         if alineaciones:
@@ -692,7 +695,12 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             _, resultados['codo-cuerpo'] = medir_codo_cuerpo(tiempos, poses, suelta, mano, salto / fps)
 
         captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro_suelta)
-        return leer_cuadro(captura, cuadro_suelta), {clave: resultados[clave] for clave in chequeos}
+        imagen = leer_cuadro(captura, cuadro_suelta)
+        if registro is not None:
+            registro.setdefault('tiempos', np.empty(0))
+            registro.setdefault('poses', np.empty((0, 17, 2)))
+            registro.update(alto=imagen.shape[0], ancho=imagen.shape[1])
+        return imagen, {clave: resultados[clave] for clave in chequeos}
     finally:
         captura.release()
 

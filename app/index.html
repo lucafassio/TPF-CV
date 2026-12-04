@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiro libre: corrector de tecnica</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f07f2e' stroke='%2312304b' stroke-width='2'/%3E%3Cpath d='M2 16h28M16 2v28M6 6c6 5 6 15 0 20M26 6c-6 5-6 15 0 20' fill='none' stroke='%2312304b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+  <header class="barra">
+    <h1 class="marca">Tiro libre<span>corrector de tecnica</span></h1>
+    <nav class="pestanas" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-vivo" aria-controls="vivo" aria-selected="true">En vivo</button>
+      <button role="tab" id="tab-pruebas" aria-controls="pruebas" aria-selected="false">Pruebas</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- En vivo -->
+    <section id="vivo" role="tabpanel" aria-labelledby="tab-vivo" class="panel vivo">
+      <div class="escenario" id="escenario-vivo">
+        <div class="lienzo">
+          <video id="video-vivo" playsinline muted></video>
+          <canvas id="esqueleto-vivo" aria-hidden="true"></canvas>
+          <div class="vacio" id="vacio-vivo">
+            <p class="vacio-titulo">Filma un tiro libre de perfil o desde atras</p>
+            <p>Cuerpo entero en cuadro, camara quieta, unos dos segundos antes de soltar.</p>
+            <p class="vacio-pista">Tambien podes arrastrar un video aca.</p>
+          </div>
+          <p class="grabando" id="grabando" hidden>Grabando <span id="reloj-grabacion">0:00</span></p>
+        </div>
+        <div class="linea-tiempo" id="linea-vivo" hidden>
+          <button class="redondo" id="play-vivo" aria-label="Reproducir">&#9654;</button>
+          <div class="pista">
+            <input type="range" id="tiempo-vivo" min="0" max="1" step="0.001" value="0" aria-label="Posicion del video">
+            <span class="marca-suelta" id="marca-suelta" hidden title="Suelta"></span>
+          </div>
+          <output id="hora-vivo" class="hora">0,00 s</output>
+        </div>
+      </div>
+
+      <aside class="flujo" id="flujo">
+        <ol class="pasos">
+          <li class="paso" id="paso-video" data-estado="actual">
+            <h2>Video del tiro</h2>
+            <div class="acciones">
+              <button class="boton primario" id="grabar">Grabar con la camara</button>
+              <label class="boton" for="archivo">Subir un video</label>
+              <input type="file" id="archivo" accept="video/*" hidden>
+            </div>
+            <p class="estado" id="estado-video" role="status"></p>
+          </li>
+
+          <li class="paso" id="paso-suelta" data-estado="pendiente">
+            <h2>Marcar la suelta</h2>
+            <p class="ayuda">Frena el video en el cuadro en que la pelota deja la mano.</p>
+            <div class="cuadros">
+              <button class="boton chico" data-paso="-10" aria-label="Diez cuadros atras">&laquo; 10</button>
+              <button class="boton chico" data-paso="-1" aria-label="Un cuadro atras">&lsaquo; 1</button>
+              <button class="boton chico" data-paso="1" aria-label="Un cuadro adelante">1 &rsaquo;</button>
+              <button class="boton chico" data-paso="10" aria-label="Diez cuadros adelante">10 &raquo;</button>
+            </div>
+            <button class="boton" id="marcar">Esta es la suelta</button>
+            <p class="estado" id="estado-suelta">Teclas: flechas para mover un cuadro (con Shift, diez) y S para marcar.</p>
+          </li>
+
+          <li class="paso" id="paso-analisis" data-estado="pendiente">
+            <h2>Analizar</h2>
+            <fieldset class="opciones">
+              <legend>Camara</legend>
+              <label><input type="radio" name="vista" value="perfil" checked> De perfil</label>
+              <label><input type="radio" name="vista" value="atras"> Desde atras</label>
+            </fieldset>
+            <fieldset class="opciones">
+              <legend>Mano de tiro</legend>
+              <label><input type="radio" name="mano" value="derecha" checked> Derecha</label>
+              <label><input type="radio" name="mano" value="izquierda"> Izquierda</label>
+            </fieldset>
+            <button class="boton primario ancho" id="analizar" disabled>Analizar el tiro</button>
+            <p class="estado" id="estado-analisis" role="status"></p>
+          </li>
+        </ol>
+
+        <div class="otra-vez" id="otra-vez" hidden>
+          <button class="boton" id="cambiar-suelta">Cambiar la suelta o la camara</button>
+          <button class="boton" id="otro-tiro">Analizar otro tiro</button>
+        </div>
+        <div class="devolucion" id="devolucion-vivo" hidden></div>
+      </aside>
+    </section>
+
+    <!-- Pruebas -->
+    <section id="pruebas" role="tabpanel" aria-labelledby="tab-pruebas" class="panel pruebas" hidden>
+      <div class="pruebas-intro">
+        <h2>Como le fue con nuestra grabacion</h2>
+        <p>Tres personas tiraron 61 tiros libres filmados de perfil y desde atras: 30 normales y 31 con un error hecho a proposito. Cada error deberia generar su correccion; un tiro normal no deberia generar ninguna.</p>
+      </div>
+      <div id="resumen-pruebas" class="resumen"></div>
+
+      <div class="tablero-tiros">
+        <div class="tablero-cabeza">
+          <h2>Los 61 tiros</h2>
+          <div class="conmutador" role="group" aria-label="Camara">
+            <button data-vista="perfil" aria-pressed="true">De perfil</button>
+            <button data-vista="atras" aria-pressed="false">Desde atras</button>
+          </div>
+        </div>
+        <p class="ayuda" id="leyenda-tiros"></p>
+        <div id="tandas" class="tandas"></div>
+      </div>
+
+      <div class="detalle" id="detalle" hidden>
+        <div class="escenario">
+          <div class="lienzo">
+            <video id="video-prueba" playsinline muted loop></video>
+            <canvas id="esqueleto-prueba" aria-hidden="true"></canvas>
+          </div>
+          <div class="velocidades conmutador" role="group" aria-label="Velocidad">
+            <button data-velocidad="0.25" aria-pressed="false">x0,25</button>
+            <button data-velocidad="0.5" aria-pressed="true">x0,5</button>
+            <button data-velocidad="1" aria-pressed="false">x1</button>
+          </div>
+        </div>
+        <div class="devolucion" id="devolucion-prueba"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app/app.js"></script>
+</body>
+</html>

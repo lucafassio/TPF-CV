@@ -417,14 +417,14 @@ const navAct=()=>{let act=null;for(const[a,s]of secciones)if(s&&s.getBoundingCli
 
 /* evaluación: lee la salida de /api/pruebas del demo, guardada como datos/pruebas.json */
 const ESPERADO=[
- {c:'Sin flexionar las piernas',v:'perfil',k:'rodilla',l:'Sin flexionar → rodilla'},
- {c:'Abrir mucho el codo',v:'atras',k:'codo-cuerpo',l:'Codo abierto → codo, desde atrás'},
- {c:'Soltar antes de terminar de subir',v:'perfil',k:'llegada-coordinada',l:'Soltar antes → llegada coordinada'},
- {c:'Soltar después de subir el cuerpo',v:'perfil',k:'llegada-coordinada',l:'Soltar después → llegada coordinada'},
- {c:'Tirar con la pelota muy alta',v:'perfil',k:'hombro-90',l:'Pelota muy alta → hombro a 90°',extra:1}];
-const RANGOS={'rodilla':[100,140,'°','Flexión de rodilla'],'codo-cuerpo':[-5,10,'°','Codo cerca del cuerpo'],'hombro-90':[80,100,'°','Hombro a 90°'],'llegada-coordinada':[-100,100,' ms','Llegada coordinada']};
+ {c:'Sin flexionar las piernas',v:'perfil',k:'rodilla',d:'flexiona poco',l:'Sin flexionar → «flexiona poco»'},
+ {c:'Abrir mucho el codo',v:'atras',k:'codo-cuerpo',d:'abierto',l:'Codo abierto → «codo abierto», desde atrás'},
+ {c:'Soltar antes de terminar de subir',v:'perfil',k:'llegada-coordinada',d:'después de soltar',l:'Soltar antes → «la rodilla termina después»'},
+ {c:'Soltar después de subir el cuerpo',v:'perfil',k:'llegada-coordinada',d:'antes de soltar',l:'Soltar después → «la rodilla termina antes»'}];
+const RANGOS={'rodilla':[100,140,'°','Flexión de rodilla'],'codo-cuerpo':[-5,10,'°','Codo cerca del cuerpo'],'llegada-coordinada':[-100,100,' ms','Llegada coordinada']};
 const NORMAL='Tiro normal';
 const estado=(t,v,k)=>{const l=t.resultados&&t.resultados[v];if(!l)return null;const x=l.find(i=>i.clave===k);return x||null};
+const marca=(x,e)=>x.estado==='corregir'&&(!e.d||String(x.detalle||'').toLowerCase().includes(e.d.toLowerCase()));
 const pct=(a,b)=>b?Math.round(100*a/b)+' %':'—';
 
 const pendiente=()=>{$('#ev').innerHTML=`<div class="pending rv"><h3>Faltan los resultados de la corrida de los 61 tiros</h3>
@@ -438,8 +438,8 @@ function evaluar(D){
  const T=Array.isArray(D&&D.tiros)?D.tiros:[];if(!T.length){pendiente();return}
  const normales=T.filter(t=>t.consigna===NORMAL);
  const mats=ESPERADO.map(e=>{const con=T.filter(t=>t.consigna===e.c);const m={...e,tp:0,fn:0,nac:0,fp:0,tn:0,nan:0,sin:0};
-  for(const t of con){const x=estado(t,e.v,e.k);if(!x){m.sin++;continue}if(x.estado==='corregir')m.tp++;else if(x.estado==='ok')m.fn++;else m.nac++}
-  for(const t of normales){const x=estado(t,e.v,e.k);if(!x){continue}if(x.estado==='corregir')m.fp++;else if(x.estado==='ok')m.tn++;else m.nan++}
+  for(const t of con){const x=estado(t,e.v,e.k);if(!x){m.sin++;continue}if(marca(x,e))m.tp++;else if(x.estado==='NA')m.nac++;else m.fn++}
+  for(const t of normales){const x=estado(t,e.v,e.k);if(!x){continue}if(marca(x,e))m.fp++;else if(x.estado==='NA')m.nan++;else m.tn++}
   return m}).filter(m=>m.tp+m.fn+m.nac+m.sin>0);
  const det=mats.filter(m=>!m.extra).reduce((s,m)=>s+m.tp,0),tot=mats.filter(m=>!m.extra).reduce((s,m)=>s+m.tp+m.fn,0);
  /* falsas alarmas por chequeo en normales */
@@ -450,16 +450,16 @@ function evaluar(D){
  const S=D.resumen&&D.resumen.suelta;
  const mat=m=>`<div class="mat rv"><h3>${esc(m.l)}</h3><p class="sub">${m.extra?'Cruce propio: la app no asigna chequeo a esta consigna':'Contra los '+normales.length+' tiros normales'}</p>
   <div class="cm"><span></span><span class="h">Marcó</span><span class="h">No marcó</span>
-  <span class="r">Error pedido</span><span class="c tp">${m.tp}<small>detectados</small></span><span class="c fn">${m.fn}<small>omitidos</small></span>
-  <span class="r">Normal</span><span class="c fp">${m.fp}<small>falsas alarmas</small></span><span class="c tn">${m.tn}<small>bien</small></span></div>
+  <span class="r">Error pedido</span><span class="c tp">${m.tp}<small>detectados</small></span><span class="c fn">${m.fn}<small>otro resultado</small></span>
+  <span class="r">Normal</span><span class="c fp">${m.fp}<small>falsas alarmas</small></span><span class="c tn">${m.tn}<small>otro resultado</small></span></div>
   <p class="na">Sin veredicto: ${m.nac+m.sin} con error pedido, ${m.nan} normales</p></div>`;
  const rows=faL.map(f=>({l:f.n,v:f.c/(f.c+f.ok),n:f.c+' de '+(f.c+f.ok),or:f.c/(f.c+f.ok)>.25}));
  $('#ev').innerHTML=`<div class="kpis">
   <div class="stat rv"><p class="big or">${det} de ${tot}</p><p>errores pedidos detectados en los chequeos que les corresponden</p></div>
   <div class="stat rv"><p class="big">${pct(totFA,totFAn)}</p><p>de los chequeos con veredicto en tiros normales piden corregir algo</p></div>
-  <div class="stat rv"><p class="big">${S&&S.tiros?pct(S.cerca,S.tiros):'—'}</p><p>de las sueltas detectadas solas caen a 100 ms o menos de la marca a mano${S&&S.tiros?' ('+S.tiros+' videos)':''}</p></div></div>
-  <div class="sec2"><h3 class="rv" style="font-size:28px">Matriz por error pedido</h3><p class="muted rv" style="margin-top:8px">Los «sin veredicto» se cuentan aparte: el sistema prefiere no decir nada a decir algo dudoso.</p><div class="mats">${mats.map(mat).join('')}</div></div>
-  <div class="sec2"><h3 class="rv" style="font-size:28px">Falsas alarmas en tiros normales, por chequeo</h3><div class="bars rv" style="background:#fff;border-radius:20px;padding:24px">${rows.map(f=>`<div class="bar"><span>${esc(f.l)}</span><span class="t"><i class="${f.or?'or':''}" data-w="${(100*f.v).toFixed(1)}%"></i></span><span class="n">${esc(f.n)}</span></div>`).join('')}</div></div>
+  <div class="stat rv"><p class="big">${S&&S.tiros?pct(S.cerca,S.tiros):'—'}</p><p>de las sueltas detectadas solas caen a un cuadro o menos de la marca revisada${S&&S.tiros?' ('+S.cerca+' de '+S.tiros+' videos)':''}</p></div></div>
+  <div class="sec2"><h3 class="rv" style="font-size:28px">Matriz por error pedido</h3><p class="muted rv" style="margin-top:8px">«Marcó» exige el aviso en la dirección pedida. Los «sin veredicto» se cuentan aparte: el sistema prefiere no decir nada a decir algo dudoso.</p><div class="mats">${mats.map(mat).join('')}</div></div>
+  <div class="sec2"><h3 class="rv" style="font-size:28px">Correcciones en tiros normales, por chequeo</h3><p class="muted rv" style="margin-top:8px">Cualquier aviso, en cualquier dirección. Un tiro «normal» puede tener un desvío real de la técnica: no todo lo naranja es una falsa alarma.</p><div class="bars rv" style="background:#fff;border-radius:20px;padding:24px">${rows.map(f=>`<div class="bar"><span>${esc(f.l)}</span><span class="t"><i class="${f.or?'or':''}" data-w="${(100*f.v).toFixed(1)}%"></i></span><span class="n">${esc(f.n)}</span></div>`).join('')}</div></div>
   <div class="sec2"><h3 class="rv" style="font-size:28px">Cada punto es un tiro</h3><p class="muted rv" style="margin-top:8px">Gris: normales. Naranja: el error pedido. Banda: rango de la técnica enseñada.</p><div class="strips">${Object.keys(RANGOS).map(k=>`<div class="strip rv"><h3>${esc(RANGOS[k][3])}</h3><div class="fig" style="min-height:200px"><svg data-k="${k}"></svg></div></div>`).join('')}</div></div>
   <div class="sec2"><h3 class="rv" style="font-size:28px">Los 61 tiros, chequeo por chequeo</h3><div class="grid61 rv" id="g61"></div>
   <div class="legend"><span><i style="background:#DCDFE7"></i>bien</span><span><i style="background:var(--orange)"></i>a corregir</span><span><i style="background:repeating-linear-gradient(45deg,#EEF0F4 0 3px,#fff 3px 6px)"></i>sin veredicto</span><span><i style="box-shadow:0 0 0 2px var(--ink)"></i>chequeo que debía marcar el error</span></div></div>`;
@@ -467,7 +467,7 @@ function evaluar(D){
  const strips=[...document.querySelectorAll('.strip svg')];
  const drawStrip=s=>{const k=s.dataset.k,[lo,hi,u]=RANGOS[k],W=s.clientWidth,H=s.clientHeight;if(!W)return;
   const pts=[];for(const t of T){const v=k==='codo-cuerpo'?'atras':'perfil';const x=estado(t,v,k);if(!x||x.valor==null)continue;
-   const es=ESPERADO.some(e=>e.c===t.consigna&&e.k===k);if(t.consigna!==NORMAL&&!es)continue;pts.push({v:k==='llegada-coordinada'&&Math.abs(x.valor)<5?x.valor*1000:x.valor,e:es,id:t.id})}
+   const es=ESPERADO.some(e=>e.c===t.consigna&&e.k===k);if(t.consigna!==NORMAL&&!es)continue;pts.push({v:k==='llegada-coordinada'&&x.medida&&!/ms/.test(x.medida)&&Math.abs(x.valor)<5?x.valor*1000:x.valor,e:es,id:t.id})}
   if(!pts.length){s.innerHTML=`<text x="0" y="24" fill="#6E7385" font-size="13">Sin lecturas</text>`;return}
   const vs=pts.map(p=>p.v).concat([lo,hi]);const a=Math.min(...vs),b=Math.max(...vs),pad=(b-a)*.08||1,x0=a-pad,x1=b+pad;
   const X=v=>16+(W-32)*(v-x0)/(x1-x0);const yN=H*.36,yE=H*.68;
@@ -489,12 +489,10 @@ function evaluar(D){
  /* casos con datos */
  const fpCodo={};for(const t of normales){const x=estado(t,'atras','codo-cuerpo');if(x&&x.estado==='corregir')fpCodo[t.tirador]=(fpCodo[t.tirador]||0)+1}
  const fpTxt=Object.entries(fpCodo).map(([k,v])=>v+' de '+k).join(', ')||'ninguna';
- let mu=0,muT=0;for(const t of T){const x=estado(t,'perfil','muneca');if(x){muT++;if(x.estado==='NA')mu++}}
- const ho=mats.find(m=>m.k==='hombro-90');
  $('#casosdatos').innerHTML=[
-  ['Malo','Codo: falsas alarmas por tirador',`En tiros normales: ${fpTxt}. Si se concentran en P1, el zurdo, la hipótesis es que el espejo que usamos para zurdos corre la medida del codo.`],
-  ['Malo','Hombro: separa, pero el rango no',ho?`Pelota alta: ${ho.tp} de ${ho.tp+ho.fn} marcados, con ${ho.fp} falsas alarmas en ${ho.fp+ho.tn} normales. Hipótesis: estos tiradores arrancan cerca de 100°, más que los 90° de la técnica.`:'Sin datos de hombro en la corrida.'],
-  ['Patológico','Muñeca: la mano no se ve',`${mu} de ${muT} lecturas de muñeca quedan sin veredicto. Hipótesis: en la carga la pelota y el cuerpo tapan la mano desde las dos cámaras.`]
+  ['Malo','Codo: las falsas alarmas son de un tirador',`Avisos de codo abierto en tiros normales: ${fpTxt}. Hipótesis: P1 es zurdo y el espejo que usamos para zurdos corre la medida del codo.`],
+  ['Malo','T5-07: una suelta mal detectada inventa un error',`La suelta automática cayó 14 cuadros antes y el brazo se midió en la carga: 75° y aviso de «brazo corto». Con la suelta revisada da 176°, dentro del rango.`],
+  ['Patológico','T6-02: soltó tarde y no lo vio',`Se ve al tirador casi extendido antes de soltar, pero la llegada dio +67 ms, en rango. La rodilla queda extendida varios cuadros y elegir el pico de esa meseta cambia el resultado.`]
  ].map(([t,h3,p])=>`<div class="card rv"><span class="tag${t==='Patológico'?'':' gray'}">${t}</span><h3>${esc(h3)}</h3><p>${esc(p)}</p></div>`).join('');
  if(S&&S.mediana_ms!=null){$('#kpisuelta').textContent=fmt(S.mediana_ms)+' ms';$('#kpisueltat').textContent=`mediana entre la suelta detectada sola y la marcada a mano, en ${S.tiros} videos`}
  observar();

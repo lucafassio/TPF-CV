@@ -79,13 +79,13 @@ function etiqueta(x,y,txt,naranja,op){const w=txt.length*9.2+28;return `<g opaci
 
 /* veredicto */
 let capAct=-1;
-function lista(){const P=window.PRUEBAS;let filas=null,pre=true;
- const t=P&&Array.isArray(P.tiros)&&P.tiros.find(x=>x.id==='T2-01');
- if(t&&t.resultados){filas=[];pre=false;for(const v of['perfil','atras'])for(const x of t.resultados[v]||[])filas.push([x.nombre,x.estado,x.medida||'']);}
+function lista(){const P=window.PRUEBAS;let filas=null,pre=true,atras=0,id='';
+ const I=P&&P.informe;
+ if(I&&Array.isArray(I.filas)){pre=false;id=I.id||'';atras=I.filas.filter(f=>f.estado==='atras').length;filas=I.filas.filter(f=>f.estado!=='atras').map(f=>[f.nombre,f.estado,f.medida||''])}
  if(!filas||!filas.length){filas=RESPALDO;pre=true}
- const n=k=>filas.filter(f=>f[1]===k).length;
- return {tit:`${filas.length} chequeos de este tiro.`,
-  txt:`Es un tiro normal: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('NA')} sin veredicto. Lo que marca para corregir es una falsa alarma, y por eso medimos cuántas da.`,
+ const n=k=>filas.filter(f=>f[1]===k).length,tot=filas.length+atras;
+ return {tit:`${tot} chequeos de este tiro.`,
+  txt:`Un tiro normal${id?' ('+id+')':''}, con la suelta detectada sola: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('prueba')} experimental, ${n('NA')} sin veredicto${atras?` y ${atras} que necesitan la cámara de atrás`:''}. Lo que marca en un tiro normal puede ser falsa alarma o un desvío real: por eso medimos cuántas da.`,
   html:`<ul class="vlist">${filas.map(f=>`<li><span>${esc(f[0])}</span><em class="${esc(f[1])}">${esc(ESTADO[f[1]]||f[1])}${f[2]?' · '+esc(f[2]):''}</em></li>`).join('')}</ul>${pre?'<p class="vnota">Corrida preliminar, con la suelta marcada a mano.</p>':''}`}}
 function caption(i){if(i===capAct)return;capAct=i;const c=CAPS[i];
  cap.classList.toggle('vacio',i===0);if(i===0){cap.innerHTML='';return}

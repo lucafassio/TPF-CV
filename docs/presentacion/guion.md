@@ -73,9 +73,10 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 
 ## 9 · Demo (~1 min, o en vivo)
 
-- 19 chequeos en el informe. En la computadora de la defensa, solo CPU: unos 20 s por tiro desde atrás, entre 50 y 99 s de perfil.
-- La suelta automática queda a 17 ms de la revisada en la mediana.
-- Si se muestra en vivo, usar un tiro desde atrás (T4-01, codo abierto) porque tarda menos. Las imágenes de respaldo están en la computadora de la defensa.
+- La captura es la pestaña Pruebas del demo con T4-01 (codo abierto a propósito): las dos cámaras sincronizadas con el esqueleto y los chequeos al costado. Abajo de la lista aparece «Este es el error que se hizo a propósito»: codo abierto, 32°.
+- Los tres pasos: grabás o subís el tiro, el sistema encuentra solo al tirador, la vista y la suelta, y devuelve las 19 filas.
+- En la computadora de la defensa, solo CPU: unos 20 s por tiro desde atrás, entre 50 y 99 s de perfil. La suelta automática queda a 17 ms de la revisada en la mediana.
+- En vivo: abrir `python scripts/app_demo.py`, ir a Pruebas y elegir un tiro (T4-01 o T5-04). Para un tiro nuevo, usar uno desde atrás porque tarda menos. Si algo falla, están las imágenes de respaldo de la computadora de la defensa.
 
 ## 10 · Aprendizajes, límites y futuro (~1,5 min)
 

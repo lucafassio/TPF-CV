@@ -9,6 +9,7 @@ from unicodedata import normalize
 import cv2
 import numpy as np
 
+import chequeos_mano_demo as mano_trasera
 import mano_firme as mf
 import piloto_common as pc
 from demo_rodilla import (
@@ -29,7 +30,7 @@ from spl_common import angle
 
 NOMBRES = {
     'rodilla': 'Flexión de rodilla',
-    'muneca': 'Muñeca en la carga',
+    'muneca': 'Mano firme',
     'codo-armado': 'Codo en el armado',
     'codo-estirado': 'Codo estirado',
     'hombro-90': 'Hombro a 90 grados',
@@ -43,11 +44,16 @@ NOMBRES = {
     'codo-cuerpo': 'Codo cerca del cuerpo',
     'antebrazo': 'Antebrazo alineado',
     'brazo-aro': 'Brazo derecho al aro',
+    'apertura-pies': 'Apertura de pies',
+    'dedos-separados': 'Dedos separados',
+    'dedo-medio': 'Dedo medio sobre la pelota',
+    'mano-apoyo': 'Mano y brazo de apoyo',
 }
 CHEQUEOS_TRASEROS = ('codo-cuerpo', 'antebrazo', 'brazo-aro')
 CHEQUEOS_POSTURA = ('tronco-quebrado', 'cuerpo-inclinado', 'pie-adelantado')
-CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave not in CHEQUEOS_TRASEROS),
-                     'atras': CHEQUEOS_TRASEROS}
+SOLO_ATRAS = (*CHEQUEOS_TRASEROS, 'apertura-pies', *mano_trasera.CHEQUEOS)
+CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave not in SOLO_ATRAS),
+                     'atras': SOLO_ATRAS}
 REGLAS = {regla['key']: regla for regla in CHECK_RULES}
 CORRECCIONES_BRAZO = {
     'hombro-90': ('Subí un poco el codo al arrancar', 'Bajá un poco el codo al arrancar'),
@@ -72,7 +78,7 @@ ANGULOS_ARRANQUE = {'rodilla': 'Rodilla', 'tronco': 'Tronco', 'brazo': 'Brazo'}
 
 
 def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil',
-              caja_para=None):
+              caja_para=None, fin_carga=None):
     """`caja_para(cuadro)` puede dar la caja del tirador ya seguido; si no, se toma la persona mas grande."""
     detector, cuerpo, *manos = modelos
     tiempos, poses, lecturas = [], [], []
@@ -106,7 +112,10 @@ def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, m
             poses.append(pose)
         if cuadro in cuadros_mano:
             brazo = puntos_visibles(puntos, puntajes, imagen.shape, indices_brazo)
-            actual = mf.medir(imagen, manos[0], brazo, mano) if mf.en_carga(brazo) else None
+            visible = np.isfinite(brazo).all()
+            if fin_carga is not None and cuadro <= fin_carga:
+                visible = mf.en_carga(brazo)
+            actual = mf.medir(imagen, manos[0], brazo, mano) if visible else None
             lectura = mf.Lectura(cuadro, actual[0], actual[1]) if actual and mf.continua(actual, anterior) else None
             lecturas.append(lectura)
             anterior = actual
@@ -569,8 +578,12 @@ def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
 def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None,
              caja_para=None):
     """Si `registro` es un dict, se completa con los tiempos y las poses leidas, para dibujarlas."""
-    if any(clave not in CHEQUEOS_POR_VISTA[vista] for clave in chequeos):
-        raise ValueError('Algún chequeo no corresponde a la vista de la cámara')
+    solicitados = tuple(chequeos)
+    if any(clave not in NOMBRES for clave in solicitados):
+        raise ValueError('Chequeo desconocido')
+    aplicables = CHEQUEOS_POR_VISTA[vista]
+    chequeos = tuple(clave for clave in solicitados if clave in aplicables)
+    mano_activa = tuple(clave for clave in chequeos if clave in mano_trasera.CHEQUEOS)
     captura = cv2.VideoCapture(str(video))
     try:
         fps, cuadro_suelta = datos_video(captura, suelta)
@@ -584,13 +597,13 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             fin_estimado += 1
         fin = min(total - 1, ceil(fin_estimado / salto) * salto)
         primero_mano = cuadro_suelta - round(mf.VENTANA_CARGA[0] * fps)
-        ultimo_mano = cuadro_suelta - round(mf.VENTANA_CARGA[1] * fps)
+        ultimo_mano = cuadro_suelta - max(1, round(0.05 * fps))
         cuadros_mano = range(0)
         if 'muneca' in chequeos and primero_mano >= 0 and ultimo_mano - primero_mano >= 3:
             cuadros_mano = range(primero_mano, ultimo_mano + 1)
         cuadros_base = range(0)
         if any(clave not in ('muneca', 'arranque-coordinado', 'llegada-coordinada', 'liberacion-frente',
-                             'antebrazo', 'brazo-aro', *CHEQUEOS_POSTURA)
+                             'antebrazo', 'brazo-aro', 'apertura-pies', *mano_trasera.CHEQUEOS, *CHEQUEOS_POSTURA)
                for clave in chequeos):
             cuadros_base = range(inicio, fin + 1, salto)
             if 'brazo-final' in chequeos and cuadros_base[-1] < fin:
@@ -600,8 +613,9 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
         salto_30 = max(1, round(fps / 30))
         alineaciones = [c for c in chequeos if c in ('antebrazo', 'brazo-aro')]
         cuadros_alineacion = ()
-        if alineaciones:
-            previos = ceil(BUSQUEDA_LANZAMIENTO_TRASERO_S * fps / salto_30) + 1 if 'antebrazo' in chequeos else 1
+        if alineaciones or mano_activa:
+            buscar_inicio = 'antebrazo' in chequeos or mano_activa
+            previos = ceil(BUSQUEDA_LANZAMIENTO_TRASERO_S * fps / salto_30) + 1 if buscar_inicio else 1
             posteriores = ceil(FOLLOW_S * fps / salto_30) + 1 if 'brazo-aro' in chequeos else 1
             primero = cuadro_suelta - min(previos, cuadro_suelta // salto_30) * salto_30
             ultimo = min(total - 1, cuadro_suelta + posteriores * salto_30)
@@ -634,16 +648,34 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
         tiempos, poses, lecturas_mano = np.empty(0), np.empty((0, 17, 2)), []
         if cuadros_cuerpo or cuadros_mano:
             activos = [cuadros for cuadros in (cuadros_cuerpo, cuadros_mano) if cuadros]
-            cargados = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=bool(cuadros_mano))
+            incluir_mano = bool(cuadros_mano or set(mano_activa).intersection((mano_trasera.DEDOS, mano_trasera.MEDIO)))
+            cargados = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=incluir_mano)
+            opciones = {'vista': vista}
+            if caja_para is not None:
+                opciones['caja_para'] = caja_para
+            if cuadros_mano:
+                opciones['fin_carga'] = cuadro_suelta - round(mf.VENTANA_CARGA[1] * fps)
             tiempos, poses, lecturas_mano = leer_pose(
                 captura, min(c[0] for c in activos), max(c[-1] for c in activos),
-                cuadros_cuerpo, cuadros_mano, cargados, mano, vista=vista,
-                **({'caja_para': caja_para} if caja_para else {}),
+                cuadros_cuerpo, cuadros_mano, cargados, mano, **opciones,
             )
         if registro is not None:
             registro.update(tiempos=tiempos.copy(), poses=poses.copy())
 
-        resultados = {}
+        vista_requerida = 'Requiere una vista desde atrás' if vista == 'perfil' else 'Requiere una vista de perfil'
+        resultados = {clave: ('NA', None, vista_requerida) for clave in solicitados if clave not in aplicables}
+        if 'apertura-pies' in chequeos:
+            resultados['apertura-pies'] = ('NA', None, 'Falta una vista que permita verificar talón y punta de ambos pies')
+        if mano_activa:
+            indices = np.searchsorted(cuadros_cuerpo, cuadros_alineacion)
+            indice, motivo = cuadro_lanzamiento_trasero(tiempos[indices], poses[indices], suelta, mano, salto_30 / fps)
+            if indice is None:
+                resultados.update({clave: ('NA', None, motivo) for clave in mano_activa})
+            else:
+                resultados.update(mano_trasera.resultados(
+                    captura, cuadros_alineacion[indice], total, cargados, Path(modelos), mano, mano_activa,
+                    caja_para=caja_para,
+                ))
         if alineaciones:
             indices = np.searchsorted(cuadros_cuerpo, cuadros_alineacion)
             for chequeo in alineaciones:
@@ -677,10 +709,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             estado = 'NA' if veredicto == 'sin veredicto' else 'ok' if veredicto == 'dentro del rango' else 'corregir'
             resultados['rodilla'] = (estado, grados, motivo or veredicto.capitalize())
         if 'muneca' in chequeos:
-            marca, veredicto, motivo = mf.seleccionar(lecturas_mano, fps)
-            estado = 'NA' if veredicto == mf.SIN_VEREDICTO else 'corregir' if veredicto == mf.AVISO else 'ok'
-            detalle = mf.INDICACION if estado == 'corregir' else motivo or veredicto
-            resultados['muneca'] = (estado, marca.grados if marca else None, detalle)
+            resultados['muneca'] = mf.medir_cambio(lecturas_mano, fps, cuadro_suelta)
         codos = [clave for clave in chequeos if clave in ('codo-armado', 'codo-estirado')]
         if codos or 'hombro-90' in chequeos:
             eventos = eventos_perfil(tiempos, poses, suelta, mano)
@@ -709,7 +738,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             registro.setdefault('tiempos', np.empty(0))
             registro.setdefault('poses', np.empty((0, 17, 2)))
             registro.update(alto=imagen.shape[0], ancho=imagen.shape[1])
-        return imagen, {clave: resultados[clave] for clave in chequeos}
+        return imagen, {clave: resultados[clave] for clave in solicitados}
     finally:
         captura.release()
 
@@ -738,7 +767,9 @@ def formatear_medida(chequeo, valor, *, en_panel=False):
         return f'{valor:.1f} ms'
     if chequeo in ('liberacion-frente', 'pie-adelantado'):
         return f'{valor:+.1f} % del largo'
-    if chequeo in ('antebrazo', 'brazo-aro', 'tronco-quebrado', 'cuerpo-inclinado'):
+    if chequeo in (mano_trasera.MEDIO, mano_trasera.APOYO):
+        return f'{valor:+.2f} radios'
+    if chequeo in ('muneca', 'antebrazo', 'brazo-aro', 'tronco-quebrado', 'cuerpo-inclinado'):
         return f'{valor:+.1f} grados' if en_panel else f'{valor:+.1f}°'
     return f'{valor:.1f} grados' if en_panel else f'{valor:.1f}°'
 
@@ -747,35 +778,44 @@ def dibujar(imagen, resultados, vista='perfil'):
     alto, ancho = imagen.shape[:2]
     escala_foto = min(710 / alto, 600 / ancho)
     foto = cv2.resize(imagen, (round(ancho * escala_foto), round(alto * escala_foto)), interpolation=cv2.INTER_AREA)
-    alto_panel = 750 + max(0, len(resultados) - 4) * 124
-    panel = np.full((alto_panel, 690, 3), (23, 26, 30), dtype=np.uint8)
+    columnas = 2 if len(resultados) > 10 else 1
+    filas = ceil(len(resultados) / columnas)
+    ancho_columna = 690
+    alto_fila = 146
+    alto_panel = max(750, 160 + filas * alto_fila)
+    panel = np.full((alto_panel, ancho_columna * columnas, 3), (23, 26, 30), dtype=np.uint8)
     texto, tenue = (247, 244, 238), (188, 185, 177)
     colores = {'ok': (127, 214, 131), 'corregir': (98, 193, 255), 'NA': (177, 172, 164),
                'prueba': (224, 200, 152)}
 
     def escribir(linea, x, y, escala, color, grosor=1):
-        letra = normalize('NFKD', linea).encode('ascii', 'ignore').decode('ascii')
+        letra = normalize('NFKD', linea.replace('–', '-').replace('·', '/')).encode('ascii', 'ignore').decode('ascii')
+        ancho = cv2.getTextSize(letra, cv2.FONT_HERSHEY_SIMPLEX, escala, grosor)[0][0]
+        escala *= min(1, 610 / max(ancho, 1))
         cv2.putText(panel, letra, (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, color, grosor, cv2.LINE_AA)
 
     escribir('Tiro libre', 38, 75, 1.65, texto, 3)
     escribir('Una cámara de perfil' if vista == 'perfil' else 'Una cámara desde atrás', 40, 115, 0.65, tenue)
-    for numero, (chequeo, (estado, valor, detalle)) in enumerate(resultados.items()):
-        base = 175 + numero * 124
-        cv2.line(panel, (39, base - 22), (650, base - 22), (57, 61, 64), 1, cv2.LINE_AA)
-        escribir(NOMBRES[chequeo], 40, base + 11, 0.78, texto, 2)
+    ordenados = sorted(resultados.items(), key=lambda par: par[0] not in CHEQUEOS_POR_VISTA[vista])
+    for numero, (chequeo, (estado, valor, detalle)) in enumerate(ordenados):
+        columna, fila = divmod(numero, filas)
+        x = columna * ancho_columna
+        base = 175 + fila * alto_fila
+        cv2.line(panel, (x + 39, base - 22), (x + 650, base - 22), (57, 61, 64), 1, cv2.LINE_AA)
+        escribir(NOMBRES[chequeo], x + 40, base + 11, 0.78, texto, 2)
         estado_texto = {'ok': 'En rango', 'corregir': 'Corregir', 'NA': 'Sin veredicto',
-                        'prueba': 'Resultado de prueba'}[estado]
+                        'prueba': 'Resultado de prueba' if chequeo == 'arranque-coordinado' else 'Medición experimental'}[estado]
         medida = formatear_medida(chequeo, valor, en_panel=True)
         if medida:
             estado_texto += f'  |  {medida}'
-        escribir(estado_texto, 40, base + 45, 0.68, colores[estado], 2)
+        escribir(estado_texto, x + 40, base + 45, 0.68, colores[estado], 2)
         if estado != 'ok' or chequeo in ('llegada-coordinada', 'liberacion-frente', *CHEQUEOS_POSTURA):
             lineas = detalle.splitlines()
             if estado == 'ok' and chequeo in CHEQUEOS_POSTURA:
                 lineas = lineas[1:]  # El encabezado ya muestra que está en rango.
-            interlineado = 20 if chequeo in CHEQUEOS_POSTURA else 24
+            interlineado = 20 if chequeo in (*CHEQUEOS_POSTURA, mano_trasera.DEDOS) else 24
             for i, linea in enumerate(lineas):
-                escribir(linea, 40, base + 76 + i * interlineado, 0.61, tenue)
+                escribir(linea, x + 40, base + 76 + i * interlineado, 0.61, tenue)
 
     margen = (alto_panel - foto.shape[0]) // 2
     foto = cv2.copyMakeBorder(foto, margen, alto_panel - foto.shape[0] - margen, 20, 20, cv2.BORDER_CONSTANT,
@@ -790,7 +830,7 @@ def main():
     parser.add_argument('--mano', choices=PUNTOS, required=True)
     parser.add_argument('--vista', choices=CHEQUEOS_POR_VISTA, default='perfil')
     parser.add_argument('--chequeos', choices=NOMBRES, nargs='+',
-                        help='por defecto, las devoluciones habituales de la vista. Seleccioná arranque-coordinado para probarlo')
+                        help='por defecto se informa el catálogo completo de 19 chequeos para esta vista')
     parser.add_argument('--salida', type=Path, required=True, help='PNG con las devoluciones del tiro')
     parser.add_argument('--modelos', type=Path, default=pc.MODELS_DIR)
     parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu')
@@ -801,7 +841,7 @@ def main():
     if args.chequeos:
         chequeos = tuple(dict.fromkeys(args.chequeos))
     else:
-        chequeos = tuple(clave for clave in CHEQUEOS_POR_VISTA[args.vista] if clave != 'arranque-coordinado')
+        chequeos = tuple(NOMBRES)
     inicio = perf_counter()
     try:
         imagen, resultados = analizar(args.video, args.mano, args.suelta, chequeos,
@@ -816,6 +856,8 @@ def main():
     for clave, (estado, valor, detalle) in resultados.items():
         medida = formatear_medida(clave, valor)
         prefijo = {'NA': 'Sin veredicto. ', 'prueba': 'Resultado de prueba. '}.get(estado, '')
+        if estado == 'prueba' and clave != 'arranque-coordinado':
+            prefijo = 'Medición experimental. '
         if estado == 'corregir' and (clave in CORRECCIONES_BRAZO
                                      or clave in CHEQUEOS_TRASEROS
                                      or clave in CHEQUEOS_POSTURA

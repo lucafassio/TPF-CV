@@ -10,11 +10,15 @@ Poné una cámara fija de perfil del lado de la mano de tiro, con cuerpo y muñe
 python scripts/demo_perfil.py videos/tiro-perfil.mp4 --suelta 1.9 --mano izquierda --salida data/demo-perfil/resultado.png
 ```
 
-El análisis habitual muestra cada chequeo en el PNG y en la terminal. Con `--chequeos` podés seleccionar `rodilla`, `muneca`, `codo-armado`, `codo-estirado`, `hombro-90`, `brazo-final`, `llegada-coordinada`, `liberacion-frente`, `tronco-quebrado`, `cuerpo-inclinado` y `pie-adelantado`. Para probar el arranque coordinado, agregá `arranque-coordinado` a la selección explícita. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+El PNG y la terminal muestran los 19 chequeos del catálogo. Los que requieren otra vista aparecen como «Sin veredicto». Con `--chequeos` podés pedir solo las filas que quieras revisar. Se puede usar `--modelos` y `--dispositivo cuda` con la misma instalación que el demo de abajo.
+
+«Mano firme» muestra, cuando alcanza la cobertura, un giro proyectado desde la carga como medición experimental. El modo específico de [muñeca en la carga](#aviso-de-muñeca-en-la-carga) conserva la prueba original de postura. Desde atrás, los chequeos de dedo medio y mano de apoyo requieren `ebard.pt` en `--modelos` y la instalación de `ultralytics` que figura en [las dependencias del baseline](../baselines/requirements.txt). Se puede descargar el peso con `python scripts/download_baseline_assets.py --out data/modelos`. Consultá los casos medidos y las condiciones de abstención en la [evaluación de mano y pies](cinco-chequeos/README.md).
 
 Los dos chequeos de codo reutilizan los eventos, ángulos y rangos del piloto de una cámara. Si el video termina antes de cubrir el seguimiento o falta visibilidad para estimar un ángulo, el chequeo correspondiente indica «Sin veredicto». Los avisos de codo siguen en evaluación sobre tiros reales.
 
 ### Pruebas de las cuatro devoluciones de perfil
+
+La columna de muñeca corresponde a la prueba original de postura de carga, anterior al informe de los 19 chequeos.
 
 | Caso | Rodilla | Muñeca en la carga | Codo en el armado | Codo estirado |
 | --- | --- | --- | --- | --- |
@@ -49,7 +53,7 @@ En los cuatro tiros, el cuadro de hombro del demo quedó de dos a tres cuadros d
 
 ### Arranque coordinado
 
-Este chequeo experimental se ejecuta al seleccionarlo con `--chequeos`.
+El informe completo incluye este chequeo experimental. El siguiente comando permite verlo por separado.
 
 ```sh
 python scripts/demo_perfil.py data/grabacion/clips/20261124_135939.mp4 --suelta 9.964346 --mano derecha --chequeos arranque-coordinado --salida data/demo-perfil/T2-02-arranque.png
@@ -149,7 +153,7 @@ En T6-06, al cortar el video alrededor de 117 ms después de soltar, el quiebre 
 
 ### Codo cerca del cuerpo desde atrás
 
-Usá una cámara fija directamente detrás del tirador, con el video sin espejar. Dejá visibles el torso y el brazo de tiro durante al menos 1,15 s antes de soltar. Marcá la suelta en segundos desde el inicio del archivo. El comando toma tanto recortes como videos de una tanda completa. Por defecto muestra los tres chequeos traseros. Para ver solo el codo, agregá `--chequeos codo-cuerpo`.
+Usá una cámara fija directamente detrás del tirador, con el video sin espejar. Dejá visibles el torso y el brazo de tiro durante al menos 1,15 s antes de soltar. Marcá la suelta en segundos desde el inicio del archivo. El comando toma tanto recortes como videos de una tanda completa. Para ver solo el codo, agregá `--chequeos codo-cuerpo`.
 
 ```sh
 python scripts/demo_perfil.py data/grabacion/clips/IMG_2962.MOV --vista atras --mano derecha --suelta 2.6 --salida data/demo-atras/T4-01.png

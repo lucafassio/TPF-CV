@@ -149,20 +149,18 @@ class ClasificarVistaTests(unittest.TestCase):
 
 class ChequeosVistaTests(unittest.TestCase):
     def test_chequeos_y_mapeo_de_todas_las_vistas(self):
-        perfil = tuple(clave for clave in CHEQUEOS_POR_VISTA['perfil']
-                       if clave != 'arranque-coordinado')
+        perfil = CHEQUEOS_POR_VISTA['perfil']
         for vista, demo, esperados in (
             ('perfil', 'perfil', perfil),
             ('oblicua', 'perfil', perfil),
             ('atras', 'atras', CHEQUEOS_POR_VISTA['atras']),
-            ('frente', 'atras', CHEQUEOS_POR_VISTA['atras']),
+            ('frente', 'atras', ('codo-cuerpo', 'antebrazo', 'brazo-aro')),
         ):
             with self.subTest(vista=vista):
                 chequeos = chequeos_para(vista)
                 self.assertIsInstance(chequeos, tuple)
                 self.assertEqual(chequeos, esperados)
                 self.assertEqual(CHEQUEOS_VISTA[vista], esperados)
-                self.assertNotIn('arranque-coordinado', chequeos)
                 self.assertEqual(vista_demo(vista), demo)
 
     def test_vista_desconocida_es_error(self):

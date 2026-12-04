@@ -1,0 +1,253 @@
+tiro,vecino,vista,pie,cuadro,tiempo_s,talon_visible,observacion_punta,talon_x_rtmw_px,talon_y_rtmw_px,punta_x_rtmw_px,punta_y_rtmw_px,score_talon,score_punta,nariz_tobillos_rtmw_px,denominador_perfil_pie_derecho_px,cociente_dos_vistas_sin_recorte,angulo_trasera_deg,angulo_dos_vistas_deg,trasera_auditable,dos_vistas_auditable
+T2-01,-1,perfil,izquierdo,110,1.8329,sí,solapada con el pie o pierna cercanos,466.14,1285.98,519.21,1287.58,0.94,0.643,529.105,,,,,,
+T2-01,-1,trasera,izquierdo,130,2.1683,sí,visible,515.06,1676.6,423.06,1652.25,0.917,0.937,770.254,78.947,0.8,75.175,53.177,sí,sí
+T2-01,-1,perfil,derecho,110,1.8329,sí,visible,488.65,1314.92,567.45,1310.1,0.91,0.792,529.105,,,,,,
+T2-01,-1,trasera,derecho,130,2.1683,sí,punta medial oculta o indistinguible en el contorno del pie,601.65,1663.07,555.65,1660.36,0.965,0.693,770.254,78.947,-0.4,-86.628,-23.594,no,no
+T2-01,0,perfil,izquierdo,111,1.8496,sí,solapada con el pie o pierna cercanos,466.0,1284.34,520.14,1289.11,0.939,0.637,525.66,,,,,,
+T2-01,0,trasera,izquierdo,131,2.185,sí,visible,515.22,1674.33,425.5,1649.86,0.926,0.957,761.815,78.166,0.792,74.744,52.373,sí,sí
+T2-01,0,perfil,derecho,111,1.8496,sí,visible,488.29,1316.18,566.31,1311.41,0.907,0.801,525.66,,,,,,
+T2-01,0,trasera,derecho,131,2.185,sí,punta medial oculta o indistinguible en el contorno del pie,599.51,1660.74,561.44,1660.74,0.965,0.711,761.815,78.166,-0.336,-90.0,-19.637,no,no
+T2-01,1,perfil,izquierdo,113,1.8829,sí,solapada con el pie o pierna cercanos,466.38,1282.2,522.36,1285.23,0.946,0.614,524.063,,,,,,
+T2-01,1,trasera,izquierdo,133,2.2183,sí,visible,517.23,1674.55,425.09,1650.16,0.933,0.959,758.849,77.303,0.823,75.174,55.401,sí,sí
+T2-01,1,perfil,derecho,113,1.8829,sí,visible,486.04,1317.0,563.21,1312.46,0.903,0.805,524.063,,,,,,
+T2-01,1,trasera,derecho,133,2.2183,sí,punta medial oculta o indistinguible en el contorno del pie,601.24,1661.0,555.17,1655.58,0.977,0.697,758.849,77.303,-0.412,-83.29,-24.304,no,no
+T2-02,-1,perfil,izquierdo,579,9.6478,sí,solapada con el pie o pierna cercanos,398.57,1345.02,458.23,1336.49,0.889,0.628,502.408,,,,,,
+T2-02,-1,trasera,izquierdo,599,9.9883,sí,visible,557.32,1690.13,458.19,1656.39,0.906,0.907,714.2,81.962,0.851,71.203,58.299,sí,sí
+T2-02,-1,perfil,derecho,579,9.6478,sí,visible,425.56,1366.32,506.52,1353.54,0.863,0.796,502.408,,,,,,
+T2-02,-1,trasera,derecho,599,9.9883,sí,punta medial oculta o indistinguible en el contorno del pie,645.9,1666.93,584.73,1631.08,0.898,0.668,714.2,81.962,-0.525,-59.627,-31.668,no,no
+T2-02,0,perfil,izquierdo,581,9.6811,sí,solapada con el pie o pierna cercanos,398.25,1342.71,458.11,1335.58,0.911,0.635,499.542,,,,,,
+T2-02,0,trasera,izquierdo,601,10.0217,sí,visible,557.54,1688.92,456.78,1659.53,0.908,0.925,713.206,82.247,0.858,73.739,59.101,sí,sí
+T2-02,0,perfil,derecho,581,9.6811,sí,visible,426.76,1366.94,508.0,1354.11,0.857,0.804,499.542,,,,,,
+T2-02,0,trasera,derecho,601,10.0217,sí,punta medial oculta o indistinguible en el contorno del pie,645.71,1667.92,584.83,1636.44,0.907,0.652,713.206,82.247,-0.518,-62.657,-31.229,no,no
+T2-02,1,perfil,izquierdo,582,9.6978,sí,solapada con el pie o pierna cercanos,399.79,1343.47,458.61,1336.3,0.893,0.638,502.797,,,,,,
+T2-02,1,trasera,izquierdo,602,10.0383,sí,visible,557.38,1688.93,456.07,1657.27,0.886,0.915,715.121,82.572,0.863,72.646,59.615,sí,sí
+T2-02,1,perfil,derecho,582,9.6978,sí,visible,425.62,1366.43,507.39,1354.95,0.854,0.797,502.797,,,,,,
+T2-02,1,trasera,derecho,602,10.0383,sí,punta medial oculta o indistinguible en el contorno del pie,646.03,1667.83,582.71,1636.17,0.887,0.617,715.121,82.572,-0.539,-63.435,-32.627,no,no
+T2-03,-1,perfil,izquierdo,1030,17.1627,sí,solapada con el pie o pierna cercanos,373.11,1304.7,422.29,1300.48,0.933,0.684,490.218,,,,,,
+T2-03,-1,trasera,izquierdo,1049,17.4917,sí,visible,475.25,1692.8,390.01,1660.84,0.9,0.872,721.508,80.466,0.72,69.447,46.033,sí,sí
+T2-03,-1,perfil,derecho,1030,17.1627,sí,visible,399.81,1342.63,478.49,1325.77,0.832,0.789,490.218,,,,,,
+T2-03,-1,trasera,derecho,1049,17.4917,sí,punta medial oculta o indistinguible en el contorno del pie,577.55,1673.62,494.43,1620.35,0.91,0.773,721.508,80.466,-0.702,-57.345,-44.575,no,no
+T2-03,0,perfil,izquierdo,1031,17.1794,sí,solapada con el pie o pierna cercanos,372.09,1304.12,421.21,1304.12,0.944,0.718,486.653,,,,,,
+T2-03,0,trasera,izquierdo,1050,17.5083,sí,visible,474.01,1693.22,391.12,1659.21,0.903,0.87,721.633,83.135,0.672,67.692,42.251,sí,sí
+T2-03,0,perfil,derecho,1031,17.1794,sí,visible,398.76,1344.83,480.17,1327.98,0.853,0.814,486.653,,,,,,
+T2-03,0,trasera,derecho,1050,17.5083,sí,punta medial oculta o indistinguible en el contorno del pie,578.16,1674.09,497.39,1620.95,0.91,0.755,721.633,83.135,-0.655,-56.658,-40.934,no,no
+T2-03,1,perfil,izquierdo,1033,17.2127,sí,solapada con el pie o pierna cercanos,372.2,1303.98,425.57,1303.98,0.926,0.687,489.734,,,,,,
+T2-03,1,trasera,izquierdo,1052,17.5417,sí,visible,474.1,1694.11,389.37,1660.21,0.903,0.881,711.769,77.138,0.756,68.194,49.092,sí,sí
+T2-03,1,perfil,derecho,1033,17.2127,sí,visible,398.89,1343.31,474.74,1329.27,0.831,0.798,489.734,,,,,,
+T2-03,1,trasera,derecho,1052,17.5417,sí,punta medial oculta o indistinguible en el contorno del pie,575.78,1672.92,497.4,1619.97,0.907,0.729,711.769,77.138,-0.699,-55.959,-44.357,no,no
+T2-04,-1,perfil,izquierdo,1429,23.8111,sí,solapada con el pie o pierna cercanos,399.97,1338.38,455.15,1335.31,0.916,0.753,520.685,,,,,,
+T2-04,-1,trasera,izquierdo,1448,24.145,sí,visible,569.3,1671.29,467.39,1655.78,0.883,0.931,737.82,77.7,0.926,81.346,67.759,sí,sí
+T2-04,-1,perfil,derecho,1429,23.8111,sí,visible,450.55,1372.1,525.65,1352.17,0.842,0.796,520.685,,,,,,
+T2-04,-1,trasera,derecho,1448,24.145,sí,punta medial oculta o indistinguible en el contorno del pie,642.4,1642.49,575.94,1607.04,0.918,0.642,737.82,77.7,-0.604,-61.924,-37.13,no,no
+T2-04,0,perfil,izquierdo,1430,23.8277,sí,solapada con el pie o pierna cercanos,400.83,1339.29,455.58,1334.73,0.901,0.761,523.641,,,,,,
+T2-04,0,trasera,izquierdo,1449,24.1617,sí,visible,571.39,1670.64,468.28,1654.94,0.892,0.925,738.222,75.247,0.972,81.342,76.406,sí,sí
+T2-04,0,perfil,derecho,1430,23.8277,sí,visible,452.54,1371.23,525.54,1352.98,0.844,0.797,523.641,,,,,,
+T2-04,0,trasera,derecho,1449,24.1617,sí,punta medial oculta o indistinguible en el contorno del pie,643.12,1643.74,578.11,1612.36,0.931,0.635,738.222,75.247,-0.613,-64.234,-37.794,no,no
+T2-04,1,perfil,izquierdo,1431,23.8444,sí,solapada con el pie o pierna cercanos,400.09,1338.82,454.47,1335.8,0.894,0.765,525.211,,,,,,
+T2-04,1,trasera,izquierdo,1450,24.1783,sí,visible,570.84,1669.7,468.9,1658.37,0.886,0.927,752.433,74.733,0.952,83.658,72.202,sí,sí
+T2-04,1,perfil,derecho,1431,23.8444,sí,visible,452.96,1370.54,525.46,1352.41,0.852,0.785,525.211,,,,,,
+T2-04,1,trasera,derecho,1450,24.1783,sí,punta medial oculta o indistinguible en el contorno del pie,643.33,1644.78,577.64,1613.06,0.932,0.64,752.433,74.733,-0.614,-64.225,-37.847,no,no
+T2-05,-1,perfil,izquierdo,1906,31.7593,sí,solapada con el pie o pierna cercanos,355.15,1289.83,402.95,1303.28,0.912,0.752,499.278,,,,,,
+T2-05,-1,trasera,izquierdo,1925,32.0983,sí,visible,473.69,1689.34,378.97,1673.56,0.901,0.957,759.481,80.577,0.773,80.542,50.604,sí,sí
+T2-05,-1,perfil,derecho,1906,31.7593,sí,visible,399.96,1333.15,479.14,1318.21,0.868,0.801,499.278,,,,,,
+T2-05,-1,trasera,derecho,1925,32.0983,sí,punta medial oculta o indistinguible en el contorno del pie,563.14,1657.77,494.73,1631.46,0.947,0.689,759.481,80.577,-0.558,-68.964,-33.926,no,no
+T2-05,0,perfil,izquierdo,1907,31.7759,sí,solapada con el pie o pierna cercanos,355.72,1290.53,403.72,1304.46,0.918,0.768,498.399,,,,,,
+T2-05,0,trasera,izquierdo,1926,32.115,sí,visible,474.25,1682.28,378.37,1677.09,0.907,0.958,749.717,81.985,0.777,86.902,51.028,sí,sí
+T2-05,0,perfil,derecho,1907,31.7759,sí,visible,400.62,1333.88,481.13,1318.4,0.894,0.826,498.399,,,,,,
+T2-05,0,trasera,derecho,1926,32.115,sí,punta medial oculta o indistinguible en el contorno del pie,564.95,1656.36,492.39,1622.67,0.951,0.691,749.717,81.985,-0.588,-65.094,-36.041,no,no
+T2-05,1,perfil,izquierdo,1909,31.8092,sí,solapada con el pie o pierna cercanos,355.26,1292.09,404.68,1304.07,0.915,0.754,497.531,,,,,,
+T2-05,1,trasera,izquierdo,1928,32.1483,sí,visible,476.83,1684.84,377.21,1674.62,0.911,0.932,759.114,80.259,0.814,84.143,54.441,sí,sí
+T2-05,1,perfil,derecho,1909,31.8092,sí,visible,398.69,1332.52,478.05,1320.54,0.878,0.804,497.531,,,,,,
+T2-05,1,trasera,derecho,1928,32.1483,sí,punta medial oculta o indistinguible en el contorno del pie,566.23,1654.19,492.16,1626.09,0.942,0.655,759.114,80.259,-0.605,-69.225,-37.219,no,no
+T2-06,-1,perfil,izquierdo,2497,41.607,sí,solapada con el pie o pierna cercanos,353.39,1323.44,409.97,1327.79,0.912,0.734,504.976,,,,,,
+T2-06,-1,trasera,izquierdo,2515,41.9367,sí,visible,500.07,1681.88,400.08,1653.62,0.924,0.886,739.839,83.311,0.819,74.218,55.005,sí,sí
+T2-06,-1,perfil,derecho,2497,41.607,sí,visible,401.27,1364.06,483.96,1353.91,0.855,0.786,504.976,,,,,,
+T2-06,-1,trasera,derecho,2515,41.9367,sí,punta medial oculta o indistinguible en el contorno del pie,613.09,1642.75,532.67,1594.93,0.898,0.705,739.839,83.311,-0.659,-59.263,-41.213,no,no
+T2-06,0,perfil,izquierdo,2498,41.6236,sí,solapada con el pie o pierna cercanos,352.99,1324.42,412.47,1324.42,0.945,0.763,505.434,,,,,,
+T2-06,0,trasera,izquierdo,2516,41.9533,sí,visible,501.62,1681.71,401.93,1650.69,0.926,0.889,744.945,82.869,0.816,72.716,54.707,sí,sí
+T2-06,0,perfil,derecho,2498,41.6236,sí,visible,400.57,1366.06,482.35,1352.67,0.839,0.772,505.434,,,,,,
+T2-06,0,trasera,derecho,2516,41.9533,sí,punta medial oculta o indistinguible en el contorno del pie,614.61,1644.05,528.21,1595.31,0.902,0.718,744.945,82.869,-0.707,-60.572,-45.023,no,no
+T2-06,1,perfil,izquierdo,2499,41.6403,sí,solapada con el pie o pierna cercanos,354.44,1323.49,411.87,1326.51,0.938,0.757,506.089,,,,,,
+T2-06,1,trasera,izquierdo,2517,41.97,sí,visible,500.22,1680.83,403.3,1651.53,0.92,0.888,746.368,82.747,0.794,73.179,52.581,sí,sí
+T2-06,1,perfil,derecho,2499,41.6403,sí,visible,401.29,1364.3,482.91,1350.69,0.876,0.807,506.089,,,,,,
+T2-06,1,trasera,derecho,2517,41.97,sí,punta medial oculta o indistinguible en el contorno del pie,612.91,1642.52,531.77,1597.44,0.9,0.698,746.368,82.747,-0.665,-60.944,-41.675,no,no
+T2-07,-1,perfil,izquierdo,2933,48.8719,sí,solapada con el pie o pierna cercanos,353.85,1303.78,406.94,1312.63,0.919,0.752,513.786,,,,,,
+T2-07,-1,trasera,izquierdo,2951,49.2067,sí,visible,498.09,1647.49,407.83,1638.68,0.88,0.878,745.277,82.188,0.757,84.425,49.209,sí,sí
+T2-07,-1,perfil,derecho,2933,48.8719,sí,visible,392.19,1348.02,473.3,1334.75,0.863,0.776,513.786,,,,,,
+T2-07,-1,trasera,derecho,2951,49.2067,sí,punta medial oculta o indistinguible en el contorno del pie,588.35,1627.67,520.1,1594.65,0.893,0.692,745.277,82.188,-0.572,-64.182,-34.923,no,no
+T2-07,0,perfil,izquierdo,2934,48.8886,sí,solapada con el pie o pierna cercanos,354.08,1305.09,407.39,1312.49,0.947,0.767,513.848,,,,,,
+T2-07,0,trasera,izquierdo,2952,49.2233,sí,visible,497.04,1645.74,407.92,1636.83,0.88,0.885,744.351,76.444,0.805,84.291,53.591,sí,sí
+T2-07,0,perfil,derecho,2934,48.8886,sí,visible,392.58,1348.03,468.1,1336.18,0.839,0.786,513.848,,,,,,
+T2-07,0,trasera,derecho,2952,49.2233,sí,punta medial oculta o indistinguible en el contorno del pie,586.15,1623.46,526.0,1598.95,0.911,0.677,744.351,76.444,-0.543,-67.83,-32.901,no,no
+T2-07,1,perfil,izquierdo,2935,48.9052,sí,solapada con el pie o pierna cercanos,355.28,1303.96,407.15,1312.85,0.915,0.731,513.499,,,,,,
+T2-07,1,trasera,izquierdo,2953,49.24,sí,visible,498.99,1642.13,406.65,1637.51,0.913,0.939,750.596,80.709,0.783,87.136,51.51,sí,sí
+T2-07,1,perfil,derecho,2935,48.9052,sí,visible,392.33,1346.94,472.37,1336.57,0.87,0.782,513.499,,,,,,
+T2-07,1,trasera,derecho,2953,49.24,sí,punta medial oculta o indistinguible en el contorno del pie,589.02,1623.66,535.93,1614.43,0.927,0.674,750.596,80.709,-0.45,-80.137,-26.745,no,no
+T2-08,-1,perfil,izquierdo,3357,55.9369,sí,solapada con el pie o pierna cercanos,367.19,1311.44,418.95,1316.01,0.919,0.728,521.605,,,,,,
+T2-08,-1,trasera,izquierdo,3375,56.2767,sí,visible,530.07,1624.1,424.46,1612.62,0.9,0.933,755.587,82.552,0.883,83.796,62.025,sí,sí
+T2-08,-1,perfil,derecho,3357,55.9369,sí,visible,402.2,1347.98,484.4,1340.37,0.863,0.771,521.605,,,,,,
+T2-08,-1,trasera,derecho,3375,56.2767,sí,punta medial oculta o indistinguible en el contorno del pie,612.72,1596.54,543.85,1566.7,0.937,0.645,755.587,82.552,-0.576,-66.574,-35.164,no,no
+T2-08,0,perfil,izquierdo,3358,55.9536,sí,solapada con el pie o pierna cercanos,366.56,1312.8,420.93,1315.91,0.913,0.714,519.211,,,,,,
+T2-08,0,trasera,izquierdo,3376,56.2933,sí,visible,529.86,1623.54,421.74,1614.34,0.906,0.942,758.303,82.574,0.897,85.136,63.706,sí,sí
+T2-08,0,perfil,derecho,3358,55.9536,sí,visible,402.29,1346.98,484.63,1340.77,0.861,0.775,519.211,,,,,,
+T2-08,0,trasera,derecho,3376,56.2933,sí,punta medial oculta o indistinguible en el contorno del pie,612.67,1595.93,541.36,1568.33,0.928,0.652,758.303,82.574,-0.591,-68.841,-36.249,no,no
+T2-08,1,perfil,izquierdo,3359,55.9703,sí,solapada con el pie o pierna cercanos,365.44,1313.91,419.67,1317.01,0.921,0.729,522.901,,,,,,
+T2-08,1,trasera,izquierdo,3377,56.31,sí,visible,532.81,1624.95,423.19,1617.96,0.926,0.97,750.123,80.714,0.947,86.351,71.215,sí,sí
+T2-08,1,perfil,derecho,3359,55.9703,sí,visible,402.63,1346.45,483.21,1341.8,0.874,0.789,522.901,,,,,,
+T2-08,1,trasera,derecho,3377,56.31,sí,punta medial oculta o indistinguible en el contorno del pie,609.77,1594.64,551.47,1578.31,0.934,0.657,750.123,80.714,-0.504,-74.352,-30.232,no,no
+T2-09,-1,perfil,izquierdo,3659,60.9692,sí,solapada con el pie o pierna cercanos,377.45,1321.91,432.68,1326.51,0.944,0.755,520.909,,,,,,
+T2-09,-1,trasera,izquierdo,3677,61.3117,sí,visible,514.3,1625.14,410.25,1618.36,0.92,0.938,747.329,77.102,0.941,86.272,70.16,sí,sí
+T2-09,-1,perfil,derecho,3659,60.9692,sí,visible,426.55,1355.66,503.27,1347.99,0.86,0.774,520.909,,,,,,
+T2-09,-1,trasera,derecho,3677,61.3117,sí,punta medial oculta o indistinguible en el contorno del pie,588.95,1588.95,512.04,1566.33,0.937,0.66,747.329,77.102,-0.695,-73.611,-44.05,no,no
+T2-09,0,perfil,izquierdo,3661,61.0026,sí,solapada con el pie o pierna cercanos,378.62,1320.47,436.15,1328.25,0.935,0.745,520.053,,,,,,
+T2-09,0,trasera,izquierdo,3679,61.345,sí,visible,512.64,1623.74,407.85,1621.46,0.923,0.978,748.813,79.534,0.915,88.754,66.212,sí,sí
+T2-09,0,perfil,derecho,3661,61.0026,sí,visible,426.82,1356.23,506.11,1350.01,0.876,0.786,520.053,,,,,,
+T2-09,0,trasera,derecho,3679,61.345,sí,punta medial oculta o indistinguible en el contorno del pie,590.09,1591.85,514.92,1569.07,0.945,0.643,748.813,79.534,-0.656,-73.141,-41.026,no,no
+T2-09,1,perfil,izquierdo,3662,61.0192,sí,solapada con el pie o pierna cercanos,377.12,1322.41,431.2,1331.42,0.919,0.742,523.189,,,,,,
+T2-09,1,trasera,izquierdo,3680,61.3617,sí,visible,512.81,1622.84,408.08,1622.84,0.922,0.978,751.473,75.17,0.97,90.0,75.93,sí,sí
+T2-09,1,perfil,derecho,3662,61.0192,sí,visible,426.69,1355.46,501.8,1352.45,0.87,0.766,523.189,,,,,,
+T2-09,1,trasera,derecho,3680,61.3617,sí,punta medial oculta o indistinguible en el contorno del pie,587.94,1590.97,515.08,1568.2,0.937,0.638,751.473,75.17,-0.675,-72.645,-42.44,no,no
+T2-10,-1,perfil,izquierdo,4051,67.501,sí,solapada con el pie o pierna cercanos,334.91,1339.51,392.46,1353.51,0.927,0.782,533.23,,,,,,
+T2-10,-1,trasera,izquierdo,4068,67.8317,sí,visible,604.05,1637.31,504.33,1623.71,0.87,0.897,756.467,78.019,0.901,82.234,64.285,sí,sí
+T2-10,-1,perfil,derecho,4051,67.501,sí,visible,386.24,1381.51,464.01,1375.28,0.837,0.781,533.23,,,,,,
+T2-10,-1,trasera,derecho,4068,67.8317,sí,punta medial oculta o indistinguible en el contorno del pie,699.24,1596.52,608.58,1571.59,0.91,0.775,756.467,78.019,-0.819,-74.625,-54.995,no,no
+T2-10,0,perfil,izquierdo,4053,67.5344,sí,solapada con el pie o pierna cercanos,334.38,1339.46,390.86,1352.01,0.915,0.778,530.607,,,,,,
+T2-10,0,trasera,izquierdo,4070,67.865,sí,visible,605.36,1640.4,501.98,1631.21,0.909,0.934,744.334,80.393,0.917,84.92,66.447,sí,sí
+T2-10,0,perfil,derecho,4053,67.5344,sí,visible,384.59,1381.82,464.6,1373.98,0.855,0.767,530.607,,,,,,
+T2-10,0,trasera,derecho,4070,67.865,sí,punta medial oculta o indistinguible en el contorno del pie,692.66,1599.05,609.95,1573.78,0.941,0.701,744.334,80.393,-0.733,-73.011,-47.173,no,no
+T2-10,1,perfil,izquierdo,4054,67.551,sí,solapada con el pie o pierna cercanos,335.01,1339.42,392.0,1350.5,0.912,0.767,530.74,,,,,,
+T2-10,1,trasera,izquierdo,4071,67.8817,sí,visible,604.14,1640.43,504.52,1626.53,0.879,0.9,753.745,77.828,0.901,82.057,64.329,sí,sí
+T2-10,1,perfil,derecho,4054,67.551,sí,visible,384.08,1380.57,461.65,1374.24,0.852,0.766,530.74,,,,,,
+T2-10,1,trasera,derecho,4071,67.8817,sí,punta medial oculta o indistinguible en el contorno del pie,692.18,1598.73,611.09,1575.56,0.93,0.694,753.745,77.828,-0.734,-74.054,-47.193,no,no
+T4-01,-1,perfil,izquierdo,421,7.015,sí,solapada con el pie o pierna cercanos,455.43,1145.92,518.73,1161.12,0.868,0.618,435.941,,,,,,
+T4-01,-1,trasera,izquierdo,128,2.135,sí,puntera oculta por la propia zapatilla en la proyección trasera,479.77,1697.11,447.31,1647.33,0.876,0.735,723.166,73.963,0.265,33.107,15.341,no,no
+T4-01,-1,perfil,derecho,421,7.015,sí,visible,468.09,1175.04,541.52,1183.9,0.813,0.805,435.941,,,,,,
+T4-01,-1,trasera,derecho,128,2.135,sí,puntera oculta por la propia zapatilla en la proyección trasera,670.23,1671.14,629.11,1606.21,0.87,0.688,723.166,73.963,-0.335,-32.346,-19.581,no,no
+T4-01,0,perfil,izquierdo,422,7.0317,sí,solapada con el pie o pierna cercanos,456.8,1143.14,515.55,1154.63,0.896,0.602,436.465,,,,,,
+T4-01,0,trasera,izquierdo,129,2.1517,sí,puntera oculta por la propia zapatilla en la proyección trasera,477.55,1695.01,451.51,1642.92,0.878,0.715,720.03,74.617,0.212,26.561,12.213,no,no
+T4-01,0,perfil,derecho,422,7.0317,sí,visible,468.3,1173.79,542.38,1182.73,0.817,0.786,436.465,,,,,,
+T4-01,0,trasera,derecho,129,2.1517,sí,puntera oculta por la propia zapatilla en la proyección trasera,670.73,1671.13,625.15,1608.19,0.869,0.684,720.03,74.617,-0.37,-35.911,-21.733,no,no
+T4-01,1,perfil,izquierdo,423,7.0484,sí,solapada con el pie o pierna cercanos,455.34,1146.12,517.09,1158.99,0.884,0.606,440.801,,,,,,
+T4-01,1,trasera,izquierdo,130,2.1683,sí,puntera oculta por la propia zapatilla en la proyección trasera,478.16,1694.26,443.38,1644.26,0.874,0.734,728.609,72.601,0.29,34.822,16.847,no,no
+T4-01,1,perfil,derecho,423,7.0484,sí,visible,470.78,1174.42,542.82,1183.43,0.832,0.797,440.801,,,,,,
+T4-01,1,trasera,derecho,130,2.1683,sí,puntera oculta por la propia zapatilla en la proyección trasera,671.61,1670.35,632.49,1616.01,0.882,0.71,728.609,72.601,-0.326,-35.751,-19.026,no,no
+T4-02,-1,perfil,izquierdo,854,14.23,sí,solapada con el pie o pierna cercanos,498.16,1164.04,559.14,1184.8,0.895,0.608,444.765,,,,,,
+T4-02,-1,trasera,izquierdo,561,9.355,sí,puntera oculta por la propia zapatilla en la proyección trasera,471.33,1628.94,420.99,1589.09,0.901,0.806,690.151,71.252,0.455,51.634,27.084,no,no
+T4-02,-1,perfil,derecho,854,14.23,sí,visible,511.14,1197.77,581.2,1210.75,0.847,0.842,444.765,,,,,,
+T4-02,-1,trasera,derecho,561,9.355,sí,puntera oculta por la propia zapatilla en la proyección trasera,691.55,1607.97,655.9,1563.92,0.884,0.685,690.151,71.252,-0.322,-38.984,-18.81,no,no
+T4-02,0,perfil,izquierdo,855,14.2467,sí,solapada con el pie o pierna cercanos,499.42,1162.21,558.2,1184.41,0.891,0.584,444.303,,,,,,
+T4-02,0,trasera,izquierdo,562,9.3717,sí,puntera oculta por la propia zapatilla en la proyección trasera,472.73,1626.81,420.43,1589.15,0.905,0.831,690.509,70.981,0.474,54.243,28.301,no,no
+T4-02,0,perfil,derecho,855,14.2467,sí,visible,511.18,1196.17,580.41,1211.84,0.841,0.813,444.303,,,,,,
+T4-02,0,trasera,derecho,562,9.3717,sí,puntera oculta por la propia zapatilla en la proyección trasera,692.41,1605.89,658.94,1566.14,0.89,0.694,690.509,70.981,-0.303,-40.098,-17.662,no,no
+T4-02,1,perfil,izquierdo,857,14.28,sí,solapada con el pie o pierna cercanos,501.0,1160.89,557.46,1176.65,0.898,0.579,445.933,,,,,,
+T4-02,1,trasera,izquierdo,564,9.405,sí,puntera oculta por la propia zapatilla en la proyección trasera,473.86,1618.91,419.49,1589.63,0.882,0.812,689.988,68.799,0.511,61.696,30.713,no,no
+T4-02,1,perfil,derecho,857,14.28,sí,visible,514.13,1195.03,581.1,1210.79,0.862,0.812,445.933,,,,,,
+T4-02,1,trasera,derecho,564,9.405,sí,puntera oculta por la propia zapatilla en la proyección trasera,691.35,1597.99,664.16,1579.17,0.854,0.701,689.988,68.799,-0.255,-55.31,-14.798,no,no
+T4-03,-1,perfil,izquierdo,1262,21.0284,sí,solapada con el pie o pierna cercanos,503.97,1159.63,564.1,1164.74,0.899,0.6,427.791,,,,,,
+T4-03,-1,trasera,izquierdo,968,16.14,sí,puntera oculta por la propia zapatilla en la proyección trasera,490.36,1639.22,436.0,1582.85,0.937,0.856,674.698,74.309,0.464,43.96,27.635,no,no
+T4-03,-1,perfil,derecho,1262,21.0284,sí,visible,516.76,1196.73,590.97,1200.57,0.86,0.812,427.791,,,,,,
+T4-03,-1,trasera,derecho,968,16.14,sí,puntera oculta por la propia zapatilla en la proyección trasera,709.82,1619.09,671.57,1564.73,0.867,0.713,674.698,74.309,-0.326,-35.132,-19.049,no,no
+T4-03,0,perfil,izquierdo,1263,21.0451,sí,solapada con el pie o pierna cercanos,503.31,1159.96,567.98,1167.57,0.875,0.587,430.822,,,,,,
+T4-03,0,trasera,izquierdo,969,16.1567,sí,puntera oculta por la propia zapatilla en la proyección trasera,489.73,1638.79,435.35,1582.39,0.936,0.861,674.054,73.649,0.472,43.955,28.16,no,no
+T4-03,0,perfil,derecho,1263,21.0451,sí,visible,517.26,1196.74,590.81,1200.55,0.832,0.809,430.822,,,,,,
+T4-03,0,trasera,derecho,969,16.1567,sí,puntera oculta por la propia zapatilla en la proyección trasera,711.28,1616.63,666.97,1564.26,0.869,0.721,674.054,73.649,-0.385,-40.234,-22.615,no,no
+T4-03,1,perfil,izquierdo,1265,21.0784,sí,solapada con el pie o pierna cercanos,503.18,1160.07,560.04,1161.33,0.888,0.558,431.313,,,,,,
+T4-03,1,trasera,izquierdo,971,16.19,sí,puntera oculta por la propia zapatilla en la proyección trasera,489.46,1639.01,434.8,1586.37,0.962,0.879,670.508,72.419,0.486,46.079,29.047,no,no
+T4-03,1,perfil,derecho,1265,21.0784,sí,visible,520.87,1191.65,592.89,1199.24,0.848,0.783,431.313,,,,,,
+T4-03,1,trasera,derecho,971,16.19,sí,puntera oculta por la propia zapatilla en la proyección trasera,710.12,1612.69,669.63,1558.03,0.887,0.728,670.508,72.419,-0.36,-36.53,-21.079,no,no
+T4-04,-1,perfil,izquierdo,1703,28.3767,sí,solapada con el pie o pierna cercanos,497.94,1130.72,556.97,1136.99,0.891,0.596,434.626,,,,,,
+T4-04,-1,trasera,izquierdo,1409,23.4933,sí,puntera oculta por la propia zapatilla en la proyección trasera,496.79,1633.18,447.68,1577.93,0.875,0.837,685.598,73.013,0.426,41.633,25.239,no,no
+T4-04,-1,perfil,derecho,1703,28.3767,sí,visible,515.53,1164.62,588.37,1169.65,0.833,0.793,434.626,,,,,,
+T4-04,-1,trasera,derecho,1409,23.4933,sí,puntera oculta por la propia zapatilla en la proyección trasera,693.23,1610.67,658.45,1557.47,0.861,0.702,685.598,73.013,-0.302,-33.175,-17.576,no,no
+T4-04,0,perfil,izquierdo,1705,28.41,sí,solapada con el pie o pierna cercanos,498.18,1130.19,552.4,1135.24,0.895,0.569,435.677,,,,,,
+T4-04,0,trasera,izquierdo,1411,23.5283,sí,puntera oculta por la propia zapatilla en la proyección trasera,496.87,1630.08,445.66,1578.87,0.875,0.842,681.207,74.423,0.44,45.0,26.109,no,no
+T4-04,0,perfil,derecho,1705,28.41,sí,visible,517.1,1162.97,591.48,1165.5,0.827,0.752,435.677,,,,,,
+T4-04,0,trasera,derecho,1411,23.5283,sí,puntera oculta por la propia zapatilla en la proyección trasera,691.48,1603.45,656.65,1548.14,0.873,0.717,681.207,74.423,-0.299,-32.2,-17.417,no,no
+T4-04,1,perfil,izquierdo,1706,28.4267,sí,solapada con el pie o pierna cercanos,498.85,1128.89,551.78,1132.67,0.88,0.556,436.374,,,,,,
+T4-04,1,trasera,izquierdo,1412,23.545,sí,puntera oculta por la propia zapatilla en la proyección trasera,498.03,1629.11,444.6,1579.79,0.868,0.848,681.995,72.369,0.472,47.291,28.19,no,no
+T4-04,1,perfil,derecho,1706,28.4267,sí,visible,517.76,1157.87,589.59,1166.69,0.823,0.745,436.374,,,,,,
+T4-04,1,trasera,derecho,1412,23.545,sí,puntera oculta por la propia zapatilla en la proyección trasera,693.27,1602.4,654.23,1546.91,0.878,0.71,681.995,72.369,-0.345,-35.128,-20.192,no,no
+T4-05,-1,perfil,izquierdo,2263,37.7078,sí,solapada con el pie o pierna cercanos,486.49,1114.95,542.25,1121.29,0.884,0.548,431.88,,,,,,
+T4-05,-1,trasera,izquierdo,1969,32.8317,sí,puntera oculta por la propia zapatilla en la proyección trasera,493.11,1645.1,448.08,1602.12,0.933,0.828,682.353,71.151,0.401,46.334,23.614,no,no
+T4-05,-1,perfil,derecho,2263,37.7078,sí,visible,504.23,1147.9,575.2,1152.97,0.839,0.765,431.88,,,,,,
+T4-05,-1,trasera,derecho,1969,32.8317,sí,puntera oculta por la propia zapatilla en la proyección trasera,705.94,1626.68,667.06,1571.42,0.886,0.74,682.353,71.151,-0.346,-35.13,-20.234,no,no
+T4-05,0,perfil,izquierdo,2265,37.7411,sí,solapada con el pie o pierna cercanos,487.0,1110.84,539.64,1117.26,0.903,0.543,433.306,,,,,,
+T4-05,0,trasera,izquierdo,1971,32.865,sí,puntera oculta por la propia zapatilla en la proyección trasera,495.0,1641.08,445.64,1604.06,0.933,0.818,682.135,69.241,0.453,53.13,26.925,no,no
+T4-05,0,perfil,derecho,2265,37.7411,sí,visible,504.98,1142.93,573.02,1155.77,0.872,0.777,433.306,,,,,,
+T4-05,0,trasera,derecho,1971,32.865,sí,puntera oculta por la propia zapatilla en la proyección trasera,708.92,1626.68,665.73,1573.2,0.893,0.742,682.135,69.241,-0.396,-38.924,-23.343,no,no
+T4-05,1,perfil,izquierdo,2266,37.7578,sí,solapada con el pie o pierna cercanos,488.07,1110.31,538.65,1119.39,0.883,0.557,436.687,,,,,,
+T4-05,1,trasera,izquierdo,1972,32.8817,sí,puntera oculta por la propia zapatilla en la proyección trasera,493.27,1638.39,449.82,1605.29,0.911,0.791,689.255,69.518,0.396,52.7,23.328,no,no
+T4-05,1,perfil,derecho,2266,37.7578,sí,visible,503.63,1145.33,572.37,1155.7,0.853,0.764,436.687,,,,,,
+T4-05,1,trasera,derecho,1972,32.8817,sí,puntera oculta por la propia zapatilla en la proyección trasera,706.39,1623.91,667.08,1576.32,0.886,0.72,689.255,69.518,-0.358,-39.557,-20.993,no,no
+T4-06,-1,perfil,izquierdo,2851,47.5055,sí,solapada con el pie o pierna cercanos,496.07,1167.73,547.47,1170.43,0.938,0.564,442.247,,,,,,
+T4-06,-1,trasera,izquierdo,2556,42.62,sí,puntera oculta por la propia zapatilla en la proyección trasera,480.58,1646.37,421.42,1599.88,0.883,0.859,702.728,72.009,0.517,51.838,31.134,no,no
+T4-06,-1,perfil,derecho,2851,47.5055,sí,visible,521.77,1197.48,593.46,1204.25,0.882,0.772,442.247,,,,,,
+T4-06,-1,trasera,derecho,2556,42.62,sí,puntera oculta por la propia zapatilla en la proyección trasera,679.21,1606.22,594.69,1549.17,0.894,0.777,702.728,72.009,-0.739,-55.981,-47.618,no,no
+T4-06,0,perfil,izquierdo,2853,47.5388,sí,solapada con el pie o pierna cercanos,494.8,1167.65,547.14,1170.48,0.926,0.597,442.742,,,,,,
+T4-06,0,trasera,izquierdo,2558,42.6533,sí,puntera oculta por la propia zapatilla en la proyección trasera,482.92,1642.95,416.37,1603.02,0.889,0.866,696.662,71.41,0.592,59.036,36.318,no,no
+T4-06,0,perfil,derecho,2853,47.5388,sí,visible,524.51,1191.69,595.23,1201.59,0.899,0.768,442.742,,,,,,
+T4-06,0,trasera,derecho,2558,42.6533,sí,puntera oculta por la propia zapatilla en la proyección trasera,680.33,1600.8,598.26,1552.0,0.902,0.736,696.662,71.41,-0.73,-59.264,-46.919,no,no
+T4-06,1,perfil,izquierdo,2854,47.5555,sí,solapada con el pie o pierna cercanos,495.21,1164.2,548.14,1168.49,0.915,0.617,442.631,,,,,,
+T4-06,1,trasera,izquierdo,2559,42.67,sí,puntera oculta por la propia zapatilla en la proyección trasera,483.35,1641.6,415.34,1600.79,0.892,0.839,701.619,76.469,0.561,59.034,34.131,no,no
+T4-06,1,perfil,derecho,2854,47.5555,sí,visible,525.25,1189.94,601.06,1199.96,0.886,0.772,442.631,,,,,,
+T4-06,1,trasera,derecho,2559,42.67,sí,puntera oculta por la propia zapatilla en la proyección trasera,680.6,1600.79,617.12,1559.98,0.917,0.761,701.619,76.469,-0.524,-57.264,-31.581,no,no
+T4-07,-1,perfil,izquierdo,3357,55.9369,sí,solapada con el pie o pierna cercanos,449.81,1138.7,498.35,1148.14,0.913,0.64,437.811,,,,,,
+T4-07,-1,trasera,izquierdo,3062,51.0567,sí,puntera oculta por la propia zapatilla en la proyección trasera,453.16,1728.66,415.22,1684.03,0.868,0.718,747.148,71.153,0.312,40.368,18.207,no,no
+T4-07,-1,perfil,derecho,3357,55.9369,sí,visible,478.13,1175.11,548.24,1187.25,0.873,0.837,437.811,,,,,,
+T4-07,-1,trasera,derecho,3062,51.0567,sí,puntera oculta por la propia zapatilla en la proyección trasera,671.83,1708.58,629.44,1634.94,0.889,0.692,747.148,71.153,-0.349,-29.926,-20.432,no,no
+T4-07,0,perfil,izquierdo,3358,55.9535,sí,solapada con el pie o pierna cercanos,449.39,1139.08,497.73,1148.75,0.919,0.646,438.457,,,,,,
+T4-07,0,trasera,izquierdo,3063,51.0733,sí,puntera oculta por la propia zapatilla en la proyección trasera,453.3,1727.47,412.32,1688.77,0.871,0.732,753.242,69.929,0.341,46.639,19.945,no,no
+T4-07,0,perfil,derecho,3358,55.9535,sí,visible,478.4,1173.61,547.45,1184.66,0.878,0.815,438.457,,,,,,
+T4-07,0,trasera,derecho,3063,51.0733,sí,puntera oculta por la propia zapatilla en la proyección trasera,674.13,1709.26,635.43,1647.79,0.896,0.691,753.242,69.929,-0.322,-32.194,-18.793,no,no
+T4-07,1,perfil,izquierdo,3359,55.9702,sí,solapada con el pie o pierna cercanos,450.31,1135.27,498.22,1146.54,0.919,0.636,438.026,,,,,,
+T4-07,1,trasera,izquierdo,3064,51.09,sí,puntera oculta por la propia zapatilla en la proyección trasera,453.33,1725.64,411.68,1686.3,0.871,0.731,752.273,72.154,0.336,46.634,19.64,no,no
+T4-07,1,perfil,derecho,3359,55.9702,sí,visible,478.49,1170.5,548.96,1186.0,0.881,0.837,438.026,,,,,,
+T4-07,1,trasera,derecho,3064,51.09,sí,puntera oculta por la propia zapatilla en la proyección trasera,673.14,1704.81,622.24,1635.4,0.886,0.672,752.273,72.154,-0.411,-36.253,-24.252,no,no
+T4-08,-1,perfil,izquierdo,3834,63.885,sí,solapada con el pie o pierna cercanos,530.02,1107.0,588.71,1120.74,0.872,0.583,432.643,,,,,,
+T4-08,-1,trasera,izquierdo,3539,59.01,sí,puntera oculta por la propia zapatilla en la proyección trasera,479.44,1683.9,426.29,1649.15,0.901,0.85,683.751,69.403,0.485,56.823,28.984,no,no
+T4-08,-1,perfil,derecho,3834,63.885,sí,visible,547.5,1134.48,616.18,1144.47,0.826,0.818,432.643,,,,,,
+T4-08,-1,trasera,derecho,3539,59.01,sí,puntera oculta por la propia zapatilla en la proyección trasera,642.96,1677.77,624.56,1638.93,0.894,0.718,683.751,69.403,-0.168,-25.349,-9.657,no,no
+T4-08,0,perfil,izquierdo,3835,63.9016,sí,solapada con el pie o pierna cercanos,528.34,1108.36,589.21,1120.78,0.868,0.577,432.036,,,,,,
+T4-08,0,trasera,izquierdo,3540,59.0267,sí,puntera oculta por la propia zapatilla en la proyección trasera,477.1,1678.75,423.95,1648.09,0.885,0.839,679.943,67.811,0.498,60.021,29.869,no,no
+T4-08,0,perfil,derecho,3835,63.9016,sí,visible,548.21,1134.45,615.29,1144.38,0.827,0.806,432.036,,,,,,
+T4-08,0,trasera,derecho,3540,59.0267,sí,puntera oculta por la propia zapatilla en la proyección trasera,646.76,1672.62,595.66,1609.25,0.894,0.717,679.943,67.811,-0.479,-38.882,-28.608,no,no
+T4-08,1,perfil,izquierdo,3837,63.935,sí,solapada con el pie o pierna cercanos,530.14,1107.42,591.91,1120.29,0.868,0.582,437.098,,,,,,
+T4-08,1,trasera,izquierdo,3542,59.06,sí,puntera oculta por la propia zapatilla en la proyección trasera,478.88,1684.16,424.56,1646.56,0.886,0.842,690.199,69.404,0.496,55.309,29.713,no,no
+T4-08,1,perfil,derecho,3837,63.935,sí,visible,549.44,1131.87,617.64,1144.74,0.841,0.805,437.098,,,,,,
+T4-08,1,trasera,derecho,3542,59.06,sí,puntera oculta por la propia zapatilla en la proyección trasera,646.01,1673.72,591.7,1611.04,0.905,0.699,690.199,69.404,-0.496,-40.908,-29.707,no,no
+T4-09,-1,perfil,izquierdo,4403,73.3661,sí,solapada con el pie o pierna cercanos,490.74,1109.57,547.73,1124.76,0.883,0.601,429.623,,,,,,
+T4-09,-1,trasera,izquierdo,4107,68.4817,sí,puntera oculta por la propia zapatilla en la proyección trasera,465.58,1732.33,414.05,1680.81,0.97,0.863,693.31,69.126,0.462,45.006,27.512,no,no
+T4-09,-1,perfil,derecho,4403,73.3661,sí,visible,502.14,1138.69,570.52,1148.82,0.854,0.799,429.623,,,,,,
+T4-09,-1,trasera,derecho,4107,68.4817,sí,puntera oculta por la propia zapatilla en la proyección trasera,679.93,1711.72,640.77,1660.19,0.876,0.686,693.31,69.126,-0.351,-37.233,-20.551,no,no
+T4-09,0,perfil,izquierdo,4405,73.3994,sí,solapada con el pie o pierna cercanos,490.59,1107.25,545.19,1120.57,0.897,0.6,431.767,,,,,,
+T4-09,0,trasera,izquierdo,4109,68.515,sí,puntera oculta por la propia zapatilla en la proyección trasera,465.26,1728.03,414.73,1683.82,0.948,0.837,698.806,69.482,0.449,48.816,26.701,no,no
+T4-09,0,perfil,derecho,4405,73.3994,sí,visible,502.57,1135.22,570.49,1149.87,0.869,0.813,431.767,,,,,,
+T4-09,0,trasera,derecho,4109,68.515,sí,puntera oculta por la propia zapatilla en la proyección trasera,680.02,1709.08,635.8,1648.02,0.864,0.654,698.806,69.482,-0.393,-35.912,-23.155,no,no
+T4-09,1,perfil,izquierdo,4406,73.4161,sí,solapada con el pie o pierna cercanos,490.08,1105.71,545.03,1120.82,0.908,0.608,433.049,,,,,,
+T4-09,1,trasera,izquierdo,4110,68.5317,sí,puntera oculta por la propia zapatilla en la proyección trasera,466.17,1721.37,414.13,1684.5,0.93,0.817,708.058,67.356,0.473,54.683,28.199,no,no
+T4-09,1,perfil,derecho,4406,73.4161,sí,visible,503.82,1134.56,569.76,1148.3,0.879,0.815,433.049,,,,,,
+T4-09,1,trasera,derecho,4110,68.5317,sí,puntera oculta por la propia zapatilla en la proyección trasera,683.02,1710.52,639.65,1660.65,0.875,0.66,708.058,67.356,-0.394,-41.012,-23.191,no,no
+T4-10,-1,perfil,izquierdo,4926,82.0807,sí,solapada con el pie o pierna cercanos,351.32,1146.35,401.64,1152.97,0.931,0.626,442.379,,,,,,
+T4-10,-1,trasera,izquierdo,4630,77.2017,sí,puntera oculta por la propia zapatilla en la proyección trasera,473.39,1805.17,416.93,1757.4,0.899,0.832,716.789,71.185,0.49,49.766,29.308,no,no
+T4-10,-1,perfil,derecho,4926,82.0807,sí,visible,381.77,1179.45,451.95,1191.37,0.881,0.84,442.379,,,,,,
+T4-10,-1,trasera,derecho,4630,77.2017,sí,puntera oculta por la propia zapatilla en la proyección trasera,697.06,1768.26,662.32,1713.97,0.858,0.67,716.789,71.185,-0.301,-32.615,-17.529,no,no
+T4-10,0,perfil,izquierdo,4927,82.0974,sí,solapada con el pie o pierna cercanos,353.22,1146.11,401.12,1152.96,0.917,0.607,444.187,,,,,,
+T4-10,0,trasera,izquierdo,4631,77.2183,sí,puntera oculta por la propia zapatilla en la proyección trasera,473.34,1804.31,418.47,1756.02,0.882,0.829,723.39,71.396,0.472,48.65,28.158,no,no
+T4-10,0,perfil,derecho,4927,82.0974,sí,visible,380.59,1176.22,450.38,1191.28,0.892,0.83,444.187,,,,,,
+T4-10,0,trasera,derecho,4631,77.2183,sí,puntera oculta por la propia zapatilla en la proyección trasera,697.22,1767.0,670.88,1725.3,0.847,0.656,723.39,71.396,-0.227,-32.279,-13.093,no,no
+T4-10,1,perfil,izquierdo,4929,82.1307,sí,solapada con el pie o pierna cercanos,353.96,1142.77,403.2,1152.91,0.913,0.615,447.434,,,,,,
+T4-10,1,trasera,izquierdo,4633,77.2517,sí,puntera oculta por la propia zapatilla en la proyección trasera,472.88,1801.83,413.36,1760.63,0.878,0.817,735.879,70.992,0.51,55.309,30.648,no,no
+T4-10,1,perfil,derecho,4929,82.1307,sí,visible,380.03,1174.63,449.53,1189.11,0.881,0.818,447.434,,,,,,
+T4-10,1,trasera,derecho,4633,77.2517,sí,puntera oculta por la propia zapatilla en la proyección trasera,699.51,1772.07,656.02,1714.84,0.844,0.636,735.879,70.992,-0.372,-37.232,-21.868,no,no
+T4-11,-1,perfil,izquierdo,5541,92.3283,sí,solapada con el pie o pierna cercanos,437.56,1181.13,491.99,1200.06,0.837,0.523,386.954,,,,,,
+T4-11,-1,trasera,izquierdo,5244,87.44,sí,puntera oculta por la propia zapatilla en la proyección trasera,404.24,1783.69,427.68,1795.41,0.836,0.704,636.238,73.786,-0.193,-116.565,-11.14,no,no
+T4-11,-1,perfil,derecho,5541,92.3283,sí,visible,447.03,1214.25,518.02,1234.37,0.822,0.804,386.954,,,,,,
+T4-11,-1,trasera,derecho,5244,87.44,sí,puntera oculta por la propia zapatilla en la proyección trasera,601.53,1768.07,589.81,1754.39,0.873,0.74,636.238,73.786,-0.097,-40.587,-5.544,no,no
+T4-11,0,perfil,izquierdo,5542,92.345,sí,solapada con el pie o pierna cercanos,439.83,1178.92,494.52,1197.94,0.862,0.527,384.868,,,,,,
+T4-11,0,trasera,izquierdo,5245,87.4567,sí,puntera oculta por la propia zapatilla en la proyección trasera,404.48,1784.21,418.16,1788.12,0.849,0.703,630.504,71.86,-0.116,-105.951,-6.673,no,no
+T4-11,0,perfil,derecho,5542,92.345,sí,visible,446.96,1214.59,515.92,1234.8,0.863,0.817,384.868,,,,,,
+T4-11,0,trasera,derecho,5245,87.4567,sí,puntera oculta por la propia zapatilla en la proyección trasera,603.89,1768.57,586.3,1756.84,0.867,0.745,630.504,71.86,-0.149,-56.302,-8.593,no,no
+T4-11,1,perfil,izquierdo,5543,92.3616,sí,solapada con el pie o pierna cercanos,439.04,1178.89,492.51,1200.28,0.854,0.527,384.215,,,,,,
+T4-11,1,trasera,izquierdo,5246,87.4733,sí,puntera oculta por la propia zapatilla en la proyección trasera,406.04,1785.05,415.79,1787.0,0.856,0.696,622.975,70.678,-0.085,-101.31,-4.881,no,no
+T4-11,1,perfil,derecho,5543,92.3616,sí,visible,448.54,1214.54,516.27,1234.74,0.843,0.804,384.215,,,,,,
+T4-11,1,trasera,derecho,5246,87.4733,sí,puntera oculta por la propia zapatilla en la proyección trasera,604.86,1769.46,585.37,1749.97,0.865,0.738,622.975,70.678,-0.17,-45.0,-9.792,no,no

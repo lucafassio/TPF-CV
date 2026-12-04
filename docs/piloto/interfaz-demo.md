@@ -23,8 +23,9 @@ que marcar nada:
   salta a un companero mas grande o mas cerca de la camara.
 - **Angulo de la camara.** Con el ancho aparente de hombros y caderas respecto del tronco
   se decide si filma de perfil, en diagonal, desde atras o de frente. De perfil y en
-  diagonal se corren los chequeos de perfil; desde atras y de frente, los de atras. Perfil
-  del lado de la mano de tiro y atras son lo recomendado, no un requisito.
+  diagonal se corren los chequeos de perfil. De frente se conservan los chequeos de codo,
+  antebrazo y brazo al aro; la mano, los dedos y la apertura de pies requieren una toma desde atrás.
+  Se recomienda grabar de perfil del lado de la mano de tiro o desde atrás.
 - **Suelta.** Es el ultimo cuadro con la pelota pegada a la muneca antes de que se aleje
   hacia arriba. Primero se busca en un barrido a 10 cuadros por segundo y despues se
   ajusta cuadro a cuadro. Si no se ve la pelota, se usa el momento en que el codo se
@@ -36,8 +37,10 @@ que marcar nada:
 configuracion: una o dos camaras, mano de tiro, camara de la compu para grabar, grabar,
 subir (tambien se pueden arrastrar los videos), analizar, y sacar el video para empezar
 de nuevo. Con dos camaras se graba o se sube un video por camara y se ven lado a lado,
-sincronizados por la suelta. A la derecha, la lista de chequeos de perfil y de atras: en
-gris hasta que hay un resultado.
+sincronizados por la suelta. A la derecha se muestran las 19 filas, agrupadas por vista.
+El arranque coordinado y las nuevas mediciones de mano y dedos se indican como experimentales.
+Cuando falta una vista o no se distinguen los puntos, la lista explica el motivo. La apertura
+de pies queda sin veredicto con las tomas probadas.
 
 **Pruebas.** El monitor muestra el tiro elegido de perfil y desde atras a la vez,
 sincronizados, con el esqueleto. Debajo, los 61 tiros de la

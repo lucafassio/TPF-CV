@@ -4,11 +4,12 @@
 
 const CATALOGO = [
   ['rodilla', 'Flexion de rodilla', 'perfil'],
-  ['muneca', 'Muneca en la carga', 'perfil'],
+  ['muneca', 'Mano firme', 'perfil'],
   ['codo-armado', 'Codo en el armado', 'perfil'],
   ['codo-estirado', 'Codo estirado', 'perfil'],
   ['hombro-90', 'Hombro a 90 grados', 'perfil'],
   ['brazo-final', 'Altura del brazo al terminar', 'perfil'],
+  ['arranque-coordinado', 'Arranque coordinado', 'perfil'],
   ['llegada-coordinada', 'Llegada coordinada', 'perfil'],
   ['liberacion-frente', 'Altura de liberacion', 'perfil'],
   ['tronco-quebrado', 'Quiebre del tronco', 'perfil'],
@@ -17,6 +18,10 @@ const CATALOGO = [
   ['codo-cuerpo', 'Codo cerca del cuerpo', 'atras'],
   ['antebrazo', 'Antebrazo alineado', 'atras'],
   ['brazo-aro', 'Brazo derecho al aro', 'atras'],
+  ['apertura-pies', 'Apertura de pies', 'atras'],
+  ['dedos-separados', 'Dedos separados', 'atras'],
+  ['dedo-medio', 'Dedo medio sobre la pelota', 'atras'],
+  ['mano-apoyo', 'Mano y brazo de apoyo', 'atras'],
 ].map(([clave, nombre, vista]) => ({ clave, nombre, vista }));
 const NOMBRE = Object.fromEntries(CATALOGO.map((c) => [c.clave, c.nombre]));
 const GRUPOS = { perfil: 'Camara de perfil', atras: 'Camara desde atras' };
@@ -237,6 +242,7 @@ function renderLista(panel, { grupos = {}, titulo, esperado = {} } = {}) {
   const n = todos.filter((c) => c.estado === 'corregir').length;
   const ok = todos.filter((c) => c.estado === 'ok').length;
   const na = todos.filter((c) => c.estado === 'NA').length;
+  const prueba = todos.filter((c) => c.estado === 'prueba').length;
   let cabeza = 'Esperando un tiro';
   if (todos.length) cabeza = n ? `${n} ${n === 1 ? 'cosa' : 'cosas'} para corregir` : ok ? 'Todo en rango' : 'Sin veredicto';
   if (titulo) panel.append(crear('p', { clase: 'bajada', texto: titulo }));
@@ -245,6 +251,7 @@ function renderLista(panel, { grupos = {}, titulo, esperado = {} } = {}) {
     const partes = [];
     if (ok) partes.push(`${ok} en rango`);
     if (na) partes.push(`${na} sin veredicto`);
+    if (prueba) partes.push(`${prueba} en prueba`);
     if (partes.length) panel.append(crear('p', { clase: 'bajada', texto: partes.join(', ') }));
   }
   for (const vista of ['perfil', 'atras']) {
@@ -257,14 +264,19 @@ function renderLista(panel, { grupos = {}, titulo, esperado = {} } = {}) {
         const r = porClave[c.clave];
         const esEsperado = esperado[vista] === c.clave;
         if (!r) {
+          const motivo = grupo?.lista ? 'No hay un resultado para esta vista' : `Requiere una toma ${vista === 'perfil' ? 'de perfil' : 'desde atrás'}`;
           return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}` },
-            crear('span', { clase: 'chequeo-nombre', texto: c.nombre }), crear('span', { clase: 'chequeo-medida', texto: '-' }));
+            crear('span', { clase: 'chequeo-nombre', texto: c.nombre }),
+            crear('span', { clase: 'chequeo-medida', texto: '—' }),
+            todos.length ? crear('span', { clase: 'chequeo-detalle', texto: motivo }) : null);
         }
         const detalle = (r.detalle || '').split('\n').filter((l) => !/^\s*cuadro \d+/i.test(l)).join('\n').trim();
         const mostrar = detalle && (r.estado !== 'ok' || !/^dentro del rango$/i.test(detalle));
+        const etiqueta = r.estado === 'prueba' ? 'Experimental' : r.estado === 'NA' ? 'Sin veredicto' : '';
+        const medida = [etiqueta, r.medida].filter(Boolean).join(' · ');
         return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}`, 'data-estado': r.estado },
           crear('span', { clase: 'chequeo-nombre', texto: c.nombre }),
-          crear('span', { clase: 'chequeo-medida', texto: r.medida || '' }),
+          crear('span', { clase: 'chequeo-medida', texto: medida }),
           mostrar ? crear('span', { clase: 'chequeo-detalle', texto: detalle }) : null,
           esEsperado ? crear('span', { clase: 'esperado-nota', texto: 'Este es el error que se hizo a proposito' }) : null);
       }))));

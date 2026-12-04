@@ -7,15 +7,12 @@ from pathlib import Path
 
 import numpy as np
 
-from demo_perfil import CHEQUEOS_POR_VISTA
+from demo_perfil import CHEQUEOS_POR_VISTA, CHEQUEOS_TRASEROS
 
 VISTAS_DETECTADAS = ('perfil', 'oblicua', 'atras', 'frente')
-CHEQUEOS_VISTA = {
-    'perfil': tuple(c for c in CHEQUEOS_POR_VISTA['perfil'] if c != 'arranque-coordinado'),
-    'atras': tuple(CHEQUEOS_POR_VISTA['atras']),
-}
+CHEQUEOS_VISTA = dict(CHEQUEOS_POR_VISTA)
 CHEQUEOS_VISTA['oblicua'] = CHEQUEOS_VISTA['perfil']
-CHEQUEOS_VISTA['frente'] = CHEQUEOS_VISTA['atras']
+CHEQUEOS_VISTA['frente'] = CHEQUEOS_TRASEROS
 
 # Medido en la grabacion: de perfil 0,16 a 0,33 y desde atras 0,41 a 0,54 (50 videos).
 RAZON_PERFIL, RAZON_ANCHA = 0.35, 0.40
@@ -333,5 +330,8 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6):
     registro = {}
     _, resultados = analizar(Path(video), mano, suelta, chequeos_para(vista), modelos, hilos, dispositivo,
                              vista=vista_demo(vista), registro=registro, caja_para=caja_para)
+    if vista == 'frente':
+        resultados.update({clave: ('NA', None, 'Requiere una vista desde atrás')
+                           for clave in CHEQUEOS_POR_VISTA['atras'] if clave not in resultados})
     return {'vista': vista, 'suelta': round(suelta, 3), 'metodo_suelta': metodo,
             'resultados': resultados, 'registro': registro}

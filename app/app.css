@@ -253,6 +253,7 @@ main { padding: 18px 24px 40px; }
 .chequeo[data-estado="ok"] { border-left-color: var(--ok); }
 .chequeo[data-estado="corregir"] { border-left-color: var(--pelota); }
 .chequeo[data-estado="NA"] { border-left-color: var(--na); color: var(--tenue); }
+.chequeo[data-estado="prueba"] { border-left-color: var(--arce); }
 .chequeo-nombre { font-weight: 600; font-size: 0.95rem; }
 .chequeo-medida { font-family: var(--display); font-variant-numeric: tabular-nums; font-size: 1.1rem; text-align: right; }
 .chequeo[data-estado="corregir"] .chequeo-medida { color: var(--pelota); }

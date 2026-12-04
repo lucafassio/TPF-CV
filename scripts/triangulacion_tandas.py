@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+import calibracion_cancha as cc
 import piloto_common as pc
 import piloto_triangulacion as pt
 import triangulacion as tr
@@ -15,6 +16,7 @@ GRABACION_DOCS = pc.ROOT / 'docs' / 'grabacion'
 CLIPS_DIR = pc.ROOT / 'data' / 'grabacion' / 'clips'
 OUT_DIR = pc.ROOT / 'data' / 'grabacion' / 'triangulacion'
 RESUMEN_PATH = GRABACION_DOCS / 'triangulacion.json'
+CALIBRACION_DIR = pc.ROOT / 'data' / 'grabacion' / 'calibracion-cancha'
 VISTAS = ('perfil', 'atras')
 # ventana de cada tiro alrededor de la suelta de perfil: armado completo antes y seguimiento despues
 ANTES_SUELTA_S = 2.0
@@ -190,7 +192,12 @@ def guardar_esqueleto(path, times, points, valid, calibration, errors_perfil, er
     '''
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(path, times=np.asarray(times, float), points=np.asarray(points, float), valid=np.asarray(valid, bool), error_perfil=np.asarray(errors_perfil, float), error_atras=np.asarray(errors_atras, float), joint_names=np.array(pt.JOINT_NAMES), **{key: np.asarray(calibration[key], float) for key in ['K1', 'K2', 'R', 't']})
+    metadatos = {}
+    if 'arriba' in calibration:
+        metadatos = {'unidad_3d': 'm', 'arriba': calibration['arriba'],
+                     'altura_perfil_m': calibration['altura_perfil_m'],
+                     'referencia': calibration['descripcion']['referencia']}
+    np.savez(path, times=np.asarray(times, float), points=np.asarray(points, float), valid=np.asarray(valid, bool), error_perfil=np.asarray(errors_perfil, float), error_atras=np.asarray(errors_atras, float), joint_names=np.array(pt.JOINT_NAMES), **{key: np.asarray(calibration[key], float) for key in ['K1', 'K2', 'R', 't']}, **metadatos)
 
 
 def clip_path(name):
@@ -363,7 +370,7 @@ def paired_views(session, refresh=False):
 
 def calibrar(pairs):
     '''
-    Calibra las dos camaras de la tanda. Es el unico punto que cambia cuando haya medidas de cancha: hoy usa el esqueleto con la focal acotada alrededor de la ficha de cada celular.
+    Calibra las dos camaras de forma exploratoria con el esqueleto y las focales de ficha.
         Args:
             pairs (dict): salida de paired_views.
         Returns:
@@ -379,18 +386,26 @@ def calibrar(pairs):
     return calibration
 
 
-def reconstruct(pairs):
+def reconstruct(pairs, calibration=None):
     '''
     Calibra y triangula todos los cuadros emparejados de la tanda.
         Args:
             pairs (dict): salida de paired_views.
+            calibration (dict): cámaras ya ajustadas, si corresponde.
         Returns:
             result (dict): mismo formato que piloto_triangulacion.reconstruct.
     '''
-    calibration = calibrar(pairs)
+    if calibration is None:
+        calibration = calibrar(pairs)
     sequence = tr.triangulate_sequence(calibration, pairs['x1'], pairs['x2'], pairs['valid'])
+    valid = pairs['valid']
+    if 'arriba' in calibration:
+        points = sequence['points']
+        valid = (points[..., 2] > 0) & ((points @ calibration['R'].T + calibration['t'])[..., 2] > 0)
+        for values in sequence.values():
+            values[~valid] = np.nan
     lengths = tr.bone_lengths(sequence['points'], list(pt.BONES.values()))
-    return {'calibration': calibration, 'sequence': sequence, 'times': pairs['times'], 'lengths': lengths, 'valid': pairs['valid'], 'x1': pairs['x1']}
+    return {'calibration': calibration, 'sequence': sequence, 'times': pairs['times'], 'lengths': lengths, 'valid': valid, 'x1': pairs['x1']}
 
 
 def summarize(session, result):
@@ -434,17 +449,82 @@ def run_triangulation(sessions, refresh):
     RESUMEN_PATH.write_text(json.dumps(summary, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def ejecutar_calibracion(sessions, refresh, mediciones_path, marcas_path, origen):
+    '''Calibra por tanda y guarda la verificación y el esqueleto métrico en una carpeta propia.'''
+    mediciones = cc.leer_mediciones(mediciones_path)
+    marcas = json.loads(Path(marcas_path).read_text(encoding='utf-8-sig'))
+    faltan = [s['tanda'] for s in sessions if s['tanda'] not in mediciones or str(s['tanda']) not in marcas]
+    if faltan:
+        raise ValueError(f'faltan mediciones o marcas para las tandas {faltan}')
+    out = CALIBRACION_DIR / origen
+    informes = {}
+    for session in sessions:
+        tanda = session['tanda']
+        pairs = paired_views(session, refresh)
+        tamanos = (pairs['size1'], pairs['size2'])
+        estabilizadas = {'tiro': [], 'circulo': []}
+        for vista in VISTAS:
+            observaciones = marcas[str(tanda)].get(vista, {})
+            if observaciones.get('tiro') is None:
+                raise ValueError(f'tanda {tanda}, {vista}: falta la marca del punto de tiro')
+            for punto, lista in estabilizadas.items():
+                marca = observaciones.get(punto)
+                try:
+                    lista.append(cc.punto_estabilizado(marca, view_dir(session, vista) / 'homografias.npz')
+                                 if marca is not None else None)
+                except (KeyError, ValueError) as error:
+                    raise ValueError(f'tanda {tanda}, {vista}, {punto}: {error}') from error
+        focales = [focal_ficha(FOCAL_EQUIVALENTE_MM[vista], size) for vista, size in zip(VISTAS, tamanos)]
+        medidas = mediciones[tanda]
+        cal = cc.calibrar(pairs, medidas, estabilizadas['tiro'], focales, RANGO_FOCAL_FICHA)
+        verificacion = cc.verificar_circulo(cal, medidas, estabilizadas['circulo'], tamanos)
+        referencia = 'cuantitativa_piso' if origen == 'cancha' and verificacion['estado'] == 'aceptada' else 'exploratoria'
+        cal['descripcion'] = {'referencia': referencia, 'metodo': 'medidas_cancha', 'origen_mediciones': origen}
+        result = reconstruct(pairs, cal)
+        sequence = result['sequence']
+        guardar_esqueleto(out / str(tanda) / 'esqueleto_3d.npz', result['times'], sequence['points'],
+                          result['valid'], cal, sequence['error1'], sequence['error2'])
+        rayo_perfil = cal['tiro_3d']
+        rayo_atras = rayo_perfil + cal['R'].T @ cal['t']
+        coseno = (rayo_perfil @ rayo_atras) / (np.linalg.norm(rayo_perfil) * np.linalg.norm(rayo_atras))
+        informe = {
+            'calibracion': cal['descripcion'], 'tiros': len(session['sueltas_perfil_s']),
+            'cuadros_emparejados': len(result['times']), 'base_m': float(np.linalg.norm(cal['t'])),
+            'focal_px': dict(zip(VISTAS, (cal['focal1'], cal['focal2']))),
+            'focal_ficha_px': dict(zip(VISTAS, focales)),
+            'angulo_ejes_opticos_grados': float(np.degrees(np.arccos(np.clip(cal['R'][2, 2], -1, 1)))),
+            'angulo_desde_tiro_grados': float(np.degrees(np.arccos(np.clip(coseno, -1, 1)))),
+            'verificacion': verificacion,
+        }
+        cc.escribir_json(out / str(tanda) / 'verificacion.json', informe)
+        informes[str(tanda)] = informe
+        print(f'Tanda {tanda}: {verificacion["estado"]} ({referencia})', flush=True)
+    cc.escribir_json(out / 'verificacion.json', {'origen_mediciones': origen, 'unidad_3d': 'm', 'tandas': informes})
+
+
 def main():
     '''
     Corre la pose 2D, la triangulacion o el video de revision de las tandas pedidas.
     '''
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fase', choices=('pose', 'triangular', 'video', 'todo'), default='todo')
+    parser.add_argument('--fase', choices=('pose', 'triangular', 'video', 'todo', 'calibrar'), default='todo')
     parser.add_argument('--tandas', nargs='+', type=int, help='numeros de tanda, por defecto todas')
     parser.add_argument('--threads', type=int, default=6)
     parser.add_argument('--rehacer-homografias', action='store_true', help='recalcula el movimiento de las camaras aunque este guardado')
+    parser.add_argument('--mediciones', type=Path, help='CSV UTF-8 exportado de la hoja mediciones')
+    parser.add_argument('--marcas', type=Path, help='JSON creado con marcar_cancha.py')
+    parser.add_argument('--origen-mediciones', choices=('ejemplo', 'cancha'))
     args = parser.parse_args()
+    entradas_cancha = (args.mediciones, args.marcas, args.origen_mediciones)
+    if args.fase == 'calibrar' and not all(entradas_cancha):
+        parser.error('--fase calibrar requiere --mediciones, --marcas y --origen-mediciones')
+    if args.fase != 'calibrar' and any(entradas_cancha):
+        parser.error('las medidas y marcas se usan con --fase calibrar')
     sessions = leer_tandas(GRABACION_DOCS / 'tandas.csv', GRABACION_DOCS / 'tiros.csv', args.tandas)
+    if not sessions:
+        parser.error('ninguna de las tandas pedidas figura en tandas.csv')
+    if args.fase == 'calibrar':
+        ejecutar_calibracion(sessions, args.rehacer_homografias, *entradas_cancha)
     if args.fase in ('pose', 'todo'):
         run_pose(sessions, args.threads)
     if args.fase in ('triangular', 'todo'):

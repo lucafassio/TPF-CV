@@ -18,6 +18,22 @@ las cámaras ya calibradas. La cinta da una comparación independiente para su d
 al punto de tiro. Como el círculo está pintado sobre la cancha, su altura esperada es cero.
 Tanto las marcas del círculo como esa distancia se reservan para la verificación.
 
+## Reproducir la calibración de cancha
+
+Prepará los clips, los puntos y las homografías como en la [triangulación por tanda](triangulacion.md).
+Exportá las cinco medidas de cancha y la distancia de control `tiro_circulo_cm` a
+`data/grabacion/mediciones.csv`. El [CSV de ejemplo](mediciones_cancha_ejemplo.csv)
+muestra el formato con valores inventados. Las [marcas en píxeles](marcas_cancha.json)
+corresponden a la grabación del equipo. Para crear marcas de otro clip, usá
+`scripts/marcar_cancha.py`.
+
+```powershell
+python scripts/triangulacion_tandas.py --fase calibrar --mediciones data/grabacion/mediciones.csv --marcas docs/grabacion/marcas_cancha.json --origen-mediciones cancha
+```
+
+La corrida guarda el control de escala y un esqueleto en metros por tanda en
+`data/grabacion/calibracion-cancha/cancha/`.
+
 ## Criterio de verificación
 
 Estos son los límites por tanda para la prueba en cancha.

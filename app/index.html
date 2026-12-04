@@ -26,9 +26,7 @@
       <div class="columna-monitor">
         <div class="monitor" id="monitor-video">
           <div class="vacio" id="vacio-video">
-            <p class="vacio-titulo">Filma un tiro libre</p>
-            <p>Cuerpo entero en cuadro y la camara quieta. Funciona desde cualquier angulo; de perfil del lado de la mano de tiro, o desde atras, es como mejor mide.</p>
-            <p class="vacio-pista">Tambien podes arrastrar los videos aca.</p>
+            <p class="vacio-titulo">Subi un video</p>
           </div>
           <p class="grabando" id="grabando" hidden>Grabando <span id="reloj-grabacion">0:00</span></p>
         </div>
@@ -49,19 +47,20 @@
               <label><input type="radio" name="mano" value="izquierda"><span>Izquierda</span></label>
             </div>
           </fieldset>
-          <fieldset class="opcion" id="opcion-dispositivos">
-            <legend>Camara de la compu</legend>
-            <div class="dispositivos">
-              <select id="dispositivo-1" aria-label="Camara 1"></select>
-              <select id="dispositivo-2" aria-label="Camara 2" hidden></select>
-            </div>
+          <fieldset class="opcion dispositivo" id="opcion-dispositivo-1">
+            <legend>Camara 1</legend>
+            <select id="dispositivo-1" aria-label="Camara 1"></select>
+          </fieldset>
+          <fieldset class="opcion dispositivo" id="opcion-dispositivo-2" hidden>
+            <legend>Camara 2</legend>
+            <select id="dispositivo-2" aria-label="Camara 2"></select>
           </fieldset>
           <div class="opcion acciones">
             <button class="boton" id="grabar">Grabar</button>
             <label class="boton" for="archivo">Subir video</label>
             <input type="file" id="archivo" accept="video/*" multiple hidden>
             <button class="boton primario" id="analizar" disabled>Analizar</button>
-            <button class="boton" id="reiniciar" disabled>Sacar video y reiniciar</button>
+            <button class="boton" id="reiniciar" disabled>Cancelar</button>
           </div>
         </div>
         <p class="estado" id="estado" role="status"></p>
@@ -74,22 +73,13 @@
       <div class="columna-monitor">
         <div class="monitor" id="monitor-pruebas">
           <div class="vacio" id="vacio-pruebas">
-            <p class="vacio-titulo">Elegi un tiro de la lista de abajo</p>
-            <p>Se ve filmado de perfil y desde atras al mismo tiempo, con el esqueleto que detecto el modelo.</p>
+            <p class="vacio-titulo">Elegi un tiro de abajo</p>
           </div>
         </div>
         <div class="controles-video" id="controles-pruebas" hidden></div>
         <div class="selector" id="selector-tiros"></div>
       </div>
       <aside class="chequeos-panel" id="lista-pruebas" aria-label="Chequeos"></aside>
-
-      <div class="informacion">
-        <div class="informacion-intro">
-          <h2>Como le fue con nuestra grabacion</h2>
-          <p>Tres personas tiraron 61 tiros libres filmados de perfil y desde atras: 30 normales y 31 con un error hecho a proposito. Cada error deberia generar su correccion; un tiro normal no deberia generar ninguna. Cada video se analizo como si alguien lo hubiera subido: sin marcar la suelta ni decir desde donde filma la camara.</p>
-        </div>
-        <div id="resumen-pruebas" class="resumen"></div>
-      </div>
     </section>
   </main>
 

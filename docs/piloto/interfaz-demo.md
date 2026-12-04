@@ -33,21 +33,22 @@ que marcar nada:
 
 ## Pestanas
 
-**Video.** Monitor grande (con bordes negros si el video no tiene su forma) y debajo la
-configuracion: una o dos camaras, mano de tiro, camara de la compu para grabar, grabar,
-subir (tambien se pueden arrastrar los videos), analizar, y sacar el video para empezar
-de nuevo. Con dos camaras se graba o se sube un video por camara y se ven lado a lado,
-sincronizados por la suelta. A la derecha se muestran las 19 filas, agrupadas por vista.
-El arranque coordinado y las nuevas mediciones de mano y dedos se indican como experimentales.
-Cuando falta una vista o no se distinguen los puntos, la lista explica el motivo. La apertura
-de pies queda sin veredicto con las tomas probadas.
+La pagina no scrollea: encabezado y monitor quedan fijos y, si la pantalla es chica, solo
+scrollea la lista de la derecha. Esa lista dice "Esperando un tiro" hasta que hay un
+resultado; despues muestra tres secciones: **Correcciones** (cruz roja), **Notas** (tick
+verde, lo que esta bien) y **Dudosas** (sin veredicto, experimental o falta esa camara).
+Cada fila indica si sale de la camara lateral o de la trasera.
 
-**Pruebas.** El monitor muestra el tiro elegido de perfil y desde atras a la vez,
-sincronizados, con el esqueleto. Debajo, los 61 tiros de la
-[grabacion](../grabacion/README.md) para elegir; a la derecha, los chequeos de las dos
-camaras con el error hecho a proposito resaltado. Abajo de todo, como le fue al sistema:
-cuantos errores a proposito marco, cuantas correcciones dio en tiros normales y que tan
-cerca de la marca a mano quedo la suelta detectada sola.
+**Video.** Monitor grande (con bordes negros si el video no tiene su forma) y debajo la
+configuracion: una o dos camaras, mano de tiro, Camara 1 y Camara 2 de la compu para
+grabar, grabar, subir (tambien se pueden arrastrar los videos), analizar y cancelar. Con
+dos camaras se graba o se sube un video por camara y se ven lado a lado, sincronizados por
+la suelta.
+
+**Pruebas.** El monitor muestra el tiro elegido con la camara lateral y la trasera a la
+vez, sincronizadas, con el esqueleto. Debajo, en dos columnas, las seis tandas de la
+[grabacion](../grabacion/README.md) con el nombre de quien tiro; el error hecho a
+proposito queda resaltado en la lista.
 
 | Error a proposito | Chequeo que deberia marcarlo |
 | --- | --- |

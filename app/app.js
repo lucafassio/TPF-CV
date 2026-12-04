@@ -23,8 +23,9 @@ const CATALOGO = [
   ['dedo-medio', 'Dedo medio sobre la pelota', 'atras'],
   ['mano-apoyo', 'Mano y brazo de apoyo', 'atras'],
 ].map(([clave, nombre, vista]) => ({ clave, nombre, vista }));
-const NOMBRE = Object.fromEntries(CATALOGO.map((c) => [c.clave, c.nombre]));
-const GRUPOS = { perfil: 'Camara de perfil', atras: 'Camara desde atras' };
+const GRUPOS = { perfil: 'Camara lateral', atras: 'Camara trasera' };
+const CAMARA = { perfil: 'lateral', atras: 'trasera' };
+const TIRADORES = { P1: 'Lauti', P2: 'Fran', P3: 'Luca' };
 const ANGULO = { perfil: 'de perfil', oblicua: 'en diagonal', atras: 'desde atras', frente: 'de frente' };
 const GRUPO_DE = { perfil: 'perfil', oblicua: 'perfil', atras: 'atras', frente: 'atras' };
 const ESPERADO = {
@@ -235,52 +236,53 @@ class Monitor {
 
 // ------------------------------------------------------------ lista de chequeos
 
-// grupos: {perfil: {lista, nota}, atras: {lista, nota}} (lista null = esa camara no esta)
-function renderLista(panel, { grupos = {}, titulo, esperado = {} } = {}) {
+// grupos: {perfil: {lista}, atras: {lista}} (sin grupo = esa camara no esta)
+// Sin resultados muestra solo "Esperando un tiro"; con resultados, tres secciones:
+// correcciones (cruz roja), notas (tick verde) y dudosas (lo que no se pudo medir).
+function renderLista(panel, { grupos = {}, esperado = {} } = {}) {
   panel.replaceChildren();
-  const todos = Object.values(grupos).flatMap((g) => (g && g.lista) || []);
-  const n = todos.filter((c) => c.estado === 'corregir').length;
-  const ok = todos.filter((c) => c.estado === 'ok').length;
-  const na = todos.filter((c) => c.estado === 'NA').length;
-  const prueba = todos.filter((c) => c.estado === 'prueba').length;
-  let cabeza = 'Esperando un tiro';
-  if (todos.length) cabeza = n ? `${n} ${n === 1 ? 'cosa' : 'cosas'} para corregir` : ok ? 'Todo en rango' : 'Sin veredicto';
-  if (titulo) panel.append(crear('p', { clase: 'bajada', texto: titulo }));
-  panel.append(crear('h2', { clase: `titular${todos.length ? '' : ' apagado'}`, texto: cabeza }));
-  if (todos.length) {
-    const partes = [];
-    if (ok) partes.push(`${ok} en rango`);
-    if (na) partes.push(`${na} sin veredicto`);
-    if (prueba) partes.push(`${prueba} en prueba`);
-    if (partes.length) panel.append(crear('p', { clase: 'bajada', texto: partes.join(', ') }));
+  if (!Object.values(grupos).some((g) => g && g.lista)) {
+    panel.append(crear('h2', { clase: 'titular apagado', texto: 'Esperando un tiro' }));
+    return;
   }
+  const filas = { corregir: [], ok: [], dudosa: [] };
   for (const vista of ['perfil', 'atras']) {
+    const catalogo = CATALOGO.filter((c) => c.vista === vista);
     const grupo = grupos[vista];
-    const porClave = Object.fromEntries(((grupo && grupo.lista) || []).map((c) => [c.clave, c]));
-    const encabezado = grupo && grupo.nota ? `${GRUPOS[vista]}: ${grupo.nota}` : GRUPOS[vista];
-    panel.append(crear('div', { clase: 'grupo-vista' },
-      crear('h3', { texto: encabezado }),
-      crear('ul', { clase: 'chequeos' }, CATALOGO.filter((c) => c.vista === vista).map((c) => {
-        const r = porClave[c.clave];
-        const esEsperado = esperado[vista] === c.clave;
-        if (!r) {
-          const motivo = grupo?.lista ? 'No hay un resultado para esta vista' : `Requiere una toma ${vista === 'perfil' ? 'de perfil' : 'desde atrás'}`;
-          return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}` },
-            crear('span', { clase: 'chequeo-nombre', texto: c.nombre }),
-            crear('span', { clase: 'chequeo-medida', texto: '—' }),
-            todos.length ? crear('span', { clase: 'chequeo-detalle', texto: motivo }) : null);
-        }
-        const detalle = (r.detalle || '').split('\n').filter((l) => !/^\s*cuadro \d+/i.test(l)).join('\n').trim();
-        const mostrar = detalle && (r.estado !== 'ok' || !/^dentro del rango$/i.test(detalle));
-        const etiqueta = r.estado === 'prueba' ? 'Experimental' : r.estado === 'NA' ? 'Sin veredicto' : '';
-        const medida = [etiqueta, r.medida].filter(Boolean).join(' · ');
-        return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}`, 'data-estado': r.estado },
-          crear('span', { clase: 'chequeo-nombre', texto: c.nombre }),
-          crear('span', { clase: 'chequeo-medida', texto: medida }),
-          mostrar ? crear('span', { clase: 'chequeo-detalle', texto: detalle }) : null,
-          esEsperado ? crear('span', { clase: 'esperado-nota', texto: 'Este es el error que se hizo a proposito' }) : null);
-      }))));
+    if (!grupo || !grupo.lista) {
+      filas.dudosa.push(fila('dudosa', `Chequeos de la ${GRUPOS[vista].toLowerCase()} (${catalogo.length})`, null,
+        'Falta esa camara'));
+      continue;
+    }
+    const porClave = Object.fromEntries(grupo.lista.map((c) => [c.clave, c]));
+    for (const c of catalogo) {
+      const r = porClave[c.clave];
+      const esEsperado = esperado[vista] === c.clave;
+      if (!r) { filas.dudosa.push(fila('dudosa', c.nombre, vista, 'Sin resultado', '', esEsperado)); continue; }
+      const detalle = (r.detalle || '').split('\n').filter((l) => !/^\s*cuadro \d+/i.test(l)).join('\n').trim();
+      if (r.estado === 'corregir') filas.corregir.push(fila('corregir', c.nombre, vista, r.medida, detalle, esEsperado));
+      else if (r.estado === 'ok') filas.ok.push(fila('ok', c.nombre, vista, r.medida, '', esEsperado, detalle));
+      else {
+        const motivo = r.estado === 'prueba' ? 'Experimental' : 'Sin veredicto';
+        filas.dudosa.push(fila('dudosa', c.nombre, vista, [motivo, r.medida].filter(Boolean).join(' · '), '', esEsperado, detalle));
+      }
+    }
   }
+  panel.append(crear('h2', { clase: 'seccion', texto: 'Correcciones:' }),
+    filas.corregir.length ? crear('ul', { clase: 'chequeos' }, filas.corregir) : crear('p', { clase: 'ninguna', texto: 'Ninguna' }));
+  if (filas.ok.length) panel.append(crear('h2', { clase: 'seccion', texto: 'Notas:' }), crear('ul', { clase: 'chequeos' }, filas.ok));
+  if (filas.dudosa.length) panel.append(crear('h2', { clase: 'seccion', texto: 'Dudosas:' }), crear('ul', { clase: 'chequeos' }, filas.dudosa));
+}
+
+const ICONO = { corregir: '✕', ok: '✓', dudosa: '?' };
+
+function fila(tipo, nombre, vista, medida, detalle = '', esEsperado = false, ayuda = '') {
+  return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}`, 'data-tipo': tipo, title: ayuda || detalle || null },
+    crear('span', { clase: 'icono', 'aria-label': { corregir: 'Corregir', ok: 'Bien', dudosa: 'Dudosa' }[tipo], texto: ICONO[tipo] }),
+    crear('span', { clase: 'chequeo-nombre' }, nombre, vista ? crear('span', { clase: 'camara', texto: CAMARA[vista] }) : null),
+    crear('span', { clase: 'chequeo-medida', texto: medida || '' }),
+    detalle ? crear('span', { clase: 'chequeo-detalle', texto: detalle }) : null,
+    esEsperado ? crear('span', { clase: 'esperado-nota', texto: 'Error hecho a proposito' }) : null);
 }
 
 // ------------------------------------------------------------ pestanas
@@ -308,7 +310,7 @@ const Video = (() => {
     const listos = estado.subidos.length === camaras();
     $('#analizar').disabled = !listos || estado.analizando || estado.grabadores.length > 0;
     $('#reiniciar').disabled = !estado.subidos.length && !estado.grabadores.length;
-    $('#dispositivo-2').hidden = camaras() < 2;
+    $('#opcion-dispositivo-2').hidden = camaras() < 2 || !estado.hayDispositivos;
   }
 
   function previa() {
@@ -326,7 +328,7 @@ const Video = (() => {
 
   async function subirVarios(lista) {
     const faltan = camaras() - estado.subidos.length;
-    if (faltan <= 0) { aviso('Ya estan los videos. Para cambiarlos, saca el video y reinicia.', true); return; }
+    if (faltan <= 0) { aviso('Ya estan los videos. Para cambiarlos, toca Cancelar.', true); return; }
     const tomados = lista.slice(0, faltan);
     aviso(tomados.length > 1 ? 'Preparando los videos...' : 'Preparando el video...');
     try {
@@ -350,14 +352,16 @@ const Video = (() => {
       if (previo && lista.some((d) => d.deviceId === previo)) nodo.value = previo;
       else if (lista[k]) nodo.value = lista[k].deviceId;
     });
-    $('#opcion-dispositivos').hidden = !lista.length;
+    estado.hayDispositivos = lista.length > 0;
+    $('#opcion-dispositivo-1').hidden = !lista.length;
+    actualizarBotones();
   }
 
   async function alternarGrabacion() {
     const boton = $('#grabar');
     if (estado.grabadores.length) { estado.grabadores.forEach((g) => g.stop()); return; }
     const n = camaras() - estado.subidos.length;
-    if (n <= 0) { aviso('Ya estan los videos. Para cambiarlos, saca el video y reinicia.', true); return; }
+    if (n <= 0) { aviso('Ya estan los videos. Para cambiarlos, toca Cancelar.', true); return; }
     const ids = [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(estado.subidos.length, estado.subidos.length + n);
     if (n === 2 && ids[0] && ids[0] === ids[1]) { aviso('Elegi dos camaras distintas.', true); return; }
     let flujos;
@@ -436,16 +440,15 @@ const Video = (() => {
 
   function mostrarResultado(datos) {
     const grupos = {};
-    datos.camaras.forEach((c, i) => {
+    datos.camaras.forEach((c) => {
       const g = GRUPO_DE[c.vista];
-      const nota = `${datos.camaras.length > 1 ? `camara ${i + 1}, ` : ''}filma ${ANGULO[c.vista]}`;
-      if (!grupos[g]) grupos[g] = { lista: c.chequeos, nota };
+      if (!grupos[g]) grupos[g] = { lista: c.chequeos };
     });
     renderLista($('#lista-video'), { grupos });
-    monitor.mostrar(datos.camaras.map((c, i) => ({
+    monitor.mostrar(datos.camaras.map((c) => ({
       src: c.video, poses: c.poses, mano: datos.mano, suelta: c.suelta,
-      rotulo: [crear('b', { texto: datos.camaras.length > 1 ? `Camara ${i + 1} ` : '' }),
-        `filma ${ANGULO[c.vista]}`],
+      rotulo: [crear('b', { texto: GRUPOS[GRUPO_DE[c.vista]] }),
+        c.vista === 'oblicua' || c.vista === 'frente' ? ` (${ANGULO[c.vista]})` : ''],
     })));
     const s = datos.camaras[0].suelta;
     monitor.repetir(s - 2.2, s + 0.7);
@@ -486,7 +489,7 @@ const Video = (() => {
       if (lista.length) subirVarios(lista);
     });
     $$('input[name="camaras"]').forEach((r) => r.addEventListener('change', () => {
-      if (estado.subidos.length > camaras()) aviso('Hay mas videos que camaras: saca el video y reinicia.', true);
+      if (estado.subidos.length > camaras()) aviso('Hay mas videos que camaras: toca Cancelar.', true);
       else if (estado.subidos.length && estado.subidos.length < camaras()) aviso(`Falta el video de la camara ${estado.subidos.length + 1}.`);
       actualizarBotones();
     }));
@@ -532,10 +535,8 @@ const Pruebas = (() => {
     const tandas = new Map();
     datos.tiros.forEach((t) => { if (!tandas.has(t.tanda)) tandas.set(t.tanda, []); tandas.get(t.tanda).push(t); });
     for (const [numero, tiros] of tandas) {
-      const normal = tiros.every((t) => t.consigna === 'Tiro normal');
       caja.append(crear('div', { clase: 'tanda' },
-        crear('div', { clase: 'tanda-nombre' }, crear('b', { texto: `Tanda ${numero}` }),
-          `${tiros[0].tirador}, mano ${tiros[0].mano}, ${normal ? 'tiros normales' : 'errores a proposito'}`),
+        crear('div', { clase: 'tanda-nombre', texto: `Tanda ${numero}${TIRADORES[tiros[0].tirador] ? ` (${TIRADORES[tiros[0].tirador]})` : ''}` }),
         crear('div', { clase: 'tiros' }, tiros.map((t) => {
           const { res, extra } = clasificar(t);
           return crear('button', {
@@ -551,44 +552,6 @@ const Pruebas = (() => {
     }));
   }
 
-  function renderResumen() {
-    const caja = $('#resumen-pruebas');
-    caja.replaceChildren();
-    const hay = datos.tiros.some((t) => t.resultados.perfil || t.resultados.atras);
-    if (!hay) {
-      caja.append(crear('div', { clase: 'vacio-calculo' },
-        crear('p', { texto: 'Todavia no hay tiros analizados. Se calculan una sola vez, mejor en una compu con placa de video:' }),
-        crear('p', {}, crear('code', { texto: 'python scripts\\app_demo.py precalcular --dispositivo cuda' }))));
-      return;
-    }
-    const errores = crear('div', {}, crear('h3', { texto: 'Errores hechos a proposito' }),
-      crear('p', { clase: 'ayuda', texto: 'Cada pelota es un tiro. Llena: el sistema marco el error.' }));
-    for (const f of datos.resumen.consignas) {
-      const tiros = datos.tiros.filter((t) => t.consigna === f.consigna);
-      const notas = [`Deberia marcar: ${(NOMBRE[f.chequeo] || f.chequeo).toLowerCase()}, ${GRUPOS[f.vista].toLowerCase()}`];
-      if (f.sin_veredicto) notas.push(`${f.sin_veredicto} sin veredicto`);
-      if (f.tiros - f.analizados) notas.push(`${f.tiros - f.analizados} sin analizar`);
-      errores.append(crear('div', { clase: 'fila-error' },
-        crear('span', { clase: 'que', texto: f.consigna }),
-        crear('span', { clase: 'cuenta' }, f.analizados ? String(f.detectados) : '-', crear('small', { texto: ` de ${f.analizados}` })),
-        crear('span', { clase: 'como', texto: notas.join('. ') }),
-        crear('span', { clase: 'pelotas', 'aria-hidden': 'true' }, tiros.map((t) => {
-          const e = t.resultados[f.vista] ? estadoDe(t.resultados[f.vista], f.chequeo) : undefined;
-          return crear('i', { clase: e === 'corregir' ? 'si' : e === 'NA' || e === null ? 'na' : e === undefined ? 'falta' : '', title: t.id });
-        }))));
-    }
-    const normales = crear('div', {}, crear('h3', { texto: 'Correcciones en tiros normales' }),
-      crear('p', { clase: 'ayuda', texto: 'En un tiro normal no deberia aparecer ninguna.' }));
-    const lista = crear('ul', { clase: 'falsas' });
-    [...datos.resumen.normales].filter((f) => f.analizados)
-      .sort((a, b) => b.correcciones / b.analizados - a.correcciones / a.analizados)
-      .forEach((f) => lista.append(crear('li', {},
-        crear('span', { texto: `${NOMBRE[f.chequeo] || f.chequeo}, ${f.vista === 'perfil' ? 'de perfil' : 'desde atras'}` }),
-        crear('span', { clase: `cuenta${f.correcciones / f.analizados > 0.2 ? ' alta' : ''}`, texto: `${f.correcciones} de ${f.analizados}` }))));
-    normales.append(lista);
-    caja.append(errores, normales);
-  }
-
   async function abrir(id) {
     elegido = id;
     renderSelector();
@@ -601,12 +564,12 @@ const Pruebas = (() => {
         const detectada = c.vista_detectada && GRUPO_DE[c.vista_detectada] !== v ? ` (el sistema la vio ${ANGULO[c.vista_detectada]})` : '';
         return {
           src: c.video, poses: c.poses, mano: c.mano, suelta: c.suelta_registro ?? c.suelta,
-          rotulo: [crear('b', { texto: v === 'perfil' ? 'De perfil' : 'Desde atras' }), detectada],
+          rotulo: [crear('b', { texto: GRUPOS[v] }), detectada],
         };
       }));
       const grupos = {};
       presentes.forEach((v) => { grupos[v] = { lista: t.camaras[v].chequeos }; });
-      renderLista($('#lista-pruebas'), { grupos, titulo: `${t.id}: ${t.consigna}`, esperado: t.esperado });
+      renderLista($('#lista-pruebas'), { grupos, esperado: t.esperado });
       const s = presentes.length ? (t.camaras[presentes[0]].suelta_registro ?? t.camaras[presentes[0]].suelta) : 0;
       monitor.repetir(s - 2.5, s + 1.2);
     } catch (error) {
@@ -617,8 +580,8 @@ const Pruebas = (() => {
   async function cargar() {
     if (datos) return;
     if (!cargando) {
-      cargando = pedir('/api/pruebas').then((d) => { datos = d; renderSelector(); renderResumen(); })
-        .catch((error) => { cargando = null; $('#resumen-pruebas').replaceChildren(crear('p', { clase: 'estado error', texto: error.message })); });
+      cargando = pedir('/api/pruebas').then((d) => { datos = d; renderSelector(); })
+        .catch((error) => { cargando = null; $('#selector-tiros').replaceChildren(crear('p', { clase: 'estado error', texto: error.message })); });
     }
     await cargando;
   }

@@ -1,6 +1,6 @@
 # Evaluación de los 19 chequeos del tiro libre
 
-Para la defensa, mostrar **flexión de rodilla de perfil** y **codo abierto desde atrás** como ejemplos de correcciones en clips ya verificados. Usar una suelta revisada y comprobar el encuadre y el resultado de cada clip en la versión de la defensa. Los resultados cuantifican cobertura y respuesta a las consignas de esta sesión. La precisión de los avisos automáticos en tiros nuevos sigue abierta.
+Para la defensa, mostrar **los 19 chequeos del catálogo**. Recorrer primero el informe completo, con los resultados de perfil y de atrás, y detenerse en **flexión de rodilla** y **codo abierto** como ejemplos de correcciones respaldadas en clips revisados. Los demás chequeos quedan a la vista con el valor experimental cuando se puede medir o con «Sin veredicto» y el motivo. Explicar que el respaldo de cada devolución depende de su cobertura, de la referencia disponible y de cuánto cambia al mover el cuadro de suelta. La precisión de los avisos automáticos en tiros nuevos sigue abierta.
 
 ## Muestras y referencias
 
@@ -56,6 +56,8 @@ Al comparar solo con los diez habituales del mismo tirador, se marcaron 0 para f
 
 ## Casos para el informe y la defensa
 
+Abrir el informe de 19 filas y recorrer una salida de perfil y otra desde atrás. Mantener visibles las filas que requieren otra vista o que quedan sin veredicto. Para el recorrido usar clips con suelta revisada, confirmar que la vista sea la esperada y dejar que el informe indique cuándo falta evidencia. La [verificación en la computadora de la defensa][verificacion] comprueba que la versión elegida conserva todas las filas y sus motivos de abstención.
+
 Los números de cuadro son índices desde cero del video original. Los ejemplos se pueden reproducir con los clips del equipo. El recorte y la marca usada deben acompañar cada captura.
 
 | Caso | Qué mostrar | Qué explica |
@@ -65,13 +67,15 @@ Los números de cuadro son índices desde cero del video original. Los ejemplos 
 | Omisión frente a la consigna · T6-02 de perfil | Mostrar 615–628 y la salida «en rango» de +66,7 ms de la corrida base, con suelta aproximada en 624. | Se ve al tirador casi extendido antes de soltar. La elección del pico dentro de una extensión sostenida puede cambiar el resultado. Falta marcar el instante de extensión con precisión para confirmar que se cruzó el umbral de 100 ms. [Base][corridas] |
 | Abstención · T4-01 desde atrás | Contrastar el clip completo (34,8° de codo abierto) con el control recortado que deja el codo fuera del cuadro. | Ante falta de puntos visibles, la salida explica la abstención. El clip completo sirve como segundo ejemplo de corrección si se verifica la vista trasera en la computadora de la defensa. [Prueba trasera y recorte][guia-codo-cuerpo] |
 
-### Tabla breve para el informe
+### Tabla breve para el informe y la defensa
 
 | Uso | Chequeos | Evidencia que conviene informar |
 | --- | --- | --- |
-| Correcciones en clips revisados | Poca flexión de rodilla de perfil y codo abierto desde atrás | Cada aviso apareció en 5/5 tiros de la consigna correspondiente. Cobertura base 54/61 y 46/61. La consigna positiva de cada chequeo corresponde a un solo tirador. |
-| Mediciones experimentales | Llegada y arranque coordinados, hombro, codo en el armado y estirado, antebrazo, brazo final y al aro, tronco, inclinación, altura de liberación, pie adelantado, muñeca, dedos, dedo medio y palma de apoyo | La cobertura y la sensibilidad al cuadro varían. En la prueba de suelta hubo 25 cambios de estado en 237 filas, con cinco devoluciones erróneas verificadas. Mostrar el cuadro y el valor cuando hay evidencia visible. |
-| Sin veredicto | Apertura de pies y cualquier lectura que falle los filtros de su chequeo | La apertura bilateral careció de respaldo visual en 21/21 tiros de la comparación. La prueba de la tercera vista verificó contornos en píxeles. Falta la referencia angular en el piso. |
+| 2 chequeos para ilustrar correcciones | Poca flexión de rodilla de perfil y codo abierto desde atrás | Cada aviso apareció en 5/5 tiros de la consigna correspondiente. Cobertura base 54/61 y 46/61. La consigna positiva de cada chequeo corresponde a un solo tirador. |
+| 16 chequeos con evidencia experimental | Llegada y arranque coordinados, hombro, codo en el armado y estirado, antebrazo, brazo final y al aro, tronco, inclinación, altura de liberación, pie adelantado, muñeca, dedos, dedo medio y palma de apoyo | Mostrar el cuadro y el valor cuando hay evidencia visible. La cobertura y la sensibilidad al cuadro varían. En la prueba de suelta hubo 25 cambios de estado en 237 filas, con cinco devoluciones erróneas verificadas. |
+| 1 chequeo pendiente de medición | Apertura de pies | Mostrar la fila «Sin veredicto». La apertura bilateral careció de respaldo visual en 21/21 tiros de la comparación. La prueba de la tercera vista verificó contornos en píxeles. Falta la referencia angular en el piso. |
+
+En los 19 chequeos se conserva «Sin veredicto» cuando la vista, el cuadro o los puntos visibles son insuficientes. La fuerza de la evidencia describe cuánto confiar en la lectura presentada. La gravedad del desvío sigue los márgenes y pesos del catálogo.
 
 [registro]: ../grabacion/tiros.csv
 [estabilidad]: https://github.com/lucafassio/TPF-CV/blob/221d1b11bed5fadcd549b7f170c3da8cfa703a59/docs/piloto/estabilidad-demo/README.md
@@ -91,3 +95,4 @@ Los números de cuadro son índices desde cero del video original. Los ejemplos 
 [guia-codo-cuerpo]: demo-rodilla.md#prueba-con-los-videos-de-cancha
 [guia-atras]: demo-rodilla.md#validación-en-las-seis-tandas-traseras
 [guia-rodilla]: demo-rodilla.md#cómo-se-decide-la-devolución
+[verificacion]: https://github.com/lucafassio/TPF-CV/issues/81

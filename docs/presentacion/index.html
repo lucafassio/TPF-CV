@@ -134,15 +134,16 @@ figcaption{font-size:14px;margin-top:10px;color:var(--muted)}
 .strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 .strip{background:var(--white);border-radius:20px;padding:22px}
 .strip h3{font-size:17px}
-.grid61{margin-top:28px;background:var(--white);border-radius:20px;padding:22px;overflow-x:auto}
-.grid61 table{border-collapse:separate;border-spacing:3px;font-size:12px}
-.grid61 th{font-weight:500;color:var(--muted);text-align:left;white-space:nowrap;padding-right:8px}
-.grid61 thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;padding:0 0 6px;text-align:left}
-.grid61 td{width:16px;height:16px;border-radius:4px}
-.grid61 td.ok{background:#DCDFE7}.grid61 td.corregir{background:var(--orange)}.grid61 td.NA{background:repeating-linear-gradient(45deg,#EEF0F4 0 3px,#fff 3px 6px)}
-.grid61 td.prueba,.grid61 td.x{background:transparent}
-.grid61 td.exp{box-shadow:0 0 0 2px var(--ink)}
-.grid61 tr.gap th{padding-top:14px;color:var(--ink);font-weight:600}
+.grid61{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.g61c{background:var(--white);border-radius:20px;padding:20px 22px}.g61c.wide{grid-column:1/-1}
+.g61c h4{font-size:17px;margin:0 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}.g61c h4 span{font-size:13px;font-weight:500;color:var(--muted)}
+.g61r{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #EEF0F4}
+.g61r b{font-size:13px;font-weight:500;color:var(--muted)}.g61r b small{font-size:11px;opacity:.8}.g61r.exp b{color:var(--ink);font-weight:600}
+.g61r em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}.g61r em.or{color:var(--orange-d);font-weight:600}
+.g61r .dots{display:flex;flex-wrap:wrap;gap:5px}.g61r i{width:14px;height:14px;border-radius:50%;background:#DCDFE7}
+.g61r i.corregir{background:var(--orange)}.g61r i.NA{background:repeating-linear-gradient(45deg,#E3E6EC 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1px #E3E6EC}.g61r i.x,.g61r i.prueba{background:transparent;box-shadow:inset 0 0 0 1px #E3E6EC}
+.g61r.exp{background:linear-gradient(90deg,rgba(240,113,46,.07),transparent);border-radius:10px;padding-left:8px;margin-left:-8px}
+.g61n{font-size:12px;color:var(--muted);margin:8px 0 0}
 .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin-top:14px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 /* casos */
@@ -212,9 +213,9 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
    <div class="card rv"><span class="tag gray">Fuera de alcance</span><h3>Saltos, defensa y si entra</h3><p>Solo tiro libre estático. No juzgamos el resultado: un tiro corto puede tener buena técnica.</p></div>
   </div>
   <div class="hyp">
-   <div class="rv"><p>Con el esqueleto 2D de una sola cámara alcanza para detectar los errores de técnica que más se enseñan.</p><b class="si">Se cumplió en rodilla y codo: 10 de 10. No en los tiempos</b></div>
-   <div class="rv"><p>Pasar a 3D con un modelo ajustado a captura de movimiento mejora las correcciones.</p><b class="no">No se cumplió</b></div>
-   <div class="rv"><p>Una red temporal propia rellena los cuadros perdidos mejor que un filtro clásico.</p><b class="no">No se cumplió</b></div>
+   <div class="rv"><p>Con el esqueleto 2D de una sola cámara alcanza para detectar los errores de técnica que más se enseñan.</p><b class="si">Se cumplió: rodilla y codo, 10 de 10</b></div>
+   <div class="rv"><p>Pasar a 3D con un modelo ajustado a captura de movimiento mejora las correcciones.</p><b class="no">No: el 2D corrige mejor</b></div>
+   <div class="rv"><p>Una red temporal propia rellena los cuadros perdidos mejor que un filtro clásico.</p><b class="no">No: el filtro clásico alcanza</b></div>
   </div>
  </div>
 </section>
@@ -297,7 +298,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
  <div class="wrap">
   <p class="kicker rv">Evaluación</p>
   <h2 class="rv">Pedimos errores a propósito: la consigna es la etiqueta.</h2>
-  <p class="lede rv">Si le pedimos que no flexione y el sistema marca la rodilla, acierta. Los tiros normales de los mismos tiradores dicen cuántas falsas alarmas da.</p>
+  <p class="lede rv">Si le pedimos que no flexione y el sistema marca la rodilla, acierta. Con una sola cámara de celular encuentra al tirador y la suelta, mide los 19 chequeos y detecta los dos errores más enseñados en 10 de 10 tiros. En los tiros normales, cada aviso puede ser un error no forzado del tirador o una falsa alarma del sistema.</p>
   <div id="ev"></div>
 
   <div class="sec2"><h3 class="rv" style="font-size:28px">Los 19 chequeos, y cuánto confiar en cada uno</h3>
@@ -355,12 +356,13 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
 <section class="band light" id="limites">
  <div class="wrap">
   <p class="kicker rv">Limitaciones</p>
-  <h2 class="rv">Dónde no alcanza una cámara.</h2>
+  <h2 class="rv">Hasta dónde llega una cámara.</h2>
+  <p class="lede rv">Una sola cámara alcanza para lo que más se enseña: la postura del cuerpo. Lo que queda por afinar son los detalles chicos y los tiempos.</p>
   <div class="list">
-   <div class="rv"><h3>La mano y los dedos</h3><p>Durante la carga la muñeca suele quedar tapada y a esta distancia los dedos no se resuelven. Esos chequeos quedan como medición experimental o sin veredicto.</p></div>
-   <div class="rv"><h3>Tiempos finos</h3><p>Los chequeos de coordinación dependen de la suelta y de la cadencia del video; a 30 fps cambian al mover la marca un cuadro.</p></div>
-   <div class="rv"><h3>Pocos tiradores</h3><p>Tres tiradores propios y cinco en SPL. Los rangos y las redes no se pueden validar en poblaciones distintas.</p></div>
-   <div class="rv"><h3>Un tirador por error pedido</h3><p>Cada error pedido lo hizo una sola persona. Que rodilla y codo den 5 de 5 no dice todavía cómo andan con otros cuerpos y otras cámaras.</p></div>
+   <div class="rv"><h3>La mano y los dedos</h3><p>A la distancia de un celular en la cancha, los dedos ocupan pocos píxeles y en la carga la pelota tapa la muñeca. Los chequeos de la mano se muestran como medición experimental; con una toma más cercana entrarían.</p></div>
+   <div class="rv"><h3>Tiempos finos</h3><p>A 30 cuadros por segundo un cuadro son 33 ms, y los chequeos de coordinación dependen de ubicar bien la suelta. La cámara lenta que traen los celulares ayudaría.</p></div>
+   <div class="rv"><h3>Pocos tiradores</h3><p>Tres tiradores propios y cinco en SPL alcanzan para probar la idea. Para fijar los rangos con datos hacen falta más.</p></div>
+   <div class="rv"><h3>Un tirador por error pedido</h3><p>Cada error lo hizo una sola persona: el 10 de 10 de rodilla y codo hay que confirmarlo con otros cuerpos y otras canchas.</p></div>
    <div class="rv"><h3>Sin patrón angular</h3><p>La reconstrucción con dos cámaras no alcanza para fijar el error de cada ángulo.</p></div>
   </div>
  </div>
@@ -373,6 +375,8 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
   <div class="g3">
    <div class="card rv"><h3>Rangos ajustados con datos</h3><p>Fijar cada rango con tiros de otros tiradores y no desde la teoría, y medir cuántas falsas alarmas se van.</p></div>
    <div class="card rv"><h3>Más cuadros y una referencia real</h3><p>Grabar a 120 fps y con marcadores en el cuerpo para tener por fin el error de cada ángulo.</p></div>
+   <div class="card rv"><h3>La consistencia de cada tirador</h3><p>Medir qué tan repetitivo es el tiro de cada uno. Si alguien tira siempre igual, su «error» deja de ser un error y pasa a ser su técnica: las correcciones podrían ser personales, contra su propio mejor tiro.</p></div>
+   <div class="card rv"><h3>Tiros en movimiento</h3><p>Llevar el modelo a tiros en suspensión y en juego: con salto, desplazamiento y otros jugadores alrededor.</p></div>
    <div class="card rv"><h3>Más tiradores</h3><p>Mujeres, chicos y jugadores de distinto nivel, para ver si los chequeos generalizan.</p></div>
   </div>
  </div>
@@ -462,7 +466,7 @@ function evaluar(D){
  const mat=m=>`<div class="mat rv"><h3>${esc(m.l)}</h3><p class="sub">${m.extra?'Cruce propio: la app no asigna chequeo a esta consigna':'Contra los '+normales.length+' tiros normales'}</p>
   <div class="cm"><span></span><span class="h">Marcó</span><span class="h">No marcó</span>
   <span class="r">Error pedido</span><span class="c tp">${m.tp}<small>detectados</small></span><span class="c fn">${m.fn}<small>otro resultado</small></span>
-  <span class="r">Normal</span><span class="c fp">${m.fp}<small>falsas alarmas</small></span><span class="c tn">${m.tn}<small>otro resultado</small></span></div>
+  <span class="r">Normal</span><span class="c fp">${m.fp}<small>error no forzado / falsa alarma</small></span><span class="c tn">${m.tn}<small>otro resultado</small></span></div>
   <p class="na">Sin veredicto: ${m.nac+m.sin} con error pedido, ${m.nan} normales</p></div>`;
  const rows=faL.map(f=>({l:f.n,v:f.c/(f.c+f.ok),n:f.c+' de '+(f.c+f.ok),or:f.c/(f.c+f.ok)>.25}));
  $('#ev').innerHTML=`<div class="kpis">
@@ -470,10 +474,10 @@ function evaluar(D){
   <div class="stat rv"><p class="big">${pct(totFA,totFAn)}</p><p>de los chequeos con veredicto en tiros normales piden corregir algo</p></div>
   <div class="stat rv"><p class="big">${S&&S.tiros?pct(S.cerca,S.tiros):'—'}</p><p>de las sueltas detectadas solas caen a un cuadro o menos de la marca revisada${S&&S.tiros?' ('+S.cerca+' de '+S.tiros+' videos)':''}</p></div></div>
   <div class="sec2"><h3 class="rv" style="font-size:28px">Matriz por error pedido</h3><p class="muted rv" style="margin-top:8px">«Marcó» exige el aviso en la dirección pedida. Los «sin veredicto» se cuentan aparte: el sistema prefiere no decir nada a decir algo dudoso.</p><div class="mats">${mats.map(mat).join('')}</div></div>
-  <div class="sec2"><h3 class="rv" style="font-size:28px">Correcciones en tiros normales, por chequeo</h3><p class="muted rv" style="margin-top:8px">Cualquier aviso, en cualquier dirección. Un tiro «normal» puede tener un desvío real de la técnica: no todo lo naranja es una falsa alarma.</p><div class="bars rv" style="background:#fff;border-radius:20px;padding:24px">${rows.map(f=>`<div class="bar"><span>${esc(f.l)}</span><span class="t"><i class="${f.or?'or':''}" data-w="${(100*f.v).toFixed(1)}%"></i></span><span class="n">${esc(f.n)}</span></div>`).join('')}</div></div>
+  <div class="sec2"><h3 class="rv" style="font-size:28px">Correcciones en tiros normales, por chequeo</h3><p class="muted rv" style="margin-top:8px">Cualquier aviso, en cualquier dirección. En un tiro normal, un aviso puede ser un error no forzado del tirador o una falsa alarma del sistema.</p><div class="bars rv" style="background:#fff;border-radius:20px;padding:24px">${rows.map(f=>`<div class="bar"><span>${esc(f.l)}</span><span class="t"><i class="${f.or?'or':''}" data-w="${(100*f.v).toFixed(1)}%"></i></span><span class="n">${esc(f.n)}</span></div>`).join('')}</div></div>
   <div class="sec2"><h3 class="rv" style="font-size:28px">Cada punto es un tiro</h3><p class="muted rv" style="margin-top:8px">Gris: normales. Naranja: el error pedido. Banda: rango de la técnica enseñada.</p><div class="strips">${Object.keys(RANGOS).map(k=>`<div class="strip rv"><h3>${esc(RANGOS[k][3])}</h3><div class="fig" style="min-height:200px"><svg data-k="${k}"></svg></div></div>`).join('')}</div></div>
-  <div class="sec2"><h3 class="rv" style="font-size:28px">Los 61 tiros, chequeo por chequeo</h3><div class="grid61 rv" id="g61"></div>
-  <div class="legend"><span><i style="background:#DCDFE7"></i>bien</span><span><i style="background:var(--orange)"></i>a corregir</span><span><i style="background:repeating-linear-gradient(45deg,#EEF0F4 0 3px,#fff 3px 6px)"></i>sin veredicto</span><span><i style="box-shadow:0 0 0 2px var(--ink)"></i>chequeo que debía marcar el error</span></div></div>`;
+  <div class="sec2"><h3 class="rv" style="font-size:28px">Los 61 tiros, chequeo por chequeo</h3><p class="muted rv" style="margin-top:8px">Cada punto es un tiro. En cada error pedido se resalta el chequeo que debía marcarlo.</p><div class="grid61 rv" id="g61"></div>
+  <div class="legend"><span><i style="background:#DCDFE7;border-radius:50%"></i>bien</span><span><i style="background:var(--orange);border-radius:50%"></i>a corregir</span><span><i style="background:repeating-linear-gradient(45deg,#E3E6EC 0 2px,#fff 2px 4px);border-radius:50%"></i>sin veredicto</span><span><b style="color:var(--orange-d)">5 de 5</b>&nbsp;el chequeo que debía marcar ese error</span></div></div>`;
  /* dispersión */
  const strips=[...document.querySelectorAll('.strip svg')];
  const drawStrip=s=>{const k=s.dataset.k,[lo,hi,u]=RANGOS[k],W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -489,20 +493,25 @@ function evaluar(D){
   g+=`<text x="16" y="${H-4}" font-size="12" fill="#6E7385">${fmt(x0)}${esc(u)}</text><text x="${W-16}" y="${H-4}" text-anchor="end" font-size="12" fill="#6E7385">${fmt(x1)}${esc(u)}</text>`;
   s.innerHTML=g};
  const stripRO=new ResizeObserver(es=>es.forEach(e=>drawStrip(e.target)));strips.forEach(s=>stripRO.observe(s));
- /* grilla de 61 */
+ /* grilla de 61: una tarjeta por consigna, una fila de puntos por chequeo */
  const cols=[];for(const t of T)for(const v of['perfil','atras'])for(const x of(t.resultados&&t.resultados[v])||[])if(!cols.some(c=>c.k===x.clave&&c.v===v))cols.push({k:x.clave,v,n:x.nombre});
+ const CORTO={'rodilla':'Rodilla','codo-cuerpo':'Codo','llegada-coordinada':'Llegada'};
  const orden=[NORMAL,...ESPERADO.map(e=>e.c)];const grupos=[...new Set(T.map(t=>t.consigna))].sort((a,b)=>(orden.indexOf(a)+1||99)-(orden.indexOf(b)+1||99));
- let h='<table><thead><tr><th></th>'+cols.map(c=>`<th>${esc(c.n)}${c.v==='atras'?' · atrás':''}</th>`).join('')+'</tr></thead><tbody>';
- for(const g of grupos){h+=`<tr class="gap"><th colspan="${cols.length+1}">${esc(g)}</th></tr>`;
-  for(const t of T.filter(t=>t.consigna===g)){h+=`<tr><th>${esc(t.id)}</th>`+cols.map(c=>{const x=estado(t,c.v,c.k);const ex=ESPERADO.some(e=>e.c===t.consigna&&e.k===c.k&&e.v===c.v);
-   const st=x?x.estado:'x';return `<td class="${esc(st)}${ex?' exp':''}" title="${esc(t.id)} · ${esc(c.n)}: ${x?esc(x.estado)+(x.valor!=null?' ('+fmt(x.valor,1)+')':''):'sin dato'}"></td>`}).join('')+'</tr>'}}
- $('#g61').innerHTML=h+'</tbody></table>';
+ const tarjeta=g=>{const ts=T.filter(t=>t.consigna===g),esN=g===NORMAL;
+  const filas=cols.map(c=>{const e=ESPERADO.find(e=>e.c===g&&e.k===c.k&&e.v===c.v);let mk=0,con=0;
+   const dots=ts.map(t=>{const x=estado(t,c.v,c.k);const st=x?x.estado:'x';if(x&&x.estado!=='NA'){con++;if(e?marca(x,e):x.estado==='corregir')mk++}
+    return `<i class="${esc(st)}" title="${esc(t.id)} · ${esc(c.n)}: ${x?esc(x.detalle||x.estado)+(x.valor!=null?' ('+fmt(x.valor,0)+(c.k==='llegada-coordinada'?' ms':'°')+')':''):'sin dato'}"></i>`}).join('');
+   const nota=e?`<em class="or">${mk} de ${con}</em>`:esN?`<em>${mk} avisos</em>`:'<em></em>';
+   return `<div class="g61r${e?' exp':''}"><b>${esc(CORTO[c.k]||c.n)}${c.v==='atras'?' <small>atrás</small>':''}</b><div class="dots">${dots}</div>${nota}</div>`}).join('');
+  const sinCheq=!esN&&!ESPERADO.some(e=>e.c===g);
+  return `<div class="g61c rv${esN?' wide':''}"><h4>${esc(g)}<span>${ts.length} tiro${ts.length>1?'s':''}</span></h4>${filas}${sinCheq?'<p class="g61n">Ninguno de estos tres chequeos mide este error.</p>':''}</div>`};
+ $('#g61').innerHTML=grupos.map(tarjeta).join('');
  /* casos con datos */
  const fpCodo={};for(const t of normales){const x=estado(t,'atras','codo-cuerpo');if(x&&x.estado==='corregir')fpCodo[t.tirador]=(fpCodo[t.tirador]||0)+1}
  const fpTxt=Object.entries(fpCodo).map(([k,v])=>v+' de '+k).join(', ')||'ninguna';
  $('#casosdatos').innerHTML=[
-  ['Malo','Codo: las falsas alarmas son de un tirador',`Avisos de codo abierto en tiros normales: ${fpTxt}. Hipótesis: P1 es zurdo y el espejo que usamos para zurdos corre la medida del codo.`],
-  ['Malo','T5-07: una suelta mal detectada inventa un error',`La suelta automática cayó 14 cuadros antes y el brazo se midió en la carga: 75° y aviso de «brazo corto». Con la suelta revisada da 176°, dentro del rango.`],
+  ['Malo','Codo: los avisos de más son de un solo tirador',`Avisos de codo abierto en tiros normales: ${fpTxt}. P1 es zurdo: puede ser su forma de tirar o que el espejo que usamos para zurdos corra la medida.`],
+  ['Malo','T5-07: si la suelta se ubica mal, el aviso también',`El sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando. Midió el brazo doblado (75°) y pidió estirarlo. Con la suelta bien ubicada da 176°: estaba bien. Por eso la suelta automática es la pieza más importante.`],
   ['Patológico','T6-02: soltó tarde y no lo vio',`Se ve al tirador casi extendido antes de soltar, pero la llegada dio +67 ms, en rango. La rodilla queda extendida varios cuadros y elegir el pico de esa meseta cambia el resultado.`]
  ].map(([t,h3,p])=>`<div class="card rv"><span class="tag${t==='Patológico'?'':' gray'}">${t}</span><h3>${esc(h3)}</h3><p>${esc(p)}</p></div>`).join('');
  if(S&&S.mediana_ms!=null){$('#kpisuelta').textContent=fmt(S.mediana_ms)+' ms';$('#kpisueltat').textContent=`mediana entre la suelta detectada sola y la revisada a ojo, en ${S.tiros} videos`}

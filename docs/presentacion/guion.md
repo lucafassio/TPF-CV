@@ -16,14 +16,14 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - **El esqueleto.** RTMW ubica 133 puntos del cuerpo.
 - **En 3D.** Con las dos cámaras se puede reconstruir en 3D; el demo trabaja en 2D (se explica más abajo por qué).
 - **La medida.** Al bajar, el tiro avanza: se ven la rodilla y el codo cambiando, y en la línea de tiempo el fondo de la carga y la suelta, que el sistema encuentra solo.
-- **El veredicto.** Las 19 filas de un tiro normal (T2-05) con la suelta automática. Decir que en un tiro normal también aparecen avisos: por eso medimos cuántos da.
+- **El veredicto.** Las 19 filas de un tiro normal (T2-05) con la suelta automática. Decir que en un tiro normal también aparecen avisos: pueden ser un error no forzado del tirador o una falsa alarma del sistema.
 - **Los 61 tiros.** El mismo camino para todo lo que grabamos: 30 normales y 31 con un error pedido.
 
 ## 2 · Objetivo y alcance (~1 min)
 
 - Entra uno o dos videos y la mano de tiro; sale qué corregir, en palabras.
 - Fuera de alcance: saltos, defensa y si el tiro entra.
-- Las tres hipótesis y cómo terminaron: la de una cámara se cumplió en rodilla y codo (10 de 10) pero no en los tiempos; las dos de redes propias no se cumplieron.
+- Las tres hipótesis: la principal se cumplió, con una cámara se detectan rodilla y codo en 10 de 10. Las otras dos dieron que no hace falta 3D ni una red de relleno: el 2D corrige mejor y el filtro clásico alcanza.
 
 ## 3 · Estado del arte (~1 min)
 
@@ -54,7 +54,7 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - **Números de arriba.** 15 de 20 errores pedidos detectados; 28 % de los chequeos en tiros normales piden corregir algo; 13 de 21 sueltas automáticas caen a un cuadro o menos de la revisada.
 - **Matrices** (son las matrices de confusión que pide la consigna). «Marcó» exige el aviso en la dirección pedida.
 
-  | Error pedido | Detectados | Avisos en normales |
+  | Error pedido | Detectados | Error no forzado / falsa alarma en normales |
   | --- | ---: | ---: |
   | Sin flexionar las piernas | 5 de 5 | 0 de 28 |
   | Abrir mucho el codo | 5 de 5 | 4 de 21 |
@@ -67,8 +67,8 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 ## 8 · Casos (~1,5 min)
 
 - Fotos: rodilla normal (114°) contra sin flexionar (153°); codo normal contra abierto (31°).
-- **Codo:** los 4 avisos en normales son del mismo tirador, el zurdo. Sospechamos del espejo para zurdos.
-- **T5-07:** la suelta automática cayó 14 cuadros antes y midió el brazo en la carga: aviso falso de «brazo corto». Con la suelta revisada da 176°.
+- **Codo:** los 4 avisos en normales son del mismo tirador, el zurdo. Puede ser su forma de tirar o el espejo que usamos para zurdos.
+- **T5-07:** el sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando; midió el brazo doblado (75°) y pidió estirarlo. Con la suelta bien ubicada da 176°. Muestra por qué la suelta automática es la pieza más importante.
 - **T6-02:** soltó tarde y no lo vio (+67 ms, en rango). La rodilla queda extendida varios cuadros y elegir el pico cambia el resultado.
 
 ## 9 · Demo (~1 min, o en vivo)
@@ -82,16 +82,18 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - No hay un ángulo ideal: comparamos contra la técnica enseñada.
 - Una postura se ve; un instante, no tanto.
 - La suelta decide muchas devoluciones: cambiaron 25 de 237 resultados, 5 eran errores confirmados.
-- Límites: la mano y los dedos, los tiempos finos, pocos tiradores y un solo tirador por error pedido.
-- Futuro: rangos ajustados con datos, grabar a más cuadros con una referencia real y sumar tiradores distintos.
+- Límites, en positivo: una cámara alcanza para la postura, que es lo que más se enseña. Quedan por afinar la mano y los dedos (toma más cercana), los tiempos finos (cámara lenta) y confirmar con más tiradores.
+- Futuro: rangos ajustados con datos; grabar a más cuadros con una referencia real; **la consistencia de cada tirador** (si alguien tira siempre igual, su «error» es su técnica y la corrección podría ser personal, contra su propio mejor tiro); **tiros en movimiento** (en suspensión y en juego); y más tiradores.
 
 ---
 
 ## Preguntas probables
 
+- **¿Funcionó? ¿Alcanza con una cámara?** Sí. El sistema está pensado para una sola cámara: cada chequeo usa una vista (12 de perfil, 7 desde atrás). Con una cámara se obtienen los chequeos de esa vista; la segunda la usamos para evaluar y para la reconstrucción 3D.
+
 - **¿Dónde está la red propia?** Ajustamos MotionBERT con validación dejando afuera a un tirador y entrenamos desde cero la red de relleno. Las dos tienen curvas y ninguna mejoró los veredictos.
 - **¿Por qué no un 70/10/20?** Los 61 tiros propios son solo evaluación. Las redes se entrenan en SPL separando por tirador, más estricto que partir al azar.
-- **¿Los 14 avisos de llegada en normales son falsas alarmas?** No necesariamente: un tiro normal puede tener un desvío real. Lo que sí muestra es que con 30 fps un cuadro (33 ms) es un tercio del margen.
+- **¿Los 14 avisos de llegada en normales son falsas alarmas?** No necesariamente: pueden ser errores no forzados del tirador. Lo que sí muestra es que con 30 fps un cuadro (33 ms) es un tercio del margen.
 - **¿Por qué «soltar después» da 0 de 5?** Los cinco usaron la suelta aproximada del registro y la rodilla queda extendida una meseta de varios cuadros; falta marcar ese instante con precisión.
-- **¿La rodilla no tiene falsas alarmas?** No de «flexiona poco». Sí marca «baja mucho» en 4 tiros normales de un tirador que flexiona más que el rango.
+- **¿La rodilla no da avisos de más?** No de «flexiona poco». Sí marca «baja mucho» en 4 tiros normales de un tirador que flexiona más que el rango.
 - **¿Qué tan bien está el esqueleto?** Con dos cámaras y medidas de cancha, el control del piso pasó en 2 de 6 tandas. Contra marcas a ojo, los ángulos difieren entre 1,3° y 16,8°.

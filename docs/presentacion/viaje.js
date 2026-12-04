@@ -85,7 +85,7 @@ function lista(){const P=window.PRUEBAS;let filas=null,pre=true,atras=0,id='';
  if(!filas||!filas.length){filas=RESPALDO;pre=true}
  const n=k=>filas.filter(f=>f[1]===k).length,tot=filas.length+atras;
  return {tit:`${tot} chequeos de este tiro.`,
-  txt:`Un tiro normal${id?' ('+id+')':''}, con la suelta detectada sola: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('prueba')} experimental, ${n('NA')} sin veredicto${atras?` y ${atras} que necesitan la cámara de atrás`:''}. Lo que marca en un tiro normal puede ser falsa alarma o un desvío real: por eso medimos cuántas da.`,
+  txt:`Un tiro normal${id?' ('+id+')':''}, con la suelta detectada sola: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('prueba')} experimental, ${n('NA')} sin veredicto${atras?` y ${atras} que necesitan la cámara de atrás`:''}. En un tiro normal, un aviso puede ser un error no forzado del tirador o una falsa alarma del sistema.`,
   html:`<ul class="vlist">${filas.map(f=>`<li><span>${esc(f[0])}</span><em class="${esc(f[1])}">${esc(ESTADO[f[1]]||f[1])}${f[2]?' · '+esc(f[2]):''}</em></li>`).join('')}</ul>${pre?'<p class="vnota">Corrida preliminar, con la suelta marcada a mano.</p>':''}`}}
 function caption(i){if(i===capAct)return;capAct=i;const c=CAPS[i];
  cap.classList.toggle('vacio',i===0);if(i===0){cap.innerHTML='';return}

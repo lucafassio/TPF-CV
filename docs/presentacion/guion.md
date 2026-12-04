@@ -23,7 +23,7 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 
 - Entra uno o dos videos y la mano de tiro; sale qué corregir, en palabras.
 - Fuera de alcance: saltos, defensa y si el tiro entra.
-- Las tres hipótesis: la principal se cumplió, con una cámara se detectan rodilla y codo en 10 de 10. Las otras dos dieron que no hace falta 3D ni una red de relleno: el 2D corrige mejor y el filtro clásico alcanza.
+- Las tres hipótesis: la principal se cumplió: en la corrida base, el sistema marcó poca flexión en 5 de 5 intentos y codo abierto en 5 de 5. Las otras dos dieron que no hace falta 3D ni una red de relleno: en SPL, el 2D coincidió más con los veredictos de referencia, y el filtro clásico alcanza.
 
 ## 3 · Estado del arte (~1 min)
 
@@ -34,7 +34,7 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 ## 4 · Datos (~1 min)
 
 - SPL Open Data: 583 tiros de 5 tiradores con captura de movimiento, sin video; los proyectamos a cámaras virtuales para entrenar.
-- 61 tiros propios, 6 tandas, 3 tiradores, dos celulares a la vez. Nunca entrenan: son solo evaluación.
+- 61 tiros propios, 6 tandas, 3 tiradores, dos celulares a la vez, para evaluar. Los resultados de MotionBERT que mostramos son de SPL; también hicimos un ajuste exploratorio con los tiros propios, reservando tiradores para evaluarlo.
 - 51 clips de la NBA, solo para mirar el esqueleto en transmisión.
 - Separamos por tirador y no al azar, para no evaluar con repeticiones de alguien que ya se vio al entrenar.
 
@@ -74,13 +74,13 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - Fotos: rodilla normal (114°) contra sin flexionar (153°); codo normal contra abierto (31°).
 - **Codo:** los 4 avisos en normales son del mismo tirador, el zurdo. Puede ser su forma de tirar o el espejo que usamos para zurdos.
 - **T5-07:** el sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando; midió el brazo doblado (75,4°) y pidió estirarlo. Con la suelta revisada da 176,5°. Muestra por qué la suelta automática es la pieza más importante.
-- **T6-02:** soltó tarde y no lo vio (+67 ms, en rango). La rodilla queda extendida varios cuadros y elegir el pico cambia el resultado.
+- **T6-02:** le pedimos que soltara tarde. El sistema dio +67 ms, dentro del rango; en el video queda por confirmar si cruzó el umbral. La rodilla queda extendida varios cuadros y elegir el pico cambia el resultado.
 
 ## 9 · Demo (~1 min, o en vivo)
 
 - La captura es la pestaña Pruebas del demo con T5-04 (sin flexionar las piernas a propósito): las dos cámaras sincronizadas con el esqueleto y los chequeos al costado. Arriba de la lista, «Flexión de rodilla 155,5° · Flexiona poco · Este es el error que se hizo a propósito».
 - **T5-04 de punta a punta**, el mismo tiro en los tres paneles: el video de perfil, el esqueleto en el mismo instante (tirador y suelta encontrados solos) y la devolución.
-- En la computadora de la defensa, solo CPU: unos 20 s por tiro desde atrás, entre 50 y 99 s de perfil. La suelta automática queda a 17 ms de la revisada en la mediana.
+- En la computadora de la defensa, solo CPU: unos 20 s por tiro desde atrás, entre 50 y 99 s de perfil. Son tiempos del informe con la suelta indicada de antemano. La suelta automática queda a 17 ms de la revisada en la mediana.
 - En vivo: abrir `python scripts/app_demo.py`, ir a Pruebas y elegir T5-04, que es el de la captura. Para un tiro nuevo, usar uno desde atrás porque tarda menos. Si algo falla, están las imágenes de respaldo de la computadora de la defensa.
 
 ## 10 · Aprendizajes, límites y futuro (~1,5 min)
@@ -98,7 +98,7 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - **¿Funcionó? ¿Alcanza con una cámara?** Sí. El sistema está pensado para una sola cámara: cada chequeo usa una vista (12 de perfil, 7 desde atrás). Con una cámara se obtienen los chequeos de esa vista; la segunda la usamos para evaluar y para la reconstrucción 3D.
 
 - **¿Dónde está la red propia?** Ajustamos MotionBERT con validación dejando afuera a un tirador y entrenamos desde cero la red de relleno. Las dos tienen curvas y ninguna mejoró los veredictos.
-- **¿Por qué no un 70/10/20?** Los 61 tiros propios son solo evaluación. Las redes se entrenan en SPL separando por tirador, más estricto que partir al azar.
+- **¿Por qué no un 70/10/20?** Los 61 tiros propios son para evaluar (salvo un ajuste exploratorio de MotionBERT que reservó tiradores). Las redes se entrenan en SPL separando por tirador, más estricto que partir al azar.
 - **¿Los 14 avisos de llegada en normales son falsas alarmas?** No necesariamente: pueden ser errores no forzados del tirador. Lo que sí muestra es que con 30 fps un cuadro (33 ms) es un tercio del margen.
 - **¿Por qué «soltar después» da 0 de 5?** Los cinco usaron la suelta aproximada del registro y la rodilla queda extendida una meseta de varios cuadros; falta marcar ese instante con precisión.
 - **¿La rodilla no da avisos de más?** No de «flexiona poco». Sí marca «baja mucho» en 4 tiros normales de un tirador que flexiona más que el rango.

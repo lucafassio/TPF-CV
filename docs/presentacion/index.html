@@ -225,8 +225,8 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
    <div class="card rv"><span class="tag gray">Fuera de alcance</span><h3>Saltos, defensa y si entra</h3><p>Solo tiro libre estático. No juzgamos el resultado: un tiro corto puede tener buena técnica.</p></div>
   </div>
   <div class="hyp">
-   <div class="rv"><p>Con el esqueleto 2D de una sola cámara alcanza para detectar los errores de técnica que más se enseñan.</p><b class="si">Se cumplió: rodilla y codo, 10 de 10</b></div>
-   <div class="rv"><p>Pasar a 3D con un modelo ajustado a captura de movimiento mejora las correcciones.</p><b class="no">No: el 2D corrige mejor</b></div>
+   <div class="rv"><p>Con el esqueleto 2D de una sola cámara alcanza para detectar los errores de técnica que más se enseñan.</p><b class="si">Se cumplió: en la corrida base, el sistema marcó poca flexión en 5 de 5 intentos y codo abierto en 5 de 5</b></div>
+   <div class="rv"><p>Pasar a 3D con un modelo ajustado a captura de movimiento mejora las correcciones.</p><b class="no">No: en SPL, el 2D coincidió más con los veredictos de referencia</b></div>
    <div class="rv"><p>Una red temporal propia rellena los cuadros perdidos mejor que un filtro clásico.</p><b class="no">No: el filtro clásico alcanza</b></div>
   </div>
  </div>
@@ -258,7 +258,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
   <div class="g2">
    <div class="card rv"><h3>Separar por tirador, no al azar</h3><p>Un 70/10/20 al azar mete repeticiones del mismo tirador en entrenamiento y prueba. Separamos por persona: la red de relleno entrena con 3 tiradores, elige la época con 1 y se prueba con 1. MotionBERT se valida dejando afuera a un tirador por vez, cinco veces.</p>
     <div class="folds" id="folds" aria-hidden="true"></div></div>
-   <div class="card rv"><h3>Los 61 tiros propios nunca entrenan</h3><p>Son solo evaluación. La consigna que le dimos al tirador funciona como etiqueta, así que no hizo falta anotar ángulos a mano.</p>
+   <div class="card rv"><h3>Los 61 tiros propios, para evaluar</h3><p>La consigna que le dimos al tirador funciona como etiqueta, así que no hizo falta anotar ángulos a mano. Los resultados de MotionBERT que mostramos son de SPL. También hicimos un ajuste exploratorio con los tiros propios, reservando tiradores para evaluarlo.</p>
     <div class="bars" id="consignas"></div></div>
   </div>
  </div>
@@ -354,7 +354,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
    <figure class="rv"><div class="tf av"><img src="img/t504-aviso.jpg" alt="Devolución de T5-04: flexión de rodilla 155,5°, flexiona poco" loading="lazy"></div><figcaption><span>3</span><b>La devolución.</b> T5-04: rodilla a 155,5°, «Flexiona poco». Es el error que pedimos.</figcaption></figure>
   </div>
   <div class="mini rv">
-   <div><b>~20 s</b><span>por tiro desde atrás, solo con CPU; de perfil, entre 50 y 99 s</span></div>
+   <div><b>~20 s</b><span>por tiro desde atrás, solo con CPU; de perfil, entre 50 y 99 s. Tiempos del informe con la suelta indicada de antemano.</span></div>
    <div><b id="kpisuelta">—</b><span id="kpisueltat">mediana entre la suelta detectada sola y la revisada a ojo</span></div>
   </div>
  </div>
@@ -383,7 +383,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
    <div class="rv"><h3>La mano y los dedos</h3><p>A la distancia de un celular en la cancha, los dedos ocupan pocos píxeles y en la carga la pelota tapa la muñeca. Los chequeos de la mano se muestran como medición experimental; con una toma más cercana entrarían.</p></div>
    <div class="rv"><h3>Tiempos finos</h3><p>A 30 cuadros por segundo un cuadro son 33 ms, y los chequeos de coordinación dependen de ubicar bien la suelta. La cámara lenta que traen los celulares ayudaría.</p></div>
    <div class="rv"><h3>Pocos tiradores</h3><p>Tres tiradores propios y cinco en SPL alcanzan para probar la idea. Para fijar los rangos con datos hacen falta más.</p></div>
-   <div class="rv"><h3>Un tirador por error pedido</h3><p>Cada error lo hizo una sola persona: el 10 de 10 de rodilla y codo hay que confirmarlo con otros cuerpos y otras canchas.</p></div>
+   <div class="rv"><h3>Un tirador por error pedido</h3><p>Cada error lo hizo una sola persona: el 5 de 5 de rodilla y el 5 de 5 de codo hay que confirmarlos con otros cuerpos y otras canchas.</p></div>
    <div class="rv"><h3>Sin patrón angular</h3><p>La reconstrucción con dos cámaras no alcanza para fijar el error de cada ángulo.</p></div>
   </div>
  </div>
@@ -536,7 +536,7 @@ function evaluar(D){
  $('#casosdatos').innerHTML=[
   ['Malo','Codo: los avisos de más son de un solo tirador',`Avisos de codo abierto en tiros normales: ${fpTxt}. P1 es zurdo: puede ser su forma de tirar o que el espejo que usamos para zurdos corra la medida.`],
   ['Malo','T5-07: si la suelta se ubica mal, el aviso también',`El sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando. Midió el brazo doblado (75,4°) y pidió estirarlo. Con la suelta revisada da 176,5°: estaba bien. Por eso la suelta automática es la pieza más importante.`],
-  ['Patológico','T6-02: soltó tarde y no lo vio',`Se ve al tirador casi extendido antes de soltar, pero la llegada dio +67 ms, en rango. La rodilla queda extendida varios cuadros y elegir el pico de esa meseta cambia el resultado.`]
+  ['Patológico','T6-02: soltar tarde, sin aviso',`Le pedimos que soltara tarde. El sistema dio +67 ms, dentro del rango. En el video queda por confirmar si cruzó el umbral. La rodilla queda extendida varios cuadros y elegir el pico de esa meseta cambia el resultado.`]
  ].map(([t,h3,p])=>`<div class="card rv"><span class="tag${t==='Patológico'?'':' gray'}">${t}</span><h3>${esc(h3)}</h3><p>${esc(p)}</p></div>`).join('');
  if(S&&S.mediana_ms!=null){$('#kpisuelta').textContent=fmt(S.mediana_ms)+' ms';$('#kpisueltat').textContent=`mediana entre la suelta detectada sola y la revisada a ojo, en ${S.tiros} videos`}
  observar();

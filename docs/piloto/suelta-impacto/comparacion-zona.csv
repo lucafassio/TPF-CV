@@ -1,0 +1,97 @@
+tiro,vista,muestra,mano,modo,cuadro,fps,marca_ms,cuadro_ms,error_cuadros,error_ms,fuera_de_cobertura,referencia_ambigua,vecinos_sin_medida
+T1-02,perfil,desarrollo,izquierda,registro,822,59.987520264,13700.0,13696.944,-1,-13.611,,,
+T1-02,perfil,desarrollo,izquierda,revisada,823,59.987520264,13713.611,13713.611,0,0.0,,,
+T1-02,perfil,desarrollo,izquierda,original_mano,823,59.987520264,13713.611,13713.611,0,0.0,,,
+T1-02,perfil,desarrollo,izquierda,original_muneca,823,59.987520264,13713.611,13713.611,0,0.0,,,
+T1-02,perfil,desarrollo,izquierda,zona_mano,823,59.987520264,13713.611,13713.611,0,0.0,,,
+T1-02,perfil,desarrollo,izquierda,zona_muneca,823,59.987520264,13713.611,13713.611,0,0.0,,,
+T2-02,perfil,desarrollo,derecha,registro,594,60.013971952,9900.0,9897.711,-4,-64.367,,,
+T2-02,perfil,desarrollo,derecha,revisada,598,60.013971952,9964.367,9964.367,0,0.0,,,
+T2-02,perfil,desarrollo,derecha,original_mano,,60.013971952,,,,,Sin transición válida y única en la ventana,,
+T2-02,perfil,desarrollo,derecha,original_muneca,,60.013971952,,,,,Sin transición válida y única en la ventana,,
+T2-02,perfil,desarrollo,derecha,zona_mano,,60.013971952,,,,,Sin transición válida y única en la ventana,,
+T2-02,perfil,desarrollo,derecha,zona_muneca,,60.013971952,,,,,Sin transición válida y única en la ventana,,
+T3-02,perfil,desarrollo,derecha,registro,564,60.014070096,9400.0,9397.8,2,35.522,,,
+T3-02,perfil,desarrollo,derecha,revisada,562,60.014070096,9364.478,9364.478,0,0.0,,,
+T3-02,perfil,desarrollo,derecha,original_mano,,60.014070096,,,,,Sin transición válida y única en la ventana,,"560, 563"
+T3-02,perfil,desarrollo,derecha,original_muneca,,60.014070096,,,,,Sin transición válida y única en la ventana,,"560, 563"
+T3-02,perfil,desarrollo,derecha,zona_mano,,60.014070096,,,,,Sin transición válida y única en la ventana,,"560, 563"
+T3-02,perfil,desarrollo,derecha,zona_muneca,,60.014070096,,,,,Sin transición válida y única en la ventana,,"560, 563"
+T5-01,perfil,desarrollo,derecha,registro,294,60.013445708,4900.0,4899.244,7,117.444,,,
+T5-01,perfil,desarrollo,derecha,revisada,287,60.013445708,4782.556,4782.556,0,0.0,,,
+T5-01,perfil,desarrollo,derecha,original_mano,287,60.013445708,4782.556,4782.556,0,0.0,,,
+T5-01,perfil,desarrollo,derecha,original_muneca,287,60.013445708,4782.556,4782.556,0,0.0,,,
+T5-01,perfil,desarrollo,derecha,zona_mano,287,60.013445708,4782.556,4782.556,0,0.0,,,
+T5-01,perfil,desarrollo,derecha,zona_muneca,287,60.013445708,4782.556,4782.556,0,0.0,,,
+T5-04,perfil,desarrollo,derecha,registro,1584,60.013445708,26400.0,26394.8,-3,-44.789,,,
+T5-04,perfil,desarrollo,derecha,revisada,1587,60.013445708,26444.789,26444.789,0,0.0,,,
+T5-04,perfil,desarrollo,derecha,original_mano,1588,60.013445708,26461.456,26461.456,1,16.667,,,
+T5-04,perfil,desarrollo,derecha,original_muneca,1588,60.013445708,26461.456,26461.456,1,16.667,,,
+T5-04,perfil,desarrollo,derecha,zona_mano,1588,60.013445708,26461.456,26461.456,1,16.667,,,
+T5-04,perfil,desarrollo,derecha,zona_muneca,1588,60.013445708,26461.456,26461.456,1,16.667,,,
+T6-06,perfil,desarrollo,derecha,registro,2335,60.014115059,38900.0,38907.611,3,42.367,,,
+T6-06,perfil,desarrollo,derecha,revisada,2332,60.014115059,38857.633,38857.633,0,0.0,,,
+T6-06,perfil,desarrollo,derecha,original_mano,,60.014115059,,,,,Sin transición válida y única en la ventana,,"2330, 2331, 2332"
+T6-06,perfil,desarrollo,derecha,original_muneca,,60.014115059,,,,,Sin transición válida y única en la ventana,,"2330, 2331, 2332"
+T6-06,perfil,desarrollo,derecha,zona_mano,,60.014115059,,,,,Sin transición válida y única en la ventana,,"2330, 2331, 2332"
+T6-06,perfil,desarrollo,derecha,zona_muneca,,60.014115059,,,,,Sin transición válida y única en la ventana,,"2330, 2331, 2332"
+T1-04,perfil,reserva,izquierda,registro,1752,59.987520264,29200.0,29209.933,0,-9.933,,,
+T1-04,perfil,reserva,izquierda,revisada,1752,59.987520264,29209.933,29209.933,0,0.0,,,
+T1-04,perfil,reserva,izquierda,original_mano,1753,59.987520264,29226.6,29226.6,1,16.667,,,
+T1-04,perfil,reserva,izquierda,original_muneca,1753,59.987520264,29226.6,29226.6,1,16.667,,,
+T1-04,perfil,reserva,izquierda,zona_mano,1753,59.987520264,29226.6,29226.6,1,16.667,,,
+T1-04,perfil,reserva,izquierda,zona_muneca,,59.987520264,,,,,Sin transición válida y única en la ventana,,1750
+T2-05,perfil,reserva,derecha,registro,1926,60.013971952,32100.0,32092.511,4,74.133,,,
+T2-05,perfil,reserva,derecha,revisada,1922,60.013971952,32025.867,32025.867,0,0.0,,,
+T2-05,perfil,reserva,derecha,original_mano,1922,60.013971952,32025.867,32025.867,0,0.0,,,
+T2-05,perfil,reserva,derecha,original_muneca,1922,60.013971952,32025.867,32025.867,0,0.0,,,
+T2-05,perfil,reserva,derecha,zona_mano,1922,60.013971952,32025.867,32025.867,0,0.0,,,
+T2-05,perfil,reserva,derecha,zona_muneca,1922,60.013971952,32025.867,32025.867,0,0.0,,,
+T3-06,perfil,reserva,derecha,registro,2263,60.014070096,37700.0,37707.844,8,125.467,,,
+T3-06,perfil,reserva,derecha,revisada,2255,60.014070096,37574.533,37574.533,0,0.0,,,
+T3-06,perfil,reserva,derecha,original_mano,,60.014070096,,,,,Sin transición válida y única en la ventana,,"2253, 2254, 2256, 2257"
+T3-06,perfil,reserva,derecha,original_muneca,,60.014070096,,,,,Sin transición válida y única en la ventana,,"2253, 2254, 2256, 2257"
+T3-06,perfil,reserva,derecha,zona_mano,,60.014070096,,,,,Sin transición válida y única en la ventana,,"2253, 2254, 2256, 2257"
+T3-06,perfil,reserva,derecha,zona_muneca,,60.014070096,,,,,Sin transición válida y única en la ventana,,"2253, 2254, 2256, 2257"
+T4-05,perfil,reserva,derecha,registro,2293,60.014098087,38200.0,38207.689,9,142.278,,,
+T4-05,perfil,reserva,derecha,revisada,2284,60.014098087,38057.722,38057.722,0,0.0,,,
+T4-05,perfil,reserva,derecha,original_mano,,60.014098087,,,,,Sin transición válida y única en la ventana,,"2283, 2284, 2286"
+T4-05,perfil,reserva,derecha,original_muneca,,60.014098087,,,,,Sin transición válida y única en la ventana,,"2283, 2284, 2286"
+T4-05,perfil,reserva,derecha,zona_mano,,60.014098087,,,,,Sin transición válida y única en la ventana,,"2282, 2283, 2284, 2285, 2286"
+T4-05,perfil,reserva,derecha,zona_muneca,,60.014098087,,,,,Sin transición válida y única en la ventana,,"2282, 2283, 2284, 2285, 2286"
+T5-07,perfil,reserva,derecha,registro,3157,60.013445708,52600.0,52605.133,-5,-88.444,,,
+T5-07,perfil,reserva,derecha,revisada,3162,60.013445708,52688.444,52688.444,0,0.0,,,
+T5-07,perfil,reserva,derecha,original_mano,,60.013445708,,,,,Sin transición válida y única en la ventana,,"3160, 3161"
+T5-07,perfil,reserva,derecha,original_muneca,,60.013445708,,,,,Sin transición válida y única en la ventana,,"3160, 3161"
+T5-07,perfil,reserva,derecha,zona_mano,,60.013445708,,,,,Sin transición válida y única en la ventana,,"3160, 3161"
+T5-07,perfil,reserva,derecha,zona_muneca,,60.013445708,,,,,Sin transición válida y única en la ventana,,"3160, 3161"
+T6-08,perfil,reserva,derecha,registro,3415,60.014115059,56900.0,56903.3,5,80.011,,,
+T6-08,perfil,reserva,derecha,revisada,3410,60.014115059,56819.989,56819.989,0,0.0,,,
+T6-08,perfil,reserva,derecha,original_mano,,60.014115059,,,,,Sin transición válida y única en la ventana,,"3408, 3409, 3410, 3411"
+T6-08,perfil,reserva,derecha,original_muneca,,60.014115059,,,,,Sin transición válida y única en la ventana,,"3408, 3409, 3410, 3411"
+T6-08,perfil,reserva,derecha,zona_mano,,60.014115059,,,,,Sin transición válida y única en la ventana,,"3408, 3409, 3410, 3411"
+T6-08,perfil,reserva,derecha,zona_muneca,,60.014115059,,,,,Sin transición válida y única en la ventana,,"3408, 3409, 3410, 3411"
+T1-02,atras,desarrollo,izquierda,registro,678,59.972521182,11300.0,11305.0,,,,681–682,
+T1-02,atras,desarrollo,izquierda,revisada,,59.972521182,,,,,La punta del dedo se proyecta sobre el borde de la pelota en 682.,681–682,
+T1-02,atras,desarrollo,izquierda,original_mano,,59.972521182,,,,,Sin transición válida y única en la ventana,681–682,
+T1-02,atras,desarrollo,izquierda,original_muneca,,59.972521182,,,,,Sin transición válida y única en la ventana,681–682,
+T1-02,atras,desarrollo,izquierda,zona_mano,,59.972521182,,,,,Sin transición válida y única en la ventana,681–682,
+T1-02,atras,desarrollo,izquierda,zona_muneca,,59.972521182,,,,,Sin transición válida y única en la ventana,681–682,
+T2-02,atras,desarrollo,derecha,registro,618,59.973004334,10300.0,10305.0,0,-5.0,,,
+T2-02,atras,desarrollo,derecha,revisada,618,59.973004334,10305.0,10305.0,0,0.0,,,
+T2-02,atras,desarrollo,derecha,original_mano,,59.973004334,,,,,Sin transición válida y única en la ventana,,
+T2-02,atras,desarrollo,derecha,original_muneca,,59.973004334,,,,,Sin transición válida y única en la ventana,,
+T2-02,atras,desarrollo,derecha,zona_mano,,59.973004334,,,,,Sin transición válida y única en la ventana,,
+T2-02,atras,desarrollo,derecha,zona_muneca,,59.973004334,,,,,Sin transición válida y única en la ventana,,
+T4-05,atras,reserva,derecha,registro,2003,59.97257519,33400.0,33398.333,14,235.0,,,
+T4-05,atras,reserva,derecha,revisada,1989,59.97257519,33165.0,33165.0,0,0.0,,,
+T4-05,atras,reserva,derecha,original_mano,,59.97257519,,,,,Sin transición válida y única en la ventana,,"1990, 1991"
+T4-05,atras,reserva,derecha,original_muneca,,59.97257519,,,,,Sin transición válida y única en la ventana,,"1990, 1991"
+T4-05,atras,reserva,derecha,zona_mano,,59.97257519,,,,,Sin transición válida y única en la ventana,,"1990, 1991"
+T4-05,atras,reserva,derecha,zona_muneca,,59.97257519,,,,,Sin transición válida y única en la ventana,,"1990, 1991"
+T6-08,atras,reserva,derecha,registro,3508,59.97292974,58500.0,58493.333,4,73.333,,,
+T6-08,atras,reserva,derecha,revisada,3504,59.97292974,58426.667,58426.667,0,0.0,,,
+T6-08,atras,reserva,derecha,original_mano,,59.97292974,,,,,Sin transición válida y única en la ventana,,"3502, 3503, 3504"
+T6-08,atras,reserva,derecha,original_muneca,,59.97292974,,,,,Sin transición válida y única en la ventana,,"3502, 3503, 3504"
+T6-08,atras,reserva,derecha,zona_mano,,59.97292974,,,,,Sin transición válida y única en la ventana,,"3502, 3503, 3504"
+T6-08,atras,reserva,derecha,zona_muneca,,59.97292974,,,,,Sin transición válida y única en la ventana,,"3502, 3503, 3504"

@@ -1,0 +1,634 @@
+tiro,vista,chequeo,aplica,registro_estado,registro_valor,registro_mensaje,revisada_estado,revisada_valor,revisada_mensaje,main_estado,main_valor,main_mensaje
+T1-02,perfil,rodilla,1,ok,117.8952,Dentro del rango,ok,117.8952,Dentro del rango,ok,117.8952,Dentro del rango
+T1-02,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T1-02,perfil,codo-armado,1,ok,70.9,Dentro del rango,ok,70.9,Dentro del rango,ok,70.9,Dentro del rango
+T1-02,perfil,codo-estirado,1,ok,161.1,Dentro del rango,ok,161.1,Dentro del rango,ok,161.1,Dentro del rango
+T1-02,perfil,hombro-90,1,corregir,118.2,Bajá un poco el codo al arrancar,corregir,118.2,Bajá un poco el codo al arrancar,corregir,118.2,Bajá un poco el codo al arrancar
+T1-02,perfil,brazo-final,1,ok,55.9,Dentro del rango,ok,55.9,Dentro del rango,ok,55.9,Dentro del rango
+T1-02,perfil,arranque-coordinado,1,prueba,150.2819,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 13.498 s  |  Tronco 13.504 s  |  Brazo 13.354 s",prueba,144.8227,"Hasta 200 ms
+Rodilla 13.491 s  |  Tronco 13.502 s  |  Brazo 13.357 s",prueba,144.8227,"Hasta 200 ms
+Rodilla 13.491 s  |  Tronco 13.502 s  |  Brazo 13.357 s"
+T1-02,perfil,llegada-coordinada,1,corregir,133.3,La rodilla termina de extenderse después de soltar,ok,99.9667,La rodilla y la suelta llegan coordinadas,ok,99.9667,La rodilla y la suelta llegan coordinadas
+T1-02,perfil,liberacion-frente,1,ok,10.1728,La muñeca supera la frente estimada,ok,12.0454,La muñeca supera la frente estimada,ok,12.0454,La muñeca supera la frente estimada
+T1-02,perfil,tronco-quebrado,1,ok,0.6,"Dentro del rango
+Cuadro 830 (13.830 s)",ok,1.8,"Dentro del rango
+Cuadro 829 (13.814 s)",ok,1.8,"Dentro del rango
+Cuadro 829 (13.814 s)"
+T1-02,perfil,cuerpo-inclinado,1,ok,7.3,"Dentro del rango
+Cuadro 816 (13.597 s)",ok,7.1,"Dentro del rango
+Cuadro 817 (13.614 s)",ok,7.1,"Dentro del rango
+Cuadro 817 (13.614 s)"
+T1-02,perfil,pie-adelantado,1,corregir,3.5,"Pie de tiro poco adelantado
+Cuadro 806 (13.430 s)",corregir,3.5,"Pie de tiro poco adelantado
+Cuadro 805 (13.414 s)",corregir,3.5,"Pie de tiro poco adelantado
+Cuadro 805 (13.414 s)"
+T1-02,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,rodilla,1,ok,116.8168,Dentro del rango,ok,116.8168,Dentro del rango,NA,,No se pudo ubicar el inicio del empuje
+T2-02,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T2-02,perfil,codo-armado,1,ok,72.7,Dentro del rango,ok,68.5,Dentro del rango,ok,68.5,Dentro del rango
+T2-02,perfil,codo-estirado,1,ok,168.7,Dentro del rango,ok,168.7,Dentro del rango,corregir,154.1,Brazo corto
+T2-02,perfil,hombro-90,1,NA,,No se distingue el inicio del lanzamiento,ok,96.7,Dentro del rango,NA,,No se distingue el inicio del lanzamiento
+T2-02,perfil,brazo-final,1,ok,47.1,Dentro del rango,ok,47.1,Dentro del rango,corregir,-37.5,Terminá con el brazo un poco más alto
+T2-02,perfil,arranque-coordinado,1,NA,,No se distingue el fondo de la carga,prueba,174.4536,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 9.713 s  |  Tronco 9.717 s  |  Brazo 9.542 s",prueba,178.0281,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 9.720 s  |  Tronco 9.723 s  |  Brazo 9.545 s"
+T2-02,perfil,llegada-coordinada,1,corregir,166.6333,La rodilla termina de extenderse después de soltar,ok,99.9778,La rodilla y la suelta llegan coordinadas,corregir,-566.6111,La rodilla termina de extenderse antes de soltar
+T2-02,perfil,liberacion-frente,1,corregir,-5.3062,La muñeca no supera la frente estimada,ok,5.0818,La muñeca supera la frente estimada,corregir,-30.1983,La muñeca no supera la frente estimada
+T2-02,perfil,tronco-quebrado,1,ok,3.3,"Dentro del rango
+Cuadro 604 (10.064 s)",ok,3.3,"Dentro del rango
+Cuadro 604 (10.064 s)",ok,2.8,"Dentro del rango
+Cuadro 605 (10.081 s)"
+T2-02,perfil,cuerpo-inclinado,1,ok,4.8,"Dentro del rango
+Cuadro 592 (9.864 s)",ok,4.8,"Dentro del rango
+Cuadro 592 (9.864 s)",ok,4.6,"Dentro del rango
+Cuadro 593 (9.881 s)"
+T2-02,perfil,pie-adelantado,1,NA,,No se distingue el fondo de la carga,ok,5.4,"Dentro del rango
+Cuadro 580 (9.664 s)",ok,5.4,"Dentro del rango
+Cuadro 581 (9.681 s)"
+T2-02,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-02,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,rodilla,1,ok,103.8465,Dentro del rango,ok,103.8465,Dentro del rango,ok,103.8465,Dentro del rango
+T3-02,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T3-02,perfil,codo-armado,1,corregir,49.6,Codo muy cerrado,corregir,49.6,Codo muy cerrado,corregir,49.6,Codo muy cerrado
+T3-02,perfil,codo-estirado,1,corregir,159.1,Brazo corto,corregir,159.1,Brazo corto,corregir,159.1,Brazo corto
+T3-02,perfil,hombro-90,1,corregir,101.5,Bajá un poco el codo al arrancar,corregir,101.5,Bajá un poco el codo al arrancar,corregir,101.5,Bajá un poco el codo al arrancar
+T3-02,perfil,brazo-final,1,ok,52.8,Dentro del rango,ok,52.8,Dentro del rango,ok,52.8,Dentro del rango
+T3-02,perfil,arranque-coordinado,1,prueba,279.9717,"Sobre 200 ms
+Rodilla 9.137 s  |  Tronco 9.048 s  |  Brazo 8.857 s",prueba,279.9717,"Sobre 200 ms
+Rodilla 9.137 s  |  Tronco 9.048 s  |  Brazo 8.857 s",prueba,279.9717,"Sobre 200 ms
+Rodilla 9.137 s  |  Tronco 9.048 s  |  Brazo 8.857 s"
+T3-02,perfil,llegada-coordinada,1,ok,33.3222,La rodilla y la suelta llegan coordinadas,ok,66.6444,La rodilla y la suelta llegan coordinadas,ok,66.6444,La rodilla y la suelta llegan coordinadas
+T3-02,perfil,liberacion-frente,1,ok,9.8545,La muñeca supera la frente estimada,ok,9.5347,La muñeca supera la frente estimada,ok,9.5347,La muñeca supera la frente estimada
+T3-02,perfil,tronco-quebrado,1,ok,-1.3,"Dentro del rango
+Cuadro 566 (9.431 s)",ok,-1.3,"Dentro del rango
+Cuadro 566 (9.431 s)",ok,-1.3,"Dentro del rango
+Cuadro 566 (9.431 s)"
+T3-02,perfil,cuerpo-inclinado,1,ok,2.8,"Dentro del rango
+Cuadro 534 (8.898 s)",ok,2.8,"Dentro del rango
+Cuadro 534 (8.898 s)",ok,2.8,"Dentro del rango
+Cuadro 534 (8.898 s)"
+T3-02,perfil,pie-adelantado,1,corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 542 (9.031 s)",corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 542 (9.031 s)",corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 542 (9.031 s)"
+T3-02,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-02,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,rodilla,1,corregir,144.1938,Flexiona poco,corregir,144.1938,Flexiona poco,corregir,144.1938,Flexiona poco
+T5-01,perfil,muneca,1,prueba,70.4846,"Carga +31.1 grados · cuadro 290
+Variación vecina 18.3 grados",prueba,5.0034,"Carga +30.1 grados · cuadro 278
+Variación vecina 5.2 grados",prueba,6.0279,"Carga +31.1 grados · cuadro 278
+Variación vecina 5.2 grados"
+T5-01,perfil,codo-armado,1,ok,67.7,Dentro del rango,ok,67.7,Dentro del rango,ok,67.7,Dentro del rango
+T5-01,perfil,codo-estirado,1,ok,160.7,Dentro del rango,ok,167.7,Dentro del rango,ok,167.7,Dentro del rango
+T5-01,perfil,hombro-90,1,corregir,102.6,Bajá un poco el codo al arrancar,corregir,102.6,Bajá un poco el codo al arrancar,corregir,102.6,Bajá un poco el codo al arrancar
+T5-01,perfil,brazo-final,1,ok,57.5,Dentro del rango,ok,57.7,Dentro del rango,ok,57.7,Dentro del rango
+T5-01,perfil,arranque-coordinado,1,prueba,618.9976,"Sobre 200 ms. Cambia con la cadencia
+Rodilla 4.717 s  |  Tronco 4.706 s  |  Brazo 4.098 s",NA,,No se distingue el fondo de la carga,prueba,619.0522,"Sobre 200 ms. Cambia con la cadencia
+Rodilla 4.717 s  |  Tronco 4.706 s  |  Brazo 4.098 s"
+T5-01,perfil,llegada-coordinada,1,ok,-33.3444,La rodilla y la suelta llegan coordinadas,ok,66.6667,La rodilla y la suelta llegan coordinadas,ok,66.6778,La rodilla y la suelta llegan coordinadas
+T5-01,perfil,liberacion-frente,1,ok,11.9581,La muñeca supera la frente estimada,ok,10.1397,La muñeca supera la frente estimada,ok,13.2697,La muñeca supera la frente estimada
+T5-01,perfil,tronco-quebrado,1,ok,1.6,"Dentro del rango
+Cuadro 292 (4.866 s)",ok,1.5,"Dentro del rango
+Cuadro 291 (4.849 s)",ok,1.6,"Dentro del rango
+Cuadro 292 (4.866 s)"
+T5-01,perfil,cuerpo-inclinado,1,ok,4.1,"Dentro del rango
+Cuadro 294 (4.899 s)",ok,3.8,"Dentro del rango
+Cuadro 285 (4.749 s)",ok,3.8,"Dentro del rango
+Cuadro 284 (4.733 s)"
+T5-01,perfil,pie-adelantado,1,corregir,7.2,"Pie de tiro muy adelantado
+Cuadro 274 (4.566 s)",NA,,No se distingue el fondo de la carga,corregir,7.2,"Pie de tiro muy adelantado
+Cuadro 274 (4.566 s)"
+T5-01,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-01,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,rodilla,1,corregir,156.8356,Flexiona poco,corregir,156.8356,Flexiona poco,corregir,156.8356,Flexiona poco
+T5-04,perfil,muneca,1,prueba,0.3545,"Carga +25.0 grados · cuadro 1571
+Variación vecina 1.6 grados",prueba,0.2906,"Carga +25.0 grados · cuadro 1577
+Variación vecina 4.1 grados",prueba,0.2906,"Carga +25.0 grados · cuadro 1577
+Variación vecina 4.1 grados"
+T5-04,perfil,codo-armado,1,ok,71.3,Dentro del rango,ok,71.3,Dentro del rango,ok,71.3,Dentro del rango
+T5-04,perfil,codo-estirado,1,ok,161.0,Dentro del rango,ok,161.0,Dentro del rango,ok,161.0,Dentro del rango
+T5-04,perfil,hombro-90,1,ok,98.6,Dentro del rango,ok,98.6,Dentro del rango,ok,98.6,Dentro del rango
+T5-04,perfil,brazo-final,1,ok,55.2,Dentro del rango,ok,55.2,Dentro del rango,ok,55.2,Dentro del rango
+T5-04,perfil,arranque-coordinado,1,NA,,No se distingue el fondo de la carga,NA,,No se distingue el fondo de la carga,NA,,No se distingue el fondo de la carga
+T5-04,perfil,llegada-coordinada,1,corregir,199.9556,La rodilla termina de extenderse después de soltar,corregir,166.6222,La rodilla termina de extenderse después de soltar,corregir,166.6222,La rodilla termina de extenderse después de soltar
+T5-04,perfil,liberacion-frente,1,ok,0.3587,La muñeca supera la frente estimada,ok,6.6075,La muñeca supera la frente estimada,ok,6.6075,La muñeca supera la frente estimada
+T5-04,perfil,tronco-quebrado,1,ok,1.4,"Dentro del rango
+Cuadro 1596 (26.595 s)",ok,0.1,"Dentro del rango
+Cuadro 1597 (26.611 s)",ok,0.1,"Dentro del rango
+Cuadro 1597 (26.611 s)"
+T5-04,perfil,cuerpo-inclinado,1,ok,4.0,"Dentro del rango
+Cuadro 1584 (26.395 s)",ok,4.2,"Dentro del rango
+Cuadro 1585 (26.411 s)",ok,4.2,"Dentro del rango
+Cuadro 1585 (26.411 s)"
+T5-04,perfil,pie-adelantado,1,NA,,No se distingue el fondo de la carga,NA,,No se distingue el fondo de la carga,NA,,No se distingue el fondo de la carga
+T5-04,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-04,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,rodilla,1,corregir,91.2319,Baja mucho,corregir,91.2319,Baja mucho,corregir,91.2319,Baja mucho
+T6-06,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T6-06,perfil,codo-armado,1,corregir,48.1,Codo muy cerrado,corregir,48.1,Codo muy cerrado,corregir,48.1,Codo muy cerrado
+T6-06,perfil,codo-estirado,1,ok,166.1,Dentro del rango,ok,166.1,Dentro del rango,ok,166.1,Dentro del rango
+T6-06,perfil,hombro-90,1,ok,87.0,Dentro del rango,ok,87.0,Dentro del rango,ok,87.0,Dentro del rango
+T6-06,perfil,brazo-final,1,ok,46.1,Dentro del rango,ok,46.1,Dentro del rango,ok,46.1,Dentro del rango
+T6-06,perfil,arranque-coordinado,1,prueba,258.5343,"Sobre 200 ms
+Rodilla 38.756 s  |  Tronco 38.637 s  |  Brazo 38.498 s",prueba,247.7798,"Sobre 200 ms
+Rodilla 38.747 s  |  Tronco 38.633 s  |  Brazo 38.499 s",prueba,259.3482,"Sobre 200 ms
+Rodilla 38.757 s  |  Tronco 38.637 s  |  Brazo 38.498 s"
+T6-06,perfil,llegada-coordinada,1,corregir,266.6111,La rodilla termina de extenderse después de soltar,corregir,333.2556,La rodilla termina de extenderse después de soltar,corregir,299.9222,La rodilla termina de extenderse después de soltar
+T6-06,perfil,liberacion-frente,1,ok,9.3889,La muñeca supera la frente estimada,ok,7.3608,La muñeca supera la frente estimada,ok,9.8571,La muñeca supera la frente estimada
+T6-06,perfil,tronco-quebrado,1,corregir,-6.2,"Tronco hacia atras
+Cuadro 2351 (39.174 s)",corregir,-5.7,"Tronco hacia atras
+Cuadro 2352 (39.191 s)",corregir,-6.2,"Tronco hacia atras
+Cuadro 2351 (39.174 s)"
+T6-06,perfil,cuerpo-inclinado,1,ok,7.3,"Dentro del rango
+Cuadro 2311 (38.508 s)",ok,7.4,"Dentro del rango
+Cuadro 2312 (38.524 s)",ok,7.3,"Dentro del rango
+Cuadro 2311 (38.508 s)"
+T6-06,perfil,pie-adelantado,1,corregir,8.8,"Pie de tiro muy adelantado
+Cuadro 2321 (38.674 s)",corregir,9.3,"Pie de tiro muy adelantado
+Cuadro 2320 (38.658 s)",corregir,8.8,"Pie de tiro muy adelantado
+Cuadro 2321 (38.674 s)"
+T6-06,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-06,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,rodilla,1,ok,107.3218,Dentro del rango,ok,107.3218,Dentro del rango,ok,107.3218,Dentro del rango
+T1-04,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T1-04,perfil,codo-armado,1,ok,76.5,Dentro del rango,ok,76.5,Dentro del rango,ok,76.5,Dentro del rango
+T1-04,perfil,codo-estirado,1,ok,165.6,Dentro del rango,ok,165.6,Dentro del rango,ok,165.6,Dentro del rango
+T1-04,perfil,hombro-90,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,corregir,135.0,Bajá un poco el codo al arrancar
+T1-04,perfil,brazo-final,1,corregir,61.2,Terminá con el brazo un poco más bajo,corregir,61.2,Terminá con el brazo un poco más bajo,corregir,61.2,Terminá con el brazo un poco más bajo
+T1-04,perfil,arranque-coordinado,1,prueba,239.0281,"Sobre 200 ms
+Rodilla 29.045 s  |  Tronco 29.048 s  |  Brazo 28.809 s",prueba,239.0281,"Sobre 200 ms
+Rodilla 29.045 s  |  Tronco 29.048 s  |  Brazo 28.809 s",prueba,258.0657,"Sobre 200 ms
+Rodilla 29.029 s  |  Tronco 29.064 s  |  Brazo 28.806 s"
+T1-04,perfil,llegada-coordinada,1,corregir,133.3111,La rodilla termina de extenderse después de soltar,corregir,133.3111,La rodilla termina de extenderse después de soltar,corregir,133.3,La rodilla termina de extenderse después de soltar
+T1-04,perfil,liberacion-frente,1,ok,11.9237,La muñeca supera la frente estimada,ok,11.9237,La muñeca supera la frente estimada,ok,13.6596,La muñeca supera la frente estimada
+T1-04,perfil,tronco-quebrado,1,ok,-1.3,"Dentro del rango
+Cuadro 1760 (29.343 s)",ok,-1.3,"Dentro del rango
+Cuadro 1760 (29.343 s)",ok,-2.9,"Dentro del rango
+Cuadro 1761 (29.360 s)"
+T1-04,perfil,cuerpo-inclinado,1,ok,6.7,"Dentro del rango
+Cuadro 1752 (29.210 s)",ok,6.7,"Dentro del rango
+Cuadro 1752 (29.210 s)",ok,6.8,"Dentro del rango
+Cuadro 1753 (29.227 s)"
+T1-04,perfil,pie-adelantado,1,corregir,7.4,"Pie de tiro muy adelantado
+Cuadro 1736 (28.943 s)",corregir,7.4,"Pie de tiro muy adelantado
+Cuadro 1736 (28.943 s)",corregir,7.4,"Pie de tiro muy adelantado
+Cuadro 1737 (28.960 s)"
+T1-04,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-04,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,rodilla,1,ok,114.3027,Dentro del rango,ok,114.3027,Dentro del rango,ok,114.3027,Dentro del rango
+T2-05,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T2-05,perfil,codo-armado,1,ok,70.3,Dentro del rango,ok,75.4,Dentro del rango,ok,75.4,Dentro del rango
+T2-05,perfil,codo-estirado,1,ok,166.0,Dentro del rango,ok,166.0,Dentro del rango,ok,166.0,Dentro del rango
+T2-05,perfil,hombro-90,1,corregir,106.6,Bajá un poco el codo al arrancar,corregir,106.6,Bajá un poco el codo al arrancar,corregir,106.6,Bajá un poco el codo al arrancar
+T2-05,perfil,brazo-final,1,ok,56.0,Dentro del rango,ok,56.0,Dentro del rango,ok,56.0,Dentro del rango
+T2-05,perfil,arranque-coordinado,1,prueba,395.4078,"Sobre 200 ms
+Rodilla 31.847 s  |  Tronco 31.824 s  |  Brazo 31.452 s",prueba,395.4078,"Sobre 200 ms
+Rodilla 31.847 s  |  Tronco 31.824 s  |  Brazo 31.452 s",prueba,395.4078,"Sobre 200 ms
+Rodilla 31.847 s  |  Tronco 31.824 s  |  Brazo 31.452 s"
+T2-05,perfil,llegada-coordinada,1,ok,99.9889,La rodilla y la suelta llegan coordinadas,corregir,166.6333,La rodilla termina de extenderse después de soltar,corregir,166.6333,La rodilla termina de extenderse después de soltar
+T2-05,perfil,liberacion-frente,1,ok,10.1407,La muñeca supera la frente estimada,ok,7.0651,La muñeca supera la frente estimada,ok,7.0651,La muñeca supera la frente estimada
+T2-05,perfil,tronco-quebrado,1,ok,1.2,"Dentro del rango
+Cuadro 1932 (32.193 s)",ok,1.2,"Dentro del rango
+Cuadro 1932 (32.193 s)",ok,1.2,"Dentro del rango
+Cuadro 1932 (32.193 s)"
+T2-05,perfil,cuerpo-inclinado,1,ok,7.1,"Dentro del rango
+Cuadro 1920 (31.993 s)",ok,7.1,"Dentro del rango
+Cuadro 1920 (31.993 s)",ok,7.1,"Dentro del rango
+Cuadro 1920 (31.993 s)"
+T2-05,perfil,pie-adelantado,1,corregir,8.1,"Pie de tiro muy adelantado
+Cuadro 1908 (31.793 s)",corregir,8.1,"Pie de tiro muy adelantado
+Cuadro 1908 (31.793 s)",corregir,8.1,"Pie de tiro muy adelantado
+Cuadro 1908 (31.793 s)"
+T2-05,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-05,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,rodilla,1,NA,98.1183,La lectura cambia al cruzar el limite del rango,NA,98.1183,La lectura cambia al cruzar el limite del rango,NA,98.1183,La lectura cambia al cruzar el limite del rango
+T3-06,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T3-06,perfil,codo-armado,1,corregir,51.5,Codo muy cerrado,corregir,51.5,Codo muy cerrado,corregir,51.5,Codo muy cerrado
+T3-06,perfil,codo-estirado,1,corregir,157.2,Brazo corto,ok,161.4,Dentro del rango,ok,161.4,Dentro del rango
+T3-06,perfil,hombro-90,1,corregir,101.0,Bajá un poco el codo al arrancar,corregir,101.0,Bajá un poco el codo al arrancar,corregir,101.0,Bajá un poco el codo al arrancar
+T3-06,perfil,brazo-final,1,ok,52.0,Dentro del rango,ok,49.2,Dentro del rango,ok,49.2,Dentro del rango
+T3-06,perfil,arranque-coordinado,1,prueba,257.757,"Sobre 200 ms
+Rodilla 37.307 s  |  Tronco 37.218 s  |  Brazo 37.049 s",prueba,257.757,"Sobre 200 ms
+Rodilla 37.307 s  |  Tronco 37.218 s  |  Brazo 37.049 s",prueba,257.757,"Sobre 200 ms
+Rodilla 37.307 s  |  Tronco 37.218 s  |  Brazo 37.049 s"
+T3-06,perfil,llegada-coordinada,1,ok,-33.3444,La rodilla y la suelta llegan coordinadas,ok,99.9667,La rodilla y la suelta llegan coordinadas,corregir,133.3,La rodilla termina de extenderse después de soltar
+T3-06,perfil,liberacion-frente,1,ok,10.4583,La muñeca supera la frente estimada,ok,7.2227,La muñeca supera la frente estimada,ok,5.4617,La muñeca supera la frente estimada
+T3-06,perfil,tronco-quebrado,1,ok,-2.3,"Dentro del rango
+Cuadro 2261 (37.675 s)",ok,-2.3,"Dentro del rango
+Cuadro 2261 (37.675 s)",ok,-2.3,"Dentro del rango
+Cuadro 2261 (37.675 s)"
+T3-06,perfil,cuerpo-inclinado,1,ok,5.3,"Dentro del rango
+Cuadro 2227 (37.108 s)",ok,5.3,"Dentro del rango
+Cuadro 2227 (37.108 s)",ok,5.3,"Dentro del rango
+Cuadro 2227 (37.108 s)"
+T3-06,perfil,pie-adelantado,1,ok,4.7,"Dentro del rango
+Cuadro 2231 (37.175 s)",ok,4.7,"Dentro del rango
+Cuadro 2231 (37.175 s)",ok,4.7,"Dentro del rango
+Cuadro 2231 (37.175 s)"
+T3-06,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-06,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,rodilla,1,corregir,95.739,Baja mucho,corregir,95.739,Baja mucho,corregir,95.739,Baja mucho
+T4-05,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T4-05,perfil,codo-armado,1,ok,62.0,Dentro del rango,ok,62.0,Dentro del rango,ok,62.0,Dentro del rango
+T4-05,perfil,codo-estirado,1,ok,167.1,Dentro del rango,ok,164.4,Dentro del rango,ok,163.5,Dentro del rango
+T4-05,perfil,hombro-90,1,corregir,110.8,Bajá un poco el codo al arrancar,corregir,110.8,Bajá un poco el codo al arrancar,corregir,110.8,Bajá un poco el codo al arrancar
+T4-05,perfil,brazo-final,1,corregir,60.7,Terminá con el brazo un poco más bajo,corregir,63.4,Terminá con el brazo un poco más bajo,corregir,61.2,Terminá con el brazo un poco más bajo
+T4-05,perfil,arranque-coordinado,1,prueba,356.7713,"Sobre 200 ms
+Rodilla 37.841 s  |  Tronco 37.720 s  |  Brazo 37.484 s",prueba,362.1635,"Sobre 200 ms
+Rodilla 37.834 s  |  Tronco 37.715 s  |  Brazo 37.472 s",prueba,362.1635,"Sobre 200 ms
+Rodilla 37.834 s  |  Tronco 37.715 s  |  Brazo 37.472 s"
+T4-05,perfil,llegada-coordinada,1,ok,33.3222,La rodilla y la suelta llegan coordinadas,corregir,133.3,La rodilla termina de extenderse después de soltar,corregir,166.6333,La rodilla termina de extenderse después de soltar
+T4-05,perfil,liberacion-frente,1,ok,15.2934,La muñeca supera la frente estimada,ok,11.7747,La muñeca supera la frente estimada,ok,8.7476,La muñeca supera la frente estimada
+T4-05,perfil,tronco-quebrado,1,corregir,-8.0,"Tronco hacia atras
+Cuadro 2295 (38.241 s)",corregir,-7.7,"Tronco hacia atras
+Cuadro 2292 (38.191 s)",corregir,-7.7,"Tronco hacia atras
+Cuadro 2292 (38.191 s)"
+T4-05,perfil,cuerpo-inclinado,1,ok,6.8,"Dentro del rango
+Cuadro 2253 (37.541 s)",ok,6.7,"Dentro del rango
+Cuadro 2254 (37.558 s)",ok,6.7,"Dentro del rango
+Cuadro 2254 (37.558 s)"
+T4-05,perfil,pie-adelantado,1,ok,4.4,"Dentro del rango
+Cuadro 2263 (37.708 s)",ok,4.2,"Dentro del rango
+Cuadro 2266 (37.758 s)",ok,4.2,"Dentro del rango
+Cuadro 2266 (37.758 s)"
+T4-05,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-05,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,rodilla,1,ok,106.2109,Dentro del rango,ok,106.2109,Dentro del rango,ok,106.2109,Dentro del rango
+T5-07,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T5-07,perfil,codo-armado,1,NA,,No se pudo medir el inicio del lanzamiento,ok,58.6,Dentro del rango,corregir,106.8,Codo muy abierto
+T5-07,perfil,codo-estirado,1,ok,176.5,Dentro del rango,ok,176.5,Dentro del rango,corregir,75.4,Brazo corto
+T5-07,perfil,hombro-90,1,NA,,No se distingue el inicio del lanzamiento,corregir,69.1,Subí un poco el codo al arrancar,NA,,No se distingue el inicio del lanzamiento
+T5-07,perfil,brazo-final,1,corregir,31.2,Terminá con el brazo un poco más alto,corregir,31.2,Terminá con el brazo un poco más alto,corregir,-61.7,Terminá con el brazo un poco más alto
+T5-07,perfil,arranque-coordinado,1,prueba,44.5609,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 52.443 s  |  Tronco 52.439 s  |  Brazo 52.484 s",prueba,54.633,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 52.448 s  |  Tronco 52.436 s  |  Brazo 52.490 s",prueba,331.1052,"Sobre 200 ms. Cambia con la cadencia
+Rodilla 52.446 s  |  Tronco 52.435 s  |  Brazo 52.115 s"
+T5-07,perfil,llegada-coordinada,1,corregir,199.9667,La rodilla termina de extenderse después de soltar,ok,99.9778,La rodilla y la suelta llegan coordinadas,corregir,333.2333,La rodilla termina de extenderse después de soltar
+T5-07,perfil,liberacion-frente,1,corregir,-22.0306,La muñeca no supera la frente estimada,corregir,-3.8303,La muñeca no supera la frente estimada,corregir,-45.4708,La muñeca no supera la frente estimada
+T5-07,perfil,tronco-quebrado,1,corregir,6.3,"Tronco hacia adelante
+Cuadro 3169 (52.805 s)",corregir,7.2,"Tronco hacia adelante
+Cuadro 3168 (52.788 s)",corregir,7.2,"Tronco hacia adelante
+Cuadro 3168 (52.788 s)"
+T5-07,perfil,cuerpo-inclinado,1,corregir,12.1,"Cuerpo hacia adelante
+Cuadro 3157 (52.605 s)",corregir,13.0,"Cuerpo hacia adelante
+Cuadro 3162 (52.688 s)",corregir,10.5,"Cuerpo hacia adelante
+Cuadro 3148 (52.455 s)"
+T5-07,perfil,pie-adelantado,1,ok,4.2,"Dentro del rango
+Cuadro 3143 (52.372 s)",ok,4.2,"Dentro del rango
+Cuadro 3144 (52.389 s)",ok,4.2,"Dentro del rango
+Cuadro 3144 (52.389 s)"
+T5-07,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-07,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,rodilla,1,corregir,91.1982,Baja mucho,corregir,91.1982,Baja mucho,corregir,91.1982,Baja mucho
+T6-08,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T6-08,perfil,codo-armado,1,corregir,43.7,Codo muy cerrado,corregir,43.7,Codo muy cerrado,corregir,43.7,Codo muy cerrado
+T6-08,perfil,codo-estirado,1,ok,163.8,Dentro del rango,ok,163.8,Dentro del rango,ok,163.8,Dentro del rango
+T6-08,perfil,hombro-90,1,corregir,76.4,Subí un poco el codo al arrancar,corregir,76.4,Subí un poco el codo al arrancar,corregir,76.4,Subí un poco el codo al arrancar
+T6-08,perfil,brazo-final,1,ok,46.4,Dentro del rango,ok,46.4,Dentro del rango,ok,46.4,Dentro del rango
+T6-08,perfil,arranque-coordinado,1,prueba,241.1689,"Sobre 200 ms
+Rodilla 56.712 s  |  Tronco 56.615 s  |  Brazo 56.471 s",prueba,238.9981,"Sobre 200 ms
+Rodilla 56.707 s  |  Tronco 56.616 s  |  Brazo 56.468 s",prueba,239.11,"Sobre 200 ms
+Rodilla 56.708 s  |  Tronco 56.617 s  |  Brazo 56.468 s"
+T6-08,perfil,llegada-coordinada,1,corregir,199.9556,La rodilla termina de extenderse después de soltar,corregir,299.9222,La rodilla termina de extenderse después de soltar,corregir,366.5556,La rodilla termina de extenderse después de soltar
+T6-08,perfil,liberacion-frente,1,ok,10.4007,La muñeca supera la frente estimada,ok,3.9084,La muñeca supera la frente estimada,corregir,-7.3064,La muñeca no supera la frente estimada
+T6-08,perfil,tronco-quebrado,1,ok,-4.4,"Dentro del rango
+Cuadro 3427 (57.103 s)",ok,-4.1,"Dentro del rango
+Cuadro 3428 (57.120 s)",ok,-4.1,"Dentro del rango
+Cuadro 3428 (57.120 s)"
+T6-08,perfil,cuerpo-inclinado,1,corregir,8.9,"Cuerpo hacia adelante
+Cuadro 3391 (56.503 s)",corregir,8.8,"Cuerpo hacia adelante
+Cuadro 3390 (56.487 s)",corregir,8.8,"Cuerpo hacia adelante
+Cuadro 3390 (56.487 s)"
+T6-08,perfil,pie-adelantado,1,corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 3399 (56.637 s)",corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 3398 (56.620 s)",corregir,8.6,"Pie de tiro muy adelantado
+Cuadro 3398 (56.620 s)"
+T6-08,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-08,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,rodilla,1,ok,112.7902,Dentro del rango,ok,112.7902,Dentro del rango,ok,112.7902,Dentro del rango
+T1-06,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T1-06,perfil,codo-armado,1,ok,73.3,Dentro del rango,ok,73.3,Dentro del rango,ok,73.3,Dentro del rango
+T1-06,perfil,codo-estirado,1,corregir,148.7,Brazo corto,ok,165.7,Dentro del rango,ok,165.7,Dentro del rango
+T1-06,perfil,hombro-90,1,ok,97.8,Dentro del rango,ok,97.8,Dentro del rango,ok,97.8,Dentro del rango
+T1-06,perfil,brazo-final,1,ok,57.0,Dentro del rango,ok,58.9,Dentro del rango,ok,58.9,Dentro del rango
+T1-06,perfil,arranque-coordinado,1,prueba,149.7551,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 43.628 s  |  Tronco 43.635 s  |  Brazo 43.485 s",prueba,130.5935,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 43.621 s  |  Tronco 43.578 s  |  Brazo 43.490 s",prueba,149.7551,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 43.628 s  |  Tronco 43.635 s  |  Brazo 43.485 s"
+T1-06,perfil,llegada-coordinada,1,ok,66.6556,La rodilla y la suelta llegan coordinadas,corregir,133.3,La rodilla termina de extenderse después de soltar,corregir,133.3,La rodilla termina de extenderse después de soltar
+T1-06,perfil,liberacion-frente,1,ok,13.4308,La muñeca supera la frente estimada,ok,11.3955,La muñeca supera la frente estimada,ok,11.6836,La muñeca supera la frente estimada
+T1-06,perfil,tronco-quebrado,1,ok,-2.3,"Dentro del rango
+Cuadro 2637 (43.956 s)",ok,-1.0,"Dentro del rango
+Cuadro 2636 (43.940 s)",ok,-2.3,"Dentro del rango
+Cuadro 2637 (43.956 s)"
+T1-06,perfil,cuerpo-inclinado,1,corregir,8.2,"Cuerpo hacia adelante
+Cuadro 2631 (43.856 s)",corregir,8.1,"Cuerpo hacia adelante
+Cuadro 2628 (43.806 s)",corregir,8.1,"Cuerpo hacia adelante
+Cuadro 2629 (43.823 s)"
+T1-06,perfil,pie-adelantado,1,corregir,11.2,"Pie de tiro muy adelantado
+Cuadro 2613 (43.557 s)",corregir,11.2,"Pie de tiro muy adelantado
+Cuadro 2612 (43.540 s)",corregir,11.2,"Pie de tiro muy adelantado
+Cuadro 2613 (43.557 s)"
+T1-06,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-06,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,rodilla,1,ok,118.9346,Dentro del rango,ok,118.9346,Dentro del rango,ok,118.9346,Dentro del rango
+T2-08,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T2-08,perfil,codo-armado,1,ok,74.4,Dentro del rango,ok,74.4,Dentro del rango,ok,74.4,Dentro del rango
+T2-08,perfil,codo-estirado,1,ok,162.5,Dentro del rango,ok,171.2,Dentro del rango,ok,162.5,Dentro del rango
+T2-08,perfil,hombro-90,1,NA,,No se distingue el inicio del lanzamiento,ok,97.4,Dentro del rango,NA,,No se distingue el inicio del lanzamiento
+T2-08,perfil,brazo-final,1,corregir,41.6,Terminá con el brazo un poco más alto,ok,50.7,Dentro del rango,corregir,41.6,Terminá con el brazo un poco más alto
+T2-08,perfil,arranque-coordinado,1,prueba,339.5732,"Sobre 200 ms
+Rodilla 56.004 s  |  Tronco 55.997 s  |  Brazo 55.665 s",prueba,340.0095,"Sobre 200 ms
+Rodilla 56.005 s  |  Tronco 55.976 s  |  Brazo 55.665 s",prueba,339.0108,"Sobre 200 ms. Cambia con la cadencia
+Rodilla 56.004 s  |  Tronco 55.975 s  |  Brazo 55.665 s"
+T2-08,perfil,llegada-coordinada,1,corregir,333.2556,La rodilla termina de extenderse después de soltar,corregir,333.2667,La rodilla termina de extenderse después de soltar,NA,,La rodilla sigue extendiéndose al final
+T2-08,perfil,liberacion-frente,1,corregir,-0.9911,La muñeca no supera la frente estimada,ok,4.697,La muñeca supera la frente estimada,corregir,-8.0106,La muñeca no supera la frente estimada
+T2-08,perfil,tronco-quebrado,1,corregir,-5.1,"Tronco hacia atras
+Cuadro 3387 (56.437 s)",ok,-4.0,"Dentro del rango
+Cuadro 3390 (56.487 s)",NA,,La rodilla sigue extendiéndose al final
+T2-08,perfil,cuerpo-inclinado,1,corregir,8.2,"Cuerpo hacia adelante
+Cuadro 3367 (56.104 s)",corregir,8.5,"Cuerpo hacia adelante
+Cuadro 3368 (56.120 s)",ok,7.3,"Dentro del rango
+Cuadro 3364 (56.054 s)"
+T2-08,perfil,pie-adelantado,1,corregir,7.3,"Pie de tiro muy adelantado
+Cuadro 3357 (55.937 s)",corregir,7.5,"Pie de tiro muy adelantado
+Cuadro 3358 (55.954 s)",corregir,7.5,"Pie de tiro muy adelantado
+Cuadro 3358 (55.954 s)"
+T2-08,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T2-08,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,rodilla,1,NA,97.6332,La lectura cambia al cruzar el limite del rango,NA,97.6332,La lectura cambia al cruzar el limite del rango,NA,97.6332,La lectura cambia al cruzar el limite del rango
+T3-09,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T3-09,perfil,codo-armado,1,corregir,54.9,Codo muy cerrado,corregir,54.9,Codo muy cerrado,corregir,54.9,Codo muy cerrado
+T3-09,perfil,codo-estirado,1,corregir,155.6,Brazo corto,corregir,155.6,Brazo corto,corregir,155.6,Brazo corto
+T3-09,perfil,hombro-90,1,corregir,101.0,Bajá un poco el codo al arrancar,corregir,101.0,Bajá un poco el codo al arrancar,corregir,101.0,Bajá un poco el codo al arrancar
+T3-09,perfil,brazo-final,1,ok,55.2,Dentro del rango,ok,55.2,Dentro del rango,ok,55.2,Dentro del rango
+T3-09,perfil,arranque-coordinado,1,prueba,287.6308,"Sobre 200 ms
+Rodilla 58.051 s  |  Tronco 57.981 s  |  Brazo 57.764 s",prueba,287.6308,"Sobre 200 ms
+Rodilla 58.051 s  |  Tronco 57.981 s  |  Brazo 57.764 s",prueba,279.8248,"Sobre 200 ms
+Rodilla 58.045 s  |  Tronco 57.991 s  |  Brazo 57.765 s"
+T3-09,perfil,llegada-coordinada,1,ok,66.6556,La rodilla y la suelta llegan coordinadas,corregir,166.6222,La rodilla termina de extenderse después de soltar,corregir,199.9333,La rodilla termina de extenderse después de soltar
+T3-09,perfil,liberacion-frente,1,ok,10.0804,La muñeca supera la frente estimada,ok,9.7839,La muñeca supera la frente estimada,ok,8.6002,La muñeca supera la frente estimada
+T3-09,perfil,tronco-quebrado,1,corregir,-6.7,"Tronco hacia atras
+Cuadro 3509 (58.470 s)",corregir,-6.7,"Tronco hacia atras
+Cuadro 3509 (58.470 s)",ok,-4.9,"Dentro del rango
+Cuadro 3510 (58.486 s)"
+T3-09,perfil,cuerpo-inclinado,1,ok,7.4,"Dentro del rango
+Cuadro 3469 (57.803 s)",ok,7.4,"Dentro del rango
+Cuadro 3469 (57.803 s)",ok,7.2,"Dentro del rango
+Cuadro 3470 (57.820 s)"
+T3-09,perfil,pie-adelantado,1,ok,5.1,"Dentro del rango
+Cuadro 3477 (57.936 s)",ok,5.1,"Dentro del rango
+Cuadro 3477 (57.936 s)",ok,5.1,"Dentro del rango
+Cuadro 3478 (57.953 s)"
+T3-09,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T3-09,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,rodilla,1,corregir,92.3283,Baja mucho,corregir,92.3283,Baja mucho,corregir,92.3283,Baja mucho
+T4-09,perfil,muneca,1,prueba,8.1658,"Carga +50.2 grados · cuadro 4431
+Variación vecina 36.8 grados",prueba,-5.328,"Carga +48.8 grados · cuadro 4419
+Variación vecina 3.4 grados",NA,,Faltan cuadros claros de la muñeca en la carga
+T4-09,perfil,codo-armado,1,ok,85.9,Dentro del rango,ok,84.6,Dentro del rango,ok,84.6,Dentro del rango
+T4-09,perfil,codo-estirado,1,ok,161.2,Dentro del rango,ok,161.2,Dentro del rango,ok,161.2,Dentro del rango
+T4-09,perfil,hombro-90,1,corregir,149.0,Bajá un poco el codo al arrancar,corregir,149.0,Bajá un poco el codo al arrancar,corregir,149.0,Bajá un poco el codo al arrancar
+T4-09,perfil,brazo-final,1,ok,56.8,Dentro del rango,ok,56.8,Dentro del rango,ok,56.8,Dentro del rango
+T4-09,perfil,arranque-coordinado,1,prueba,300.7921,"Sobre 200 ms
+Rodilla 73.478 s  |  Tronco 73.326 s  |  Brazo 73.177 s",prueba,295.0382,"Sobre 200 ms
+Rodilla 73.472 s  |  Tronco 73.318 s  |  Brazo 73.177 s",prueba,300.7921,"Sobre 200 ms
+Rodilla 73.478 s  |  Tronco 73.326 s  |  Brazo 73.177 s"
+T4-09,perfil,llegada-coordinada,1,corregir,-199.9778,La rodilla termina de extenderse antes de soltar,corregir,-133.3333,La rodilla termina de extenderse antes de soltar,ok,-99.9778,La rodilla y la suelta llegan coordinadas
+T4-09,perfil,liberacion-frente,1,ok,15.8585,La muñeca supera la frente estimada,ok,17.0777,La muñeca supera la frente estimada,ok,14.2868,La muñeca supera la frente estimada
+T4-09,perfil,tronco-quebrado,1,corregir,-7.5,"Tronco hacia atras
+Cuadro 4423 (73.699 s)",corregir,-7.6,"Tronco hacia atras
+Cuadro 4424 (73.716 s)",corregir,-7.5,"Tronco hacia atras
+Cuadro 4423 (73.699 s)"
+T4-09,perfil,cuerpo-inclinado,1,ok,5.6,"Dentro del rango
+Cuadro 4393 (73.199 s)",ok,6.5,"Dentro del rango
+Cuadro 4416 (73.583 s)",ok,5.6,"Dentro del rango
+Cuadro 4393 (73.199 s)"
+T4-09,perfil,pie-adelantado,1,corregir,3.2,"Pie de tiro poco adelantado
+Cuadro 4403 (73.366 s)",corregir,3.3,"Pie de tiro poco adelantado
+Cuadro 4404 (73.383 s)",corregir,3.2,"Pie de tiro poco adelantado
+Cuadro 4403 (73.366 s)"
+T4-09,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T4-09,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,rodilla,1,ok,122.414,Dentro del rango,ok,122.414,Dentro del rango,ok,122.414,Dentro del rango
+T5-10,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T5-10,perfil,codo-armado,1,ok,62.1,Dentro del rango,ok,62.1,Dentro del rango,ok,62.1,Dentro del rango
+T5-10,perfil,codo-estirado,1,ok,173.6,Dentro del rango,ok,173.6,Dentro del rango,ok,173.6,Dentro del rango
+T5-10,perfil,hombro-90,1,ok,82.1,Dentro del rango,ok,82.1,Dentro del rango,ok,82.1,Dentro del rango
+T5-10,perfil,brazo-final,1,ok,45.0,Dentro del rango,ok,45.0,Dentro del rango,ok,45.0,Dentro del rango
+T5-10,perfil,arranque-coordinado,1,prueba,178.5315,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 71.707 s  |  Tronco 71.664 s  |  Brazo 71.529 s",prueba,173.944,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 71.699 s  |  Tronco 71.650 s  |  Brazo 71.525 s",prueba,173.944,"Hasta 200 ms. Cambia con la cadencia
+Rodilla 71.699 s  |  Tronco 71.650 s  |  Brazo 71.525 s"
+T5-10,perfil,llegada-coordinada,1,corregir,199.9667,La rodilla termina de extenderse después de soltar,corregir,133.3,La rodilla termina de extenderse después de soltar,corregir,133.3,La rodilla termina de extenderse después de soltar
+T5-10,perfil,liberacion-frente,1,ok,6.2364,La muñeca supera la frente estimada,ok,2.9619,La muñeca supera la frente estimada,ok,2.9619,La muñeca supera la frente estimada
+T5-10,perfil,tronco-quebrado,1,ok,-2.0,"Dentro del rango
+Cuadro 4327 (72.101 s)",ok,1.6,"Dentro del rango
+Cuadro 4322 (72.017 s)",ok,1.6,"Dentro del rango
+Cuadro 4322 (72.017 s)"
+T5-10,perfil,cuerpo-inclinado,1,corregir,8.6,"Cuerpo hacia adelante
+Cuadro 4313 (71.867 s)",corregir,8.4,"Cuerpo hacia adelante
+Cuadro 4310 (71.817 s)",corregir,8.4,"Cuerpo hacia adelante
+Cuadro 4310 (71.817 s)"
+T5-10,perfil,pie-adelantado,1,corregir,8.0,"Pie de tiro muy adelantado
+Cuadro 4299 (71.634 s)",corregir,8.3,"Pie de tiro muy adelantado
+Cuadro 4298 (71.617 s)",corregir,8.3,"Pie de tiro muy adelantado
+Cuadro 4298 (71.617 s)"
+T5-10,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T5-10,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,rodilla,1,corregir,88.1402,Baja mucho,corregir,88.1402,Baja mucho,corregir,88.1402,Baja mucho
+T6-09,perfil,muneca,1,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga,NA,,Faltan cuadros claros de la muñeca en la carga
+T6-09,perfil,codo-armado,1,corregir,45.9,Codo muy cerrado,corregir,45.9,Codo muy cerrado,corregir,45.9,Codo muy cerrado
+T6-09,perfil,codo-estirado,1,ok,163.7,Dentro del rango,ok,163.7,Dentro del rango,ok,163.7,Dentro del rango
+T6-09,perfil,hombro-90,1,ok,95.7,Dentro del rango,ok,95.7,Dentro del rango,ok,95.7,Dentro del rango
+T6-09,perfil,brazo-final,1,ok,50.5,Dentro del rango,ok,50.5,Dentro del rango,ok,50.5,Dentro del rango
+T6-09,perfil,arranque-coordinado,1,prueba,235.3773,"Sobre 200 ms
+Rodilla 65.314 s  |  Tronco 65.215 s  |  Brazo 65.078 s",prueba,236.8177,"Sobre 200 ms
+Rodilla 65.315 s  |  Tronco 65.218 s  |  Brazo 65.078 s",prueba,234.2974,"Sobre 200 ms
+Rodilla 65.310 s  |  Tronco 65.220 s  |  Brazo 65.076 s"
+T6-09,perfil,llegada-coordinada,1,corregir,366.5778,La rodilla termina de extenderse después de soltar,corregir,333.2556,La rodilla termina de extenderse después de soltar,corregir,299.9222,La rodilla termina de extenderse después de soltar
+T6-09,perfil,liberacion-frente,1,corregir,-0.4433,La muñeca no supera la frente estimada,ok,3.9963,La muñeca supera la frente estimada,ok,8.3758,La muñeca supera la frente estimada
+T6-09,perfil,tronco-quebrado,1,corregir,-5.5,"Tronco hacia atras
+Cuadro 3947 (65.768 s)",corregir,-5.5,"Tronco hacia atras
+Cuadro 3947 (65.768 s)",corregir,-5.2,"Tronco hacia atras
+Cuadro 3948 (65.785 s)"
+T6-09,perfil,cuerpo-inclinado,1,corregir,10.9,"Cuerpo hacia adelante
+Cuadro 3907 (65.101 s)",corregir,10.9,"Cuerpo hacia adelante
+Cuadro 3907 (65.101 s)",corregir,10.8,"Cuerpo hacia adelante
+Cuadro 3908 (65.118 s)"
+T6-09,perfil,pie-adelantado,1,corregir,7.9,"Pie de tiro muy adelantado
+Cuadro 3915 (65.235 s)",corregir,7.9,"Pie de tiro muy adelantado
+Cuadro 3915 (65.235 s)",corregir,7.8,"Pie de tiro muy adelantado
+Cuadro 3914 (65.218 s)"
+T6-09,perfil,codo-cuerpo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,antebrazo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,brazo-aro,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,apertura-pies,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,dedos-separados,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,dedo-medio,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T6-09,perfil,mano-apoyo,0,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás,NA,,Requiere una vista desde atrás
+T1-02,atras,rodilla,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,muneca,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,codo-armado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,codo-estirado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,hombro-90,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,brazo-final,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,arranque-coordinado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,llegada-coordinada,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,liberacion-frente,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,tronco-quebrado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,cuerpo-inclinado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,pie-adelantado,0,NA,,Requiere una vista de perfil,,,,NA,,Requiere una vista de perfil
+T1-02,atras,codo-cuerpo,1,corregir,12.4,Codo abierto,,,,corregir,12.4,Codo abierto
+T1-02,atras,antebrazo,1,NA,,No se distingue el inicio del lanzamiento,,,,NA,,No se distingue el inicio del lanzamiento
+T1-02,atras,brazo-aro,1,ok,4.5,Dentro del rango,,,,ok,1.0,Dentro del rango
+T1-02,atras,apertura-pies,1,NA,,Falta una vista que permita verificar talón y punta de ambos pies,,,,NA,,Falta una vista que permita verificar talón y punta de ambos pies
+T1-02,atras,dedos-separados,1,NA,,No se distingue el inicio del lanzamiento,,,,NA,,No se distingue el inicio del lanzamiento
+T1-02,atras,dedo-medio,1,NA,,No se distingue el inicio del lanzamiento,,,,NA,,No se distingue el inicio del lanzamiento
+T1-02,atras,mano-apoyo,1,NA,,No se distingue el inicio del lanzamiento,,,,NA,,No se distingue el inicio del lanzamiento
+T2-02,atras,rodilla,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,muneca,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,codo-armado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,codo-estirado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,hombro-90,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,brazo-final,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,arranque-coordinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,llegada-coordinada,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,liberacion-frente,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,tronco-quebrado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,cuerpo-inclinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,pie-adelantado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T2-02,atras,codo-cuerpo,1,ok,-4.7,Dentro del rango,ok,-4.7,Dentro del rango,ok,-4.7,Dentro del rango
+T2-02,atras,antebrazo,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T2-02,atras,brazo-aro,1,corregir,-25.0,Brazo termina hacia adentro,corregir,-25.0,Brazo termina hacia adentro,corregir,-25.0,Brazo termina hacia adentro
+T2-02,atras,apertura-pies,1,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies
+T2-02,atras,dedos-separados,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T2-02,atras,dedo-medio,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T2-02,atras,mano-apoyo,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T4-05,atras,rodilla,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,muneca,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,codo-armado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,codo-estirado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,hombro-90,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,brazo-final,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,arranque-coordinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,llegada-coordinada,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,liberacion-frente,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,tronco-quebrado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,cuerpo-inclinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,pie-adelantado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T4-05,atras,codo-cuerpo,1,corregir,19.7,Codo abierto,corregir,19.7,Codo abierto,corregir,19.7,Codo abierto
+T4-05,atras,antebrazo,1,corregir,-47.4,Antebrazo hacia adentro,corregir,-47.4,Antebrazo hacia adentro,corregir,-49.9,Antebrazo hacia adentro
+T4-05,atras,brazo-aro,1,corregir,-12.4,Brazo termina hacia adentro,ok,-4.8,Dentro del rango,ok,-3.1,Dentro del rango
+T4-05,atras,apertura-pies,1,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies
+T4-05,atras,dedos-separados,1,NA,,Las puntas no se distinguen en los tres cuadros,NA,,Las puntas no se distinguen en los tres cuadros,NA,,Las puntas no se distinguen en los tres cuadros
+T4-05,atras,dedo-medio,1,NA,,La punta del medio o la pelota quedan ambiguas,NA,,La punta del medio o la pelota quedan ambiguas,NA,,La punta del medio o la pelota quedan ambiguas
+T4-05,atras,mano-apoyo,1,prueba,1.2254,"Cuadro 1985
+Variación vecina 0.05 radios",prueba,1.2254,"Cuadro 1985
+Variación vecina 0.05 radios",NA,,La palma de apoyo o la pelota quedan ambiguas
+T6-08,atras,rodilla,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,muneca,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,codo-armado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,codo-estirado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,hombro-90,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,brazo-final,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,arranque-coordinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,llegada-coordinada,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,liberacion-frente,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,tronco-quebrado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,cuerpo-inclinado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,pie-adelantado,0,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil,NA,,Requiere una vista de perfil
+T6-08,atras,codo-cuerpo,1,ok,5.4,Dentro del rango,ok,5.4,Dentro del rango,ok,5.4,Dentro del rango
+T6-08,atras,antebrazo,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T6-08,atras,brazo-aro,1,corregir,-17.5,Brazo termina hacia adentro,corregir,-17.5,Brazo termina hacia adentro,corregir,-14.8,Brazo termina hacia adentro
+T6-08,atras,apertura-pies,1,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies,NA,,Falta una vista que permita verificar talón y punta de ambos pies
+T6-08,atras,dedos-separados,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T6-08,atras,dedo-medio,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento
+T6-08,atras,mano-apoyo,1,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento,NA,,No se distingue el inicio del lanzamiento

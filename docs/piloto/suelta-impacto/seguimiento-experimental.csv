@@ -1,0 +1,23 @@
+tiro,vista,muestra,clip_desde,clip_hasta_inclusive,cuadro_revisado,cuadro_regla_anterior,cuadro_anterior_umbral_bajo,cuadro_automatico,error_cuadros,respaldo
+T1-02,perfil,desarrollo,723,866,823,823,823,823,0,contacto y vuelo
+T2-02,perfil,desarrollo,483,656,598,,598,598,0,contacto y vuelo
+T3-02,perfil,desarrollo,441,617,562,,,562,0,contacto y vuelo
+T5-01,perfil,desarrollo,159,338,287,287,287,287,0,contacto y vuelo
+T5-04,perfil,desarrollo,1485,1646,1587,1588,1588,1588,1,contacto y vuelo
+T6-06,perfil,desarrollo,2224,2388,2332,,,2332,0,vuelo y elevación de muñeca
+T1-04,perfil,reserva,1629,1796,1752,1753,1753,1753,1,contacto y vuelo
+T2-05,perfil,reserva,1791,1988,1922,1922,1922,1922,0,contacto y vuelo
+T3-06,perfil,reserva,2164,2316,2255,,,2257,2,vuelo y elevación de muñeca
+T4-05,perfil,reserva,2182,2337,2284,,,2285,1,contacto y vuelo
+T5-07,perfil,reserva,3034,3219,3162,,,3162,0,contacto y vuelo
+T6-08,perfil,reserva,3280,3468,3410,,,3409,-1,vuelo y elevación de muñeca
+T1-06,perfil,adicional,2534,2677,2628,2628,2628,2628,0,contacto y vuelo
+T2-08,perfil,adicional,3256,3429,3370,,,3370,0,contacto y vuelo
+T3-09,perfil,adicional,3382,3558,3499,,3499,3499,0,contacto y vuelo
+T4-09,perfil,adicional,4300,4479,4432,,4432,4432,0,contacto y vuelo
+T5-10,perfil,adicional,4216,4377,4314,4314,4314,4314,0,contacto y vuelo
+T6-09,perfil,adicional,3814,3978,3927,,,3926,-1,vuelo y elevación de muñeca
+T1-02,atras,desarrollo,579,722,,,,,,Sin separación única respaldada
+T2-02,atras,desarrollo,507,680,618,,618,618,0,contacto y vuelo
+T4-05,atras,reserva,1880,2056,1989,,,1990,1,contacto y vuelo
+T6-08,atras,reserva,3373,3552,3504,,,3504,0,contacto y vuelo

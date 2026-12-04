@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* VOICE: página de producto, segura y calma; frases cortas que se dicen en voz alta.
-   IDEA: la página es el tiro: al bajar, el esqueleto real de un tiro pasa de la carga a la suelta.
-   PICTURE: esqueleto 3D triangulado de T2-01 que gira y avanza con el scroll, con el ángulo de rodilla en vivo.
+   IDEA: la página es el viaje de un tiro: al bajar, un tiro real pasa del celular al veredicto, como una obra que se arma.
+   PICTURE: escena fija de cancha con el tirador; se filma, se detecta, aparece el esqueleto, gira en 3D, se mide y se vuelve uno de 61.
    COLOUR and TYPE: noche de cancha (#0B0F1A) y gris claro alternados, naranja pelota de acento; Inter Tight + Inter.
    LAYOUT: bandas a todo el ancho, contenido hasta 1180px, escenas fijas que avanzan con el scroll. */
 :root{color-scheme:dark;--night:#0B0F1A;--night2:#151B2B;--line-d:#2A3247;--paper:#F5F5F7;--white:#fff;--ink:#111521;
@@ -42,23 +42,32 @@ nav .links::-webkit-scrollbar{display:none}
 nav .links a{flex:none;font-size:13px;color:#C9CEDA;text-decoration:none;padding:14px 0}
 nav .links a:hover,nav .links a.on{color:#fff}
 nav .links a.on{box-shadow:inset 0 -2px var(--orange)}
-/* hero */
-.hero{height:320vh;position:relative}
-.hero .stick{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;
-max-width:1180px;margin:0 auto;padding:52px max(5vw,18px) 0}
-.hero .stage{position:relative;height:min(78vh,720px)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.readout{position:absolute;left:0;bottom:4%;display:flex;gap:28px}
-.readout div{display:flex;flex-direction:column}
-.readout .v{font:600 clamp(34px,4vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.readout .v.or{color:var(--orange)}
-.readout .k{font-size:13px;color:var(--muted-d);margin-top:6px}
-.phase{position:absolute;top:6%;left:0;font:600 15px Inter;color:var(--muted-d)}
-.phase span{color:#fff}
-.hint{margin-top:40px;font-size:14px;color:var(--muted-d);display:flex;align-items:center;gap:10px}
+/* viaje de un tiro */
+.viaje{height:1100vh;position:relative;background:var(--night)}
+.viaje .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#vtitulo{position:absolute;left:max(5vw,18px);top:18vh;max-width:min(640px,90vw);z-index:2;will-change:opacity,transform}
+#vtitulo .hint{margin-top:34px}
+#cap{position:absolute;left:max(5vw,18px);top:50%;transform:translateY(-50%);width:min(400px,36vw);max-height:78vh;overflow:auto;z-index:2;
+padding:28px;border-radius:24px;background:rgba(21,27,43,.66);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.08)}
+#cap.vacio{display:none}
+#cap h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.02em}
+#cap .ctext{margin-top:12px;color:#C9CEDA;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:20px}
+.chips div{display:flex;flex-direction:column}
+.chips b{font:600 26px/1.05 "Inter Tight",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips span{font-size:13px;color:var(--muted-d);margin-top:4px}
+.vlist{list-style:none;margin:18px 0 0;padding:0;font-size:14px}
+.vlist li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}
+.vlist em{font-style:normal;font-weight:600;white-space:nowrap;color:#C9CEDA}
+.vlist em.corregir{color:var(--orange)}.vlist em.NA,.vlist em.prueba{color:var(--muted-d);font-weight:500}
+.vnota{font-size:12px;color:var(--muted-d);margin-top:10px}
+.ancla{position:absolute;left:0;width:1px;height:1px}
+.hint{font-size:14px;color:var(--muted-d);display:flex;align-items:center;gap:10px}
 .hint i{width:18px;height:28px;border:2px solid var(--muted-d);border-radius:10px;position:relative}
 .hint i:after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--muted-d);animation:dot 1.6s var(--ease) infinite}
 @keyframes dot{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+#rec{animation:rec 1.2s steps(2) infinite}@keyframes rec{50%{opacity:.15}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -84,18 +93,6 @@ max-width:1180px;margin:0 auto;padding:52px max(5vw,18px) 0}
 .hyp p{font-size:clamp(19px,2vw,23px);line-height:1.35;font-family:"Inter Tight";font-weight:500;letter-spacing:-.01em}
 .hyp b{font-size:15px;font-weight:600;text-align:right}
 .hyp b.si{color:var(--ink)}.hyp b.no{color:var(--orange-d)}
-/* pipeline */
-.pipe{height:240vh;position:relative}
-.pipe .stick{position:sticky;top:52px;min-height:calc(100vh - 52px);display:flex;flex-direction:column;justify-content:center;max-width:1180px;margin:0 auto;padding:40px max(5vw,18px)}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:48px}
-.step{border-radius:18px;padding:22px 18px;background:var(--night2);border:1px solid var(--line-d);opacity:.32;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .6s}
-.step.on{opacity:1;transform:none}
-.step.mine.on{border-color:var(--orange)}
-.step small{display:block;font-size:12px;font-weight:600;color:var(--muted-d);margin-bottom:12px}
-.step.mine small{color:var(--orange)}
-.step b{display:block;font:600 19px/1.15 "Inter Tight";margin-bottom:8px}
-.step span{font-size:14px;color:var(--muted-d);line-height:1.4;display:block}
-.steptext{margin-top:36px;min-height:3.2em;font-size:clamp(18px,1.8vw,22px);max-width:60ch;color:#DDE1EA;transition:opacity .4s}
 /* barras */
 .bars{display:flex;flex-direction:column;gap:14px;margin-top:22px}
 .bar{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:12px;align-items:center;font-size:15px}
@@ -164,14 +161,13 @@ figcaption{font-size:14px;margin-top:10px;color:var(--muted)}
 footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
 .dark{background:var(--night);color:#fff}
 @media(max-width:900px){
- .hero{height:260vh}
- .hero .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;padding-top:84px;gap:8px}
- .hero .stage{height:min(56vh,520px)}
+ .viaje{height:900vh}
+ #vtitulo{top:12vh}
+ #cap{left:12px;right:12px;width:auto;top:auto;bottom:14px;transform:none;max-height:44vh;padding:20px}
+ #vtitulo .hint{display:none}
  .hint{display:none}
  .g3,.g4,.kpis,.cases{grid-template-columns:1fr}
  .g2,.strips{grid-template-columns:1fr}
- .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pipe{height:auto}.pipe .stick{position:static}.step{opacity:1;transform:none}
  .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
  .list div{grid-template-columns:1fr;gap:8px}
  .hyp div{grid-template-columns:1fr;gap:8px}.hyp b{text-align:left}
@@ -179,7 +175,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
  nav .links{display:none}
 }
 @media(max-width:520px){.bar{grid-template-columns:96px minmax(0,1fr) 60px;font-size:13px}.readout{gap:18px}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.step{transition:none}.bar .t i{transition:none}.hint i:after{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#rec{animation:none}.bar .t i{transition:none}.hint i:after{animation:none}}
 </style>
 </head>
 <body>
@@ -190,25 +186,19 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
  </div>
 </nav>
 
-<header class="hero" id="inicio">
+<section class="viaje" id="inicio">
+ <span class="ancla" id="modelo" style="top:18%"></span>
  <div class="stick">
-  <div>
+  <svg id="escena" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un tiro libre real recorre el sistema: filmación, detección del tirador, esqueleto, 3D, medición, veredicto y los 61 tiros"></svg>
+  <div id="vtitulo">
    <p class="kicker">Visión por Computadora · UdeSA</p>
    <h1>¿Qué tengo que corregir de mi tiro libre?</h1>
-   <p class="lede">Un video de celular entra. Sale una corrección concreta, en palabras: «flexioná más las rodillas».</p>
-   <p class="hint"><i></i>Bajá para ver un tiro real, reconstruido en 3D</p>
+   <p class="lede">Un video de celular entra. Sale una corrección concreta, en palabras. Bajá y seguí un tiro real por todo el sistema.</p>
+   <p class="hint"><i></i>Bajá</p>
   </div>
-  <div class="stage" aria-label="Esqueleto 3D de un tiro libre real que avanza con el desplazamiento">
-   <p class="phase">Momento del tiro: <span id="fase">carga</span></p>
-   <svg id="esq" role="img" aria-label="Esqueleto del tirador"></svg>
-   <div class="readout">
-    <div><span class="v or" id="vrod">—</span><span class="k">rodilla de tiro</span></div>
-    <div><span class="v" id="vcodo">—</span><span class="k">codo de tiro</span></div>
-    <div><span class="v" id="vt">—</span><span class="k">respecto de la suelta</span></div>
-   </div>
-  </div>
+  <div id="cap" class="vacio" aria-live="polite"></div>
  </div>
-</header>
+</section>
 
 <section class="band light" id="objetivo">
  <div class="wrap">
@@ -255,17 +245,6 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
     <div class="folds" id="folds" aria-hidden="true"></div></div>
    <div class="card rv"><h3>Los 61 tiros propios nunca entrenan</h3><p>Son solo evaluación. La consigna que le dimos al tirador funciona como etiqueta, así que no hizo falta anotar ángulos a mano.</p>
     <div class="bars" id="consignas"></div></div>
-  </div>
- </div>
-</section>
-
-<section class="dark" id="modelo">
- <div class="pipe" id="pipe">
-  <div class="stick">
-   <p class="kicker">Modelo</p>
-   <h2>Del video a la corrección, en seis pasos.</h2>
-   <div class="steps" id="steps"></div>
-   <p class="steptext" id="steptext"></p>
   </div>
  </div>
 </section>
@@ -408,7 +387,7 @@ footer{padding:56px 0;font-size:14px;color:var(--muted-d)}
  </div>
 </section>
 
-<footer class="dark"><div class="wrap">Franco Needleman · Lautaro Garcia Conejero · Luca Fassio — I308 Visión por Computadora, Universidad de San Andrés, 2026</div></footer>
+<footer class="dark"><div class="wrap">Franco Needleman · Lautaro Garcia Conejero · Luca Fassio — I308 Visión por Computadora, Universidad de San Andrés, 2026 · <a href="clasica.html" style="color:inherit">versión sin recorrido</a></div></footer>
 
 <script>
 {
@@ -431,46 +410,8 @@ barras('#mbver',[{l:'2D simple',v:107,n:'107'},{l:'3D ajustado',v:197,n:'197',or
 barras('#consignas',[{l:'Tiro normal',v:30,n:'30'},{l:'Sin flexionar',v:5,n:'5',or:1},{l:'Codo abierto',v:5,n:'5',or:1},{l:'Pelota muy alta',v:5,n:'5',or:1},{l:'Sin cargar',v:5,n:'5',or:1},{l:'Soltar antes',v:5,n:'5',or:1},{l:'Soltar después',v:5,n:'5',or:1},{l:'Una sola mano',v:1,n:'1',or:1}],30);
 $('#folds').innerHTML='<div style="display:flex;flex-direction:column;gap:8px;margin-top:20px">'+[0,1,2,3,4].map(k=>'<div style="display:flex;gap:8px;align-items:center"><span class="small muted" style="width:70px">Vuelta '+(k+1)+'</span>'+[0,1,2,3,4].map(j=>`<i style="width:22px;height:22px;border-radius:50%;background:${j===k?'var(--orange)':'#B9BFCC'}"></i>`).join('')+'</div>').join('')+'<p class="small muted" style="margin-top:6px">MotionBERT: naranja, el tirador que se prueba; gris, los que entrenan.</p></div>';
 
-/* pipeline */
-const PASOS=[
- {k:'Preentrenado',b:'Tirador',s:'YOLOX encuentra personas; se sigue a la que tiene la pelota.',t:'YOLOX detecta a las personas y un detector de pelota identifica al tirador. Después se lo sigue por solapamiento de cajas, así el esqueleto no salta a un compañero.'},
- {k:'Preentrenado',b:'Esqueleto 2D',s:'RTMW, 133 puntos de cuerpo, pies y manos.',t:'RTMW dibuja el esqueleto en cada cuadro: cuerpo, pies y manos. No lo tocamos; lo usamos en modo inferencia.'},
- {k:'Nuestro',b:'Vista y suelta',s:'Desde dónde filma y en qué cuadro se suelta.',t:'Con el ancho aparente de hombros y caderas decidimos si la cámara está de perfil o atrás. La suelta es el último cuadro con la pelota pegada a la muñeca.',m:1},
- {k:'Nuestro',b:'Momentos del tiro',s:'Fondo de la carga, arranque, suelta.',t:'Con la suelta y la velocidad de las articulaciones ubicamos los momentos clave: el fondo de la carga y el arranque del lanzamiento.',m:1},
- {k:'Nuestro',b:'19 chequeos',s:'Ángulos y desfases contra la técnica enseñada.',t:'Cada chequeo mide un ángulo o un desfase en un momento y lo compara con un rango de la técnica enseñada. Si la medida no es confiable, dice «sin veredicto».',m:1},
- {k:'Nuestro',b:'Corrección',s:'«Flexioná más las rodillas».',t:'Sale la corrección en palabras, con el cuadro y el esqueleto que la justifican.',m:1}];
-$('#steps').innerHTML=PASOS.map(p=>`<div class="step${p.m?' mine':''}"><small>${p.k}</small><b>${p.b}</b><span>${p.s}</span></div>`).join('');
-const pasos=[...document.querySelectorAll('.step')];let pasoAct=-1;
-const pipe=()=>{const r=$('#pipe').getBoundingClientRect(),tot=r.height-innerHeight;
- const p=innerWidth<=900?1:Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));const k=Math.min(5,Math.floor(p*6.2));
- if(k!==pasoAct){pasoAct=k;pasos.forEach((s,i)=>s.classList.toggle('on',i<=k));$('#steptext').textContent=PASOS[k].t}};
 
-/* esqueleto */
-const HUESOS=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[15,19],[15,17],[16,22],[16,20],[0,5],[0,6]];
-const TIRO=new Set(['6,8','8,10','12,14','14,16']);
-let ESQ=null,fr=-1,yawAct=null;
-const ang=(a,b,c)=>{if(!a||!b||!c)return null;const u=a.map((v,i)=>v-b[i]),w=c.map((v,i)=>v-b[i]);
- const d=u.reduce((s,v,i)=>s+v*w[i],0),nu=Math.hypot(...u),nw=Math.hypot(...w);return Math.acos(Math.max(-1,Math.min(1,d/(nu*nw))))*180/Math.PI};
-const dibujar=(i,yaw)=>{const s=$('#esq'),W=s.clientWidth,H=s.clientHeight;if(!ESQ||!W)return;const P=ESQ.cuadros[i];
- const c=Math.cos(yaw),sn=Math.sin(yaw),sc=H*.7,ox=W*.5,oy=H*.8;
- const pr=p=>p&&[ox+(p[0]*c+p[2]*sn)*sc,oy-p[1]*sc,(-p[0]*sn+p[2]*c)];
- const Q=P.map(pr);let g=`<ellipse cx="${ox}" cy="${oy+4}" rx="${sc*.28}" ry="${sc*.035}" fill="rgba(255,255,255,.06)"/>`;
- const hs=HUESOS.filter(([a,b])=>Q[a]&&Q[b]).sort((x,y)=>(Q[y[0]][2]+Q[y[1]][2])-(Q[x[0]][2]+Q[x[1]][2]));
- for(const[a,b]of hs){const t=TIRO.has(a+','+b);g+=`<line x1="${Q[a][0].toFixed(1)}" y1="${Q[a][1].toFixed(1)}" x2="${Q[b][0].toFixed(1)}" y2="${Q[b][1].toFixed(1)}" stroke="${t?'#F0712E':'#E8EBF2'}" stroke-width="${t?7:5}" stroke-linecap="round" opacity="${t?1:.9}"/>`}
- for(const q of Q)if(q)g+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="4" fill="#0B0F1A" stroke="#E8EBF2" stroke-width="2"/>`;
- const cab=Q[0];if(cab)g+=`<circle cx="${cab[0].toFixed(1)}" cy="${(cab[1]-sc*.02).toFixed(1)}" r="${(sc*.05).toFixed(1)}" fill="none" stroke="#E8EBF2" stroke-width="4"/>`;
- s.innerHTML=g;
- const rod=ang(P[12],P[14],P[16]),codo=ang(P[6],P[8],P[10]),dt=(i-ESQ.suelta_idx)/ESQ.fps;
- $('#vrod').textContent=rod==null?'—':Math.round(rod)+'°';$('#vcodo').textContent=codo==null?'—':Math.round(codo)+'°';
- $('#vt').textContent=(dt>0?'+':dt<0?'−':'')+fmt(Math.abs(dt),2)+' s';
- $('#fase').textContent=dt<-.6?'carga':dt<-.05?'arranque':dt<=.05?'suelta':'final'};
-const hero=()=>{if(!ESQ)return;const r=$('#inicio').getBoundingClientRect(),tot=r.height-innerHeight;
- const p=Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));const n=ESQ.cuadros.length-1;const i=reduce?ESQ.suelta_idx:Math.round(p*n);
- const yaw=reduce?-.5:(-.95+p*1.25);if(i!==fr||Math.abs(yaw-(yawAct??9))>.01){fr=i;yawAct=yaw;dibujar(i,yaw)}};
-const esqRO=new ResizeObserver(()=>{fr=-1;hero()});esqRO.observe($('#esq'));
-fetch('datos/esqueleto.json').then(r=>r.ok?r.json():null).then(j=>{ESQ=j;hero()}).catch(()=>{});
-
-let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;hero();pipe();navAct()})},{passive:true});
+let tick=false;addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;navAct()})},{passive:true});
 const secciones=[...document.querySelectorAll('nav .links a')].map(a=>[a,document.getElementById(a.getAttribute('href').slice(1))]);
 const navAct=()=>{let act=null;for(const[a,s]of secciones)if(s&&s.getBoundingClientRect().top<innerHeight*.4)act=a;secciones.forEach(([a])=>a.classList.toggle('on',a===act))};
 
@@ -493,6 +434,7 @@ const pendiente=()=>{$('#ev').innerHTML=`<div class="pending rv"><h3>Faltan los 
 const alertar=m=>{const p=document.createElement('p');p.className='verdict';p.textContent=m;$('#ev').appendChild(p)};
 
 function evaluar(D){
+ window.PRUEBAS=D;dispatchEvent(new Event('pruebas'));
  const T=Array.isArray(D&&D.tiros)?D.tiros:[];if(!T.length){pendiente();return}
  const normales=T.filter(t=>t.consigna===NORMAL);
  const mats=ESPERADO.map(e=>{const con=T.filter(t=>t.consigna===e.c);const m={...e,tp:0,fn:0,nac:0,fp:0,tn:0,nan:0,sin:0};
@@ -559,8 +501,9 @@ function evaluar(D){
 }
 fetch('datos/pruebas.json').then(r=>r.ok?r.json():null).then(d=>d?evaluar(d):pendiente()).catch(pendiente);
 if(!$('#casosdatos').children.length)$('#casosdatos').innerHTML='';
-observar();pipe();navAct();
+observar();navAct();
 }
 </script>
+<script src="viaje.js"></script>
 </body>
 </html>

@@ -129,7 +129,7 @@ class ResultadoAJsonTests(unittest.TestCase):
              'detalle': 'Primera línea\nSegunda línea'},
             {'clave': 'rodilla', 'nombre': 'Flexión de rodilla', 'estado': 'ok',
              'valor': 120.0, 'medida': '120.0°', 'detalle': 'Dentro del rango'},
-            {'clave': 'muneca', 'nombre': 'Muñeca en la carga', 'estado': 'NA',
+            {'clave': 'muneca', 'nombre': 'Mano firme', 'estado': 'NA',
              'valor': None, 'medida': '', 'detalle': 'Sin punto'},
             {'clave': 'pie-adelantado', 'nombre': 'Pie adelantado', 'estado': 'corregir',
              'valor': 12.0, 'medida': '+12.0 % del largo', 'detalle': 'Adelantar'},

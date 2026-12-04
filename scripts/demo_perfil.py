@@ -71,7 +71,9 @@ MIN_SUBIDA_ARRANQUE = 5  # Grados de apertura para distinguir el movimiento del 
 ANGULOS_ARRANQUE = {'rodilla': 'Rodilla', 'tronco': 'Tronco', 'brazo': 'Brazo'}
 
 
-def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil'):
+def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, mano, *, vista='perfil',
+              caja_para=None):
+    """`caja_para(cuadro)` puede dar la caja del tirador ya seguido; si no, se toma la persona mas grande."""
     detector, cuerpo, *manos = modelos
     tiempos, poses, lecturas = [], [], []
     anterior = None
@@ -86,7 +88,12 @@ def leer_pose(captura, primero, ultimo, cuadros_cuerpo, cuadros_mano, modelos, m
         ok, imagen = captura.retrieve()
         if not ok:
             raise ValueError(f'No se pudo decodificar el cuadro {cuadro}')
-        _, caja, puntos, puntajes = infer_body(imagen, detector, cuerpo)
+        caja = caja_para(cuadro) if caja_para else None
+        if caja is not None:
+            puntos, puntajes = cuerpo(imagen, bboxes=[caja])
+            puntos, puntajes = puntos[0], puntajes[0]
+        else:
+            _, caja, puntos, puntajes = infer_body(imagen, detector, cuerpo)
         if cuadro in cuadros_cuerpo:
             tiempos.append(captura.get(cv2.CAP_PROP_POS_MSEC) / 1000)
             pose = puntos_visibles(puntos, puntajes, imagen.shape, list(range(17)))
@@ -559,7 +566,8 @@ def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
     return indice, float(grados), ''
 
 
-def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None):
+def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None,
+             caja_para=None):
     """Si `registro` es un dict, se completa con los tiempos y las poses leidas, para dibujarlas."""
     if any(clave not in CHEQUEOS_POR_VISTA[vista] for clave in chequeos):
         raise ValueError('Algún chequeo no corresponde a la vista de la cámara')
@@ -630,6 +638,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             tiempos, poses, lecturas_mano = leer_pose(
                 captura, min(c[0] for c in activos), max(c[-1] for c in activos),
                 cuadros_cuerpo, cuadros_mano, cargados, mano, vista=vista,
+                **({'caja_para': caja_para} if caja_para else {}),
             )
         if registro is not None:
             registro.update(tiempos=tiempos.copy(), poses=poses.copy())

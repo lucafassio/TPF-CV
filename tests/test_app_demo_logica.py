@@ -4,14 +4,17 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
+import app_demo
 from app_demo import (
     esperado, leer_tiros, poses_a_json, precalcular, resultado_a_json, resumen_pruebas,
 )
+from demo_perfil import CHEQUEOS_POR_VISTA, NOMBRES, formatear_medida
 
 
 class LeerTirosTests(unittest.TestCase):
@@ -264,6 +267,31 @@ class PosesAJsonTests(unittest.TestCase):
                 poses_a_json(tiempos, poses, 640, 480)
 
 
+class ResumenSueltasTests(unittest.TestCase):
+    def test_vacio(self):
+        self.assertEqual(app_demo.resumen_sueltas([]), {
+            'tiros': 0, 'cerca': 0, 'mediana_ms': None,
+        })
+
+    def test_limite_inclusivo_de_100_ms_en_ambos_sentidos(self):
+        pares = [(0.1, 0.0), (0.0, 0.1), (0.1001, 0.0), (0.0, 0.1001)]
+        self.assertEqual(app_demo.resumen_sueltas(pares), {
+            'tiros': 4, 'cerca': 2, 'mediana_ms': 100,
+        })
+
+    def test_mediana_par_promedia_los_dos_errores_centrales(self):
+        pares = [(0.5, 0.0), (0.0, 0.01), (0.2, 0.0), (0.0, 0.04)]
+        self.assertEqual(app_demo.resumen_sueltas(pares), {
+            'tiros': 4, 'cerca': 2, 'mediana_ms': 120,
+        })
+
+    def test_mediana_impar_de_errores_absolutos_y_redondeo(self):
+        pares = [(0.0, 0.0506), (0.0, 0.0), (0.8, 0.0)]
+        resultado = app_demo.resumen_sueltas(pares)
+        self.assertEqual(resultado, {'tiros': 3, 'cerca': 2, 'mediana_ms': 51})
+        self.assertIsInstance(resultado['mediana_ms'], int)
+
+
 class PrecalcularTests(unittest.TestCase):
     def setUp(self):
         temporal = TemporaryDirectory()
@@ -273,7 +301,15 @@ class PrecalcularTests(unittest.TestCase):
         self.datos = self.carpeta / 'datos'
         self.analisis = []
         self.conversiones = []
+        self.llamadas = []
         self.fallas = set()
+        self.fallas_conversion = set()
+        self.detecciones = {
+            'T1-01-perfil.mp4': ('frente', 'atras', 2.75, 'pelota'),
+            'T1-01-atras.mp4': ('oblicua', 'perfil', 1.25, 'pose'),
+            'T2-01-perfil.mp4': ('perfil', 'perfil', 2.5, 'pose'),
+            'T2-01-atras.mp4': ('atras', 'atras', 3.25, 'pelota'),
+        }
         self.tiros = [
             {'id': 'T1-01', 'tanda': 1, 'tiro': 1, 'tirador': 'P1',
              'consigna': 'Tiro normal', 'mano': 'izquierda',
@@ -285,18 +321,30 @@ class PrecalcularTests(unittest.TestCase):
              'suelta': {'perfil': 8.0, 'atras': 4.0}},
         ]
 
-    def analizador(self, video, mano, suelta, vista):
-        self.analisis.append((video, mano, suelta, vista))
-        if (Path(video).name, vista) in self.fallas:
+    def analizador(self, video, mano):
+        self.analisis.append((video, mano))
+        self.llamadas.append(('analizar', video, mano))
+        if Path(video).name in self.fallas:
             raise ValueError('No se encontró la pose')
-        clave = 'rodilla' if vista == 'perfil' else 'codo-cuerpo'
-        return {clave: ('ok', 120.0, 'Dentro del rango')}, {
-            'tiempos': np.array([suelta - 0.5, suelta, suelta + 0.25]),
-            'poses': np.zeros((3, 17, 2)), 'ancho': 640, 'alto': 480,
+        self.assertTrue(Path(video).is_file(), 'El tramo debe existir antes de analizarlo')
+        vista, vista_demo, suelta, metodo = self.detecciones[Path(video).name]
+        return {
+            'vista': vista, 'suelta': suelta, 'metodo_suelta': metodo,
+            'resultados': {
+                clave: ('ok', 120.0, 'Dentro del rango')
+                for clave in CHEQUEOS_POR_VISTA[vista_demo] if clave != 'arranque-coordinado'
+            },
+            'registro': {
+                'tiempos': np.array([0.25, suelta, suelta + 0.25]),
+                'poses': np.zeros((3, 17, 2)), 'ancho': 640, 'alto': 480,
+            },
         }
 
     def convertidor(self, origen, destino, inicio=None, fin=None):
         self.conversiones.append((origen, destino, inicio, fin))
+        self.llamadas.append(('convertir', origen, destino, inicio, fin))
+        if Path(destino).name in self.fallas_conversion:
+            raise ValueError('No se pudo convertir el tramo')
         destino = Path(destino)
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(b'video falso')
@@ -310,12 +358,12 @@ class PrecalcularTests(unittest.TestCase):
         ruta = self.datos / 'pruebas' / f'{identificador}-{vista}.json'
         return json.loads(ruta.read_text(encoding='utf-8'))
 
-    def test_ambas_vistas_originales_tramos_y_json_con_tiempos_relativos(self):
+    def test_convierte_antes_de_analizar_el_mp4_del_tramo(self):
         procesados = self.calcular()
         pares = [(t['id'], vista) for t in self.tiros for vista in ('perfil', 'atras')]
         self.assertCountEqual(procesados, pares)
         self.assertCountEqual(self.analisis, [
-            (self.clips / t['videos'][vista], t['mano'], t['suelta'][vista], vista)
+            (self.datos / 'pruebas' / f"{t['id']}-{vista}.mp4", t['mano'])
             for t in self.tiros for vista in ('perfil', 'atras')
         ])
         conversiones = []
@@ -324,27 +372,58 @@ class PrecalcularTests(unittest.TestCase):
                 suelta = tiro['suelta'][vista]
                 inicio = max(0, suelta - 3)
                 destino = self.datos / 'pruebas' / f"{tiro['id']}-{vista}.mp4"
-                conversiones.append((self.clips / tiro['videos'][vista], destino, inicio, suelta + 1.5))
+                conversion = (self.clips / tiro['videos'][vista], destino, inicio, suelta + 1.5)
+                conversiones.append(conversion)
                 self.assertTrue(destino.is_file())
-                resultado = self.leer_resultado(tiro['id'], vista)
-                self.assertEqual(resultado['id'], tiro['id'])
-                self.assertEqual(resultado['vista'], vista)
-                self.assertEqual(resultado['mano'], tiro['mano'])
-                self.assertEqual(resultado['suelta'], suelta - inicio)
-                self.assertEqual(resultado['video'], f"/media/pruebas/{tiro['id']}-{vista}.mp4")
-                clave = 'rodilla' if vista == 'perfil' else 'codo-cuerpo'
-                self.assertEqual(resultado['chequeos'], resultado_a_json(
-                    {clave: ('ok', 120.0, 'Dentro del rango')}, vista))
-                self.assertEqual(resultado['poses'], {
-                    'ancho': 640, 'alto': 480,
-                    'tiempos': [suelta - 0.5 - inicio, suelta - inicio, suelta + 0.25 - inicio],
-                    'puntos': [[[0.0, 0.0] for _ in range(17)] for _ in range(3)],
-                })
+                self.assertLess(self.llamadas.index(('convertir', *conversion)),
+                                self.llamadas.index(('analizar', destino, tiro['mano'])))
         self.assertCountEqual(self.conversiones, conversiones)
+
+    def test_json_con_vista_detectada_sueltas_y_poses_relativas_al_tramo(self):
+        self.calcular()
+        for tiro in self.tiros:
+            for vista in ('perfil', 'atras'):
+                with self.subTest(id=tiro['id'], vista=vista):
+                    nombre = f"{tiro['id']}-{vista}.mp4"
+                    detectada, vista_demo, suelta, metodo = self.detecciones[nombre]
+                    inicio = max(0, tiro['suelta'][vista] - 3)
+                    chequeos = [
+                        {'clave': clave, 'nombre': NOMBRES[clave], 'estado': 'ok',
+                         'valor': 120.0, 'medida': formatear_medida(clave, 120.0),
+                         'detalle': 'Dentro del rango'}
+                        for clave in CHEQUEOS_POR_VISTA[vista_demo]
+                        if clave != 'arranque-coordinado'
+                    ]
+                    self.assertEqual(self.leer_resultado(tiro['id'], vista), {
+                        'id': tiro['id'], 'vista': vista, 'vista_detectada': detectada,
+                        'mano': tiro['mano'], 'suelta': suelta, 'metodo_suelta': metodo,
+                        'suelta_registro': tiro['suelta'][vista] - inicio,
+                        'chequeos': chequeos, 'video': f'/media/pruebas/{nombre}',
+                        'poses': {
+                            'ancho': 640, 'alto': 480,
+                            'tiempos': [0.25, suelta, suelta + 0.25],
+                            'puntos': [[[0.0, 0.0] for _ in range(17)] for _ in range(3)],
+                        },
+                    })
+
+    def test_serializa_chequeos_con_vista_demo_de_la_detectada(self):
+        for nombre, (detectada, vista_demo, _, _) in self.detecciones.items():
+            identificador, vista = nombre.removesuffix('.mp4').rsplit('-', 1)
+            with self.subTest(vista_detectada=detectada):
+                with patch.object(app_demo, 'resultado_a_json', wraps=resultado_a_json) as serializar:
+                    self.calcular(ids=[identificador], vistas=(vista,))
+                serializar.assert_called_once()
+                resultados = {
+                    clave: ('ok', 120.0, 'Dentro del rango')
+                    for clave in CHEQUEOS_POR_VISTA[vista_demo] if clave != 'arranque-coordinado'
+                }
+                serializar.assert_called_once_with(resultados, vista_demo)
 
     def test_filtra_ids_y_vistas(self):
         self.assertEqual(self.calcular(ids=['T2-01'], vistas=('atras',)), [('T2-01', 'atras')])
-        self.assertEqual(self.analisis, [(self.clips / 'atras2.MOV', 'derecha', 4.0, 'atras')])
+        self.assertEqual(self.analisis, [
+            (self.datos / 'pruebas' / 'T2-01-atras.mp4', 'derecha'),
+        ])
         self.assertEqual(len(self.conversiones), 1)
         archivos = {ruta.name for ruta in (self.datos / 'pruebas').iterdir()}
         self.assertEqual(archivos, {'T2-01-atras.json', 'T2-01-atras.mp4'})
@@ -376,8 +455,8 @@ class PrecalcularTests(unittest.TestCase):
         self.assertEqual(len(self.analisis), 1)
         self.assertEqual(len(self.conversiones), 1)
 
-    def test_value_error_se_guarda_continua_y_solo_reintenta_con_rehacer(self):
-        self.fallas.add(('perfil1.mp4', 'perfil'))
+    def test_value_error_analizador_se_guarda_continua_y_solo_reintenta_con_rehacer(self):
+        self.fallas.add('T1-01-perfil.mp4')
         self.assertCountEqual(self.calcular(vistas=('perfil',)), [
             ('T1-01', 'perfil'), ('T2-01', 'perfil'),
         ])
@@ -386,6 +465,7 @@ class PrecalcularTests(unittest.TestCase):
         })
         self.assertEqual(self.leer_resultado('T2-01', 'perfil')['id'], 'T2-01')
         self.assertEqual(len(self.analisis), 2)
+        self.assertEqual(len(self.conversiones), 2)
         self.analisis.clear()
         self.conversiones.clear()
         self.fallas.clear()
@@ -397,6 +477,31 @@ class PrecalcularTests(unittest.TestCase):
         resultado = self.leer_resultado('T1-01', 'perfil')
         self.assertNotIn('error', resultado)
         self.assertEqual(resultado['chequeos'][0]['estado'], 'ok')
+        self.assertEqual(len(self.analisis), 1)
+        self.assertEqual(len(self.conversiones), 1)
+
+    def test_value_error_convertidor_se_guarda_continua_y_solo_reintenta_con_rehacer(self):
+        self.fallas_conversion.add('T1-01-perfil.mp4')
+        self.assertCountEqual(self.calcular(vistas=('perfil',)), [
+            ('T1-01', 'perfil'), ('T2-01', 'perfil'),
+        ])
+        self.assertEqual(self.leer_resultado('T1-01', 'perfil'), {
+            'id': 'T1-01', 'vista': 'perfil', 'error': 'No se pudo convertir el tramo',
+        })
+        self.assertNotIn('error', self.leer_resultado('T2-01', 'perfil'))
+        self.assertEqual(self.analisis, [
+            (self.datos / 'pruebas' / 'T2-01-perfil.mp4', 'derecha'),
+        ])
+        self.assertEqual(len(self.conversiones), 2)
+        self.analisis.clear()
+        self.conversiones.clear()
+        self.fallas_conversion.clear()
+        self.assertEqual(self.calcular(vistas=('perfil',)), [])
+        self.assertEqual(self.analisis, [])
+        self.assertEqual(self.conversiones, [])
+        self.assertEqual(self.calcular(ids=['T1-01'], vistas=('perfil',), rehacer=True),
+                         [('T1-01', 'perfil')])
+        self.assertNotIn('error', self.leer_resultado('T1-01', 'perfil'))
         self.assertEqual(len(self.analisis), 1)
         self.assertEqual(len(self.conversiones), 1)
 

@@ -28,6 +28,8 @@ class AppDemoServidorTests(unittest.TestCase):
         self.analysis_calls = []
         self.conversion_calls = []
         self.analysis_error = None
+        self.analysis_error_id = None
+        self.analysis_views = {}
         self.metadata = {'fps': 30.0, 'duracion': 4.0, 'ancho': 640, 'alto': 480}
         self.shots = [
             {'id': 'T1-01', 'tanda': 1, 'tiro': 1, 'tirador': 'P1',
@@ -56,11 +58,13 @@ class AppDemoServidorTests(unittest.TestCase):
         }
         self.saved_profile = {
             'id': 'T1-01', 'vista': 'perfil', 'mano': 'izquierda', 'suelta': 1.0,
+            'vista_detectada': 'oblicua', 'metodo_suelta': 'pelota', 'suelta_registro': 1.0,
             'chequeos': self.profile_checks, 'poses': self.poses_json,
             'video': '/media/pruebas/T1-01-perfil.mp4',
         }
         self.saved_rear = {
             'id': 'T1-01', 'vista': 'atras', 'mano': 'izquierda', 'suelta': 1.5,
+            'vista_detectada': 'frente', 'metodo_suelta': 'pose', 'suelta_registro': 1.8,
             'chequeos': self.rear_checks, 'poses': self.poses_json,
             'video': '/media/pruebas/T1-01-atras.mp4',
         }
@@ -91,18 +95,26 @@ class AppDemoServidorTests(unittest.TestCase):
             json.dumps(payload, ensure_ascii=False), encoding='utf-8',
         )
 
-    def _fake_analyzer(self, video, mano, suelta, vista):
-        self.analysis_calls.append((video, mano, suelta, vista, Path(video).read_bytes()))
-        if self.analysis_error is not None:
+    def _fake_analyzer(self, video, mano):
+        self.analysis_calls.append((video, mano, Path(video).read_bytes()))
+        if self.analysis_error is not None and (
+            self.analysis_error_id is None or video.parent.name == self.analysis_error_id
+        ):
             raise ValueError(self.analysis_error)
-        if vista == 'perfil':
+        vista = self.analysis_views.get(video.parent.name, 'perfil')
+        if vista in ('perfil', 'oblicua'):
             checks = {'rodilla': ('ok', 120.0, 'Dentro del rango')}
         else:
             checks = {'codo-cuerpo': ('corregir', 35.0, 'Acercar el codo')}
         poses = np.array([[[10.0, 20.0]] * 17, [[30.0, 40.0]] * 17])
-        return checks, {
-            'tiempos': np.array([0.0, 0.5]), 'poses': poses,
-            'ancho': 640, 'alto': 480,
+        return {
+            'vista': vista, 'suelta': 0.75 if vista in ('perfil', 'oblicua') else 1.25,
+            'metodo_suelta': 'pelota' if vista in ('perfil', 'oblicua') else 'pose',
+            'resultados': checks,
+            'registro': {
+                'tiempos': np.array([0.0, 0.5]), 'poses': poses,
+                'ancho': 640, 'alto': 480,
+            },
         }
 
     def _fake_converter(self, origen, destino, inicio=None, fin=None):
@@ -143,7 +155,7 @@ class AppDemoServidorTests(unittest.TestCase):
         return payload
 
     def _analysis_body(self, upload_id, **changes):
-        payload = {'id': upload_id, 'suelta': 1.0, 'mano': 'izquierda', 'vista': 'perfil'}
+        payload = {'ids': [upload_id], 'mano': 'izquierda'}
         payload.update(changes)
         return json.dumps(payload).encode('utf-8')
 
@@ -202,6 +214,7 @@ class AppDemoServidorTests(unittest.TestCase):
                 {'vista': 'atras', 'chequeo': 'codo-cuerpo', 'analizados': 1,
                  'correcciones': 1, 'sin_veredicto': 0},
             ],
+            'suelta': {'tiros': 2, 'cerca': 1, 'mediana_ms': 150},
         })
         self.assertEqual(self.analysis_calls, [])
         self.assertEqual(self.conversion_calls, [])
@@ -216,6 +229,74 @@ class AppDemoServidorTests(unittest.TestCase):
 
         self.assertEqual(self.analysis_calls, [])
         self.assertEqual(self.conversion_calls, [])
+
+    def test_prueba_returns_both_cameras_and_expected_correction(self):
+        status, payload = self._json_request('/api/pruebas/T1-01')
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {
+            'id': 'T1-01', 'consigna': 'Tiro normal', 'mano': 'izquierda',
+            'esperado': {},
+            'camaras': {'perfil': self.saved_profile, 'atras': self.saved_rear},
+        })
+        self.assertEqual(self.analysis_calls, [])
+        self.assertEqual(self.conversion_calls, [])
+
+    def test_prueba_returns_none_for_each_missing_or_failed_camera(self):
+        for view, saved in [('perfil', self.saved_profile), ('atras', self.saved_rear)]:
+            other = 'atras' if view == 'perfil' else 'perfil'
+            for failed in [False, True]:
+                with self.subTest(view=view, failed=failed):
+                    self._write_json(f'pruebas/T2-01-{view}.json', dict(saved, id='T2-01'))
+                    other_file = self.folder / 'pruebas' / f'T2-01-{other}.json'
+                    if other_file.exists():
+                        other_file.unlink()
+                    if failed:
+                        self._write_json(f'pruebas/T2-01-{other}.json', {
+                            'id': 'T2-01', 'vista': other, 'error': 'Sin pose utilizable',
+                        })
+                    status, payload = self._json_request('/api/pruebas/T2-01')
+                    self.assertEqual(status, 200)
+                    self.assertEqual(payload, {
+                        'id': 'T2-01', 'consigna': 'Sin flexionar las piernas',
+                        'mano': 'derecha', 'esperado': {'perfil': 'rodilla'},
+                        'camaras': {view: dict(saved, id='T2-01'), other: None},
+                    })
+        self.assertEqual(self.analysis_calls, [])
+        self.assertEqual(self.conversion_calls, [])
+
+    def test_prueba_returns_none_when_no_camera_was_calculated(self):
+        status, payload = self._json_request('/api/pruebas/T3-01')
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {
+            'id': 'T3-01', 'consigna': 'Tiro normal', 'mano': 'derecha',
+            'esperado': {}, 'camaras': {'perfil': None, 'atras': None},
+        })
+
+    def test_prueba_unknown_id_returns_json_404(self):
+        self._assert_api_error('/api/pruebas/T9-99', 404)
+
+    def test_pruebas_release_summary_ignores_missing_release_pairs(self):
+        for field in ['suelta', 'suelta_registro']:
+            with self.subTest(missing=field):
+                incomplete = self.saved_rear.copy()
+                del incomplete[field]
+                self._write_json('pruebas/T1-01-atras.json', incomplete)
+                status, payload = self._json_request('/api/pruebas')
+                self.assertEqual(status, 200)
+                self.assertEqual(payload['resumen']['suelta'], {
+                    'tiros': 1, 'cerca': 1, 'mediana_ms': 0,
+                })
+
+    def test_pruebas_release_summary_without_pairs(self):
+        for view, saved in [('perfil', self.saved_profile), ('atras', self.saved_rear)]:
+            incomplete = saved.copy()
+            del incomplete['suelta_registro']
+            self._write_json(f'pruebas/T1-01-{view}.json', incomplete)
+        status, payload = self._json_request('/api/pruebas')
+        self.assertEqual(status, 200)
+        self.assertEqual(payload['resumen']['suelta'], {
+            'tiros': 0, 'cerca': 0, 'mediana_ms': None,
+        })
 
     def test_prueba_returns_404_for_unknown_or_uncalculated_shot(self):
 
@@ -276,29 +357,34 @@ class AppDemoServidorTests(unittest.TestCase):
 
     def test_analysis_uses_original_returns_json_and_saves_response(self):
         upload = self._upload()
-        cases = [('izquierda', 'perfil', 0.0), ('derecha', 'atras', 3.99)]
+        cases = [('izquierda', 'perfil'), ('derecha', 'atras'),
+                 ('izquierda', 'oblicua'), ('derecha', 'frente')]
 
-        for hand, view, release in cases:
-            with self.subTest(hand=hand, view=view, release=release):
+        for hand, view in cases:
+            with self.subTest(hand=hand, view=view):
+                self.analysis_views[upload['id']] = view
                 status, payload = self._json_request(
                     '/api/analisis', 'POST',
-                    self._analysis_body(upload['id'], mano=hand, vista=view, suelta=release),
+                    self._analysis_body(upload['id'], mano=hand),
                     {'Content-Type': 'application/json'},
                 )
                 self.assertEqual(status, 200)
-                self.assertEqual(payload['id'], upload['id'])
                 self.assertEqual(payload['mano'], hand)
-                self.assertEqual(payload['vista'], view)
-                self.assertEqual(payload['suelta'], release)
-                self.assertEqual(payload['video'], upload['video'])
-                expected_checks = self.profile_checks if view == 'perfil' else self.rear_checks
-                self.assertEqual(payload['chequeos'], expected_checks)
-                self.assertEqual(payload['poses'], self.poses_json)
+                expected_checks = self.profile_checks if view in ('perfil', 'oblicua') else self.rear_checks
+                self.assertEqual(payload['camaras'], [{
+                    'id': upload['id'], 'video': upload['video'], 'vista': view,
+                    'suelta': 0.75 if view in ('perfil', 'oblicua') else 1.25,
+                    'metodo_suelta': 'pelota' if view in ('perfil', 'oblicua') else 'pose',
+                    'chequeos': expected_checks, 'poses': self.poses_json,
+                }])
+                self.assertEqual(payload['chequeos'], [
+                    dict(check, vista=view) for check in expected_checks
+                ])
                 self.assertIsInstance(payload['segundos'], (int, float))
                 self.assertGreaterEqual(payload['segundos'], 0)
                 original = self.conversion_calls[0][0]
                 self.assertEqual(self.analysis_calls[-1], (
-                    original, hand, release, view, self.original_bytes,
+                    original, hand, self.original_bytes,
                 ))
                 saved = self.folder / 'subidas' / upload['id'] / 'resultado.json'
                 self.assertEqual(json.loads(saved.read_text(encoding='utf-8')), payload)
@@ -306,12 +392,59 @@ class AppDemoServidorTests(unittest.TestCase):
         self.assertEqual(len(self.analysis_calls), len(cases))
         self.assertEqual(len(self.conversion_calls), 1)
 
+    def test_analysis_two_cameras_preserves_request_order_and_combines_checks(self):
+        profile = self._upload('perfil.mov')
+        rear = self._upload('atras.webm')
+        self.analysis_views[profile['id']] = 'oblicua'
+        self.analysis_views[rear['id']] = 'frente'
+
+        for uploads in [(rear, profile), (profile, rear)]:
+            with self.subTest(ids=[upload['id'] for upload in uploads]):
+                self.analysis_calls.clear()
+                status, payload = self._json_request(
+                    '/api/analisis', 'POST',
+                    self._analysis_body(uploads[0]['id'], ids=[u['id'] for u in uploads]),
+                    {'Content-Type': 'application/json'},
+                )
+                self.assertEqual(status, 200)
+                self.assertEqual(payload['mano'], 'izquierda')
+                self.assertIsInstance(payload['segundos'], (int, float))
+                self.assertGreaterEqual(payload['segundos'], 0)
+                expected_cameras = []
+                expected_combined = []
+                expected_calls = []
+                for upload in uploads:
+                    is_profile = upload == profile
+                    view = 'oblicua' if is_profile else 'frente'
+                    checks = self.profile_checks if is_profile else self.rear_checks
+                    expected_cameras.append({
+                        'id': upload['id'], 'video': upload['video'], 'vista': view,
+                        'suelta': 0.75 if is_profile else 1.25,
+                        'metodo_suelta': 'pelota' if is_profile else 'pose',
+                        'chequeos': checks, 'poses': self.poses_json,
+                    })
+                    expected_combined.extend(dict(check, vista=view) for check in checks)
+                    original = next(call[0] for call in self.conversion_calls
+                                    if call[0].parent.name == upload['id'])
+                    expected_calls.append((original, 'izquierda', self.original_bytes))
+                self.assertEqual(payload['camaras'], expected_cameras)
+                self.assertEqual(payload['chequeos'], expected_combined)
+                self.assertEqual(self.analysis_calls, expected_calls)
+                saved = self.folder / 'subidas' / uploads[0]['id'] / 'resultado.json'
+                self.assertEqual(json.loads(saved.read_text(encoding='utf-8')), payload)
+
+        self.assertEqual(len(self.conversion_calls), 2)
+
     def test_analysis_rejects_invalid_values(self):
         upload = self._upload()
         changes = [
-            {'mano': 'ambas'}, {'mano': None}, {'vista': 'frente'}, {'vista': None},
-            {'suelta': -0.1}, {'suelta': 4.0}, {'suelta': 5.0},
-            {'suelta': '1.0'}, {'suelta': None}, {'suelta': []}, {'suelta': {}},
+            {'mano': 'ambas'}, {'mano': None}, {'mano': []}, {'mano': {}},
+            {'mano': 1}, {'mano': ''},
+            {'ids': upload['id']}, {'ids': None}, {'ids': {}}, {'ids': 1},
+            {'ids': []}, {'ids': [upload['id'], 'abcdef123456', '123456abcdef']},
+            {'ids': [upload['id'], upload['id']]},
+            {'ids': [None]}, {'ids': [1]}, {'ids': [True]},
+            {'ids': [[]]}, {'ids': [{}]}, {'ids': [upload['id'], 2]},
         ]
 
         for change in changes:
@@ -366,6 +499,79 @@ class AppDemoServidorTests(unittest.TestCase):
         )
         self.assertEqual(payload['error'], self.analysis_error)
         self.assertEqual(len(self.analysis_calls), 1)
+
+    def test_analysis_returns_404_when_either_of_two_ids_is_missing(self):
+        upload = self._upload()
+        missing = 'abcdef123456'
+        for ids in [[upload['id'], missing], [missing, upload['id']]]:
+            with self.subTest(ids=ids):
+                self._assert_api_error(
+                    '/api/analisis', 404, 'POST',
+                    self._analysis_body(upload['id'], ids=ids),
+                    {'Content-Type': 'application/json'},
+                )
+
+    def test_analysis_returns_value_error_from_either_camera(self):
+        uploads = [self._upload(), self._upload()]
+        ids = [upload['id'] for upload in uploads]
+        self.analysis_error = 'No se pudo detectar la suelta de esta camara'
+        for failing_id in ids:
+            with self.subTest(failing_id=failing_id):
+                self.analysis_error_id = failing_id
+                self.analysis_calls.clear()
+                payload = self._assert_api_error(
+                    '/api/analisis', 400, 'POST',
+                    self._analysis_body(ids[0], ids=ids),
+                    {'Content-Type': 'application/json'},
+                )
+                self.assertEqual(payload['error'], self.analysis_error)
+                self.assertIn(failing_id, [call[0].parent.name for call in self.analysis_calls])
+
+    def test_delete_removes_upload_and_makes_analysis_and_media_unavailable(self):
+        upload = self._upload()
+        retained = self._upload()
+        folder = self.folder / 'subidas' / upload['id']
+        (folder / 'resultado.json').write_text('{}', encoding='utf-8')
+        status, payload = self._json_request(f"/api/videos/{upload['id']}", 'DELETE')
+        self.assertEqual(status, 200)
+        self.assertEqual(payload, {'borrado': upload['id']})
+        self.assertFalse(folder.exists())
+        self._assert_api_error(
+            '/api/analisis', 404, 'POST', self._analysis_body(upload['id']),
+            {'Content-Type': 'application/json'},
+        )
+        for path in [upload['video'], f"/media/subidas/{upload['id']}/original.MOV"]:
+            with self.subTest(path=path):
+                status, _, _ = self._request(path)
+                self.assertEqual(status, 404)
+        self._assert_api_error(f"/api/videos/{upload['id']}", 404, 'DELETE')
+        status, _, content = self._request(retained['video'])
+        self.assertEqual(status, 200)
+        self.assertEqual(content, self.converted_bytes)
+        self.assertTrue(self.outside.exists())
+        self.assertEqual(self.analysis_calls, [])
+
+    def test_delete_unknown_id_returns_json_404(self):
+        self._assert_api_error('/api/videos/abcdef123456', 404, 'DELETE')
+
+    def test_delete_rejects_traversal_without_removing_files(self):
+        upload = self._upload()
+        paths = [
+            '/api/videos/..', '/api/videos/%2e%2e',
+            '/api/videos/../../fuera.mp4', '/api/videos/..%2f..%2ffuera.mp4',
+            '/api/videos/..%5c..%5cfuera.mp4',
+            f"/api/videos/{upload['id']}/extra",
+            f"/api/videos/{upload['id']}%2fextra",
+        ]
+        for path in paths:
+            with self.subTest(path=path):
+                self._assert_api_error(path, 404, 'DELETE')
+                self.assertEqual(self.outside.read_bytes(), b'no debe salir de la carpeta')
+                self.assertEqual((self.folder / 'pruebas' / 'clip.mp4').read_bytes(),
+                                 self.converted_bytes)
+                original = self.conversion_calls[0][0]
+                self.assertEqual(original.read_bytes(), self.original_bytes)
+                self.assertEqual((original.parent / 'video.mp4').read_bytes(), self.converted_bytes)
 
     def test_media_returns_complete_file(self):
         status, _, content = self._request('/media/pruebas/clip.mp4')

@@ -6,3 +6,4 @@ rtmlib==0.0.16
 requests==2.32.5
 matplotlib==3.10.7
 imageio-ffmpeg==0.6.0
+ultralytics==8.4.191

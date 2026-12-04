@@ -11,6 +11,7 @@ import json
 import mimetypes
 import re
 import secrets
+import shutil
 import subprocess
 import sys
 import threading
@@ -23,6 +24,9 @@ from time import perf_counter
 from urllib.parse import unquote, urlsplit
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from analisis_auto import vista_demo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA_APP = RAIZ / 'app'
@@ -136,6 +140,14 @@ def resumen_pruebas(tiros, resultados):
     return {'consignas': consignas, 'normales': list(normales.values())}
 
 
+def resumen_sueltas(pares):
+    errores = [abs(float(auto) - float(registro)) for auto, registro in pares]
+    if not errores:
+        return {'tiros': 0, 'cerca': 0, 'mediana_ms': None}
+    return {'tiros': len(errores), 'cerca': sum(e <= 0.100 + 1e-9 for e in errores),
+            'mediana_ms': int(round(float(np.median(errores)) * 1000))}
+
+
 def poses_a_json(tiempos, poses, ancho, alto):
     tiempos = np.asarray(tiempos, dtype=float)
     poses = np.asarray(poses, dtype=float)
@@ -177,13 +189,16 @@ def precalcular(tiros, clips, carpeta_datos, analizador, convertidor, *, ids=Non
             if aviso:
                 aviso(f'{tiro["id"]} {vista}')
             try:
-                resultados, registro = analizador(video, tiro['mano'], suelta, vista)
+                # Se recorta el tiro y se analiza el recorte como si fuera un video subido.
                 mp4 = _ruta_prueba(carpeta_datos, tiro['id'], vista, '.mp4')
                 convertidor(video, mp4, inicio, fin)
+                salida = analizador(mp4, tiro['mano'])
                 contenido = {
-                    'id': tiro['id'], 'vista': vista, 'mano': tiro['mano'], 'suelta': round(suelta - inicio, 3),
-                    'chequeos': resultado_a_json(resultados, vista),
-                    'poses': _registro_a_json(registro, inicio),
+                    'id': tiro['id'], 'vista': vista, 'vista_detectada': salida['vista'], 'mano': tiro['mano'],
+                    'suelta': round(float(salida['suelta']), 3), 'metodo_suelta': salida['metodo_suelta'],
+                    'suelta_registro': round(suelta - inicio, 3),
+                    'chequeos': resultado_a_json(salida['resultados'], vista_demo(salida['vista'])),
+                    'poses': _registro_a_json(salida['registro']),
                     'video': f'/media/pruebas/{tiro["id"]}-{vista}.mp4',
                 }
             except ValueError as error:
@@ -323,11 +338,24 @@ def crear_servidor(carpeta_datos, *, analizador, convertidor, tiros, clips, puer
                 (r'/app/(.+)', self._estatico),
                 (r'/media/(.+)', self._media),
                 (r'/api/pruebas', self._pruebas),
+                (r'/api/pruebas/([^/]+)', self._prueba_tiro),
                 (r'/api/pruebas/([^/]+)/([^/]+)', self._prueba),
             ])
 
         def do_HEAD(self):
             self.do_GET()
+
+        def do_DELETE(self):
+            self._despachar([(r'/api/videos/([^/]*)', self._borrar)])
+
+        def _borrar(self, identificador):
+            if identificador not in subidas or not re.fullmatch(r'[0-9a-f]{12}', identificador):
+                raise ErrorPedido(HTTPStatus.NOT_FOUND, 'Ese video no existe')
+            carpeta = (carpeta_datos / 'subidas' / identificador).resolve()
+            carpeta.relative_to((carpeta_datos / 'subidas').resolve())
+            del subidas[identificador]
+            shutil.rmtree(carpeta, ignore_errors=True)
+            return self._json({'borrado': identificador})
 
         def do_POST(self):
             self._despachar([
@@ -349,7 +377,7 @@ def crear_servidor(carpeta_datos, *, analizador, convertidor, tiros, clips, puer
             return self._archivo(ruta)
 
         def _pruebas(self):
-            resultados, salida = {}, []
+            resultados, salida, sueltas = {}, [], []
             for tiro in tiros:
                 por_vista = {}
                 for vista in VISTAS:
@@ -357,8 +385,20 @@ def crear_servidor(carpeta_datos, *, analizador, convertidor, tiros, clips, puer
                     por_vista[vista] = prueba['chequeos'] if prueba else None
                     if prueba:
                         resultados[(tiro['id'], vista)] = prueba['chequeos']
+                        if prueba.get('suelta') is not None and prueba.get('suelta_registro') is not None:
+                            sueltas.append((prueba['suelta'], prueba['suelta_registro']))
                 salida.append(dict(tiro, resultados=por_vista))
-            return self._json({'tiros': salida, 'resumen': resumen_pruebas(tiros, resultados)})
+            resumen = resumen_pruebas(tiros, resultados)
+            resumen['suelta'] = resumen_sueltas(sueltas)
+            return self._json({'tiros': salida, 'resumen': resumen})
+
+        def _prueba_tiro(self, id_tiro):
+            tiro = tiros_por_id.get(id_tiro)
+            if tiro is None:
+                raise ErrorPedido(HTTPStatus.NOT_FOUND, 'Ese tiro no existe')
+            return self._json({'id': id_tiro, 'consigna': tiro['consigna'], 'mano': tiro['mano'],
+                               'esperado': esperado(tiro['consigna']),
+                               'camaras': {v: _leer_prueba(carpeta_datos, id_tiro, v) for v in VISTAS}})
 
         def _prueba(self, id_tiro, vista):
             if vista not in VISTAS:
@@ -407,34 +447,33 @@ def crear_servidor(carpeta_datos, *, analizador, convertidor, tiros, clips, puer
                 raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'El pedido no es JSON') from None
             if not isinstance(pedido, dict):
                 raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'El pedido no es un objeto JSON')
-            identificador, mano, vista = pedido.get('id'), pedido.get('mano'), pedido.get('vista')
-            suelta = pedido.get('suelta')
+            ids, mano = pedido.get('ids'), pedido.get('mano')
+            if (not isinstance(ids, list) or not 1 <= len(ids) <= 2
+                    or not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids)):
+                raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'Hace falta uno o dos videos distintos')
             if mano not in ('derecha', 'izquierda'):
                 raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'La mano tiene que ser derecha o izquierda')
-            if vista not in VISTAS:
-                raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'La vista tiene que ser perfil o atras')
-            if isinstance(suelta, bool) or not isinstance(suelta, (int, float)) or not isfinite(suelta):
-                raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'Falta marcar la suelta')
-            if not isinstance(identificador, str) or not identificador:
-                raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'Falta el video a analizar')
-            if identificador not in subidas:
+            if any(i not in subidas for i in ids):
                 raise ErrorPedido(HTTPStatus.NOT_FOUND, 'Ese video no existe')
-            subida = subidas[identificador]
-            if suelta < 0 or suelta >= subida['duracion']:
-                raise ErrorPedido(HTTPStatus.BAD_REQUEST, 'La suelta queda fuera del video')
             inicio = perf_counter()
+            camaras, combinados = [], []
             with candado:
-                try:
-                    resultados, registro = analizador(subida['original'], mano, float(suelta), vista)
-                except ValueError as error:
-                    raise ErrorPedido(HTTPStatus.BAD_REQUEST, str(error)) from None
-            respuesta = {
-                'id': identificador, 'vista': vista, 'mano': mano, 'suelta': float(suelta),
-                'chequeos': resultado_a_json(resultados, vista), 'poses': _registro_a_json(registro),
-                'video': f'/media/subidas/{identificador}/video.mp4',
-                'segundos': round(perf_counter() - inicio, 2),
-            }
-            (subida['original'].parent / 'resultado.json').write_text(
+                for identificador in ids:
+                    try:
+                        salida = analizador(subidas[identificador]['original'], mano)
+                        chequeos = resultado_a_json(salida['resultados'], vista_demo(salida['vista']))
+                    except ValueError as error:
+                        raise ErrorPedido(HTTPStatus.BAD_REQUEST, str(error)) from None
+                    camaras.append({
+                        'id': identificador, 'video': f'/media/subidas/{identificador}/video.mp4',
+                        'vista': salida['vista'], 'suelta': float(salida['suelta']),
+                        'metodo_suelta': salida['metodo_suelta'], 'chequeos': chequeos,
+                        'poses': _registro_a_json(salida['registro']),
+                    })
+                    combinados += [dict(c, vista=salida['vista']) for c in chequeos]
+            respuesta = {'mano': mano, 'segundos': round(perf_counter() - inicio, 2), 'camaras': camaras,
+                         'chequeos': combinados}
+            (subidas[ids[0]]['original'].parent / 'resultado.json').write_text(
                 json.dumps(respuesta, ensure_ascii=False), encoding='utf-8')
             return self._json(respuesta)
 
@@ -493,9 +532,9 @@ def convertir(origen, destino, inicio=None, fin=None, *, lado=1280, calidad=23):
 
 def crear_analizador(dispositivo='cpu', hilos=6):
     import piloto_common as pc
-    from demo_perfil import CHEQUEOS_POR_VISTA, analizar
+    from analisis_auto import analizar_video
 
-    def analizador(video, mano, suelta, vista):
+    def analizador(video, mano):
         video = Path(video)
         if _cfr(video):
             # Misma grilla de tiempo que el video que ve la pagina, a resolucion completa.
@@ -503,11 +542,7 @@ def crear_analizador(dispositivo='cpu', hilos=6):
             if not copia.is_file():
                 convertir(video, copia, lado=4096, calidad=16)
             video = copia
-        chequeos = tuple(c for c in CHEQUEOS_POR_VISTA[vista] if c != 'arranque-coordinado')
-        registro = {}
-        _, resultados = analizar(video, mano, suelta, chequeos, pc.MODELS_DIR, hilos, dispositivo,
-                                 vista=vista, registro=registro)
-        return resultados, registro
+        return analizar_video(video, mano, modelos=pc.MODELS_DIR, dispositivo=dispositivo, hilos=hilos)
 
     return analizador
 

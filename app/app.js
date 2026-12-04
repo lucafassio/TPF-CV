@@ -1,27 +1,44 @@
 'use strict';
 
-// ------------------------------------------------------------ constantes
+// ------------------------------------------------------------ catalogo
 
-const LINEAS = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12],
-  [11, 13], [13, 15], [12, 14], [14, 16], [0, 1], [0, 2], [1, 3], [2, 4]];
-const LADO = { derecha: [6, 8, 10, 12, 14, 16], izquierda: [5, 7, 9, 11, 13, 15] };
+const CATALOGO = [
+  ['rodilla', 'Flexion de rodilla', 'perfil'],
+  ['muneca', 'Muneca en la carga', 'perfil'],
+  ['codo-armado', 'Codo en el armado', 'perfil'],
+  ['codo-estirado', 'Codo estirado', 'perfil'],
+  ['hombro-90', 'Hombro a 90 grados', 'perfil'],
+  ['brazo-final', 'Altura del brazo al terminar', 'perfil'],
+  ['llegada-coordinada', 'Llegada coordinada', 'perfil'],
+  ['liberacion-frente', 'Altura de liberacion', 'perfil'],
+  ['tronco-quebrado', 'Quiebre del tronco', 'perfil'],
+  ['cuerpo-inclinado', 'Inclinacion del cuerpo', 'perfil'],
+  ['pie-adelantado', 'Pie adelantado', 'perfil'],
+  ['codo-cuerpo', 'Codo cerca del cuerpo', 'atras'],
+  ['antebrazo', 'Antebrazo alineado', 'atras'],
+  ['brazo-aro', 'Brazo derecho al aro', 'atras'],
+].map(([clave, nombre, vista]) => ({ clave, nombre, vista }));
+const NOMBRE = Object.fromEntries(CATALOGO.map((c) => [c.clave, c.nombre]));
+const GRUPOS = { perfil: 'Camara de perfil', atras: 'Camara desde atras' };
+const ANGULO = { perfil: 'de perfil', oblicua: 'en diagonal', atras: 'desde atras', frente: 'de frente' };
+const GRUPO_DE = { perfil: 'perfil', oblicua: 'perfil', atras: 'atras', frente: 'atras' };
 const ESPERADO = {
   'Sin flexionar las piernas': { perfil: 'rodilla' },
   'Abrir mucho el codo': { atras: 'codo-cuerpo' },
   'Soltar antes de terminar de subir': { perfil: 'llegada-coordinada' },
   'Soltar después de subir el cuerpo': { perfil: 'llegada-coordinada' },
 };
-const NOMBRE_VISTA = { perfil: 'de perfil', atras: 'desde atras' };
-const MENSAJES_ANALISIS = [
-  'Buscando al tirador en cada cuadro',
-  'Estimando el esqueleto',
-  'Midiendo angulos y tiempos',
-  'Armando la devolucion',
+const LINEAS = [[5, 7], [7, 9], [6, 8], [8, 10], [5, 6], [5, 11], [6, 12], [11, 12],
+  [11, 13], [13, 15], [12, 14], [14, 16], [0, 1], [0, 2], [1, 3], [2, 4]];
+const LADO = { derecha: [6, 8, 10, 12, 14, 16], izquierda: [5, 7, 9, 11, 13, 15] };
+const MENSAJES = [
+  'Buscando al tirador y la pelota', 'Siguiendo al tirador', 'Ubicando la suelta',
+  'Estimando el esqueleto', 'Midiendo angulos y tiempos',
 ];
 
-const $ = (selector, raiz = document) => raiz.querySelector(selector);
-const $$ = (selector, raiz = document) => [...raiz.querySelectorAll(selector)];
-const segundos = (t) => `${t.toFixed(2).replace('.', ',')} s`;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const seg = (t) => `${t.toFixed(2).replace('.', ',')} s`;
 
 function crear(etiqueta, atributos = {}, ...hijos) {
   const nodo = document.createElement(etiqueta);
@@ -32,283 +49,349 @@ function crear(etiqueta, atributos = {}, ...hijos) {
     else if (clave.startsWith('on')) nodo.addEventListener(clave.slice(2), valor);
     else nodo.setAttribute(clave, valor === true ? '' : valor);
   }
-  for (const hijo of hijos.flat()) if (hijo !== null && hijo !== undefined) nodo.append(hijo);
+  for (const hijo of hijos.flat()) if (hijo !== null && hijo !== undefined && hijo !== false) nodo.append(hijo);
   return nodo;
 }
 
 async function pedir(url, opciones) {
   const respuesta = await fetch(url, opciones);
   let datos = null;
-  try { datos = await respuesta.json(); } catch { /* sin cuerpo JSON */ }
+  try { datos = await respuesta.json(); } catch { /* sin JSON */ }
   if (!respuesta.ok) throw new Error((datos && datos.error) || `El servidor respondio ${respuesta.status}`);
   return datos;
 }
 
-// ------------------------------------------------------------ esqueleto sobre el video
+// ------------------------------------------------------------ esqueleto
 
-class Escenario {
-  constructor(video, lienzo) {
-    this.video = video;
-    this.lienzo = lienzo;
-    // El marco toma la forma del video (vertical u horizontal) para no dejar bandas vacias.
-    video.addEventListener('loadedmetadata', () => {
-      if (video.videoWidth) video.parentElement.style.setProperty('--forma', `${video.videoWidth} / ${video.videoHeight}`);
-    });
-    this.ctx = lienzo.getContext('2d');
-    this.poses = null;
-    this.tramo = null;
-    const dibujar = () => { this.dibujar(); requestAnimationFrame(dibujar); };
-    requestAnimationFrame(dibujar);
+function dibujarEsqueleto(video, lienzo, poses, mano, suelta) {
+  const ctx = lienzo.getContext('2d');
+  const escala = window.devicePixelRatio || 1;
+  const ancho = lienzo.clientWidth;
+  const alto = lienzo.clientHeight;
+  if (lienzo.width !== Math.round(ancho * escala) || lienzo.height !== Math.round(alto * escala)) {
+    lienzo.width = Math.round(ancho * escala);
+    lienzo.height = Math.round(alto * escala);
   }
-
-  mostrar(poses, mano, suelta) {
-    this.poses = poses && poses.tiempos.length ? poses : null;
-    this.mano = mano;
-    this.suelta = suelta;
+  ctx.setTransform(escala, 0, 0, escala, 0, 0);
+  ctx.clearRect(0, 0, ancho, alto);
+  if (!poses || !poses.tiempos.length || !video.videoWidth) return;
+  const pose = posePara(poses, video.currentTime);
+  if (!pose) return;
+  const f = Math.min(ancho / video.videoWidth, alto / video.videoHeight);
+  const dx = (ancho - video.videoWidth * f) / 2;
+  const dy = (alto - video.videoHeight * f) / 2;
+  const sx = (video.videoWidth / poses.ancho) * f;
+  const sy = (video.videoHeight / poses.alto) * f;
+  const p = (q) => [dx + q[0] * sx, dy + q[1] * sy];
+  const lado = new Set(LADO[mano] || []);
+  const grosor = Math.max(2.5, Math.min(ancho, alto) / 170);
+  ctx.lineCap = 'round';
+  for (const resaltar of [false, true]) {
+    for (const [i, j] of LINEAS) {
+      if (!pose[i] || !pose[j] || (lado.has(i) && lado.has(j)) !== resaltar) continue;
+      const [x1, y1] = p(pose[i]);
+      const [x2, y2] = p(pose[j]);
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.6)';
+      ctx.lineWidth = grosor + 3;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = resaltar ? '#f07f2e' : '#f2f5f8';
+      ctx.lineWidth = grosor;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
   }
-
-  limpiar() { this.poses = null; this.tramo = null; }
-
-  repetir(inicio, fin) {
-    this.tramo = [Math.max(0, inicio), fin];
-    this.video.currentTime = this.tramo[0];
-  }
-
-  posePara(t) {
-    const { tiempos, puntos } = this.poses;
-    let bajo = 0;
-    let alto = tiempos.length - 1;
-    if (t < tiempos[0] - 0.08 || t > tiempos[alto] + 0.08) return null;
-    while (alto - bajo > 1) {
-      const medio = (bajo + alto) >> 1;
-      if (tiempos[medio] <= t) bajo = medio; else alto = medio;
-    }
-    const [a, b] = [bajo, alto];
-    const ta = tiempos[a];
-    const tb = tiempos[b];
-    if (t <= ta || a === b) return puntos[a];
-    if (t >= tb) return puntos[b];
-    const f = (t - ta) / (tb - ta);
-    if (tb - ta > 0.2) return f < 0.5 ? puntos[a] : puntos[b];
-    return puntos[a].map((p, i) => {
-      const q = puntos[b][i];
-      if (!p || !q) return f < 0.5 ? p : q;
-      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
-    });
-  }
-
-  dibujar() {
-    const { video, lienzo, ctx } = this;
-    if (this.tramo && !video.paused && video.currentTime >= this.tramo[1]) video.currentTime = this.tramo[0];
-    const escala = window.devicePixelRatio || 1;
-    const ancho = lienzo.clientWidth;
-    const alto = lienzo.clientHeight;
-    if (lienzo.width !== Math.round(ancho * escala) || lienzo.height !== Math.round(alto * escala)) {
-      lienzo.width = Math.round(ancho * escala);
-      lienzo.height = Math.round(alto * escala);
-    }
-    ctx.setTransform(escala, 0, 0, escala, 0, 0);
-    ctx.clearRect(0, 0, ancho, alto);
-    if (!this.poses || !video.videoWidth) return;
-    const pose = this.posePara(video.currentTime);
-    if (!pose) return;
-    const factor = Math.min(ancho / video.videoWidth, alto / video.videoHeight);
-    const dx = (ancho - video.videoWidth * factor) / 2;
-    const dy = (alto - video.videoHeight * factor) / 2;
-    const sx = (video.videoWidth / this.poses.ancho) * factor;
-    const sy = (video.videoHeight / this.poses.alto) * factor;
-    const punto = (p) => [dx + p[0] * sx, dy + p[1] * sy];
-    const lado = new Set(LADO[this.mano] || []);
-    const grosor = Math.max(3, Math.min(ancho, alto) / 160);
-    ctx.lineCap = 'round';
-    for (const destacar of [false, true]) {
-      for (const [i, j] of LINEAS) {
-        if (!pose[i] || !pose[j]) continue;
-        const resaltada = lado.has(i) && lado.has(j);
-        if (resaltada !== destacar) continue;
-        const [x1, y1] = punto(pose[i]);
-        const [x2, y2] = punto(pose[j]);
-        ctx.strokeStyle = 'rgba(8, 20, 33, 0.65)';
-        ctx.lineWidth = grosor + 3;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.strokeStyle = resaltada ? '#f07f2e' : '#f2f5f8';
-        ctx.lineWidth = grosor;
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      }
-    }
-    pose.forEach((p, i) => {
-      if (!p || i < 5) return;
-      const [x, y] = punto(p);
-      ctx.fillStyle = lado.has(i) ? '#f07f2e' : '#f2f5f8';
-      ctx.beginPath(); ctx.arc(x, y, grosor * 0.9, 0, Math.PI * 2); ctx.fill();
-    });
-    if (this.suelta !== undefined && Math.abs(video.currentTime - this.suelta) < 0.06) {
-      ctx.font = `600 ${Math.round(grosor * 6)}px Bahnschrift, sans-serif`;
-      ctx.fillStyle = '#f07f2e';
-      ctx.fillText('Suelta', dx + 16, dy + grosor * 8);
-    }
+  pose.forEach((q, i) => {
+    if (!q || i < 5) return;
+    const [x, y] = p(q);
+    ctx.fillStyle = lado.has(i) ? '#f07f2e' : '#f2f5f8';
+    ctx.beginPath(); ctx.arc(x, y, grosor * 0.9, 0, Math.PI * 2); ctx.fill();
+  });
+  if (suelta !== undefined && suelta !== null && Math.abs(video.currentTime - suelta) < 0.06) {
+    ctx.font = `600 ${Math.round(grosor * 7)}px Bahnschrift, sans-serif`;
+    ctx.fillStyle = '#f07f2e';
+    ctx.fillText('Suelta', dx + 14, dy + alto * 0.08 + grosor * 6);
   }
 }
 
-// ------------------------------------------------------------ devolucion
+function posePara(poses, t) {
+  const { tiempos, puntos } = poses;
+  let a = 0;
+  let b = tiempos.length - 1;
+  if (t < tiempos[0] - 0.08 || t > tiempos[b] + 0.08) return null;
+  while (b - a > 1) {
+    const m = (a + b) >> 1;
+    if (tiempos[m] <= t) a = m; else b = m;
+  }
+  if (t <= tiempos[a] || a === b) return puntos[a];
+  if (t >= tiempos[b]) return puntos[b];
+  const f = (t - tiempos[a]) / (tiempos[b] - tiempos[a]);
+  if (tiempos[b] - tiempos[a] > 0.2) return f < 0.5 ? puntos[a] : puntos[b];
+  return puntos[a].map((q, i) => {
+    const r = puntos[b][i];
+    if (!q || !r) return f < 0.5 ? q : r;
+    return [q[0] + (r[0] - q[0]) * f, q[1] + (r[1] - q[1]) * f];
+  });
+}
 
-function renderDevolucion(contenedor, datos, { titulo, esperado } = {}) {
-  contenedor.replaceChildren();
-  const chequeos = datos.chequeos || [];
-  const grupos = { corregir: [], ok: [], NA: [], prueba: [] };
-  chequeos.forEach((c) => grupos[c.estado].push(c));
-  const n = grupos.corregir.length;
-  let titular = n === 0 ? 'Todo en rango' : `${n} ${n === 1 ? 'cosa' : 'cosas'} para corregir`;
-  if (n === 0 && grupos.ok.length === 0) titular = 'Sin veredicto';
-  const partes = [];
-  if (grupos.ok.length) partes.push(`${grupos.ok.length} en rango`);
-  if (grupos.NA.length) partes.push(`${grupos.NA.length} sin veredicto`);
-  partes.push(`camara ${NOMBRE_VISTA[datos.vista]}, mano ${datos.mano}`);
-  const cabeza = crear('h2', { clase: 'titular' }, titulo || titular);
-  if (titulo) cabeza.append(crear('small', { texto: titular }));
-  cabeza.append(crear('small', { texto: partes.join(', ') }));
-  contenedor.append(cabeza);
+// ------------------------------------------------------------ monitor con una o dos pantallas
 
-  const seccion = (nombre, lista) => {
-    if (!lista.length) return;
-    contenedor.append(crear('div', { clase: 'grupo' },
-      crear('h3', { texto: nombre }),
-      crear('ul', { clase: 'chequeos' }, lista.map((c) => {
-        const esEsperado = esperado && esperado === c.clave;
-        // Los numeros de cuadro son del video original: no le dicen nada a quien mira.
-        const detalle = (c.detalle || '').split('\n').filter((l) => !/^\s*cuadro \d+/i.test(l)).join('\n').trim();
-        const mostrarDetalle = detalle && (c.estado !== 'ok' || !/^dentro del rango$/i.test(detalle));
-        return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}`, 'data-estado': c.estado },
+class Monitor {
+  constructor(caja, controles) {
+    this.caja = caja;
+    this.controles = controles;
+    this.pantallas = [];
+    this.tramo = null;
+    this.armarControles();
+    const ciclo = () => { this.cuadro(); requestAnimationFrame(ciclo); };
+    requestAnimationFrame(ciclo);
+  }
+
+  armarControles() {
+    this.boton = crear('button', { clase: 'redondo', 'aria-label': 'Reproducir', onclick: () => this.alternar() }, '▶');
+    this.rango = crear('input', { type: 'range', min: '0', max: '1', step: '0.001', value: '0', 'aria-label': 'Posicion del video' });
+    this.rango.addEventListener('input', () => {
+      this.tramo = null;
+      this.pausar();
+      this.maestro.currentTime = Number(this.rango.value);
+    });
+    this.marca = crear('span', { clase: 'marca-suelta', hidden: true, title: 'Suelta' });
+    this.hora = crear('output', { clase: 'hora', texto: '0,00 s' });
+    this.velocidades = crear('div', { clase: 'conmutador', role: 'group', 'aria-label': 'Velocidad' },
+      [0.25, 0.5, 1].map((v) => crear('button', {
+        'data-v': String(v), 'aria-pressed': String(v === 0.5),
+        onclick: (e) => this.velocidad(Number(e.currentTarget.dataset.v)),
+      }, `x${String(v).replace('.', ',')}`)));
+    this.controles.replaceChildren(this.boton, crear('div', { clase: 'pista' }, this.rango, this.marca),
+      this.hora, this.velocidades);
+  }
+
+  get maestro() { return this.pantallas[0] && this.pantallas[0].video; }
+
+  vaciar() {
+    this.pantallas.forEach((p) => { p.video.pause(); p.video.removeAttribute('src'); p.video.srcObject = null; p.nodo.remove(); });
+    this.pantallas = [];
+    this.tramo = null;
+    this.controles.hidden = true;
+  }
+
+  // camaras: [{src | flujo, poses, mano, suelta, rotulo}]
+  mostrar(camaras, { controles = true, velocidad = 0.5 } = {}) {
+    this.vaciar();
+    for (const c of camaras) {
+      const video = crear('video', { playsinline: true, muted: true });
+      video.muted = true;
+      const lienzo = crear('canvas', { 'aria-hidden': 'true' });
+      const nodo = crear('div', { clase: 'pantalla' }, video, lienzo,
+        c.rotulo ? crear('p', { clase: 'rotulo' }, ...c.rotulo) : null);
+      if (c.flujo) { video.srcObject = c.flujo; video.play(); } else video.src = c.src;
+      this.caja.append(nodo);
+      this.pantallas.push({ nodo, video, lienzo, poses: c.poses, mano: c.mano, suelta: c.suelta });
+    }
+    const s0 = this.pantallas[0] && this.pantallas[0].suelta;
+    this.pantallas.forEach((p) => { p.desfase = (p.suelta ?? 0) - (s0 ?? 0); });
+    this.controles.hidden = !controles;
+    if (controles && this.maestro) {
+      this.velocidad(velocidad);
+      this.maestro.addEventListener('loadedmetadata', () => {
+        this.rango.max = String(this.maestro.duration);
+        this.rango.step = '0.001';
+        if (s0 !== undefined && s0 !== null) {
+          this.marca.hidden = false;
+          this.marca.style.left = `${(s0 / this.maestro.duration) * 100}%`;
+        } else this.marca.hidden = true;
+      }, { once: true });
+      this.maestro.addEventListener('play', () => { this.boton.textContent = '❚❚'; });
+      this.maestro.addEventListener('pause', () => { this.boton.textContent = '▶'; });
+      this.maestro.addEventListener('ended', () => { this.maestro.currentTime = 0; this.reproducir(); });
+    }
+  }
+
+  repetir(inicio, fin) {
+    if (!this.maestro) return;
+    this.tramo = [Math.max(0, inicio), fin];
+    this.maestro.currentTime = this.tramo[0];
+    this.reproducir();
+  }
+
+  reproducir() { this.pantallas.forEach((p) => p.video.play().catch(() => {})); }
+  pausar() { this.pantallas.forEach((p) => p.video.pause()); }
+  alternar() { if (!this.maestro) return; if (this.maestro.paused) this.reproducir(); else this.pausar(); }
+
+  velocidad(v) {
+    this.pantallas.forEach((p) => { p.video.playbackRate = v; });
+    $$('button', this.velocidades).forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v)));
+  }
+
+  cuadro() {
+    const m = this.maestro;
+    if (!m) return;
+    if (this.tramo && !m.paused && m.currentTime >= this.tramo[1]) m.currentTime = this.tramo[0];
+    for (const [i, p] of this.pantallas.entries()) {
+      if (i > 0 && !p.video.srcObject && p.video.readyState >= 1) {
+        const objetivo = Math.min(Math.max(0, m.currentTime + p.desfase), p.video.duration || Infinity);
+        if (Math.abs(p.video.currentTime - objetivo) > (m.paused ? 0.01 : 0.12)) p.video.currentTime = objetivo;
+        if (p.video.paused !== m.paused) { if (m.paused) p.video.pause(); else p.video.play().catch(() => {}); }
+      }
+      dibujarEsqueleto(p.video, p.lienzo, p.poses, p.mano, p.suelta);
+    }
+    if (!m.srcObject && document.activeElement !== this.rango) this.rango.value = String(m.currentTime);
+    this.hora.textContent = seg(m.currentTime || 0);
+  }
+}
+
+// ------------------------------------------------------------ lista de chequeos
+
+// grupos: {perfil: {lista, nota}, atras: {lista, nota}} (lista null = esa camara no esta)
+function renderLista(panel, { grupos = {}, titulo, esperado = {} } = {}) {
+  panel.replaceChildren();
+  const todos = Object.values(grupos).flatMap((g) => (g && g.lista) || []);
+  const n = todos.filter((c) => c.estado === 'corregir').length;
+  const ok = todos.filter((c) => c.estado === 'ok').length;
+  const na = todos.filter((c) => c.estado === 'NA').length;
+  let cabeza = 'Esperando un tiro';
+  if (todos.length) cabeza = n ? `${n} ${n === 1 ? 'cosa' : 'cosas'} para corregir` : ok ? 'Todo en rango' : 'Sin veredicto';
+  if (titulo) panel.append(crear('p', { clase: 'bajada', texto: titulo }));
+  panel.append(crear('h2', { clase: `titular${todos.length ? '' : ' apagado'}`, texto: cabeza }));
+  if (todos.length) {
+    const partes = [];
+    if (ok) partes.push(`${ok} en rango`);
+    if (na) partes.push(`${na} sin veredicto`);
+    if (partes.length) panel.append(crear('p', { clase: 'bajada', texto: partes.join(', ') }));
+  }
+  for (const vista of ['perfil', 'atras']) {
+    const grupo = grupos[vista];
+    const porClave = Object.fromEntries(((grupo && grupo.lista) || []).map((c) => [c.clave, c]));
+    const encabezado = grupo && grupo.nota ? `${GRUPOS[vista]}: ${grupo.nota}` : GRUPOS[vista];
+    panel.append(crear('div', { clase: 'grupo-vista' },
+      crear('h3', { texto: encabezado }),
+      crear('ul', { clase: 'chequeos' }, CATALOGO.filter((c) => c.vista === vista).map((c) => {
+        const r = porClave[c.clave];
+        const esEsperado = esperado[vista] === c.clave;
+        if (!r) {
+          return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}` },
+            crear('span', { clase: 'chequeo-nombre', texto: c.nombre }), crear('span', { clase: 'chequeo-medida', texto: '-' }));
+        }
+        const detalle = (r.detalle || '').split('\n').filter((l) => !/^\s*cuadro \d+/i.test(l)).join('\n').trim();
+        const mostrar = detalle && (r.estado !== 'ok' || !/^dentro del rango$/i.test(detalle));
+        return crear('li', { clase: `chequeo${esEsperado ? ' esperado' : ''}`, 'data-estado': r.estado },
           crear('span', { clase: 'chequeo-nombre', texto: c.nombre }),
-          crear('span', { clase: 'chequeo-medida', texto: c.medida || '' }),
-          mostrarDetalle ? crear('span', { clase: 'chequeo-detalle', texto: detalle }) : null,
+          crear('span', { clase: 'chequeo-medida', texto: r.medida || '' }),
+          mostrar ? crear('span', { clase: 'chequeo-detalle', texto: detalle }) : null,
           esEsperado ? crear('span', { clase: 'esperado-nota', texto: 'Este es el error que se hizo a proposito' }) : null);
       }))));
-  };
-  seccion('Para corregir', grupos.corregir);
-  seccion('En rango', grupos.ok);
-  seccion('Sin veredicto', grupos.NA);
-  seccion('En prueba', grupos.prueba);
-  if (datos.segundos !== undefined) {
-    contenedor.append(crear('p', { clase: 'pie-devolucion', texto: `Analizado en ${segundos(datos.segundos)}.` }));
   }
 }
 
 // ------------------------------------------------------------ pestanas
 
 function activarPestana(nombre) {
-  for (const boton of $$('[role="tab"]')) {
-    const activa = boton.getAttribute('aria-controls') === nombre;
-    boton.setAttribute('aria-selected', String(activa));
-    $(`#${boton.getAttribute('aria-controls')}`).hidden = !activa;
+  for (const b of $$('[role="tab"]')) {
+    const activa = b.getAttribute('aria-controls') === nombre;
+    b.setAttribute('aria-selected', String(activa));
+    $(`#${b.getAttribute('aria-controls')}`).hidden = !activa;
   }
   if (nombre === 'pruebas') Pruebas.cargar();
   if (location.hash !== `#${nombre}`) history.replaceState(null, '', `#${nombre}`);
 }
 
-// ------------------------------------------------------------ en vivo
+// ------------------------------------------------------------ Video: el producto
 
-const Vivo = (() => {
-  const video = $('#video-vivo');
-  const escenario = new Escenario(video, $('#esqueleto-vivo'));
-  const lienzo = video.parentElement;
-  const rango = $('#tiempo-vivo');
-  const estado = { id: null, fps: 30, duracion: 0, suelta: null, grabador: null, flujo: null, analizando: false };
+const Video = (() => {
+  const monitor = new Monitor($('#monitor-video'), $('#controles-video'));
+  const caja = $('#monitor-video');
+  const estado = { subidos: [], grabadores: [], analizando: false };
+  const camaras = () => Number($('input[name="camaras"]:checked').value);
+  const aviso = (texto, error = false) => { $('#estado').textContent = texto; $('#estado').classList.toggle('error', error); };
 
-  const pasos = { video: $('#paso-video'), suelta: $('#paso-suelta'), analisis: $('#paso-analisis') };
-  const marcarPaso = (nombre, valor) => { pasos[nombre].dataset.estado = valor; };
-  const aviso = (id, texto, error = false) => {
-    const nodo = $(id);
-    nodo.textContent = texto;
-    nodo.classList.toggle('error', error);
-  };
-
-  function reiniciarSuelta() {
-    estado.suelta = null;
-    $('#marca-suelta').hidden = true;
-    $('#analizar').disabled = true;
-    marcarPaso('suelta', estado.id ? 'actual' : 'pendiente');
-    marcarPaso('analisis', 'pendiente');
+  function actualizarBotones() {
+    const listos = estado.subidos.length === camaras();
+    $('#analizar').disabled = !listos || estado.analizando || estado.grabadores.length > 0;
+    $('#reiniciar').disabled = !estado.subidos.length && !estado.grabadores.length;
+    $('#dispositivo-2').hidden = camaras() < 2;
   }
 
-  function verPasos() {
-    $('#flujo').classList.remove('con-devolucion');
-    $('#otra-vez').hidden = true;
-    $('#devolucion-vivo').hidden = true;
-    escenario.limpiar();
-    video.playbackRate = 1;
-    video.pause();
-  }
-
-  function mostrarVideo(datos) {
-    Object.assign(estado, { id: datos.id, fps: datos.fps || 30, duracion: datos.duracion });
-    verPasos();
-    $('#grabar').classList.remove('primario');
-    $('#vacio-vivo').hidden = true;
-    $('#linea-vivo').hidden = false;
-    video.srcObject = null;
-    video.src = datos.video;
-    video.loop = false;
-    video.playbackRate = 1;
-    rango.max = String(datos.duracion);
-    rango.step = String(1 / estado.fps);
-    marcarPaso('video', 'hecho');
-    reiniciarSuelta();
-    aviso('#estado-video', `Video listo: ${segundos(datos.duracion)} a ${Math.round(estado.fps)} cuadros por segundo.`);
+  function previa() {
+    $('#vacio-video').hidden = estado.subidos.length > 0;
+    monitor.mostrar(estado.subidos.map((s, i) => ({
+      src: s.video, rotulo: estado.subidos.length > 1 ? [crear('b', { texto: `Camara ${i + 1}` })] : null,
+    })), { velocidad: 1 });
+    renderLista($('#lista-video'));
   }
 
   async function subir(blob, nombre) {
-    aviso('#estado-video', 'Preparando el video...');
-    $('#grabar').disabled = true;
+    const datos = await pedir('/api/videos', { method: 'POST', body: blob, headers: { 'X-Nombre': encodeURIComponent(nombre) } });
+    estado.subidos.push(datos);
+  }
+
+  async function subirVarios(lista) {
+    const faltan = camaras() - estado.subidos.length;
+    if (faltan <= 0) { aviso('Ya estan los videos. Para cambiarlos, saca el video y reinicia.', true); return; }
+    const tomados = lista.slice(0, faltan);
+    aviso(tomados.length > 1 ? 'Preparando los videos...' : 'Preparando el video...');
     try {
-      const datos = await pedir('/api/videos', {
-        method: 'POST', body: blob, headers: { 'X-Nombre': encodeURIComponent(nombre) },
-      });
-      mostrarVideo(datos);
+      for (const item of tomados) await subir(item.blob, item.nombre);
+      const restan = camaras() - estado.subidos.length;
+      aviso(restan ? `Falta el video de la camara ${estado.subidos.length + 1}.` : 'Listo para analizar.');
+      previa();
     } catch (error) {
-      aviso('#estado-video', `No se pudo usar el video: ${error.message}`, true);
-    } finally {
-      $('#grabar').disabled = false;
+      aviso(`No se pudo usar el video: ${error.message}`, true);
     }
+    actualizarBotones();
+  }
+
+  async function listarDispositivos() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const lista = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+    ['#dispositivo-1', '#dispositivo-2'].forEach((sel, k) => {
+      const nodo = $(sel);
+      const previo = nodo.value;
+      nodo.replaceChildren(...lista.map((d, i) => crear('option', { value: d.deviceId, texto: d.label || `Camara ${i + 1}` })));
+      if (previo && lista.some((d) => d.deviceId === previo)) nodo.value = previo;
+      else if (lista[k]) nodo.value = lista[k].deviceId;
+    });
+    $('#opcion-dispositivos').hidden = !lista.length;
   }
 
   async function alternarGrabacion() {
     const boton = $('#grabar');
-    if (estado.grabador) {
-      estado.grabador.stop();
-      return;
-    }
-    let flujo;
+    if (estado.grabadores.length) { estado.grabadores.forEach((g) => g.stop()); return; }
+    const n = camaras() - estado.subidos.length;
+    if (n <= 0) { aviso('Ya estan los videos. Para cambiarlos, saca el video y reinicia.', true); return; }
+    const ids = [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(estado.subidos.length, estado.subidos.length + n);
+    if (n === 2 && ids[0] && ids[0] === ids[1]) { aviso('Elegi dos camaras distintas.', true); return; }
+    let flujos;
     try {
-      flujo = await navigator.mediaDevices.getUserMedia({
-        video: { width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } }, audio: false,
-      });
+      flujos = await Promise.all(ids.map((id) => navigator.mediaDevices.getUserMedia({
+        video: { deviceId: id ? { exact: id } : undefined, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } },
+        audio: false,
+      })));
     } catch (error) {
-      aviso('#estado-video', `No se pudo abrir la camara: ${error.message}`, true);
+      aviso(`No se pudo abrir la camara: ${error.message}`, true);
       return;
     }
-    const tipo = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
-      .find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
-    const grabador = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: 12_000_000 });
-    const partes = [];
-    grabador.ondataavailable = (e) => { if (e.data.size) partes.push(e.data); };
-    grabador.onstop = () => {
-      flujo.getTracks().forEach((pista) => pista.stop());
-      clearInterval(estado.reloj);
-      estado.grabador = null;
-      $('#grabando').hidden = true;
-      boton.textContent = 'Grabar con la camara';
-      boton.classList.remove('grabando-ya');
-      subir(new Blob(partes, { type: 'video/webm' }), 'grabacion.webm');
-    };
-    escenario.limpiar();
-    $('#devolucion-vivo').hidden = true;
-    $('#vacio-vivo').hidden = true;
-    video.removeAttribute('src');
-    video.srcObject = flujo;
-    video.play();
-    grabador.start(250);
-    estado.grabador = grabador;
+    listarDispositivos();
+    const tipo = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+    const piezas = flujos.map(() => []);
+    let pendientes = flujos.length;
+    $('#vacio-video').hidden = true;
+    monitor.mostrar(flujos.map((flujo, i) => ({ flujo, rotulo: flujos.length > 1 ? [crear('b', { texto: `Camara ${i + 1}` })] : null })),
+      { controles: false });
+    estado.grabadores = flujos.map((flujo, i) => {
+      const g = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: 12000000 });
+      g.ondataavailable = (e) => { if (e.data.size) piezas[i].push(e.data); };
+      g.onstop = async () => {
+        flujo.getTracks().forEach((t) => t.stop());
+        pendientes -= 1;
+        if (pendientes) return;
+        clearInterval(estado.reloj);
+        estado.grabadores = [];
+        $('#grabando').hidden = true;
+        boton.textContent = 'Grabar';
+        boton.classList.remove('grabando-ya');
+        await subirVarios(piezas.map((p, k) => ({ blob: new Blob(p, { type: 'video/webm' }), nombre: `camara-${k + 1}.webm` })));
+      };
+      g.start(250);
+      return g;
+    });
     const inicio = performance.now();
     $('#grabando').hidden = false;
     estado.reloj = setInterval(() => {
@@ -317,307 +400,244 @@ const Vivo = (() => {
     }, 250);
     boton.textContent = 'Terminar de grabar';
     boton.classList.add('grabando-ya');
-  }
-
-  function mover(cuadros) {
-    if (!estado.id) return;
-    video.pause();
-    escenario.tramo = null;
-    video.currentTime = Math.min(estado.duracion, Math.max(0, video.currentTime + cuadros / estado.fps));
-  }
-
-  function marcarSuelta() {
-    if (!estado.id) return;
-    video.pause();
-    estado.suelta = Math.round(video.currentTime * 1000) / 1000;
-    const marca = $('#marca-suelta');
-    marca.hidden = false;
-    marca.style.left = `${(estado.suelta / estado.duracion) * 100}%`;
-    aviso('#estado-suelta', `Suelta en ${segundos(estado.suelta)}.`);
-    marcarPaso('suelta', 'hecho');
-    marcarPaso('analisis', 'actual');
-    $('#analizar').disabled = false;
+    aviso('Grabando. Un solo tiro por video, con unos segundos antes de tirar.');
+    actualizarBotones();
   }
 
   async function analizar() {
-    if (!estado.id || estado.suelta === null || estado.analizando) return;
+    if (estado.analizando || estado.subidos.length !== camaras()) return;
     estado.analizando = true;
-    const boton = $('#analizar');
-    boton.disabled = true;
-    const vista = $('input[name="vista"]:checked').value;
+    actualizarBotones();
     const mano = $('input[name="mano"]:checked').value;
     const inicio = performance.now();
     const tic = () => {
       const s = (performance.now() - inicio) / 1000;
-      const mensaje = MENSAJES_ANALISIS[Math.min(MENSAJES_ANALISIS.length - 1, Math.floor(s / 9))];
-      aviso('#estado-analisis', `${mensaje}... ${Math.floor(s)} s`);
+      aviso(`${MENSAJES[Math.min(MENSAJES.length - 1, Math.floor(s / 12))]}... ${Math.floor(s)} s`);
     };
     tic();
     const reloj = setInterval(tic, 500);
     try {
       const datos = await pedir('/api/analisis', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: estado.id, suelta: estado.suelta, mano, vista }),
+        body: JSON.stringify({ ids: estado.subidos.map((s) => s.id), mano }),
       });
-      aviso('#estado-analisis', '');
-      marcarPaso('analisis', 'hecho');
-      const devolucion = $('#devolucion-vivo');
-      renderDevolucion(devolucion, datos);
-      devolucion.hidden = false;
-      $('#otra-vez').hidden = false;
-      $('#flujo').classList.add('con-devolucion');
-      escenario.mostrar(datos.poses, mano, datos.suelta);
-      video.playbackRate = 0.5;
-      escenario.repetir(datos.suelta - 2.2, datos.suelta + 0.7);
-      video.play();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      mostrarResultado(datos);
+      aviso(`Analizado en ${seg(datos.segundos)}.`);
     } catch (error) {
-      aviso('#estado-analisis', error.message, true);
+      aviso(error.message, true);
     } finally {
       clearInterval(reloj);
       estado.analizando = false;
-      boton.disabled = estado.suelta === null;
+      actualizarBotones();
     }
   }
 
+  function mostrarResultado(datos) {
+    const grupos = {};
+    datos.camaras.forEach((c, i) => {
+      const g = GRUPO_DE[c.vista];
+      const nota = `${datos.camaras.length > 1 ? `camara ${i + 1}, ` : ''}filma ${ANGULO[c.vista]}`;
+      if (!grupos[g]) grupos[g] = { lista: c.chequeos, nota };
+    });
+    renderLista($('#lista-video'), { grupos });
+    monitor.mostrar(datos.camaras.map((c, i) => ({
+      src: c.video, poses: c.poses, mano: datos.mano, suelta: c.suelta,
+      rotulo: [crear('b', { texto: datos.camaras.length > 1 ? `Camara ${i + 1} ` : '' }),
+        `filma ${ANGULO[c.vista]}, suelta en ${seg(c.suelta)}${c.metodo_suelta === 'pose' ? ' (sin ver la pelota)' : ''}`],
+    })));
+    const s = datos.camaras[0].suelta;
+    monitor.repetir(s - 2.2, s + 0.7);
+  }
+
+  async function reiniciar() {
+    estado.grabadores.forEach((g) => { g.onstop = null; g.stop(); g.stream.getTracks().forEach((t) => t.stop()); });
+    estado.grabadores = [];
+    clearInterval(estado.reloj);
+    $('#grabando').hidden = true;
+    $('#grabar').textContent = 'Grabar';
+    $('#grabar').classList.remove('grabando-ya');
+    const ids = estado.subidos.map((s) => s.id);
+    estado.subidos = [];
+    monitor.vaciar();
+    $('#vacio-video').hidden = false;
+    renderLista($('#lista-video'));
+    aviso('');
+    actualizarBotones();
+    await Promise.all(ids.map((id) => fetch(`/api/videos/${id}`, { method: 'DELETE' }).catch(() => {})));
+  }
+
   function iniciar() {
+    renderLista($('#lista-video'));
     $('#grabar').addEventListener('click', alternarGrabacion);
-    $('#archivo').addEventListener('change', (e) => {
-      const archivo = e.target.files[0];
-      if (archivo) subir(archivo, archivo.name);
-      e.target.value = '';
-    });
-    for (const evento of ['dragenter', 'dragover']) {
-      lienzo.addEventListener(evento, (e) => { e.preventDefault(); lienzo.classList.add('arrastrando'); });
-    }
-    for (const evento of ['dragleave', 'drop']) {
-      lienzo.addEventListener(evento, () => lienzo.classList.remove('arrastrando'));
-    }
-    lienzo.addEventListener('drop', (e) => {
-      e.preventDefault();
-      const archivo = e.dataTransfer.files[0];
-      if (archivo) subir(archivo, archivo.name);
-    });
-    $$('[data-paso]').forEach((b) => b.addEventListener('click', () => mover(Number(b.dataset.paso))));
-    $('#marcar').addEventListener('click', marcarSuelta);
-    $('#cambiar-suelta').addEventListener('click', () => {
-      verPasos();
-      if (estado.suelta !== null) video.currentTime = estado.suelta;
-    });
-    $('#otro-tiro').addEventListener('click', () => {
-      verPasos();
-      Object.assign(estado, { id: null, suelta: null });
-      video.removeAttribute('src');
-      video.load();
-      $('#linea-vivo').hidden = true;
-      $('#vacio-vivo').hidden = false;
-      $('#grabar').classList.add('primario');
-      aviso('#estado-video', '');
-      aviso('#estado-suelta', 'Teclas: flechas para mover un cuadro (con Shift, diez) y S para marcar.');
-      aviso('#estado-analisis', '');
-      marcarPaso('video', 'actual');
-      reiniciarSuelta();
-    });
     $('#analizar').addEventListener('click', analizar);
-    $('#play-vivo').addEventListener('click', () => (video.paused ? video.play() : video.pause()));
-    video.addEventListener('play', () => { $('#play-vivo').innerHTML = '&#10074;&#10074;'; });
-    video.addEventListener('pause', () => { $('#play-vivo').innerHTML = '&#9654;'; });
-    rango.addEventListener('input', () => {
-      escenario.tramo = null;
-      video.pause();
-      video.currentTime = Number(rango.value);
+    $('#reiniciar').addEventListener('click', reiniciar);
+    $('#archivo').addEventListener('change', (e) => {
+      const lista = [...e.target.files].map((f) => ({ blob: f, nombre: f.name }));
+      e.target.value = '';
+      if (lista.length) subirVarios(lista);
     });
-    const seguir = () => {
-      if (!video.srcObject && estado.id) {
-        if (document.activeElement !== rango) rango.value = String(video.currentTime);
-        $('#hora-vivo').textContent = segundos(video.currentTime);
-      }
-      requestAnimationFrame(seguir);
-    };
-    requestAnimationFrame(seguir);
-    document.addEventListener('keydown', (e) => {
-      if ($('#vivo').hidden || $('#flujo').classList.contains('con-devolucion')
-        || e.target.closest('input[type="radio"], input[type="file"]')) return;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        mover((e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1));
-      } else if (e.key === 's' || e.key === 'S') {
-        marcarSuelta();
-      } else if (e.key === ' ' && estado.id && e.target === document.body) {
-        e.preventDefault();
-        if (video.paused) video.play(); else video.pause();
-      }
+    for (const ev of ['dragenter', 'dragover']) caja.addEventListener(ev, (e) => { e.preventDefault(); caja.classList.add('arrastrando'); });
+    for (const ev of ['dragleave', 'drop']) caja.addEventListener(ev, () => caja.classList.remove('arrastrando'));
+    caja.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const lista = [...e.dataTransfer.files].map((f) => ({ blob: f, nombre: f.name }));
+      if (lista.length) subirVarios(lista);
     });
-    $$('input[name="vista"], input[name="mano"]').forEach((r) => r.addEventListener('change', () => {
-      if (estado.suelta !== null) $('#analizar').disabled = false;
+    $$('input[name="camaras"]').forEach((r) => r.addEventListener('change', () => {
+      if (estado.subidos.length > camaras()) aviso('Hay mas videos que camaras: saca el video y reinicia.', true);
+      else if (estado.subidos.length && estado.subidos.length < camaras()) aviso(`Falta el video de la camara ${estado.subidos.length + 1}.`);
+      actualizarBotones();
     }));
+    document.addEventListener('keydown', (e) => {
+      if ($('#video').hidden || e.target.closest('input, select, button')) return;
+      if (e.key === ' ') { e.preventDefault(); monitor.alternar(); }
+    });
+    listarDispositivos();
+    actualizarBotones();
   }
 
   return { iniciar };
 })();
 
-// ------------------------------------------------------------ pruebas
+// ------------------------------------------------------------ Pruebas
 
 const Pruebas = (() => {
-  const escenario = new Escenario($('#video-prueba'), $('#esqueleto-prueba'));
+  const monitor = new Monitor($('#monitor-pruebas'), $('#controles-pruebas'));
   let datos = null;
   let cargando = null;
-  let vista = 'perfil';
   let elegido = null;
 
-  function estadoDe(lista, clave) {
-    const item = (lista || []).find((c) => c.clave === clave);
-    return item ? item.estado : null;
-  }
+  const estadoDe = (lista, clave) => { const i = (lista || []).find((c) => c.clave === clave); return i ? i.estado : null; };
 
-  function clasificar(tiro, v) {
-    const lista = tiro.resultados[v];
-    if (!lista) return { res: 'falta' };
-    const esperado = (ESPERADO[tiro.consigna] || {})[v];
-    if (esperado) {
-      const e = estadoDe(lista, esperado);
+  function clasificar(tiro) {
+    const vistas = ['perfil', 'atras'].filter((v) => tiro.resultados[v]);
+    if (!vistas.length) return { res: 'falta' };
+    const esperado = ESPERADO[tiro.consigna] || {};
+    for (const [v, clave] of Object.entries(esperado)) {
+      if (!tiro.resultados[v]) continue;
+      const e = estadoDe(tiro.resultados[v], clave);
       if (e === 'corregir') return { res: 'detectado' };
       if (e === 'NA' || e === null) return { res: 'na' };
       return { res: 'omitido' };
     }
-    const correcciones = lista.filter((c) => c.estado === 'corregir').length;
-    return correcciones ? { res: 'marcado', extra: correcciones } : { res: 'limpio' };
+    const n = vistas.reduce((k, v) => k + tiro.resultados[v].filter((c) => c.estado === 'corregir').length, 0);
+    return n ? { res: 'marcado', extra: n } : { res: 'limpio' };
   }
 
-  function nombres() {
-    const mapa = {};
-    for (const tiro of datos.tiros) {
-      for (const v of ['perfil', 'atras']) (tiro.resultados[v] || []).forEach((c) => { mapa[c.clave] = c.nombre; });
+  function renderSelector() {
+    const caja = $('#selector-tiros');
+    caja.replaceChildren();
+    const tandas = new Map();
+    datos.tiros.forEach((t) => { if (!tandas.has(t.tanda)) tandas.set(t.tanda, []); tandas.get(t.tanda).push(t); });
+    for (const [numero, tiros] of tandas) {
+      const normal = tiros.every((t) => t.consigna === 'Tiro normal');
+      caja.append(crear('div', { clase: 'tanda' },
+        crear('div', { clase: 'tanda-nombre' }, crear('b', { texto: `Tanda ${numero}` }),
+          `${tiros[0].tirador}, mano ${tiros[0].mano}, ${normal ? 'tiros normales' : 'errores a proposito'}`),
+        crear('div', { clase: 'tiros' }, tiros.map((t) => {
+          const { res, extra } = clasificar(t);
+          return crear('button', {
+            clase: 'tiro', 'data-res': res, 'aria-pressed': String(elegido === t.id), disabled: res === 'falta',
+            title: `${t.id}: ${t.consigna}`, onclick: () => abrir(t.id),
+          }, String(t.tiro), extra ? crear('span', { clase: 'extra', texto: String(extra) }) : null);
+        }))));
     }
-    return mapa;
+    caja.append(crear('p', {
+      clase: 'leyenda',
+      texto: 'Relleno naranja: marco el error hecho a proposito. Borde naranja: no lo marco. Borde verde: sin correcciones '
+        + '(el numero chico cuenta las que dio). Punteado: sin veredicto. Apagado: sin analizar.',
+    }));
   }
 
   function renderResumen() {
     const caja = $('#resumen-pruebas');
     caja.replaceChildren();
-    const calculados = datos.tiros.reduce((n, t) => n + (t.resultados.perfil ? 1 : 0) + (t.resultados.atras ? 1 : 0), 0);
-    if (!calculados) {
-      caja.append(crear('div', { clase: 'vacio-pruebas' },
-        crear('p', { texto: 'Todavia no hay tiros analizados para mostrar. Se calculan una sola vez, con este comando:' }),
-        crear('p', {}, crear('code', { texto: 'python scripts\\app_demo.py precalcular' }))));
+    const hay = datos.tiros.some((t) => t.resultados.perfil || t.resultados.atras);
+    if (!hay) {
+      caja.append(crear('div', { clase: 'vacio-calculo' },
+        crear('p', { texto: 'Todavia no hay tiros analizados. Se calculan una sola vez, mejor en una compu con placa de video:' }),
+        crear('p', {}, crear('code', { texto: 'python scripts\\app_demo.py precalcular --dispositivo cuda' }))));
       return;
     }
-    const nombre = nombres();
-    const errores = crear('div', {},
-      crear('h3', { texto: 'Errores hechos a proposito' }),
+    const errores = crear('div', {}, crear('h3', { texto: 'Errores hechos a proposito' }),
       crear('p', { clase: 'ayuda', texto: 'Cada pelota es un tiro. Llena: el sistema marco el error.' }));
-    for (const fila of datos.resumen.consignas) {
-      const tiros = datos.tiros.filter((t) => t.consigna === fila.consigna);
-      const faltan = fila.tiros - fila.analizados;
-      const como = [`Deberia marcar: ${(nombre[fila.chequeo] || fila.chequeo).toLowerCase()}, camara ${NOMBRE_VISTA[fila.vista]}`];
-      if (fila.sin_veredicto) como.push(`${fila.sin_veredicto} sin veredicto`);
-      if (faltan) como.push(`${faltan} sin analizar`);
+    for (const f of datos.resumen.consignas) {
+      const tiros = datos.tiros.filter((t) => t.consigna === f.consigna);
+      const notas = [`Deberia marcar: ${(NOMBRE[f.chequeo] || f.chequeo).toLowerCase()}, ${GRUPOS[f.vista].toLowerCase()}`];
+      if (f.sin_veredicto) notas.push(`${f.sin_veredicto} sin veredicto`);
+      if (f.tiros - f.analizados) notas.push(`${f.tiros - f.analizados} sin analizar`);
       errores.append(crear('div', { clase: 'fila-error' },
-        crear('span', { clase: 'que', texto: fila.consigna }),
-        crear('span', { clase: 'cuenta' }, fila.analizados ? String(fila.detectados) : '-',
-          crear('small', { texto: ` de ${fila.analizados}` })),
-        crear('span', { clase: 'como', texto: como.join('. ') }),
+        crear('span', { clase: 'que', texto: f.consigna }),
+        crear('span', { clase: 'cuenta' }, f.analizados ? String(f.detectados) : '-', crear('small', { texto: ` de ${f.analizados}` })),
+        crear('span', { clase: 'como', texto: notas.join('. ') }),
         crear('span', { clase: 'pelotas', 'aria-hidden': 'true' }, tiros.map((t) => {
-          const e = t.resultados[fila.vista] ? estadoDe(t.resultados[fila.vista], fila.chequeo) : undefined;
-          const clase = e === 'corregir' ? 'si' : e === 'NA' || e === null ? 'na' : e === undefined ? 'falta' : '';
-          return crear('i', { clase, title: t.id });
+          const e = t.resultados[f.vista] ? estadoDe(t.resultados[f.vista], f.chequeo) : undefined;
+          return crear('i', { clase: e === 'corregir' ? 'si' : e === 'NA' || e === null ? 'na' : e === undefined ? 'falta' : '', title: t.id });
         }))));
     }
-    const normales = crear('div', {},
-      crear('h3', { texto: 'Correcciones en tiros normales' }),
-      crear('p', { clase: 'ayuda', texto: 'En un tiro normal no deberia aparecer ninguna. Cuantas mas, mas avisos de sobra.' }));
+    const normales = crear('div', {}, crear('h3', { texto: 'Correcciones en tiros normales' }),
+      crear('p', { clase: 'ayuda', texto: 'En un tiro normal no deberia aparecer ninguna.' }));
     const lista = crear('ul', { clase: 'falsas' });
-    [...datos.resumen.normales]
-      .filter((f) => f.analizados)
+    [...datos.resumen.normales].filter((f) => f.analizados)
       .sort((a, b) => b.correcciones / b.analizados - a.correcciones / a.analizados)
       .forEach((f) => lista.append(crear('li', {},
-        crear('span', { texto: `${nombre[f.chequeo] || f.chequeo}, ${NOMBRE_VISTA[f.vista]}` }),
-        crear('span', {
-          clase: `cuenta${f.correcciones / f.analizados > 0.2 ? ' alta' : ''}`,
-          texto: `${f.correcciones} de ${f.analizados}`,
-        }))));
+        crear('span', { texto: `${NOMBRE[f.chequeo] || f.chequeo}, ${f.vista === 'perfil' ? 'de perfil' : 'desde atras'}` }),
+        crear('span', { clase: `cuenta${f.correcciones / f.analizados > 0.2 ? ' alta' : ''}`, texto: `${f.correcciones} de ${f.analizados}` }))));
     normales.append(lista);
-    caja.append(errores, normales);
-  }
-
-  function renderTandas() {
-    const caja = $('#tandas');
-    caja.replaceChildren();
-    $('#leyenda-tiros').textContent = 'Relleno naranja: marco el error hecho a proposito. Borde naranja: no lo marco. '
-      + 'Borde verde: sin correcciones (el numero chico cuenta las que dio). Punteado: sin veredicto. Apagado: sin analizar.';
-    const tandas = new Map();
-    datos.tiros.forEach((t) => {
-      if (!tandas.has(t.tanda)) tandas.set(t.tanda, []);
-      tandas.get(t.tanda).push(t);
-    });
-    for (const [numero, tiros] of tandas) {
-      const consignas = [...new Set(tiros.map((t) => t.consigna))];
-      const sub = consignas.length === 1 && consignas[0] === 'Tiro normal' ? 'tiros normales' : 'errores a proposito';
-      caja.append(crear('div', { clase: 'tanda' },
-        crear('div', { clase: 'tanda-nombre' },
-          crear('b', { texto: `Tanda ${numero}` }), `${tiros[0].tirador}, mano ${tiros[0].mano}, ${sub}`),
-        crear('div', { clase: 'tiros' }, tiros.map((t) => {
-          const { res, extra } = clasificar(t, vista);
-          return crear('button', {
-            clase: 'tiro', 'data-res': res, 'aria-pressed': String(elegido === t.id),
-            title: `${t.id}: ${t.consigna}`, disabled: res === 'falta',
-            onclick: () => abrir(t.id),
-          }, String(t.tiro), extra ? crear('span', { clase: 'extra', texto: String(extra) }) : null);
-        }))));
-    }
+    const s = datos.resumen.suelta || { tiros: 0 };
+    const suelta = crear('div', {}, crear('h3', { texto: 'Suelta detectada sola' }),
+      crear('p', { clase: 'ayuda', texto: 'Comparada con la marca hecha a mano en el registro de la grabacion.' }),
+      s.tiros ? [
+        crear('p', { clase: 'cifra' }, String(s.cerca), crear('small', { texto: ` de ${s.tiros} videos a menos de 100 ms` })),
+        crear('p', { clase: 'ayuda', texto: `Error tipico: ${s.mediana_ms} ms (unos ${Math.round(s.mediana_ms / 16.7)} cuadros a 60 por segundo).` }),
+      ] : crear('p', { clase: 'ayuda', texto: 'Todavia sin datos.' }));
+    caja.append(errores, normales, suelta);
   }
 
   async function abrir(id) {
     elegido = id;
-    renderTandas();
-    const tiro = datos.tiros.find((t) => t.id === id);
+    renderSelector();
     try {
-      const prueba = await pedir(`/api/pruebas/${encodeURIComponent(id)}/${vista}`);
-      const detalle = $('#detalle');
-      detalle.hidden = false;
-      const video = $('#video-prueba');
-      escenario.limpiar();
-      video.src = prueba.video;
-      video.playbackRate = Number($('.velocidades [aria-pressed="true"]').dataset.velocidad);
-      escenario.mostrar(prueba.poses, prueba.mano, prueba.suelta);
-      video.play().catch(() => {});
-      const esperado = (ESPERADO[tiro.consigna] || {})[vista];
-      renderDevolucion($('#devolucion-prueba'), prueba, {
-        titulo: `${tiro.id}: ${tiro.consigna}`, esperado,
+      const t = await pedir(`/api/pruebas/${encodeURIComponent(id)}`);
+      const presentes = ['perfil', 'atras'].filter((v) => t.camaras[v]);
+      $('#vacio-pruebas').hidden = presentes.length > 0;
+      monitor.mostrar(presentes.map((v) => {
+        const c = t.camaras[v];
+        const detectada = c.vista_detectada && GRUPO_DE[c.vista_detectada] !== v ? ` (el sistema la vio ${ANGULO[c.vista_detectada]})` : '';
+        return {
+          src: c.video, poses: c.poses, mano: c.mano, suelta: c.suelta_registro ?? c.suelta,
+          rotulo: [crear('b', { texto: v === 'perfil' ? 'De perfil' : 'Desde atras' }), detectada],
+        };
+      }));
+      const grupos = {};
+      presentes.forEach((v) => {
+        const c = t.camaras[v];
+        const error = Math.round(Math.abs(c.suelta - c.suelta_registro) * 1000);
+        grupos[v] = { lista: c.chequeos, nota: `suelta detectada a ${error} ms de la marcada` };
       });
-      detalle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderLista($('#lista-pruebas'), { grupos, titulo: `${t.id}: ${t.consigna}`, esperado: t.esperado });
+      const s = presentes.length ? (t.camaras[presentes[0]].suelta_registro ?? t.camaras[presentes[0]].suelta) : 0;
+      monitor.repetir(s - 2.5, s + 1.2);
     } catch (error) {
-      $('#devolucion-prueba').replaceChildren(crear('p', { clase: 'estado error', texto: error.message }));
+      $('#lista-pruebas').replaceChildren(crear('p', { clase: 'estado error', texto: error.message }));
     }
   }
 
   async function cargar() {
     if (datos) return;
     if (!cargando) {
-      cargando = pedir('/api/pruebas').then((d) => { datos = d; renderResumen(); renderTandas(); })
-        .catch((error) => {
-          cargando = null;
-          $('#resumen-pruebas').replaceChildren(crear('p', { clase: 'estado error', texto: error.message }));
-        });
+      cargando = pedir('/api/pruebas').then((d) => { datos = d; renderSelector(); renderResumen(); })
+        .catch((error) => { cargando = null; $('#resumen-pruebas').replaceChildren(crear('p', { clase: 'estado error', texto: error.message })); });
     }
     await cargando;
   }
 
   function iniciar() {
-    $$('.tablero-cabeza [data-vista]').forEach((b) => b.addEventListener('click', () => {
-      vista = b.dataset.vista;
-      $$('.tablero-cabeza [data-vista]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      if (datos) renderTandas();
-      if (elegido && datos) {
-        const tiro = datos.tiros.find((t) => t.id === elegido);
-        if (tiro && tiro.resultados[vista]) abrir(elegido);
-        else $('#detalle').hidden = true;
-      }
-    }));
-    $$('.velocidades [data-velocidad]').forEach((b) => b.addEventListener('click', () => {
-      $$('.velocidades [data-velocidad]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      $('#video-prueba').playbackRate = Number(b.dataset.velocidad);
-    }));
+    renderLista($('#lista-pruebas'));
+    document.addEventListener('keydown', (e) => {
+      if ($('#pruebas').hidden || e.target.closest('input, select, button')) return;
+      if (e.key === ' ') { e.preventDefault(); monitor.alternar(); }
+    });
   }
 
   return { iniciar, cargar };
@@ -626,6 +646,6 @@ const Pruebas = (() => {
 // ------------------------------------------------------------ arranque
 
 $$('[role="tab"]').forEach((b) => b.addEventListener('click', () => activarPestana(b.getAttribute('aria-controls'))));
-Vivo.iniciar();
+Video.iniciar();
 Pruebas.iniciar();
-activarPestana(location.hash === '#pruebas' ? 'pruebas' : 'vivo');
+activarPestana(location.hash === '#pruebas' ? 'pruebas' : 'video');

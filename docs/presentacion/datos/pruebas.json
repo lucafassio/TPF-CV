@@ -1,0 +1,2452 @@
+{
+ "origen": "Corrida base de los 61 tiros (docs/piloto/evaluacion-19.md) y auditoría de la suelta automática (docs/piloto/suelta-impacto/)",
+ "tiros": [
+  {
+   "id": "T1-01",
+   "tanda": 1,
+   "tiro": 1,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 116.786372,
+      "medida": "117°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 99.988889,
+      "medida": "100 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 11.2,
+      "medida": "11°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-02",
+   "tanda": 1,
+   "tiro": 2,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 117.895185,
+      "medida": "118°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.3,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 12.4,
+      "medida": "12°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-03",
+   "tanda": 1,
+   "tiro": 3,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 109.761038,
+      "medida": "110°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 33.3,
+      "medida": "33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 8.3,
+      "medida": "8°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-04",
+   "tanda": 1,
+   "tiro": 4,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 107.321849,
+      "medida": "107°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.311111,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 13.6,
+      "medida": "14°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-05",
+   "tanda": 1,
+   "tiro": 5,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 107.411554,
+      "medida": "107°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 33.333333,
+      "medida": "33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 11.3,
+      "medida": "11°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-06",
+   "tanda": 1,
+   "tiro": 6,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 112.790188,
+      "medida": "113°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.655556,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-07",
+   "tanda": 1,
+   "tiro": 7,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 112.290284,
+      "medida": "112°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.3,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 8.0,
+      "medida": "8°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-08",
+   "tanda": 1,
+   "tiro": 8,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 113.505647,
+      "medida": "114°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-09",
+   "tanda": 1,
+   "tiro": 9,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 109.973625,
+      "medida": "110°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 166.633333,
+      "medida": "167 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 1.2,
+      "medida": "1°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1-10",
+   "tanda": 1,
+   "tiro": 10,
+   "tirador": "P1",
+   "consigna": "Tiro normal",
+   "mano": "izquierda",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 107.853829,
+      "medida": "108°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 33.311111,
+      "medida": "33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 7.7,
+      "medida": "8°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-01",
+   "tanda": 2,
+   "tiro": 1,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 128.609786,
+      "medida": "129°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 166.633333,
+      "medida": "167 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "No se distingue el inicio del empuje"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-02",
+   "tanda": 2,
+   "tiro": 2,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 116.816815,
+      "medida": "117°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 99.977778,
+      "medida": "100 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": -4.7,
+      "medida": "-5°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-03",
+   "tanda": 2,
+   "tiro": 3,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 115.052804,
+      "medida": "115°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.222222,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 0.5,
+      "medida": "0°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-04",
+   "tanda": 2,
+   "tiro": 4,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 130.216715,
+      "medida": "130°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 100.0,
+      "medida": "100 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": -1.2,
+      "medida": "-1°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-05",
+   "tanda": 2,
+   "tiro": 5,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 114.302714,
+      "medida": "114°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 99.988889,
+      "medida": "100 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-06",
+   "tanda": 2,
+   "tiro": 6,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 119.610738,
+      "medida": "120°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.311111,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-07",
+   "tanda": 2,
+   "tiro": 7,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 120.621946,
+      "medida": "121°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.344444,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 5.5,
+      "medida": "6°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-08",
+   "tanda": 2,
+   "tiro": 8,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 118.934602,
+      "medida": "119°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.255556,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-09",
+   "tanda": 2,
+   "tiro": 9,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 123.229774,
+      "medida": "123°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.244444,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2-10",
+   "tanda": 2,
+   "tiro": 10,
+   "tirador": "P2",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 119.546756,
+      "medida": "120°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 33.322222,
+      "medida": "33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 5.5,
+      "medida": "6°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-01",
+   "tanda": 3,
+   "tiro": 1,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 101.533826,
+      "medida": "102°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 266.611111,
+      "medida": "267 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.3,
+      "medida": "2°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-02",
+   "tanda": 3,
+   "tiro": 2,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 103.84653,
+      "medida": "104°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.644444,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 5.7,
+      "medida": "6°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-03",
+   "tanda": 3,
+   "tiro": 3,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 91.866301,
+      "medida": "92°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.655556,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.8,
+      "medida": "3°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-04",
+   "tanda": 3,
+   "tiro": 4,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 102.066088,
+      "medida": "102°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 166.622222,
+      "medida": "167 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-05",
+   "tanda": 3,
+   "tiro": 5,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 92.305244,
+      "medida": "92°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 233.277778,
+      "medida": "233 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 6.3,
+      "medida": "6°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-06",
+   "tanda": 3,
+   "tiro": 6,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": -33.344444,
+      "medida": "-33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 7.3,
+      "medida": "7°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-07",
+   "tanda": 3,
+   "tiro": 7,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 101.034474,
+      "medida": "101°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La rodilla sigue extendiéndose al final"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": -2.3,
+      "medida": "-2°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-08",
+   "tanda": 3,
+   "tiro": 8,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 91.685103,
+      "medida": "92°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.633333,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.1,
+      "medida": "2°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-09",
+   "tanda": 3,
+   "tiro": 9,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.655556,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T3-10",
+   "tanda": 3,
+   "tiro": 10,
+   "tirador": "P3",
+   "consigna": "Tiro normal",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 96.24647,
+      "medida": "96°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.311111,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.8,
+      "medida": "3°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-01",
+   "tanda": 4,
+   "tiro": 1,
+   "tirador": "P3",
+   "consigna": "Abrir mucho el codo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 366.6,
+      "medida": "367 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 34.8,
+      "medida": "35°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-02",
+   "tanda": 4,
+   "tiro": 2,
+   "tirador": "P3",
+   "consigna": "Abrir mucho el codo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.2,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 31.0,
+      "medida": "31°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-03",
+   "tanda": 4,
+   "tiro": 3,
+   "tirador": "P3",
+   "consigna": "Abrir mucho el codo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 94.643794,
+      "medida": "95°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 199.966667,
+      "medida": "200 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 19.8,
+      "medida": "20°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-04",
+   "tanda": 4,
+   "tiro": 4,
+   "tirador": "P3",
+   "consigna": "Abrir mucho el codo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 97.30146,
+      "medida": "97°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 21.2,
+      "medida": "21°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-05",
+   "tanda": 4,
+   "tiro": 5,
+   "tirador": "P3",
+   "consigna": "Abrir mucho el codo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 95.738969,
+      "medida": "96°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 33.322222,
+      "medida": "33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 19.7,
+      "medida": "20°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-06",
+   "tanda": 4,
+   "tiro": 6,
+   "tirador": "P3",
+   "consigna": "Tirar con la pelota muy alta",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": -66.655556,
+      "medida": "-67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 12.4,
+      "medida": "12°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-07",
+   "tanda": 4,
+   "tiro": 7,
+   "tirador": "P3",
+   "consigna": "Tirar con la pelota muy alta",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 101.051817,
+      "medida": "101°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": -166.633333,
+      "medida": "-167 ms",
+      "detalle": "La rodilla termina de extenderse antes de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 10.8,
+      "medida": "11°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-08",
+   "tanda": 4,
+   "tiro": 8,
+   "tirador": "P3",
+   "consigna": "Tirar con la pelota muy alta",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 94.452611,
+      "medida": "94°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": -199.955556,
+      "medida": "-200 ms",
+      "detalle": "La rodilla termina de extenderse antes de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-09",
+   "tanda": 4,
+   "tiro": 9,
+   "tirador": "P3",
+   "consigna": "Tirar con la pelota muy alta",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 92.328302,
+      "medida": "92°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": -199.977778,
+      "medida": "-200 ms",
+      "detalle": "La rodilla termina de extenderse antes de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-10",
+   "tanda": 4,
+   "tiro": 10,
+   "tirador": "P3",
+   "consigna": "Tirar con la pelota muy alta",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": -199.944444,
+      "medida": "-200 ms",
+      "detalle": "La rodilla termina de extenderse antes de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 11.1,
+      "medida": "11°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T4-11",
+   "tanda": 4,
+   "tiro": 11,
+   "tirador": "P3",
+   "consigna": "Tirar solo con la mano derecha, imitando a Jeremy Sochan",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 74.647103,
+      "medida": "75°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "Se ve muy poco del brazo al inicio del empuje"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-01",
+   "tanda": 5,
+   "tiro": 1,
+   "tirador": "P2",
+   "consigna": "Sin flexionar las piernas",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 144.193776,
+      "medida": "144°",
+      "detalle": "flexiona poco"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": -33.344444,
+      "medida": "-33 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 14.5,
+      "medida": "14°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-02",
+   "tanda": 5,
+   "tiro": 2,
+   "tirador": "P2",
+   "consigna": "Sin flexionar las piernas",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 144.03091,
+      "medida": "144°",
+      "detalle": "flexiona poco"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 15.6,
+      "medida": "16°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-03",
+   "tanda": 5,
+   "tiro": 3,
+   "tirador": "P2",
+   "consigna": "Sin flexionar las piernas",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 151.523426,
+      "medida": "152°",
+      "detalle": "flexiona poco"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-04",
+   "tanda": 5,
+   "tiro": 4,
+   "tirador": "P2",
+   "consigna": "Sin flexionar las piernas",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 156.835563,
+      "medida": "157°",
+      "detalle": "flexiona poco"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 199.955556,
+      "medida": "200 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-05",
+   "tanda": 5,
+   "tiro": 5,
+   "tirador": "P2",
+   "consigna": "Sin flexionar las piernas",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 162.093558,
+      "medida": "162°",
+      "detalle": "flexiona poco"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "No se distingue una extensión clara de rodilla"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 15.9,
+      "medida": "16°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-06",
+   "tanda": 5,
+   "tiro": 6,
+   "tirador": "P2",
+   "consigna": "Sin cargar el tiro, sin latigazo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 100.582476,
+      "medida": "101°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 166.666667,
+      "medida": "167 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 8.3,
+      "medida": "8°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-07",
+   "tanda": 5,
+   "tiro": 7,
+   "tirador": "P2",
+   "consigna": "Sin cargar el tiro, sin latigazo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 106.210878,
+      "medida": "106°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 199.966667,
+      "medida": "200 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "El ángulo cruza un límite cerca del inicio"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-08",
+   "tanda": 5,
+   "tiro": 8,
+   "tirador": "P2",
+   "consigna": "Sin cargar el tiro, sin latigazo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 112.581652,
+      "medida": "113°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 133.311111,
+      "medida": "133 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 11.6,
+      "medida": "12°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-09",
+   "tanda": 5,
+   "tiro": 9,
+   "tirador": "P2",
+   "consigna": "Sin cargar el tiro, sin latigazo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 110.21688,
+      "medida": "110°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 233.277778,
+      "medida": "233 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "corregir",
+      "valor": 12.3,
+      "medida": "12°",
+      "detalle": "Codo abierto"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T5-10",
+   "tanda": 5,
+   "tiro": 10,
+   "tirador": "P2",
+   "consigna": "Sin cargar el tiro, sin latigazo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 122.414,
+      "medida": "122°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 199.966667,
+      "medida": "200 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 9.5,
+      "medida": "10°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-01",
+   "tanda": 6,
+   "tiro": 1,
+   "tirador": "P3",
+   "consigna": "Soltar después de subir el cuerpo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "NA",
+      "valor": null,
+      "medida": "",
+      "detalle": "La lectura cambia al cruzar el limite del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 99.966667,
+      "medida": "100 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.9,
+      "medida": "3°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-02",
+   "tanda": 6,
+   "tiro": 2,
+   "tirador": "P3",
+   "consigna": "Soltar después de subir el cuerpo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 92.321534,
+      "medida": "92°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 66.666667,
+      "medida": "67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 4.2,
+      "medida": "4°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-03",
+   "tanda": 6,
+   "tiro": 3,
+   "tirador": "P3",
+   "consigna": "Soltar después de subir el cuerpo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 102.925498,
+      "medida": "103°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": -66.666667,
+      "medida": "-67 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 4.4,
+      "medida": "4°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-04",
+   "tanda": 6,
+   "tiro": 4,
+   "tirador": "P3",
+   "consigna": "Soltar después de subir el cuerpo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 86.975598,
+      "medida": "87°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 166.611111,
+      "medida": "167 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.8,
+      "medida": "3°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-05",
+   "tanda": 6,
+   "tiro": 5,
+   "tirador": "P3",
+   "consigna": "Soltar después de subir el cuerpo",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "ok",
+      "valor": 101.810973,
+      "medida": "102°",
+      "detalle": "dentro del rango"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": 0.0,
+      "medida": "0 ms",
+      "detalle": "La rodilla y la suelta llegan coordinadas"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 6.2,
+      "medida": "6°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-06",
+   "tanda": 6,
+   "tiro": 6,
+   "tirador": "P3",
+   "consigna": "Soltar antes de terminar de subir",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 91.231927,
+      "medida": "91°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.255556,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 6.6,
+      "medida": "7°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-07",
+   "tanda": 6,
+   "tiro": 7,
+   "tirador": "P3",
+   "consigna": "Soltar antes de terminar de subir",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 90.000002,
+      "medida": "90°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 299.922222,
+      "medida": "300 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 2.6,
+      "medida": "3°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-08",
+   "tanda": 6,
+   "tiro": 8,
+   "tirador": "P3",
+   "consigna": "Soltar antes de terminar de subir",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 91.198228,
+      "medida": "91°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 299.922222,
+      "medida": "300 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 5.4,
+      "medida": "5°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-09",
+   "tanda": 6,
+   "tiro": 9,
+   "tirador": "P3",
+   "consigna": "Soltar antes de terminar de subir",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 88.14021,
+      "medida": "88°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.255556,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 4.7,
+      "medida": "5°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T6-10",
+   "tanda": 6,
+   "tiro": 10,
+   "tirador": "P3",
+   "consigna": "Soltar antes de terminar de subir",
+   "mano": "derecha",
+   "resultados": {
+    "perfil": [
+     {
+      "clave": "rodilla",
+      "nombre": "Flexión de rodilla",
+      "estado": "corregir",
+      "valor": 77.571283,
+      "medida": "78°",
+      "detalle": "baja mucho"
+     },
+     {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 333.255556,
+      "medida": "333 ms",
+      "detalle": "La rodilla termina de extenderse después de soltar"
+     }
+    ],
+    "atras": [
+     {
+      "clave": "codo-cuerpo",
+      "nombre": "Codo cerca del cuerpo",
+      "estado": "ok",
+      "valor": 4.3,
+      "medida": "4°",
+      "detalle": "Dentro del rango"
+     }
+    ]
+   }
+  }
+ ],
+ "informe": {
+  "id": "T2-05",
+  "vista": "perfil",
+  "filas": [
+   {
+    "nombre": "Flexión de rodilla",
+    "estado": "ok",
+    "medida": "114°",
+    "detalle": "Dentro del rango"
+   },
+   {
+    "nombre": "Mano firme",
+    "estado": "NA",
+    "medida": "",
+    "detalle": "Faltan cuadros claros de la muñeca en la carga"
+   },
+   {
+    "nombre": "Codo en el armado",
+    "estado": "ok",
+    "medida": "75°",
+    "detalle": "Dentro del rango"
+   },
+   {
+    "nombre": "Codo estirado",
+    "estado": "ok",
+    "medida": "166°",
+    "detalle": "Dentro del rango"
+   },
+   {
+    "nombre": "Hombro a 90°",
+    "estado": "corregir",
+    "medida": "107°",
+    "detalle": "Bajá un poco el codo al arrancar"
+   },
+   {
+    "nombre": "Brazo final",
+    "estado": "ok",
+    "medida": "56°",
+    "detalle": "Dentro del rango"
+   },
+   {
+    "nombre": "Arranque coordinado",
+    "estado": "prueba",
+    "medida": "395 ms",
+    "detalle": "Sobre 200 ms\nRodilla 31.847 s  |  Tronco 31.824 s  |  Brazo 31.452 s"
+   },
+   {
+    "nombre": "Llegada coordinada",
+    "estado": "corregir",
+    "medida": "167 ms",
+    "detalle": "La rodilla termina de extenderse después de soltar"
+   },
+   {
+    "nombre": "Liberación sobre la frente",
+    "estado": "ok",
+    "medida": "",
+    "detalle": "La muñeca supera la frente estimada"
+   },
+   {
+    "nombre": "Tronco quebrado",
+    "estado": "ok",
+    "medida": "1°",
+    "detalle": "Dentro del rango\nCuadro 1932 (32.193 s)"
+   },
+   {
+    "nombre": "Cuerpo inclinado",
+    "estado": "ok",
+    "medida": "7°",
+    "detalle": "Dentro del rango\nCuadro 1920 (31.993 s)"
+   },
+   {
+    "nombre": "Pie adelantado",
+    "estado": "corregir",
+    "medida": "",
+    "detalle": "Pie de tiro muy adelantado\nCuadro 1908 (31.793 s)"
+   },
+   {
+    "nombre": "Codo cerca del cuerpo",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Antebrazo alineado",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Brazo derecho al aro",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Apertura de pies",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Dedos separados",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Dedo medio sobre el diámetro",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   },
+   {
+    "nombre": "Mano de apoyo",
+    "estado": "atras",
+    "medida": "",
+    "detalle": "Requiere una vista desde atrás"
+   }
+  ]
+ },
+ "resumen": {
+  "consignas": 8,
+  "normales": 30,
+  "suelta": {
+   "tiros": 21,
+   "cerca": 13,
+   "mediana_ms": 17
+  }
+ }
+}

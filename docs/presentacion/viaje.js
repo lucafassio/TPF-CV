@@ -10,6 +10,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=(n,d=0)=>n==null||!isFinite(n)?'—':Number(n).toLocaleString('es-AR',{maximumFractionDigits:d,minimumFractionDigits:d});
 
 const sec=$('.viaje'),svg=$('#escena'),cap=$('#cap'),titulo=$('#vtitulo');
+const rot=document.createElement('div');rot.id='vrot';rot.textContent='T2-01 · reconstrucción con dos cámaras · pelota ilustrativa';$('.viaje .stick').appendChild(rot);
 const HUESOS=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16],[15,19],[15,17],[16,22],[16,20],[0,5],[0,6]];
 const TIRO=new Set(['6,8','8,10','12,14','14,16']);
 const ORDEN=[11,12,5,6,13,14,7,8,15,16,9,10,0,1,2,3,4,17,18,19,20,21,22];
@@ -85,7 +86,7 @@ function lista(){const P=window.PRUEBAS;let filas=null,pre=true,atras=0,id='';
  if(!filas||!filas.length){filas=RESPALDO;pre=true}
  const n=k=>filas.filter(f=>f[1]===k).length,tot=filas.length+atras;
  return {tit:`${tot} chequeos de este tiro.`,
-  txt:`Un tiro normal${id?' ('+id+')':''}, con la suelta detectada sola: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('prueba')} experimental, ${n('NA')} sin veredicto${atras?` y ${atras} que necesitan la cámara de atrás`:''}. En un tiro normal, un aviso puede ser un error no forzado del tirador o una falsa alarma del sistema.`,
+  txt:`${id?id+' · otro':'Un'} tiro habitual, analizado de perfil con suelta automática: ${n('ok')} bien, ${n('corregir')} a corregir, ${n('prueba')} experimental, ${n('NA')} sin veredicto${atras?` y ${atras} que necesitan la cámara de atrás`:''}. En un tiro normal, un aviso puede ser un error no forzado del tirador o una falsa alarma del sistema.`,
   html:`<ul class="vlist">${filas.map(f=>`<li><span>${esc(f[0])}</span><em class="${esc(f[1])}">${esc(ESTADO[f[1]]||f[1])}${f[2]?' · '+esc(f[2]):''}</em></li>`).join('')}</ul>${pre?'<p class="vnota">Corrida preliminar, con la suelta marcada a mano.</p>':''}`}}
 function caption(i){if(i===capAct)return;capAct=i;const c=CAPS[i];
  cap.classList.toggle('vacio',i===0);if(i===0){cap.innerHTML='';return}
@@ -104,7 +105,7 @@ function render(forzar){
  const r=sec.getBoundingClientRect(),tot=r.height-innerHeight;const p=cl(-r.top/Math.max(1,tot));
  if(!forzar&&Math.abs(p-pAnt)<.0004)return;pAnt=p;
  let ci=0;for(let i=0;i<CAPS.length;i++)if(p>=CAPS[i][0])ci=i;caption(ci);
- titulo.style.opacity=1-seg(p,.02,.07);titulo.style.transform=`translateY(${-30*seg(p,.02,.07)}px)`;
+ titulo.style.opacity=1-seg(p,.02,.07);rot.style.opacity=(seg(p,.30,.34)*(1-seg(p,.90,.93))).toFixed(3);titulo.style.transform=`translateY(${-30*seg(p,.02,.07)}px)`;
  if(!ESQ){din.innerHTML='';return}
  /* fases */
  const t1=ease(seg(p,.09,.18)),fueraFrame=seg(p,.44,.48);

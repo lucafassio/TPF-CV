@@ -14,9 +14,9 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 - **El video.** Un celular fijo filma el tiro, de perfil o desde atrás.
 - **El tirador.** YOLOX encuentra a las personas; el tirador es el que tiene la pelota.
 - **El esqueleto.** RTMW ubica 133 puntos del cuerpo.
-- **En 3D.** Con las dos cámaras se puede reconstruir en 3D; el demo trabaja en 2D (se explica más abajo por qué).
+- **En 3D.** Con las dos cámaras se puede reconstruir en 3D; el demo trabaja en 2D (se explica más abajo por qué). Desde acá la etiqueta abajo a la derecha aclara que el esqueleto es de T2-01 y que la pelota es ilustrativa.
 - **La medida.** Al bajar, el tiro avanza: se ven la rodilla y el codo cambiando, y en la línea de tiempo el fondo de la carga y la suelta, que el sistema encuentra solo.
-- **El veredicto.** Las 19 filas de un tiro normal (T2-05) con la suelta automática. Decir que en un tiro normal también aparecen avisos: pueden ser un error no forzado del tirador o una falsa alarma del sistema.
+- **El veredicto.** Las 19 filas de otro tiro normal, T2-05, analizado de perfil con la suelta automática. Decir que en un tiro normal también aparecen avisos: pueden ser un error no forzado del tirador o una falsa alarma del sistema.
 - **Los 61 tiros.** El mismo camino para todo lo que grabamos: 30 normales y 31 con un error pedido.
 
 ## 2 · Objetivo y alcance (~1 min)
@@ -27,7 +27,9 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 
 ## 3 · Estado del arte (~1 min)
 
-- Los modelos para ver el cuerpo existen (RTMW, YOLOX, MotionBERT) y la biomecánica del tiro está escrita. Lo que no existe es un corrector, ni un dataset de video con la técnica anotada.
+- Los modelos para ver el cuerpo existen (RTMW, YOLOX, MotionBERT) y la biomecánica del tiro está escrita.
+- Ya hay sistemas de feedback para el tiro: con anteojos de realidad aumentada (Lin y otros, CHI 2021) o con un reloj inteligente (Miyazawa y otros, 2025). Nuestro aporte: trabaja con el video de un celular y explica qué observó, desde qué vista y cuándo no tiene evidencia para avisar.
+- Tampoco encontramos videos de tiro libre con la técnica anotada.
 
 ## 4 · Datos (~1 min)
 
@@ -38,7 +40,8 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 
 ## 5 · Redes que entrenamos (~2 min)
 
-- **MotionBERT ajustado.** El error por articulación bajó de 13,6 a 8,1 cm desde atrás y de 8,9 a 6,9 cm de perfil. Pero discrepa con SPL en 197 de 2840 chequeos, contra 107 del 2D. Menos centímetros no es mejor corrección: el demo sigue en 2D.
+- **MotionBERT ajustado.** Validación en SPL dejando afuera a un tirador por vez (568 tiros). El error por articulación bajó de 13,6 a 8,1 cm desde atrás y de 8,9 a 6,9 cm de perfil, pero las discrepancias con los veredictos de referencia subieron: 197 de 2840 chequeos, contra 107 del 2D. Menos centímetros no es mejor corrección: el demo usa las mediciones 2D. Aparte hicimos un ajuste exploratorio con los tiros propios, reservando tiradores.
+- En la figura, el gráfico de pérdida está por paso de optimización, no por época.
 - **Red de relleno desde cero.** 55.978 parámetros, huecos de 1 a 9 cuadros. Valida mucho peor de lo que entrena y el filtro de Savitzky–Golay le ganó en los 8 escenarios. Lo contamos como resultado negativo.
 - Mostrar las curvas: son las curvas de entrenamiento que pide la consigna.
 
@@ -51,7 +54,9 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
 ## 7 · Evaluación (~3 min)
 
 - **Idea.** Le pedimos al tirador errores a propósito: la consigna es la etiqueta. No hizo falta anotar ángulos a mano.
-- **Números de arriba.** 15 de 20 errores pedidos detectados; 28 % de los chequeos en tiros normales piden corregir algo; 13 de 21 sueltas automáticas caen a un cuadro o menos de la revisada.
+- **Corrida base.** Los 61 tiros se midieron con la suelta registrada o revisada a ojo. Ahí: rodilla 5 de 5 y codo 5 de 5, cada error repetido por un solo tirador.
+- **Números de arriba.** 15 de 20 errores pedidos detectados; 22 de 78 chequeos con veredicto en tiros normales dieron un aviso (28 %).
+- **Prueba aparte, suelta automática.** 13 de 21 tomas a un cuadro o menos de la revisión, mediana 17 ms. Usarla en vez de la revisada cambió 25 de 237 veredictos; 5 de esos cambios eran devoluciones erróneas confirmadas.
 - **Matrices** (son las matrices de confusión que pide la consigna). «Marcó» exige el aviso en la dirección pedida.
 
   | Error pedido | Detectados | Error no forzado / falsa alarma en normales |
@@ -61,22 +66,22 @@ Bajar despacio; cada parada tiene su texto a la izquierda.
   | Soltar antes de terminar de subir | 5 de 5 | 14 de 29 |
   | Soltar después de subir | 0 de 5 | 0 de 29 |
 
-- **Cada punto es un tiro.** En rodilla y codo los grupos quedan separados; en la llegada se mezclan.
+- **Tres chequeos en los 61 tiros.** Rodilla y llegada de perfil, codo desde atrás. Cada punto es un tiro: en rodilla y codo los grupos quedan separados; en la llegada se mezclan. Ahí los círculos son «soltar antes» y los triángulos «soltar después».
 - **Los 19 chequeos.** 2 con corrección respaldada (rodilla de perfil y codo desde atrás), 16 que se miden pero son experimentales y 1 pendiente (apertura de pies, sin veredicto). El informe muestra siempre las 19 filas, con el valor o con el motivo.
 
 ## 8 · Casos (~1,5 min)
 
 - Fotos: rodilla normal (114°) contra sin flexionar (153°); codo normal contra abierto (31°).
 - **Codo:** los 4 avisos en normales son del mismo tirador, el zurdo. Puede ser su forma de tirar o el espejo que usamos para zurdos.
-- **T5-07:** el sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando; midió el brazo doblado (75°) y pidió estirarlo. Con la suelta bien ubicada da 176°. Muestra por qué la suelta automática es la pieza más importante.
+- **T5-07:** el sistema ubicó la suelta un cuarto de segundo antes, con el tirador todavía cargando; midió el brazo doblado (75,4°) y pidió estirarlo. Con la suelta revisada da 176,5°. Muestra por qué la suelta automática es la pieza más importante.
 - **T6-02:** soltó tarde y no lo vio (+67 ms, en rango). La rodilla queda extendida varios cuadros y elegir el pico cambia el resultado.
 
 ## 9 · Demo (~1 min, o en vivo)
 
-- La captura es la pestaña Pruebas del demo con T4-01 (codo abierto a propósito): las dos cámaras sincronizadas con el esqueleto y los chequeos al costado. Abajo de la lista aparece «Este es el error que se hizo a propósito»: codo abierto, 32°.
-- Los tres pasos: grabás o subís el tiro, el sistema encuentra solo al tirador, la vista y la suelta, y devuelve las 19 filas.
+- La captura es la pestaña Pruebas del demo con T5-04 (sin flexionar las piernas a propósito): las dos cámaras sincronizadas con el esqueleto y los chequeos al costado. Arriba de la lista, «Flexión de rodilla 155,5° · Flexiona poco · Este es el error que se hizo a propósito».
+- **T5-04 de punta a punta**, el mismo tiro en los tres paneles: el video de perfil, el esqueleto en el mismo instante (tirador y suelta encontrados solos) y la devolución.
 - En la computadora de la defensa, solo CPU: unos 20 s por tiro desde atrás, entre 50 y 99 s de perfil. La suelta automática queda a 17 ms de la revisada en la mediana.
-- En vivo: abrir `python scripts/app_demo.py`, ir a Pruebas y elegir un tiro (T4-01 o T5-04). Para un tiro nuevo, usar uno desde atrás porque tarda menos. Si algo falla, están las imágenes de respaldo de la computadora de la defensa.
+- En vivo: abrir `python scripts/app_demo.py`, ir a Pruebas y elegir T5-04, que es el de la captura. Para un tiro nuevo, usar uno desde atrás porque tarda menos. Si algo falla, están las imágenes de respaldo de la computadora de la defensa.
 
 ## 10 · Aprendizajes, límites y futuro (~1,5 min)
 

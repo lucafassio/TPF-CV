@@ -291,6 +291,8 @@ def crear_servidor(carpeta_datos, *, analizador, convertidor, tiros, clips, puer
             self.send_header('Content-Type', tipo)
             self.send_header('Content-Length', str(largo))
             self.send_header('Accept-Ranges', 'bytes')
+            if not tipo.startswith('video/'):
+                self.send_header('Cache-Control', 'no-cache')
             if codigo == HTTPStatus.PARTIAL_CONTENT:
                 self.send_header('Content-Range', f'bytes {inicio}-{fin}/{tamano}')
             self.end_headers()

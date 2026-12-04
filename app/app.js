@@ -63,7 +63,7 @@ async function pedir(url, opciones) {
 
 // ------------------------------------------------------------ esqueleto
 
-function dibujarEsqueleto(video, lienzo, poses, mano, suelta) {
+function dibujarEsqueleto(video, lienzo, poses, mano) {
   const ctx = lienzo.getContext('2d');
   const escala = window.devicePixelRatio || 1;
   const ancho = lienzo.clientWidth;
@@ -105,11 +105,6 @@ function dibujarEsqueleto(video, lienzo, poses, mano, suelta) {
     ctx.fillStyle = lado.has(i) ? '#f07f2e' : '#f2f5f8';
     ctx.beginPath(); ctx.arc(x, y, grosor * 0.9, 0, Math.PI * 2); ctx.fill();
   });
-  if (suelta !== undefined && suelta !== null && Math.abs(video.currentTime - suelta) < 0.06) {
-    ctx.font = `600 ${Math.round(grosor * 7)}px Bahnschrift, sans-serif`;
-    ctx.fillStyle = '#f07f2e';
-    ctx.fillText('Suelta', dx + 14, dy + alto * 0.08 + grosor * 6);
-  }
 }
 
 function posePara(poses, t) {
@@ -153,14 +148,13 @@ class Monitor {
       this.pausar();
       this.maestro.currentTime = Number(this.rango.value);
     });
-    this.marca = crear('span', { clase: 'marca-suelta', hidden: true, title: 'Suelta' });
     this.hora = crear('output', { clase: 'hora', texto: '0,00 s' });
     this.velocidades = crear('div', { clase: 'conmutador', role: 'group', 'aria-label': 'Velocidad' },
       [0.25, 0.5, 1].map((v) => crear('button', {
         'data-v': String(v), 'aria-pressed': String(v === 0.5),
         onclick: (e) => this.velocidad(Number(e.currentTarget.dataset.v)),
       }, `x${String(v).replace('.', ',')}`)));
-    this.controles.replaceChildren(this.boton, crear('div', { clase: 'pista' }, this.rango, this.marca),
+    this.controles.replaceChildren(this.boton, crear('div', { clase: 'pista' }, this.rango),
       this.hora, this.velocidades);
   }
 
@@ -194,10 +188,6 @@ class Monitor {
       this.maestro.addEventListener('loadedmetadata', () => {
         this.rango.max = String(this.maestro.duration);
         this.rango.step = '0.001';
-        if (s0 !== undefined && s0 !== null) {
-          this.marca.hidden = false;
-          this.marca.style.left = `${(s0 / this.maestro.duration) * 100}%`;
-        } else this.marca.hidden = true;
       }, { once: true });
       this.maestro.addEventListener('play', () => { this.boton.textContent = '❚❚'; });
       this.maestro.addEventListener('pause', () => { this.boton.textContent = '▶'; });
@@ -231,7 +221,7 @@ class Monitor {
         if (Math.abs(p.video.currentTime - objetivo) > (m.paused ? 0.01 : 0.12)) p.video.currentTime = objetivo;
         if (p.video.paused !== m.paused) { if (m.paused) p.video.pause(); else p.video.play().catch(() => {}); }
       }
-      dibujarEsqueleto(p.video, p.lienzo, p.poses, p.mano, p.suelta);
+      dibujarEsqueleto(p.video, p.lienzo, p.poses, p.mano);
     }
     if (!m.srcObject && document.activeElement !== this.rango) this.rango.value = String(m.currentTime);
     this.hora.textContent = seg(m.currentTime || 0);
@@ -443,7 +433,7 @@ const Video = (() => {
     monitor.mostrar(datos.camaras.map((c, i) => ({
       src: c.video, poses: c.poses, mano: datos.mano, suelta: c.suelta,
       rotulo: [crear('b', { texto: datos.camaras.length > 1 ? `Camara ${i + 1} ` : '' }),
-        `filma ${ANGULO[c.vista]}, suelta en ${seg(c.suelta)}${c.metodo_suelta === 'pose' ? ' (sin ver la pelota)' : ''}`],
+        `filma ${ANGULO[c.vista]}`],
     })));
     const s = datos.camaras[0].suelta;
     monitor.repetir(s - 2.2, s + 0.7);
@@ -584,14 +574,7 @@ const Pruebas = (() => {
         crear('span', { texto: `${NOMBRE[f.chequeo] || f.chequeo}, ${f.vista === 'perfil' ? 'de perfil' : 'desde atras'}` }),
         crear('span', { clase: `cuenta${f.correcciones / f.analizados > 0.2 ? ' alta' : ''}`, texto: `${f.correcciones} de ${f.analizados}` }))));
     normales.append(lista);
-    const s = datos.resumen.suelta || { tiros: 0 };
-    const suelta = crear('div', {}, crear('h3', { texto: 'Suelta detectada sola' }),
-      crear('p', { clase: 'ayuda', texto: 'Comparada con la marca hecha a mano en el registro de la grabacion.' }),
-      s.tiros ? [
-        crear('p', { clase: 'cifra' }, String(s.cerca), crear('small', { texto: ` de ${s.tiros} videos a menos de 100 ms` })),
-        crear('p', { clase: 'ayuda', texto: `Error tipico: ${s.mediana_ms} ms (unos ${Math.round(s.mediana_ms / 16.7)} cuadros a 60 por segundo).` }),
-      ] : crear('p', { clase: 'ayuda', texto: 'Todavia sin datos.' }));
-    caja.append(errores, normales, suelta);
+    caja.append(errores, normales);
   }
 
   async function abrir(id) {
@@ -610,11 +593,7 @@ const Pruebas = (() => {
         };
       }));
       const grupos = {};
-      presentes.forEach((v) => {
-        const c = t.camaras[v];
-        const error = Math.round(Math.abs(c.suelta - c.suelta_registro) * 1000);
-        grupos[v] = { lista: c.chequeos, nota: `suelta detectada a ${error} ms de la marcada` };
-      });
+      presentes.forEach((v) => { grupos[v] = { lista: t.camaras[v].chequeos }; });
       renderLista($('#lista-pruebas'), { grupos, titulo: `${t.id}: ${t.consigna}`, esperado: t.esperado });
       const s = presentes.length ? (t.camaras[presentes[0]].suelta_registro ?? t.camaras[presentes[0]].suelta) : 0;
       monitor.repetir(s - 2.5, s + 1.2);

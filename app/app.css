@@ -159,17 +159,6 @@ main { padding: 18px 24px 40px; }
 .controles-video { display: flex; align-items: center; gap: 14px; }
 .pista { position: relative; flex: 1; }
 .pista input[type="range"] { width: 100%; accent-color: var(--linea); }
-.marca-suelta {
-  position: absolute;
-  top: -12px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
-  border-radius: 50%;
-  background: var(--pelota);
-  box-shadow: 0 0 0 2px var(--pintura);
-  pointer-events: none;
-}
 .hora {
   font-family: var(--display);
   font-variant-numeric: tabular-nums;
@@ -231,13 +220,7 @@ main { padding: 18px 24px 40px; }
 .estado.error { color: #ffb08a; }
 
 /* ---------- lista de chequeos a la derecha */
-.chequeos-panel {
-  position: sticky;
-  top: 12px;
-  max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  padding-right: 4px;
-}
+.chequeos-panel { padding-right: 4px; }
 .titular {
   margin: 0 0 4px;
   font-family: var(--display);
@@ -378,14 +361,11 @@ main { padding: 18px 24px 40px; }
 }
 .falsas .cuenta { font-family: var(--display); font-variant-numeric: tabular-nums; }
 .falsas .cuenta.alta { color: var(--pelota); }
-.cifra { font-family: var(--display); font-size: 2.4rem; line-height: 1; margin: 4px 0; }
-.cifra small { font-size: 1rem; color: var(--tenue); }
 .vacio-calculo { padding: 22px; border: 2px dashed var(--pintura-3); border-radius: 6px; color: var(--tenue); }
 .vacio-calculo code { color: var(--linea); }
 
 @media (max-width: 1100px) {
   .vista { grid-template-columns: 1fr; }
-  .chequeos-panel { position: static; max-height: none; }
 }
 @media (max-width: 720px) {
   :root { --alto-portada: auto; }

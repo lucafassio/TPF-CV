@@ -1,0 +1,161 @@
+tirador,uso,gesto_visual,pose_fps,metodo,margen_ms,total,aciertos,falsos_avisos,omisiones,abstenciones,sentido_opuesto
+P3,Ajuste,Habitual,30,meseta_3,75,5,2,3,0,0,0
+P3,Ajuste,Habitual,30,meseta_3,100,5,3,2,0,0,0
+P3,Ajuste,Habitual,30,meseta_3,125,5,3,2,0,0,0
+P3,Ajuste,Habitual,30,meseta_3,150,5,3,2,0,0,0
+P3,Ajuste,Habitual,30,meseta_6,75,5,3,2,0,0,0
+P3,Ajuste,Habitual,30,meseta_6,100,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,meseta_6,125,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,meseta_6,150,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,pelvis,75,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,pelvis,100,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,pelvis,125,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,pelvis,150,5,5,0,0,0,0
+P3,Ajuste,Habitual,30,pico,75,5,1,4,0,0,0
+P3,Ajuste,Habitual,30,pico,100,5,2,3,0,0,0
+P3,Ajuste,Habitual,30,pico,125,5,2,3,0,0,0
+P3,Ajuste,Habitual,30,pico,150,5,2,3,0,0,0
+P3,Ajuste,Habitual,60,meseta_3,75,5,2,3,0,0,0
+P3,Ajuste,Habitual,60,meseta_3,100,5,3,2,0,0,0
+P3,Ajuste,Habitual,60,meseta_3,125,5,3,2,0,0,0
+P3,Ajuste,Habitual,60,meseta_3,150,5,3,2,0,0,0
+P3,Ajuste,Habitual,60,meseta_6,75,5,3,2,0,0,0
+P3,Ajuste,Habitual,60,meseta_6,100,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,meseta_6,125,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,meseta_6,150,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,pelvis,75,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,pelvis,100,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,pelvis,125,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,pelvis,150,5,5,0,0,0,0
+P3,Ajuste,Habitual,60,pico,75,5,0,5,0,0,0
+P3,Ajuste,Habitual,60,pico,100,5,2,3,0,0,0
+P3,Ajuste,Habitual,60,pico,125,5,3,2,0,0,0
+P3,Ajuste,Habitual,60,pico,150,5,3,2,0,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_3,75,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_3,100,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_3,125,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_3,150,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_6,75,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_6,100,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_6,125,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,meseta_6,150,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,pelvis,75,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,30,pelvis,100,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,30,pelvis,125,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,30,pelvis,150,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,30,pico,75,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,pico,100,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,pico,125,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,30,pico,150,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,meseta_3,75,1,0,0,0,0,1
+P3,Ajuste,Tardía confirmada,60,meseta_3,100,1,0,0,0,0,1
+P3,Ajuste,Tardía confirmada,60,meseta_3,125,1,0,0,0,0,1
+P3,Ajuste,Tardía confirmada,60,meseta_3,150,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,meseta_6,75,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,meseta_6,100,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,meseta_6,125,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,meseta_6,150,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,pelvis,75,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,60,pelvis,100,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,60,pelvis,125,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,60,pelvis,150,1,1,0,0,0,0
+P3,Ajuste,Tardía confirmada,60,pico,75,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,pico,100,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,pico,125,1,0,0,1,0,0
+P3,Ajuste,Tardía confirmada,60,pico,150,1,0,0,1,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_3,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_3,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_3,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_3,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_6,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_6,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_6,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,meseta_6,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pelvis,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pelvis,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pelvis,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pelvis,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pico,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pico,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pico,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,30,pico,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_3,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_3,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_3,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_3,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_6,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_6,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_6,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,meseta_6,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pelvis,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pelvis,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pelvis,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pelvis,150,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pico,75,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pico,100,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pico,125,2,2,0,0,0,0
+P3,Ajuste,Temprana confirmada,60,pico,150,2,2,0,0,0,0
+P3,Reserva interna,Habitual,30,meseta_3,75,5,0,5,0,0,0
+P3,Reserva interna,Habitual,30,meseta_3,100,5,1,4,0,0,0
+P3,Reserva interna,Habitual,30,meseta_3,125,5,1,4,0,0,0
+P3,Reserva interna,Habitual,30,meseta_3,150,5,1,4,0,0,0
+P3,Reserva interna,Habitual,30,meseta_6,75,5,4,1,0,0,0
+P3,Reserva interna,Habitual,30,meseta_6,100,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,meseta_6,125,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,meseta_6,150,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,pelvis,75,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,pelvis,100,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,pelvis,125,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,pelvis,150,5,5,0,0,0,0
+P3,Reserva interna,Habitual,30,pico,75,5,1,4,0,0,0
+P3,Reserva interna,Habitual,30,pico,100,5,2,3,0,0,0
+P3,Reserva interna,Habitual,30,pico,125,5,2,3,0,0,0
+P3,Reserva interna,Habitual,30,pico,150,5,3,2,0,0,0
+P3,Reserva interna,Habitual,60,meseta_3,75,5,1,4,0,0,0
+P3,Reserva interna,Habitual,60,meseta_3,100,5,2,3,0,0,0
+P3,Reserva interna,Habitual,60,meseta_3,125,5,2,3,0,0,0
+P3,Reserva interna,Habitual,60,meseta_3,150,5,2,3,0,0,0
+P3,Reserva interna,Habitual,60,meseta_6,75,5,4,1,0,0,0
+P3,Reserva interna,Habitual,60,meseta_6,100,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,meseta_6,125,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,meseta_6,150,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,pelvis,75,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,pelvis,100,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,pelvis,125,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,pelvis,150,5,5,0,0,0,0
+P3,Reserva interna,Habitual,60,pico,75,5,1,4,0,0,0
+P3,Reserva interna,Habitual,60,pico,100,5,2,3,0,0,0
+P3,Reserva interna,Habitual,60,pico,125,5,2,3,0,0,0
+P3,Reserva interna,Habitual,60,pico,150,5,3,2,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_3,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_3,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_3,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_3,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_6,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_6,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_6,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,meseta_6,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,pelvis,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,pelvis,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,pelvis,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,pelvis,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,30,pico,75,3,2,0,0,1,0
+P3,Reserva interna,Temprana confirmada,30,pico,100,3,2,0,0,1,0
+P3,Reserva interna,Temprana confirmada,30,pico,125,3,2,0,0,1,0
+P3,Reserva interna,Temprana confirmada,30,pico,150,3,2,0,0,1,0
+P3,Reserva interna,Temprana confirmada,60,meseta_3,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_3,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_3,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_3,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_6,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_6,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_6,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,meseta_6,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pelvis,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pelvis,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pelvis,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pelvis,150,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pico,75,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pico,100,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pico,125,3,3,0,0,0,0
+P3,Reserva interna,Temprana confirmada,60,pico,150,3,3,0,0,0,0

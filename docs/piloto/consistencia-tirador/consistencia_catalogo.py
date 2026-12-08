@@ -137,7 +137,9 @@ def medir_grupos(filas):
             p25, mediana, p75 = np.percentile(disponibles, [25, 50, 75]) if len(disponibles) else (None,) * 3
             yield (dict(zip(campos, clave)) | {'chequeo': medida, 'unidad': unidad, 'n': len(disponibles),
                    'total': len(valores), 'p25': p25, 'mediana': mediana, 'p75': p75,
-                   'iqr': p75 - p25 if len(disponibles) else None})
+                   'iqr': p75 - p25 if len(disponibles) else None,
+                   'media': np.mean(disponibles) if len(disponibles) else None,
+                   'desvio_estandar': np.std(disponibles, ddof=1) if len(disponibles) >= 2 else None})
 
 
 def bloques_spl(series, medida, n):

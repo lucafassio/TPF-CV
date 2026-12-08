@@ -46,7 +46,7 @@ Los otros cinco chequeos quedaron fuera del contraste cuantitativo. **Mano firme
 
 ## Archivos y reproducción
 
-[Figura vectorial para el póster](consistencia-poster.svg) · [Por tirador y sesión](catalogo-por-tirador.csv) · [Por tiro](catalogo-por-tiro.csv) · [Contraste de tandas igualadas](catalogo-contraste-spl.csv) · [Código](consistencia_catalogo.py)
+[Figura vectorial para el póster](consistencia-poster.svg) · [Anexo de medias y variación por tirador](valores-por-tirador.md) · [Datos por tirador y sesión](catalogo-por-tirador.csv) · [Por tiro](catalogo-por-tiro.csv) · [Contraste de tandas igualadas](catalogo-contraste-spl.csv) · [Código](consistencia_catalogo.py)
 
 Usar las poses RTMW a un cuadro por muestra de las tandas 1–3, en `data/grabacion/rtmw/<tanda>/<vista>/cuerpo.jsonl`, generadas para la [evaluación monocular](../profundidad-monocular.md). El script usa las coordenadas 2D y no requiere ejecutar los modelos de profundidad. Las marcas de reserva provienen de la [prueba de pelvis](../llegada-pelvis-reserva/README.md). Ejecutar desde la raíz del repositorio con el entorno del demo y Matplotlib.
 

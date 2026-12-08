@@ -2,6 +2,16 @@
 
 Para la defensa, mostrar **los 19 chequeos del catálogo**. Recorrer primero el informe completo, con los resultados de perfil y de atrás, y detenerse en **flexión de rodilla** y **codo abierto** como ejemplos de correcciones respaldadas en clips revisados. Los demás chequeos quedan a la vista con el valor experimental cuando se puede medir o con «Sin veredicto» y el motivo. Explicar que el respaldo de cada devolución depende de su cobertura, de la referencia disponible y de cuánto cambia al mover el cuadro de suelta. La precisión de los avisos automáticos en tiros nuevos sigue abierta.
 
+## Consistencia por tirador para el informe
+
+Se compararon los 30 tiros de consigna habitual del equipo, diez por tirador, con 458 tiros de cinco tiradores no profesionales de SPL a 60 fps. Para cada chequeo se comparó el rango intercuartil de cada tirador propio con el de tandas del mismo tamaño de cada tirador SPL. Los tiros propios variaron más que la tanda mediana de SPL en **32 de 38 comparaciones válidas**, distribuidas en **13 de los 19 chequeos**. La prueba describe la repetibilidad medida en esta muestra. La pose de video propio y la pose proyectada de SPL tienen distinta precisión.
+
+- [Informe de consistencia, método y cobertura](consistencia-tirador/catalogo.md) · [Figura vectorial para el póster](consistencia-tirador/consistencia-poster.svg)
+- [Medias, desvíos y valores típicos por tirador](consistencia-tirador/valores-por-tirador.md) · [Resultados por tiro](consistencia-tirador/catalogo-por-tiro.csv) · [Contraste con tandas del mismo tamaño](consistencia-tirador/catalogo-contraste-spl.csv)
+- [Primera prueba de rodilla, codo y llegada, sensibilidad a cámara y piloto NBA auxiliar](consistencia-tirador/README.md)
+
+Antes de citar resultados de la versión vigente del demo, revisar la [vigencia de los números](consistencia-tirador/catalogo.md#vigencia-de-los-números). Un cambio de fórmula, fase, suelta o filtro de visibilidad puede cambiar los valores o qué tiros entran en los conteos.
+
 ## Muestras y referencias
 
 - **Estabilidad.** 61 tiros de tres tiradores, 30 habituales y 31 con consigna. Son seis consignas de cinco tiros cada una y un tiro a una mano. Se analizó cada tiro con ambas cadencias y cinco marcas para cada uno de tres chequeos (1.830 corridas). Para la base se usaron 15 fps en rodilla y codo, y 30 fps en llegada. La marca de perfil se revisó en 8/61 tiros. Se usó el tiempo aproximado del registro en los 53 de perfil restantes y en los 61 de atrás. [Informe y reproducción][estabilidad] · [Corridas por tiro][corridas] · [Registro de consignas][registro]

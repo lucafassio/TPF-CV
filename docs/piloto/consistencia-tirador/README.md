@@ -1,5 +1,7 @@
 # Consistencia entre tiros del mismo tirador
 
+La [comparación del catálogo con SPL](catalogo.md) mide directamente qué tiradores varían más y en qué chequeos. Es la referencia para el póster. Los análisis que siguen documentan la primera prueba de rodilla, codo y llegada, la sensibilidad a cámara y el piloto NBA auxiliar.
+
 **La flexión de rodilla de perfil es la mejor candidata para mostrar la variación de un tirador respecto de sus propios tiros.** En la sesión SPL de 60 fps, las medianas de los cinco tiradores se separaron 42,0° y el IQR de cada uno fue de 1,9 a 5,8°. En los 30 tiros propios, las medianas se separaron 21,2° con IQR de 4,5 a 8,3°. El ángulo final del codo también se pudo medir en todos los tiros. Sus medianas se separaron menos y la cadencia tuvo más efecto en los videos propios. Esta comparación respalda mostrar una referencia descriptiva del propio tirador, con la misma vista y cadencia. La técnica objetivo sigue definiendo las correcciones.
 
 ## Muestra y mediciones

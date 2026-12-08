@@ -1,0 +1,85 @@
+tirador,fps_analisis,chequeo,unidad,n_propios,total_propios,iqr_propio,tiradores_spl,bloques_spl,iqr_spl_p10,iqr_spl_mediano,iqr_spl_p90,razon,comparacion
+P1,30,rodilla,°,10,10,4.966,5,413,1.237,2.404,5.002,2.066,dentro de P10–P90 SPL
+P1,30,codo-armado,°,10,10,5.746,5,383,0.91,3.105,9.238,1.851,dentro de P10–P90 SPL
+P1,30,codo-estirado,°,10,10,4.941,5,413,0.943,1.633,4.825,3.026,mayor que P90 SPL
+P1,30,hombro-90,°,10,10,11.818,5,413,1.186,2.564,9.25,4.61,mayor que P90 SPL
+P1,30,brazo-final,°,10,10,4.216,5,413,0.877,1.593,3.566,2.647,mayor que P90 SPL
+P1,30,arranque-coordinado,ms,10,10,50.579,5,315,15.772,47.521,118.215,1.064,dentro de P10–P90 SPL
+P1,30,llegada-coordinada,ms,10,10,33.375,5,363,3.122,33.0,50.5,1.011,dentro de P10–P90 SPL
+P1,30,liberacion-frente,%,10,10,2.839,5,413,0.596,1.155,2.879,2.459,dentro de P10–P90 SPL
+P1,30,tronco-quebrado,°,10,10,1.625,5,363,0.525,0.925,1.975,1.756,dentro de P10–P90 SPL
+P1,30,cuerpo-inclinado,°,10,10,0.7,5,413,0.279,0.65,1.311,1.077,dentro de P10–P90 SPL
+P1,30,pie-adelantado,%,9,10,3.6,5,418,0.3,0.805,1.456,4.474,mayor que P90 SPL
+P1,30,codo-cuerpo,°,10,10,6.175,4,189,1.369,1.9,3.711,3.25,mayor que P90 SPL
+P1,30,antebrazo,°,0,10,,0,0,,,,,
+P1,30,brazo-aro,°,10,10,3.762,5,401,0.564,1.422,2.997,2.646,mayor que P90 SPL
+P1,60,rodilla,°,10,10,4.577,5,413,1.266,2.426,5.051,1.887,dentro de P10–P90 SPL
+P1,60,codo-armado,°,10,10,5.203,5,413,0.944,3.123,9.531,1.666,dentro de P10–P90 SPL
+P1,60,codo-estirado,°,10,10,5.827,5,413,0.902,1.694,4.571,3.439,mayor que P90 SPL
+P1,60,hombro-90,°,10,10,8.876,5,403,1.12,2.595,9.099,3.421,dentro de P10–P90 SPL
+P1,60,brazo-final,°,10,10,3.433,5,413,0.815,1.611,3.518,2.131,dentro de P10–P90 SPL
+P1,60,arranque-coordinado,ms,9,10,48.059,5,332,14.444,50.672,119.782,0.948,dentro de P10–P90 SPL
+P1,60,llegada-coordinada,ms,10,10,33.4,5,373,12.75,27.362,46.906,1.221,dentro de P10–P90 SPL
+P1,60,liberacion-frente,%,10,10,2.839,5,413,0.596,1.155,2.879,2.459,dentro de P10–P90 SPL
+P1,60,tronco-quebrado,°,10,10,0.825,5,373,0.474,0.95,1.975,0.868,dentro de P10–P90 SPL
+P1,60,cuerpo-inclinado,°,10,10,0.825,5,413,0.275,0.65,1.293,1.269,dentro de P10–P90 SPL
+P1,60,pie-adelantado,%,9,10,3.6,5,418,0.3,0.9,1.43,4.0,mayor que P90 SPL
+P1,60,codo-cuerpo,°,10,10,4.075,4,239,1.175,1.871,3.767,2.178,mayor que P90 SPL
+P1,60,antebrazo,°,0,10,,0,0,,,,,
+P1,60,brazo-aro,°,10,10,1.775,5,401,0.55,1.461,2.744,1.214,dentro de P10–P90 SPL
+P2,30,rodilla,°,10,10,5.321,5,413,1.237,2.404,5.002,2.213,mayor que P90 SPL
+P2,30,codo-armado,°,10,10,1.88,5,383,0.91,3.105,9.238,0.606,dentro de P10–P90 SPL
+P2,30,codo-estirado,°,10,10,2.649,5,413,0.943,1.633,4.825,1.622,dentro de P10–P90 SPL
+P2,30,hombro-90,°,10,10,9.753,5,413,1.186,2.564,9.25,3.804,mayor que P90 SPL
+P2,30,brazo-final,°,10,10,7.108,5,413,0.877,1.593,3.566,4.462,mayor que P90 SPL
+P2,30,arranque-coordinado,ms,8,10,75.396,5,337,14.958,45.723,113.426,1.649,dentro de P10–P90 SPL
+P2,30,llegada-coordinada,ms,10,10,116.6,5,363,3.122,33.0,50.5,3.533,mayor que P90 SPL
+P2,30,liberacion-frente,%,10,10,1.43,5,413,0.596,1.155,2.879,1.239,dentro de P10–P90 SPL
+P2,30,tronco-quebrado,°,10,10,4.75,5,363,0.525,0.925,1.975,5.133,mayor que P90 SPL
+P2,30,cuerpo-inclinado,°,10,10,2.475,5,413,0.279,0.65,1.311,3.808,mayor que P90 SPL
+P2,30,pie-adelantado,%,8,10,2.125,5,423,0.325,0.85,1.443,2.5,mayor que P90 SPL
+P2,30,codo-cuerpo,°,8,10,2.85,4,212,1.102,1.901,3.518,1.5,dentro de P10–P90 SPL
+P2,30,antebrazo,°,0,10,,0,0,,,,,
+P2,30,brazo-aro,°,10,10,2.12,5,401,0.564,1.422,2.997,1.491,dentro de P10–P90 SPL
+P2,60,rodilla,°,10,10,5.581,5,413,1.266,2.426,5.051,2.301,mayor que P90 SPL
+P2,60,codo-armado,°,10,10,1.672,5,413,0.944,3.123,9.531,0.535,dentro de P10–P90 SPL
+P2,60,codo-estirado,°,10,10,3.469,5,413,0.902,1.694,4.571,2.047,dentro de P10–P90 SPL
+P2,60,hombro-90,°,9,10,6.904,5,409,0.99,2.449,9.317,2.819,dentro de P10–P90 SPL
+P2,60,brazo-final,°,10,10,5.423,5,413,0.815,1.611,3.518,3.367,mayor que P90 SPL
+P2,60,arranque-coordinado,ms,8,10,65.576,5,345,13.855,46.259,110.55,1.418,dentro de P10–P90 SPL
+P2,60,llegada-coordinada,ms,10,10,49.975,5,373,12.75,27.362,46.906,1.826,mayor que P90 SPL
+P2,60,liberacion-frente,%,10,10,1.43,5,413,0.596,1.155,2.879,1.239,dentro de P10–P90 SPL
+P2,60,tronco-quebrado,°,10,10,3.35,5,373,0.474,0.95,1.975,3.526,mayor que P90 SPL
+P2,60,cuerpo-inclinado,°,10,10,2.375,5,413,0.275,0.65,1.293,3.654,mayor que P90 SPL
+P2,60,pie-adelantado,%,8,10,2.6,5,423,0.325,0.832,1.431,3.126,mayor que P90 SPL
+P2,60,codo-cuerpo,°,5,10,4.0,0,0,,,,,
+P2,60,antebrazo,°,1,10,0.0,0,0,,,,,
+P2,60,brazo-aro,°,10,10,4.23,5,401,0.55,1.461,2.744,2.894,mayor que P90 SPL
+P3,30,rodilla,°,10,10,7.275,5,413,1.237,2.404,5.002,3.026,mayor que P90 SPL
+P3,30,codo-armado,°,10,10,4.535,5,383,0.91,3.105,9.238,1.461,dentro de P10–P90 SPL
+P3,30,codo-estirado,°,10,10,3.277,5,413,0.943,1.633,4.825,2.007,dentro de P10–P90 SPL
+P3,30,hombro-90,°,10,10,3.827,5,413,1.186,2.564,9.25,1.493,dentro de P10–P90 SPL
+P3,30,brazo-final,°,10,10,2.574,5,413,0.877,1.593,3.566,1.616,dentro de P10–P90 SPL
+P3,30,arranque-coordinado,ms,10,10,38.244,5,315,15.772,47.521,118.215,0.805,dentro de P10–P90 SPL
+P3,30,llegada-coordinada,ms,10,10,66.675,5,363,3.122,33.0,50.5,2.02,mayor que P90 SPL
+P3,30,liberacion-frente,%,10,10,0.748,5,413,0.596,1.155,2.879,0.648,dentro de P10–P90 SPL
+P3,30,tronco-quebrado,°,10,10,4.65,5,363,0.525,0.925,1.975,5.025,mayor que P90 SPL
+P3,30,cuerpo-inclinado,°,10,10,2.55,5,413,0.279,0.65,1.311,3.923,mayor que P90 SPL
+P3,30,pie-adelantado,%,10,10,2.975,5,413,0.351,0.9,1.45,3.306,mayor que P90 SPL
+P3,30,codo-cuerpo,°,9,10,1.7,4,200,1.0,1.847,3.7,0.921,dentro de P10–P90 SPL
+P3,30,antebrazo,°,0,10,,0,0,,,,,
+P3,30,brazo-aro,°,10,10,6.215,5,401,0.564,1.422,2.997,4.372,mayor que P90 SPL
+P3,60,rodilla,°,10,10,7.186,5,413,1.266,2.426,5.051,2.962,mayor que P90 SPL
+P3,60,codo-armado,°,10,10,4.83,5,413,0.944,3.123,9.531,1.547,dentro de P10–P90 SPL
+P3,60,codo-estirado,°,10,10,3.29,5,413,0.902,1.694,4.571,1.941,dentro de P10–P90 SPL
+P3,60,hombro-90,°,10,10,2.572,5,403,1.12,2.595,9.099,0.991,dentro de P10–P90 SPL
+P3,60,brazo-final,°,10,10,2.18,5,413,0.815,1.611,3.518,1.353,dentro de P10–P90 SPL
+P3,60,arranque-coordinado,ms,10,10,42.243,5,319,14.542,50.386,115.748,0.838,dentro de P10–P90 SPL
+P3,60,llegada-coordinada,ms,10,10,41.675,5,373,12.75,27.362,46.906,1.523,dentro de P10–P90 SPL
+P3,60,liberacion-frente,%,10,10,0.748,5,413,0.596,1.155,2.879,0.648,dentro de P10–P90 SPL
+P3,60,tronco-quebrado,°,10,10,3.85,5,373,0.474,0.95,1.975,4.053,mayor que P90 SPL
+P3,60,cuerpo-inclinado,°,10,10,2.425,5,413,0.275,0.65,1.293,3.731,mayor que P90 SPL
+P3,60,pie-adelantado,%,10,10,2.75,5,413,0.35,0.9,1.453,3.056,mayor que P90 SPL
+P3,60,codo-cuerpo,°,8,10,6.9,5,261,1.175,2.101,3.425,3.285,mayor que P90 SPL
+P3,60,antebrazo,°,0,10,,0,0,,,,,
+P3,60,brazo-aro,°,10,10,6.568,5,401,0.55,1.461,2.744,4.494,mayor que P90 SPL

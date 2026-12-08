@@ -29,8 +29,20 @@ Los índices empiezan en cero y corresponden al archivo original. Se cotejaron l
 
 Se consultaron los avisos de la [evaluación de los 19 chequeos](../evaluacion-19.md) después de fijar las marcas. La corrida base avisó en la dirección esperada en los cinco tempranos. Dio «en rango» en T6-02 con la suelta aproximada en el cuadro 624 (+66,7 ms en la convención del demo), mientras que en video el último contacto queda en 627–628. En T6-04 avisó que la rodilla termina de extenderse después de soltar (+166,6 ms), aunque la separación vista en el video entra en el rango habitual de P3. Entre los diez habituales del mismo tirador, hubo cuatro avisos de rodilla después de soltar, cinco en rango y una abstención. La corrida base combina una marca de suelta que en general era aproximada con el pico del estimador de pose. Separar ambos efectos requiere compararlos con la misma marca visual.
 
-## Ajuste y grabación independiente
+## Segunda lectura de los cinco intentos tardíos
 
-Para ajustar la regla, usar T6-02, T6-06 y T6-07 con T3-01 a T3-05 como controles. Dejar T6-08 a T6-10 y T3-06 a T3-10 como reserva interna para comprobar el comportamiento sin reajustar la regla. Algunos de esos tiros ya se usaron en pruebas previas. La reserva interna comparte tirador y sesión con el ajuste, y carece de una suelta tardía confirmada.
+Se volvieron a revisar las secuencias de perfil con el encuadre fijo, mirando por separado la rodilla y el ascenso visible de la cintura. La diferencia de pelvis se calculó con los extremos de las marcas de contacto y fin de subida, igual que para la rodilla.
 
-Para cubrir esa falta, el plan de grabación es **dos tiradores, tres ciclos de tres tiros por tirador** (18 tiros). Alternar habitual, temprano y tardío, cambiando la consigna inicial de cada ciclo. Mantener fija una cámara perpendicular a la dirección del tiro, a 60 fps o más, con luz suficiente y con mano, pelota, cadera, rodilla y pies en cuadro. Guardar los originales y registrar cada consigna por separado. Confirmar los ejemplos con dos lecturas independientes de los eventos a cuadro, con el aviso automático oculto, y conservar los desacuerdos como dudosos hasta revisarlos. Mantener esta sesión completa reservada hasta fijar la regla. Si alguna clase queda sin ejemplos confirmados, grabar otra ronda equilibrada.
+| Tiro | Suelta menos fin de extensión de rodilla | Suelta menos fin de subida de pelvis |
+| --- | ---: | ---: |
+| T6-01 | −1 a +8 cuadros | −5 a +5 cuadros |
+| T6-02 | +8 a +15 cuadros | +2 a +10 cuadros |
+| T6-03 | −1 a +3 cuadros | −5 a +2 cuadros |
+| T6-04 | −6 a −2 cuadros | −11 a −4 cuadros |
+| T6-05 | −1 a +3 cuadros | −5 a +1 cuadros |
+
+T6-01 es el candidato dudoso más cercano a una suelta tardía respecto de la rodilla. La extensión se vuelve gradual cerca de la suelta y el intervalo del fin de la subida de la pelvis atraviesa ese mismo momento. T6-03 y T6-05 también admiten una diferencia breve, con intervalos que incluyen la coincidencia. En T6-04 se ve que la rodilla y la pelvis siguen subiendo al soltar. En T6-02 la mano conserva la pelota después de que la rodilla y la pelvis se ven estables. «Confirmada» indica que el orden queda claro con estas marcas de video.
+
+## Ajuste y reserva con los videos disponibles
+
+Para ajustar la regla, usar T6-02, T6-06 y T6-07 con T3-01 a T3-05 como controles. Dejar T6-08 a T6-10 y T3-06 a T3-10 como reserva interna para comprobar el comportamiento sin reajustar la regla. Algunos de esos tiros ya se usaron en pruebas previas. La reserva comparte tirador y sesión con el ajuste y carece de una suelta tardía confirmada. Los casos dudosos sirven para explorar la sensibilidad a la marca visual. Reportar por separado el resultado del único caso tardío de ajuste y las métricas de tempranos y habituales en la reserva. La capacidad de detectar tardías en una muestra reservada queda sin estimar.

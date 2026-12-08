@@ -1,0 +1,70 @@
+toma,grupo,chequeo,gesto,habitual_estado,habitual_valor,habitual_detalle,rfdetr_estado,rfdetr_valor,rfdetr_detalle,visual_estado,visual_valor,visual_detalle
+T1-02-perfil,auditoria-desarrollo,codo-estirado,estirado,ok,173.0,Dentro del rango,ok,173.0,Dentro del rango,ok,173.0,Dentro del rango
+T1-02-perfil,auditoria-desarrollo,liberacion-frente,encima,ok,14.44,La muñeca supera la frente estimada,ok,14.44,La muñeca supera la frente estimada,ok,14.44,La muñeca supera la frente estimada
+T1-04-perfil,auditoria-reserva,codo-estirado,estirado,ok,168.6,Dentro del rango,ok,168.6,Dentro del rango,ok,166.3,Dentro del rango
+T1-04-perfil,auditoria-reserva,liberacion-frente,encima,ok,15.41,La muñeca supera la frente estimada,ok,15.41,La muñeca supera la frente estimada,ok,11.59,La muñeca supera la frente estimada
+T1-06-perfil,auditoria-adicional,codo-estirado,estirado,ok,172.1,Dentro del rango,ok,172.1,Dentro del rango,ok,172.1,Dentro del rango
+T1-06-perfil,auditoria-adicional,liberacion-frente,encima,ok,12.43,La muñeca supera la frente estimada,ok,13.33,La muñeca supera la frente estimada,ok,10.17,La muñeca supera la frente estimada
+T1-07-atras,regresion-rfdetr,brazo-aro,,corregir,169.9,Brazo termina hacia afuera,ok,0.7,Dentro del rango,ok,0.6,Dentro del rango
+T1-07-perfil-tapada,oclusion,codo-estirado,estirado,ok,180.0,Dentro del rango,ok,180.0,Dentro del rango,ok,167.7,Dentro del rango
+T1-07-perfil-tapada,oclusion,liberacion-frente,encima,corregir,-40.71,La muñeca no supera la frente estimada,corregir,-40.71,La muñeca no supera la frente estimada,ok,7.49,La muñeca supera la frente estimada
+T1-07-perfil,regresion-rfdetr,codo-estirado,estirado,corregir,121.7,Brazo corto,ok,167.7,Dentro del rango,ok,167.7,Dentro del rango
+T1-07-perfil,regresion-rfdetr,liberacion-frente,encima,corregir,-41.63,La muñeca no supera la frente estimada,ok,9.34,La muñeca supera la frente estimada,ok,7.49,La muñeca supera la frente estimada
+T1-09-perfil,nueva,codo-estirado,estirado,corregir,127.9,Brazo corto,ok,176.5,Dentro del rango,ok,176.5,Dentro del rango
+T1-09-perfil,nueva,liberacion-frente,encima,corregir,-26.45,La muñeca no supera la frente estimada,ok,8.59,La muñeca supera la frente estimada,ok,8.52,La muñeca supera la frente estimada
+T2-02-atras,auditoria-desarrollo,brazo-aro,,corregir,-14.9,Brazo termina hacia adentro,corregir,-14.9,Brazo termina hacia adentro,corregir,-14.9,Brazo termina hacia adentro
+T2-02-perfil,auditoria-desarrollo,codo-estirado,estirado,ok,167.2,Dentro del rango,ok,170.1,Dentro del rango,ok,170.1,Dentro del rango
+T2-02-perfil,auditoria-desarrollo,liberacion-frente,encima,corregir,-29.63,La muñeca no supera la frente estimada,ok,6.14,La muñeca supera la frente estimada,ok,6.14,La muñeca supera la frente estimada
+T2-05-perfil,auditoria-reserva,codo-estirado,estirado,ok,166.3,Dentro del rango,ok,166.3,Dentro del rango,ok,166.3,Dentro del rango
+T2-05-perfil,auditoria-reserva,liberacion-frente,encima,ok,7.15,La muñeca supera la frente estimada,ok,4.59,La muñeca supera la frente estimada,ok,7.15,La muñeca supera la frente estimada
+T2-08-perfil-tapada,oclusion,codo-estirado,estirado,ok,174.8,Dentro del rango,ok,174.8,Dentro del rango,ok,174.8,Dentro del rango
+T2-08-perfil-tapada,oclusion,liberacion-frente,encima,ok,6.49,La muñeca supera la frente estimada,ok,6.49,La muñeca supera la frente estimada,ok,5.02,La muñeca supera la frente estimada
+T2-08-perfil,auditoria-adicional,codo-estirado,estirado,ok,173.5,Dentro del rango,ok,174.8,Dentro del rango,ok,174.8,Dentro del rango
+T2-08-perfil,auditoria-adicional,liberacion-frente,encima,corregir,-7.56,La muñeca no supera la frente estimada,ok,5.02,La muñeca supera la frente estimada,ok,5.02,La muñeca supera la frente estimada
+T3-02-perfil,auditoria-desarrollo,codo-estirado,estirado,ok,160.1,Dentro del rango,ok,160.1,Dentro del rango,ok,160.1,Dentro del rango
+T3-02-perfil,auditoria-desarrollo,liberacion-frente,encima,ok,6.77,La muñeca supera la frente estimada,ok,8.57,La muñeca supera la frente estimada,ok,8.57,La muñeca supera la frente estimada
+T3-06-perfil,auditoria-reserva,codo-estirado,estirado,ok,162.2,Dentro del rango,ok,162.2,Dentro del rango,ok,162.2,Dentro del rango
+T3-06-perfil,auditoria-reserva,liberacion-frente,encima,ok,0.52,La muñeca supera la frente estimada,ok,5.94,La muñeca supera la frente estimada,ok,5.94,La muñeca supera la frente estimada
+T3-07-atras-tapada,oclusion,brazo-aro,,corregir,172.4,Brazo termina hacia afuera,corregir,172.4,Brazo termina hacia afuera,corregir,-9.9,Brazo termina hacia adentro
+T3-07-atras,regresion-rfdetr,brazo-aro,,corregir,172.4,Brazo termina hacia afuera,corregir,-9.6,Brazo termina hacia adentro,corregir,-9.9,Brazo termina hacia adentro
+T3-07-perfil,regresion-rfdetr,codo-estirado,estirado,ok,168.3,Dentro del rango,ok,168.3,Dentro del rango,ok,168.3,Dentro del rango
+T3-07-perfil,regresion-rfdetr,liberacion-frente,encima,ok,10.67,La muñeca supera la frente estimada,ok,9.62,La muñeca supera la frente estimada,ok,10.67,La muñeca supera la frente estimada
+T3-08-perfil,nueva,codo-estirado,estirado,corregir,159.0,Brazo corto,corregir,159.0,Brazo corto,corregir,159.0,Brazo corto
+T3-08-perfil,nueva,liberacion-frente,encima,ok,1.87,La muñeca supera la frente estimada,ok,8.15,La muñeca supera la frente estimada,ok,8.15,La muñeca supera la frente estimada
+T3-09-perfil,auditoria-adicional,codo-estirado,estirado,corregir,158.7,Brazo corto,corregir,158.7,Brazo corto,corregir,158.7,Brazo corto
+T3-09-perfil,auditoria-adicional,liberacion-frente,encima,ok,1.47,La muñeca supera la frente estimada,ok,8.25,La muñeca supera la frente estimada,ok,8.25,La muñeca supera la frente estimada
+T4-05-atras,auditoria-reserva,brazo-aro,,ok,-3.8,Dentro del rango,ok,-4.2,Dentro del rango,ok,-4.2,Dentro del rango
+T4-05-perfil,auditoria-reserva,codo-estirado,estirado,ok,165.7,Dentro del rango,ok,165.7,Dentro del rango,ok,165.7,Dentro del rango
+T4-05-perfil,auditoria-reserva,liberacion-frente,encima,ok,9.17,La muñeca supera la frente estimada,ok,10.1,La muñeca supera la frente estimada,ok,10.1,La muñeca supera la frente estimada
+T4-06-perfil,nueva,codo-estirado,estirado,ok,164.7,Dentro del rango,ok,164.7,Dentro del rango,ok,164.7,Dentro del rango
+T4-06-perfil,nueva,liberacion-frente,encima,ok,13.51,La muñeca supera la frente estimada,ok,18.42,La muñeca supera la frente estimada,ok,18.42,La muñeca supera la frente estimada
+T4-08-perfil,nueva,codo-estirado,estirado,ok,165.6,Dentro del rango,ok,165.6,Dentro del rango,ok,165.6,Dentro del rango
+T4-08-perfil,nueva,liberacion-frente,encima,ok,15.04,La muñeca supera la frente estimada,ok,19.23,La muñeca supera la frente estimada,ok,19.23,La muñeca supera la frente estimada
+T4-09-perfil,auditoria-adicional,codo-estirado,estirado,ok,160.8,Dentro del rango,ok,160.8,Dentro del rango,ok,160.8,Dentro del rango
+T4-09-perfil,auditoria-adicional,liberacion-frente,encima,ok,15.35,La muñeca supera la frente estimada,ok,16.94,La muñeca supera la frente estimada,ok,16.94,La muñeca supera la frente estimada
+T5-01-perfil,auditoria-desarrollo,codo-estirado,estirado,ok,173.6,Dentro del rango,ok,173.6,Dentro del rango,ok,173.6,Dentro del rango
+T5-01-perfil,auditoria-desarrollo,liberacion-frente,encima,ok,13.96,La muñeca supera la frente estimada,ok,11.24,La muñeca supera la frente estimada,ok,11.24,La muñeca supera la frente estimada
+T5-04-perfil,auditoria-desarrollo,codo-estirado,estirado,ok,169.0,Dentro del rango,ok,169.0,Dentro del rango,ok,169.0,Dentro del rango
+T5-04-perfil,auditoria-desarrollo,liberacion-frente,encima,ok,7.42,La muñeca supera la frente estimada,ok,7.42,La muñeca supera la frente estimada,ok,7.42,La muñeca supera la frente estimada
+T5-06-perfil,nueva,codo-estirado,estirado,ok,161.1,Dentro del rango,ok,161.1,Dentro del rango,ok,161.1,Dentro del rango
+T5-06-perfil,nueva,liberacion-frente,ambigua,corregir,-2.26,La muñeca no supera la frente estimada,corregir,-6.09,La muñeca no supera la frente estimada,corregir,-2.26,La muñeca no supera la frente estimada
+T5-07-perfil-tapada,oclusion,codo-estirado,estirado,ok,173.2,Dentro del rango,ok,173.2,Dentro del rango,ok,168.4,Dentro del rango
+T5-07-perfil-tapada,oclusion,liberacion-frente,ambigua,corregir,-35.28,La muñeca no supera la frente estimada,corregir,-35.28,La muñeca no supera la frente estimada,corregir,-4.23,La muñeca no supera la frente estimada
+T5-07-perfil,auditoria-reserva,codo-estirado,estirado,corregir,88.8,Brazo corto,ok,168.4,Dentro del rango,ok,168.4,Dentro del rango
+T5-07-perfil,auditoria-reserva,liberacion-frente,ambigua,corregir,-45.01,La muñeca no supera la frente estimada,corregir,-4.23,La muñeca no supera la frente estimada,corregir,-4.23,La muñeca no supera la frente estimada
+T5-08-atras,regresion-rfdetr,brazo-aro,,NA,,La muñeca se superpone a la cabeza,corregir,-30.0,Brazo termina hacia adentro,corregir,-30.0,Brazo termina hacia adentro
+T5-08-perfil,regresion-rfdetr,codo-estirado,estirado,corregir,158.6,Brazo corto,corregir,158.6,Brazo corto,corregir,158.6,Brazo corto
+T5-08-perfil,regresion-rfdetr,liberacion-frente,encima,corregir,-11.9,La muñeca no supera la frente estimada,ok,0.03,La muñeca supera la frente estimada,ok,0.03,La muñeca supera la frente estimada
+T5-09-perfil,nueva,codo-estirado,estirado,corregir,138.8,Brazo corto,ok,166.3,Dentro del rango,ok,166.3,Dentro del rango
+T5-09-perfil,nueva,liberacion-frente,encima,corregir,-33.71,La muñeca no supera la frente estimada,ok,1.71,La muñeca supera la frente estimada,ok,1.71,La muñeca supera la frente estimada
+T5-10-perfil,auditoria-adicional,codo-estirado,estirado,ok,170.9,Dentro del rango,ok,170.9,Dentro del rango,ok,170.9,Dentro del rango
+T5-10-perfil,auditoria-adicional,liberacion-frente,encima,ok,2.58,La muñeca supera la frente estimada,corregir,-0.89,La muñeca no supera la frente estimada,ok,2.58,La muñeca supera la frente estimada
+T6-06-perfil,auditoria-desarrollo,codo-estirado,estirado,corregir,159.3,Brazo corto,corregir,159.3,Brazo corto,corregir,159.3,Brazo corto
+T6-06-perfil,auditoria-desarrollo,liberacion-frente,encima,ok,10.91,La muñeca supera la frente estimada,ok,8.53,La muñeca supera la frente estimada,ok,8.53,La muñeca supera la frente estimada
+T6-08-atras,regresion-rfdetr,brazo-aro,,corregir,178.7,Brazo termina hacia afuera,corregir,-13.9,Brazo termina hacia adentro,corregir,-13.9,Brazo termina hacia adentro
+T6-08-perfil-tapada,oclusion,codo-estirado,estirado,ok,163.6,Dentro del rango,ok,163.6,Dentro del rango,ok,163.6,Dentro del rango
+T6-08-perfil-tapada,oclusion,liberacion-frente,encima,corregir,-8.09,La muñeca no supera la frente estimada,corregir,-8.09,La muñeca no supera la frente estimada,ok,4.94,La muñeca supera la frente estimada
+T6-08-perfil,auditoria-reserva,codo-estirado,estirado,ok,163.6,Dentro del rango,ok,163.6,Dentro del rango,ok,163.6,Dentro del rango
+T6-08-perfil,auditoria-reserva,liberacion-frente,encima,corregir,-8.09,La muñeca no supera la frente estimada,ok,4.94,La muñeca supera la frente estimada,ok,4.94,La muñeca supera la frente estimada
+T6-09-perfil,auditoria-adicional,codo-estirado,estirado,ok,161.7,Dentro del rango,ok,161.6,Dentro del rango,ok,161.6,Dentro del rango
+T6-09-perfil,auditoria-adicional,liberacion-frente,encima,ok,7.79,La muñeca supera la frente estimada,ok,3.59,La muñeca supera la frente estimada,ok,3.59,La muñeca supera la frente estimada

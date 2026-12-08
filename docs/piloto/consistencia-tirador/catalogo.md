@@ -60,3 +60,11 @@ python docs/piloto/consistencia-tirador/consistencia_catalogo.py `
 ```
 
 Los resultados que derivan de SPL se distribuyen bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), con atribución a MLSE Sport Performance Lab.
+
+## Vigencia de los números
+
+La corrida del 8 de diciembre de 2026 queda como referencia reproducible. Los archivos de medición del demo que se usaron en la corrida coinciden con esta [revisión del repositorio](https://github.com/lucafassio/TPF-CV/tree/32e3b7b816def1b69972a3513cd686905e0a1fc7/scripts). La marca de suelta de los tiros propios proviene del video y de la sincronización trasera descrita arriba. La automática se puede evaluar en paralelo usando la misma selección de tiros.
+
+- Si cambia la fórmula, la fase, la marca de suelta, la vista, el modelo de pose, la cadencia, la muestra o un criterio que decide si hay una lectura válida, repetir la medición de los chequeos afectados. Comparar primero los valores por tiro, las abstenciones y los denominadores. Después revisar medias, medianas, dispersión y los totales citados en el informe, la figura y el tablero.
+- Si cambia un margen de corrección que solo reclasifica el mismo valor, verificar los avisos que cambian. Si el margen también modifica qué lecturas se aceptan, revisar además las tablas de consistencia.
+- Antes de cerrar un issue que cambie un chequeo, dejar el enlace a la nueva corrida o el resultado de la verificación de que la medición y su cobertura se conservaron. Si el informe usa cifras de otra revisión, indicar qué corrida produjo cada cifra.

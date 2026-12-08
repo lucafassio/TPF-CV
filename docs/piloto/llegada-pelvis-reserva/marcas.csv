@@ -1,0 +1,31 @@
+tiro,tirador,consigna,gesto_observado,uso,video,mano,ultimo_contacto_desde,ultimo_contacto_hasta,primer_cuadro_separado_claro,fin_extension_rodilla_desde,fin_extension_rodilla_hasta,fin_subida_pelvis_desde,fin_subida_pelvis_hasta,visibilidad_mano_pelota,visibilidad_rodilla_y_pelvis,observacion
+T1-01,P1,Tiro normal,Habitual,reserva principal,20261124_135737.mp4,izquierda,371,372,373,373,377,373,377,Visible,Fin visible como intervalo,Flexión residual tras el empuje.
+T1-02,P1,Tiro normal,Habitual,reserva principal,20261124_135737.mp4,izquierda,823,824,825,825,829,825,829,Visible,Fin visible como intervalo,Extensión local antes de inclinarse.
+T1-03,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,1246,1247,1248,1249,1253,1250,1255,Visible,Fin visible como intervalo,La pelvis sigue subiendo cerca del umbral.
+T1-04,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,1752,1753,1754,1757,1761,1757,1763,Visible,Fin visible como intervalo,La pierna continúa abriendo después del contacto.
+T1-05,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,2237,2238,2239,2240,2246,2241,2246,Visible,Fin visible como intervalo,La inclinación posterior dificulta fijar el fin.
+T1-06,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,2627,2628,2629,2631,2636,2630,2635,Visible,Fin visible como intervalo,Posición del tirador corrida hacia la derecha.
+T1-07,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,3006,3007,3008,3009,3013,3010,3015,Visible,Fin visible como intervalo,Se separa antes de la meseta de la cadera.
+T1-08,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,3495,3496,3497,3498,3504,3500,3505,Visible,Fin visible como intervalo,Apoyo escalonado y leve avance posterior.
+T1-09,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,3925,3926,3927,3928,3933,3929,3935,Visible,Fin visible como intervalo,Leve ascenso mientras se inclina el tronco.
+T1-10,P1,Tiro normal,Dudoso,reserva principal,20261124_135737.mp4,izquierda,4337,4338,4339,4343,4348,4344,4350,Visible,Fin visible como intervalo,Sigue ascendiendo al terminar el gesto.
+T2-01,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,124,125,126,129,133,130,135,Visible,Fin visible como intervalo,Fase final de subida poco pronunciada.
+T2-02,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,597,598,599,600,604,601,606,Visible,Fin visible como intervalo,Solapamiento parcial de las piernas.
+T2-03,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,1048,1049,1050,1051,1056,1052,1058,Visible,Fin visible como intervalo,La pelvis sigue subiendo con las rodillas aún flexionadas.
+T2-04,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,1444,1445,1446,1448,1452,1448,1454,Visible,Fin visible como intervalo,El avance posterior es distinguible del empuje.
+T2-05,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,1922,1923,1924,1926,1930,1926,1931,Visible,Fin visible como intervalo,El pantalón cubre parte de la rodilla.
+T2-06,P2,Tiro normal,Habitual,reserva principal,20261124_135939.mp4,derecha,2512,2513,2514,2515,2518,2515,2518,Visible,Fin visible como intervalo,Meseta corta tras el ascenso.
+T2-07,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,2947,2948,2949,2951,2956,2952,2957,Visible,Fin visible como intervalo,Pequeña extensión antes del paso.
+T2-08,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,3369,3370,3371,3374,3380,3375,3380,Visible,Fin visible como intervalo,Continúa subiendo antes de avanzar.
+T2-09,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,3675,3676,3677,3681,3686,3680,3686,Visible,Fin visible como intervalo,Continúa subiendo antes de avanzar.
+T2-10,P2,Tiro normal,Dudoso,reserva principal,20261124_135939.mp4,derecha,4067,4068,4069,4074,4078,4074,4079,Visible,Fin visible como intervalo,Fin cerca del límite y seguido de un paso.
+T5-01,P2,Sin flexionar las piernas,Dudoso,reserva adicional,20261124_141503.mp4,derecha,287,288,289,,,,,Visible,Fin no localizable,Movimiento pequeño sin un fin separable en video.
+T5-02,P2,Sin flexionar las piernas,Dudoso,reserva adicional,20261124_141503.mp4,derecha,738,739,740,,,,,Visible,Fin no localizable,Movimiento pequeño sin un fin separable en video.
+T5-03,P2,Sin flexionar las piernas,Dudoso,reserva adicional,20261124_141503.mp4,derecha,1142,1143,1144,,,,,Visible,Fin no localizable,Movimiento pequeño sin un fin separable en video.
+T5-04,P2,Sin flexionar las piernas,Dudoso,reserva adicional,20261124_141503.mp4,derecha,1588,1589,1590,,,,,Visible,Fin no localizable,Movimiento pequeño sin un fin separable en video.
+T5-05,P2,Sin flexionar las piernas,Dudoso,reserva adicional,20261124_141503.mp4,derecha,2041,2042,2043,,,,,Visible,Fin no localizable,Movimiento pequeño sin un fin separable en video.
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,reserva adicional,20261124_141503.mp4,derecha,2604,2605,2606,2609,2614,2611,2617,Visible,Fin visible como intervalo,La fase final se confunde con el balanceo.
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,reserva adicional,20261124_141503.mp4,derecha,3161,3162,3163,3168,3174,3170,3176,Visible,Fin visible como intervalo,La extensión de rodilla puede empezar a estabilizarse justo en el límite.
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,reserva adicional,20261124_141503.mp4,derecha,3522,3523,3524,3532,3538,3530,3537,Visible,Fin visible como intervalo,La rodilla y la pelvis continúan el empuje después de separarse la pelota.
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,reserva adicional,20261124_141503.mp4,derecha,3959,3960,3961,3968,3974,3967,3973,Visible,Fin visible como intervalo,El empuje de ambas piernas continúa después del contacto.
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,reserva adicional,20261124_141503.mp4,derecha,4313,4314,4315,4325,4333,4324,4331,Visible,Fin visible como intervalo,La separación ocurre antes de la extensión y antes del paso.

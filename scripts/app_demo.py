@@ -1,7 +1,7 @@
 """Interfaz local del demo: una pestana en vivo y otra con las pruebas sobre la grabacion.
 
 Uso:
-    python scripts/app_demo.py [--puerto 8000] [--dispositivo cpu|cuda] [--no-abrir]
+    python scripts/app_demo.py [--puerto 8000] [--dispositivo cpu|cuda] [--rfdetr-suelta PESOS] [--no-abrir]
     python scripts/app_demo.py precalcular [--ids T1-01 ...] [--vistas perfil atras] [--rehacer]
 """
 
@@ -532,11 +532,17 @@ def convertir(origen, destino, inicio=None, fin=None, *, lado=1280, calidad=23):
     return datos_video(destino)
 
 
-def crear_analizador(dispositivo='cpu', hilos=6):
+def crear_analizador(dispositivo='cpu', hilos=6, *, rfdetr_suelta=None):
     import piloto_common as pc
     from analisis_auto import analizar_video
 
-    def analizador(video, mano):
+    estimador_suelta = None
+    if rfdetr_suelta is not None:
+        from suelta_rfdetr import crear_estimador
+
+        estimador_suelta = crear_estimador(rfdetr_suelta, dispositivo)
+
+    def analizador(video, mano, *, cuadro_suelta=None):
         video = Path(video)
         if _cfr(video):
             # Misma grilla de tiempo que el video que ve la pagina, a resolucion completa.
@@ -544,7 +550,8 @@ def crear_analizador(dispositivo='cpu', hilos=6):
             if not copia.is_file():
                 convertir(video, copia, lado=4096, calidad=16)
             video = copia
-        return analizar_video(video, mano, modelos=pc.MODELS_DIR, dispositivo=dispositivo, hilos=hilos)
+        return analizar_video(video, mano, modelos=pc.MODELS_DIR, dispositivo=dispositivo, hilos=hilos,
+                              estimador_suelta=estimador_suelta, cuadro_suelta=cuadro_suelta)
 
     return analizador
 
@@ -581,8 +588,14 @@ def main():
     parser.add_argument('--puerto', type=int, default=8000)
     parser.add_argument('--dispositivo', choices=('cpu', 'cuda'), default='cpu')
     parser.add_argument('--no-abrir', action='store_true')
+    parser.add_argument('--rfdetr-suelta', type=Path, metavar='PESOS',
+                        help='activar RF-DETR para la suelta en videos subidos (requiere --dispositivo cuda)')
     args = parser.parse_args()
-    servidor = crear_servidor(DATOS, analizador=crear_analizador(args.dispositivo), convertidor=convertir,
+    try:
+        analizador = crear_analizador(args.dispositivo, rfdetr_suelta=args.rfdetr_suelta)
+    except ValueError as error:
+        parser.error(str(error))
+    servidor = crear_servidor(DATOS, analizador=analizador, convertidor=convertir,
                               tiros=leer_tiros(TIROS_CSV, TANDAS_CSV), clips=CLIPS, puerto=args.puerto)
     url = f'http://127.0.0.1:{servidor.server_address[1]}/'
     print(f'Demo abierto en {url}  (Ctrl+C para cerrar)', flush=True)

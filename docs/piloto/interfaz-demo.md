@@ -13,6 +13,22 @@ NVIDIA, ver la [guia del demo](demo-rodilla.md#correr-en-una-gpu-nvidia)) y `--n
 La primera corrida baja YOLOX, RTMW, RTMPose-hand y E-BARD a `data\modelos\` y comprueba
 sus hashes.
 
+## Opción de suelta con RF-DETR en GPU
+
+En el entorno CUDA del demo, instalá `rfdetr==1.13.0` y guardá el archivo
+`rfdetr_ball_rim_v1.pth` en `data\modelos\`. [Pesos de ArcVision y SHA-256](https://github.com/rish-mishra/ArcVision/releases/tag/model-v1)
+
+```powershell
+.venv\Scripts\python -m pip install rfdetr==1.13.0
+.venv\Scripts\python scripts\app_demo.py --dispositivo cuda --rfdetr-suelta data\modelos\rfdetr_ball_rim_v1.pth
+```
+
+La opción se activa para los videos de En vivo. Si RF-DETR encuentra una separación
+respaldada por el vuelo de la pelota, el JSON indica `pelota-rfdetr` en `metodo_suelta`.
+Si se abstiene, el demo usa el estimador habitual e indica `pelota` o `pose` según la
+señal usada. Cuando ambas señales son insuficientes, el demo informa el error y no
+genera devoluciones para ese análisis. La ejecución sin `--rfdetr-suelta` usa el modo habitual.
+
 ## Que hace el producto
 
 Recibe uno o dos videos de un tiro y la mano de tiro, y devuelve las correcciones. No hay

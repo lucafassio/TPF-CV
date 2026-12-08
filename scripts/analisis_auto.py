@@ -239,7 +239,38 @@ def _angulo_codo(pose, mano):
     return float(np.degrees(np.arccos(np.clip(u @ v / norma, -1, 1)))) if norma else np.nan
 
 
-def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6):
+def _refinar_suelta(captura, fps, total, suelta, metodo, mano, pelota, caja_para, pose_en):
+    import cv2
+
+    primero = max(0, round((suelta - REFINAR_S) * fps))
+    ultimo = min(total - 1, round((suelta + REFINAR_S) * fps))
+    muneca = 10 if mano == 'derecha' else 9
+    finos_t, finos_m, finos_p, finos_c = [], [], [], []
+    captura.set(cv2.CAP_PROP_POS_FRAMES, primero)
+    for cuadro in range(primero, ultimo + 1):
+        ok, imagen = captura.read()
+        if not ok:
+            break
+        caja = caja_para(cuadro)
+        if caja is None:
+            continue
+        pose = pose_en(imagen, caja)
+        finos_t.append(cuadro / fps)
+        finos_m.append(pose[muneca])
+        finos_p.append(_centro_radio(_pelota_mas_cercana(_pelotas(pelota, imagen), caja)))
+        finos_c.append(_angulo_codo(pose, mano))
+    if finos_t:
+        try:
+            fina, metodo_fino = detectar_suelta(finos_t, finos_m, finos_p, finos_c)
+        except ValueError:
+            return suelta, metodo
+        if metodo_fino == 'pelota' or metodo == 'pose':
+            return fina, metodo_fino
+    return suelta, metodo
+
+
+def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimador_suelta=None,
+                   cuadro_suelta=None):
     """Corre el producto completo sobre un video con un solo tiro."""
     import cv2
 
@@ -254,6 +285,8 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6):
         total = int(captura.get(cv2.CAP_PROP_FRAME_COUNT))
         if not fps > 0 or total <= 0:
             raise ValueError('No se pudo leer la cadencia o la duracion del video')
+        if cuadro_suelta is not None and (type(cuadro_suelta) is not int or not 0 <= cuadro_suelta < total):
+            raise ValueError('El cuadro de suelta manual no pertenece al video')
         salto = max(1, round(fps / ESCANEO_HZ))
         cuadros = list(range(0, total, salto))
 
@@ -283,7 +316,7 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6):
         # 2. Pose del tirador seguido y pelota junto a el.
         poses, pelotas = [], []
         muneca = 10 if mano == 'derecha' else 9
-        for cuadro, caja in zip(cuadros, seguidas):
+        for cuadro, caja, pelotas_cuadro in zip(cuadros, seguidas, pelotas_crudas):
             if caja is None:
                 poses.append(np.full((17, 2), np.nan))
                 pelotas.append(None)
@@ -291,35 +324,21 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6):
             captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro)
             ok, imagen = captura.read()
             poses.append(pose_en(imagen, caja_para(cuadro)) if ok else np.full((17, 2), np.nan))
-            pelotas.append(_centro_radio(_pelota_mas_cercana(pelotas_crudas[cuadros.index(cuadro)], caja)))
+            pelotas.append(_centro_radio(_pelota_mas_cercana(pelotas_cuadro, caja)))
         poses = np.asarray(poses)
-        codos = [_angulo_codo(p, mano) for p in poses]
-        suelta, metodo = detectar_suelta(tiempos, poses[:, muneca], pelotas, codos)
-
-        # 3. Refinar la suelta cuadro a cuadro alrededor de la estimacion.
-        primero = max(0, round((suelta - REFINAR_S) * fps))
-        ultimo = min(total - 1, round((suelta + REFINAR_S) * fps))
-        finos_t, finos_m, finos_p, finos_c = [], [], [], []
-        captura.set(cv2.CAP_PROP_POS_FRAMES, primero)
-        for cuadro in range(primero, ultimo + 1):
-            ok, imagen = captura.read()
-            if not ok:
-                break
-            caja = caja_para(cuadro)
-            if caja is None:
-                continue
-            pose = pose_en(imagen, caja)
-            finos_t.append(cuadro / fps)
-            finos_m.append(pose[muneca])
-            finos_p.append(_centro_radio(_pelota_mas_cercana(_pelotas(pelota, imagen), caja)))
-            finos_c.append(_angulo_codo(pose, mano))
-        if finos_t:
-            try:
-                fina, metodo_fino = detectar_suelta(finos_t, finos_m, finos_p, finos_c)
-                if metodo_fino == 'pelota' or metodo == 'pose':
-                    suelta, metodo = fina, metodo_fino
-            except ValueError:
-                pass
+        # 3. La marca visual, cuando se proporciona, sirve de control de los avisos.
+        if cuadro_suelta is not None:
+            cuadro, metodo = cuadro_suelta, 'manual'
+        else:
+            cuadro = (estimador_suelta(captura, mano, caja_para, cuerpo, total)
+                      if estimador_suelta is not None else None)
+            metodo = 'pelota-rfdetr'
+        if cuadro is None:
+            codos = [_angulo_codo(p, mano) for p in poses]
+            suelta, metodo = detectar_suelta(tiempos, poses[:, muneca], pelotas, codos)
+            suelta, metodo = _refinar_suelta(captura, fps, total, suelta, metodo, mano, pelota, caja_para, pose_en)
+        else:
+            suelta = cuadro / fps
 
         # 4. Angulo de la camara con los cuadros antes de soltar.
         antes = np.asarray(tiempos) <= suelta

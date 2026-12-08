@@ -1,0 +1,21 @@
+tiro,tirador,consigna,gesto_observado,uso,ultimo_contacto_desde,ultimo_contacto_hasta,primer_cuadro_separado_claro,fin_extension_rodilla_desde,fin_extension_rodilla_hasta,fin_subida_pelvis_desde,fin_subida_pelvis_hasta,suelta_menos_rodilla_min_cuadros,suelta_menos_rodilla_max_cuadros,suelta_menos_rodilla_min_ms_aprox,suelta_menos_rodilla_max_ms_aprox,visibilidad_mano_pelota,visibilidad_rodilla_y_pelvis,observacion
+T3-01,P3,Tiro normal,Habitual,Ajuste,103,103,104,103,107,105,111,-4,0,-67,0,Visible,Visible en perfil,Separación visible
+T3-02,P3,Tiro normal,Habitual,Ajuste,562,562,563,562,566,565,573,-4,0,-67,0,Visible,Visible en perfil,Marca previa verificada
+T3-03,P3,Tiro normal,Habitual,Ajuste,981,981,982,983,987,985,991,-6,-2,-100,-33,Visible,Visible en perfil,Separación visible
+T3-04,P3,Tiro normal,Habitual,Ajuste,1370,1370,1371,1371,1375,1373,1380,-5,-1,-83,-17,Visible,Visible en perfil,Separación visible
+T3-05,P3,Tiro normal,Habitual,Ajuste,1811,1811,1812,1812,1816,1814,1820,-5,-1,-83,-17,Visible,Visible en perfil,Separación visible
+T3-06,P3,Tiro normal,Habitual,Reserva interna,2255,2255,2256,2254,2258,2257,2263,-3,1,-50,17,Visible,Visible en perfil,Marca previa verificada
+T3-07,P3,Tiro normal,Habitual,Reserva interna,2534,2534,2535,2535,2539,2537,2544,-5,-1,-83,-17,Visible,Visible en perfil,Separación visible
+T3-08,P3,Tiro normal,Habitual,Reserva interna,2949,2949,2950,2950,2954,2953,2959,-5,-1,-83,-17,Visible,Visible en perfil,Separación visible
+T3-09,P3,Tiro normal,Habitual,Reserva interna,3499,3499,3500,3501,3505,3504,3510,-6,-2,-100,-33,Visible,Visible en perfil,Marca previa verificada
+T3-10,P3,Tiro normal,Habitual,Reserva interna,3908,3909,3910,3910,3914,3913,3920,-6,-1,-100,-17,Borde ambiguo en un cuadro,Visible en perfil,Borde ambiguo en 3909
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,Exploratorio,152,153,154,145,153,148,157,-1,8,-17,133,Borde ambiguo en un cuadro,"Visible, transición de rodilla gradual",Borde ambiguo en 153 y extensión gradual
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,Ajuste,627,628,629,613,619,618,625,8,15,133,250,Borde ambiguo en un cuadro,Visible en perfil,Borde ambiguo en 628 y meseta de rodilla visible con pelota en mano
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,Exploratorio,1008,1008,1009,1005,1009,1006,1013,-1,3,-17,50,Visible,Visible en perfil,Separación visible y diferencia pequeña
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,Exploratorio,1468,1468,1469,1470,1474,1472,1479,-6,-2,-100,-33,Visible,Visible en perfil,Separación visible y rodilla aún en extensión leve
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,Exploratorio,2045,2045,2046,2042,2046,2044,2050,-1,3,-17,50,Visible,Visible en perfil,Separación visible y diferencia pequeña
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,Ajuste,2332,2332,2333,2344,2349,2347,2353,-17,-12,-283,-200,Visible,Visible en perfil,Marca previa verificada y extensión clara después de la suelta
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,Ajuste,2900,2900,2901,2914,2919,2916,2923,-19,-14,-317,-233,Visible,Visible en perfil,Separación visible y extensión clara después de la suelta
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,Reserva interna,3410,3410,3411,3423,3428,3426,3433,-18,-13,-300,-217,Visible,Visible en perfil,Marca previa verificada y extensión clara después de la suelta
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,Reserva interna,3927,3928,3929,3941,3946,3945,3951,-19,-13,-317,-217,Borde ambiguo en un cuadro,Visible en perfil,Marca previa 3927 y borde ambiguo en 3928
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,Reserva interna,4479,4480,4481,4495,4500,4497,4505,-21,-15,-350,-250,Borde ambiguo en un cuadro,Visible en perfil,Marca previa 4479 y borde ambiguo en 4480

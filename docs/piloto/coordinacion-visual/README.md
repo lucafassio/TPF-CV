@@ -1,0 +1,36 @@
+# Llegada coordinada. Revisión visual de perfil
+
+De los diez tiros con consigna de coordinación de P3, cinco muestran suelta temprana (T6-06 a T6-10) y uno muestra suelta tardía (T6-02). T6-04 es compatible con los habituales. T6-01, T6-03 y T6-05 quedan dudosos como ejemplos de suelta tardía. Los diez tiros habituales de la tanda 3 sirven como controles del mismo tirador. La clasificación describe esta grabación y depende de las marcas visuales de la extensión.
+
+| Tiro | Consigna | Gesto observado | Suelta menos fin de extensión, en cuadros | Uso |
+| --- | --- | --- | ---: | --- |
+| T6-01 | Tardía | Dudoso, extensión gradual | −1 a +8 | Exploratorio |
+| T6-02 | Tardía | Tardía confirmada | +8 a +15 | Ajuste |
+| T6-03 | Tardía | Dudoso, diferencia pequeña | −1 a +3 | Exploratorio |
+| T6-04 | Tardía | Compatible con habitual | −6 a −2 | Exploratorio |
+| T6-05 | Tardía | Dudoso, diferencia pequeña | −1 a +3 | Exploratorio |
+| T6-06 | Temprana | Temprana confirmada | −17 a −12 | Ajuste |
+| T6-07 | Temprana | Temprana confirmada | −19 a −14 | Ajuste |
+| T6-08 | Temprana | Temprana confirmada | −18 a −13 | Reserva interna |
+| T6-09 | Temprana | Temprana confirmada | −19 a −13 | Reserva interna |
+| T6-10 | Temprana | Temprana confirmada | −21 a −15 | Reserva interna |
+
+Los diez habituales abarcan de −6 a +1 cuadros al tomar los extremos de sus intervalos (aprox. −100 a +17 ms). En T6-02 la rodilla ya se ve casi estable mientras el tirador conserva la pelota. La suelta queda entre +8 y +15 cuadros respecto del fin de extensión (aprox. +133 a +250 ms). En los cinco tempranos, la rodilla sigue extendiéndose claramente después de soltar (entre 12 y 21 cuadros de separación según el tiro). En T6-03 y T6-05 las ventanas se pisan o quedan cerca del rango habitual. En T6-01 cuesta fijar el fin de una extensión gradual. Estos casos se conservan como ejemplos exploratorios, fuera de las cuentas de aciertos y errores.
+
+## Cómo se hicieron las marcas
+
+Se revisaron los dos originales de perfil del [registro de grabación](../../grabacion/tiros.csv) a unos 60 fps. Se empezó por T6-03 a T6-05. Un observador anotó el último contacto aparente de la mano de tiro y el primer cuadro con separación clara, el paso a una extensión de rodilla visualmente estable y, por separado, el fin de la subida visible de pelvis tomando como referencia la cintura del pantalón. Se inspeccionó el contacto cuadro a cuadro y la postura en pares de cuadros alrededor de la transición. Las marcas de rodilla y pelvis son intervalos de lectura de una proyección 2D de perfil. La ropa, la superposición de las piernas y el movimiento gradual limitan su precisión.
+
+Los índices empiezan en cero y corresponden al archivo original. Se cotejaron las marcas de contacto con la [revisión previa de cancha](../demo-rodilla.md#validación-en-cancha). La revisión conserva intervalos cuando el borde de la pelota y los dedos resultan ambiguos, como en T6-09 y T6-10. La columna de pelvis señala la estabilización visible de la subida por separado, incluso cuando su intervalo se solapa con el de rodilla. La diferencia se calcula como `[contacto_mín − rodilla_máx, contacto_máx − rodilla_mín]`. Los milisegundos son aproximados a 60 fps. El signo positivo indica suelta posterior a la extensión y es el inverso del que usa el demo.
+
+[Marcas, intervalos, visibilidad y uso de los 20 tiros](por-tiro.csv)
+
+## Contraste con el aviso base
+
+Se consultaron los avisos de la [evaluación de los 19 chequeos](../evaluacion-19.md) después de fijar las marcas. La corrida base avisó en la dirección esperada en los cinco tempranos. Dio «en rango» en T6-02 con la suelta aproximada en el cuadro 624 (+66,7 ms en la convención del demo), mientras que en video el último contacto queda en 627–628. En T6-04 avisó que la rodilla termina de extenderse después de soltar (+166,6 ms), aunque la separación vista en el video entra en el rango habitual de P3. Entre los diez habituales del mismo tirador, hubo cuatro avisos de rodilla después de soltar, cinco en rango y una abstención. La corrida base combina una marca de suelta que en general era aproximada con el pico del estimador de pose. Separar ambos efectos requiere compararlos con la misma marca visual.
+
+## Ajuste y grabación independiente
+
+Para ajustar la regla, usar T6-02, T6-06 y T6-07 con T3-01 a T3-05 como controles. Dejar T6-08 a T6-10 y T3-06 a T3-10 como reserva interna para comprobar el comportamiento sin reajustar la regla. Algunos de esos tiros ya se usaron en pruebas previas. La reserva interna comparte tirador y sesión con el ajuste, y carece de una suelta tardía confirmada.
+
+Para cubrir esa falta, el plan de grabación es **dos tiradores, tres ciclos de tres tiros por tirador** (18 tiros). Alternar habitual, temprano y tardío, cambiando la consigna inicial de cada ciclo. Mantener fija una cámara perpendicular a la dirección del tiro, a 60 fps o más, con luz suficiente y con mano, pelota, cadera, rodilla y pies en cuadro. Guardar los originales y registrar cada consigna por separado. Confirmar los ejemplos con dos lecturas independientes de los eventos a cuadro, con el aviso automático oculto, y conservar los desacuerdos como dudosos hasta revisarlos. Mantener esta sesión completa reservada hasta fijar la regla. Si alguna clase queda sin ejemplos confirmados, grabar otra ronda equilibrada.

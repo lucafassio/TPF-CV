@@ -1,6 +1,6 @@
 # Llegada coordinada. Revisión visual de perfil
 
-De los diez tiros con consigna de coordinación de P3, cinco muestran suelta temprana (T6-06 a T6-10) y uno muestra suelta tardía (T6-02). T6-04 es compatible con los habituales. T6-01, T6-03 y T6-05 quedan dudosos como ejemplos de suelta tardía. Los diez tiros habituales de la tanda 3 sirven como controles del mismo tirador. La clasificación describe esta grabación y depende de las marcas visuales de la extensión.
+De los diez tiros con consigna de coordinación de P3, cinco muestran suelta temprana (T6-06 a T6-10) y uno muestra suelta tardía (T6-02). T6-04 es compatible con los habituales. T6-01, T6-03 y T6-05 muestran las piernas casi estiradas con la pelota todavía en mano. El instante exacto en que termina la extensión sigue siendo sensible al criterio de lectura. Los diez tiros habituales de la tanda 3 sirven como controles del mismo tirador. La clasificación describe esta grabación y depende de las marcas visuales de la extensión.
 
 | Tiro | Consigna | Gesto observado | Suelta menos fin de extensión, en cuadros | Uso |
 | --- | --- | --- | ---: | --- |
@@ -43,6 +43,32 @@ Se volvieron a revisar las secuencias de perfil con el encuadre fijo, mirando po
 
 T6-01 es el candidato dudoso más cercano a una suelta tardía respecto de la rodilla. La extensión se vuelve gradual cerca de la suelta y el intervalo del fin de la subida de la pelvis atraviesa ese mismo momento. T6-03 y T6-05 también admiten una diferencia breve, con intervalos que incluyen la coincidencia. En T6-04 se ve que la pierna sigue estirándose y la pelvis sigue subiendo al soltar. En T6-02 la mano conserva la pelota después de que la rodilla y la pelvis se ven estables. «Confirmada» indica que el orden queda claro con estas marcas de video.
 
+## Capturas con la rodilla casi extendida y la pelota en mano
+
+Se ubicaron las tres capturas en el original de perfil por coincidencia del fondo y del gesto. En las tres, el tirador ya muestra las piernas casi rectas, conserva la pelota en la mano y todavía tiene el brazo de tiro flexionado. La distancia que sigue es desde la captura hasta el último contacto visible. El inicio de la postura mostrada puede ser anterior a la captura.
+
+| Tiro | Cuadro de la captura | Último contacto | Tiempo entre ambos a 60 fps |
+| --- | ---: | ---: | ---: |
+| T6-01 | 146–148 | 152–153 | 4–7 cuadros (67–117 ms) |
+| T6-03 | 1002 | 1008 | 6 cuadros (100 ms) |
+| T6-05 | 2037 | 2045 | 8 cuadros (133 ms) |
+
+Las capturas aportan evidencia de la secuencia que interesa detectar. La revisión anterior ubicaba el final de la subida y la estabilización de la rodilla, que pueden ocurrir después del primer tramo en que las piernas ya se ven casi extendidas. Para los tres tiros, comparar el inicio sostenido de la extensión con el máximo local que elige el código. Mantener el último contacto visual fijo al comparar las señales de rodilla.
+
+## Repetición con RF-DETR y con la suelta visual
+
+Se corrió el mismo análisis del demo a partir de los tres clips de perfil guardados en Pruebas. Primero se habilitó RF-DETR. En una segunda pasada se entregó al análisis el último contacto visual en forma manual. Los cuadros de las dos corridas están expresados en el original de perfil. Los desfases de la tabla son los del demo, donde un valor positivo indica que el máximo de rodilla que eligió el código llegó después de la suelta.
+
+| Tiro | Cuadro automático y método | Aviso automático | Cuadro visual | Aviso con marca visual |
+| --- | --- | --- | ---: | --- |
+| T6-01 | 150 (respaldo por pose) | En rango, +66,7 ms | 152 | En rango, +33,3 ms |
+| T6-03 | 1007 (RF-DETR) | En rango, +33,3 ms | 1008 | En rango, +33,3 ms |
+| T6-05 | 2044 (RF-DETR) | En rango, +100,0 ms | 2045 | En rango, +33,3 ms |
+
+RF-DETR quedó un cuadro antes del contacto visual en T6-03 y T6-05. En T6-01, la opción se abstuvo en el clip de Pruebas y entró el respaldo por pose. En los tres, el aviso siguió «En rango» con la marca visual. La regla busca el primer máximo local dentro de 3° del máximo del tramo y acepta hasta 100 ms de diferencia con la suelta. Ese máximo puede llegar después de que la pierna ya se ve casi extendida. El resultado deja un motivo para medir cuándo empieza a sostenerse la extensión, incluso con una suelta bien ubicada.
+
+[Integración y comportamiento del respaldo de RF-DETR](../rfdetr-demo/README.md)
+
 ## Tiros para observar al probar la regla
 
 | Tiro | Qué conviene observar |
@@ -51,7 +77,7 @@ T6-01 es el candidato dudoso más cercano a una suelta tardía respecto de la ro
 | T6-02 | Usar como tardío confirmado de ajuste. Comparar el aviso con la marca aproximada y la visual para ver cuánto cambia al corregir la suelta. |
 | T6-03 | Usar como caso de borde. Ver si mover la suelta uno o dos cuadros cambia la dirección del aviso cerca del fin de la extensión de rodilla. |
 | T6-04 | Usar como control de un aviso discordante. La diferencia visual cae en el rango de los habituales de P3. Revisar cuánto aportan al aviso la marca de suelta y el pico estimado de extensión. |
-| T6-05 | Usar como otro caso de borde. Ver si el veredicto cambia al usar el fin de subida de pelvis y al mover la marca uno o dos cuadros. |
+| T6-05 | Revisar el caso más separado de las capturas. La pierna se ve casi extendida ocho cuadros antes de soltar y el aviso queda en rango con la marca visual. |
 
 La columna `motivo_revision_regla` del CSV permite ubicar estos tiros por separado. Los cuatro casos exploratorios sirven para informar estabilidad, cambios de dirección y abstenciones. El recuento de tardías confirmadas sigue usando la clasificación visual.
 

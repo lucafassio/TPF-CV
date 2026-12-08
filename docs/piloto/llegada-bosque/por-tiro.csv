@@ -1,0 +1,801 @@
+fps,modelo,tiro,tirador,uso,gesto_visual,pico,meseta_6,pelvis,aviso,resultado,semillas_temprana_de_20
+30,regla pico,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla pico,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,regla pico,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,temprana,,
+30,regla pico,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,temprana,,
+30,regla pico,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,temprana,,
+30,regla pico,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,temprana,,
+30,regla pico,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,regla pico,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,regla pico,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,temprana,,
+30,regla pico,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,temprana,,
+30,regla pico,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,temprana,,
+30,regla pico,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,temprana,,
+30,regla pico,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,temprana,,
+30,regla pico,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,temprana,,
+30,regla pico,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,temprana,,
+30,regla pico,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,temprana,falsos_avisos,
+30,regla pico,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,temprana,,
+30,regla pico,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,temprana,,
+30,regla pico,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,temprana,,
+30,regla pico,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,temprana,,
+30,regla pico,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,temprana,,
+30,regla pico,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,temprana,,
+30,regla pico,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,en rango,,
+30,regla pico,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,en rango,,
+30,regla pico,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,regla pico,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,temprana,,
+30,regla pico,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,regla pico,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,regla pico,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,temprana,aciertos,
+30,regla pico,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,temprana,aciertos,
+30,regla pico,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,temprana,falsos_avisos,
+30,regla pico,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,en rango,aciertos,
+30,regla pico,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+30,regla pico,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,temprana,falsos_avisos,
+30,regla pico,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,temprana,falsos_avisos,
+30,regla pico,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla pico,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,en rango,aciertos,
+30,regla pico,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,en rango,aciertos,
+30,regla pico,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,temprana,falsos_avisos,
+30,regla pico,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,
+30,regla pico,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,temprana,,
+30,regla pico,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,temprana,sentido_opuesto,
+30,regla pico,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,regla pico,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,en rango,,
+30,regla pico,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,
+30,regla pico,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,regla pico,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,regla pico,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,regla pico,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,regla pico,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,regla meseta_6,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla meseta_6,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,regla meseta_6,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,regla meseta_6,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla meseta_6,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,regla meseta_6,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,regla meseta_6,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,regla meseta_6,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,regla meseta_6,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,regla meseta_6,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,regla meseta_6,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,
+30,regla meseta_6,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,
+30,regla meseta_6,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,
+30,regla meseta_6,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,
+30,regla meseta_6,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,
+30,regla meseta_6,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,
+30,regla meseta_6,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,
+30,regla meseta_6,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,
+30,regla meseta_6,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,regla meseta_6,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla meseta_6,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,en rango,,
+30,regla meseta_6,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,en rango,,
+30,regla meseta_6,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,tardia,,
+30,regla meseta_6,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,en rango,,
+30,regla meseta_6,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,regla meseta_6,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla meseta_6,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,regla meseta_6,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,regla meseta_6,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,
+30,regla meseta_6,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,
+30,regla meseta_6,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,
+30,regla meseta_6,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,en rango,aciertos,
+30,regla meseta_6,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+30,regla meseta_6,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,
+30,regla meseta_6,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,
+30,regla meseta_6,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla meseta_6,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,en rango,aciertos,
+30,regla meseta_6,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,en rango,aciertos,
+30,regla meseta_6,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,en rango,aciertos,
+30,regla meseta_6,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,en rango,aciertos,
+30,regla meseta_6,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,en rango,,
+30,regla meseta_6,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,en rango,omisiones,
+30,regla meseta_6,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,regla meseta_6,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,en rango,,
+30,regla meseta_6,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,
+30,regla meseta_6,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,regla meseta_6,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,regla meseta_6,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,regla meseta_6,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,regla meseta_6,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,regla pelvis,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla pelvis,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,regla pelvis,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,regla pelvis,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla pelvis,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,regla pelvis,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,regla pelvis,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,regla pelvis,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,regla pelvis,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,regla pelvis,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,regla pelvis,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,
+30,regla pelvis,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,
+30,regla pelvis,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,
+30,regla pelvis,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,
+30,regla pelvis,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,
+30,regla pelvis,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,
+30,regla pelvis,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,
+30,regla pelvis,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,
+30,regla pelvis,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,regla pelvis,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla pelvis,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,abstencion,,
+30,regla pelvis,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,abstencion,,
+30,regla pelvis,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,abstencion,,
+30,regla pelvis,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,abstencion,,
+30,regla pelvis,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,regla pelvis,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,
+30,regla pelvis,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,regla pelvis,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,regla pelvis,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,
+30,regla pelvis,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,
+30,regla pelvis,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,
+30,regla pelvis,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,en rango,aciertos,
+30,regla pelvis,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+30,regla pelvis,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,
+30,regla pelvis,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,
+30,regla pelvis,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,regla pelvis,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,en rango,aciertos,
+30,regla pelvis,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,en rango,aciertos,
+30,regla pelvis,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,en rango,aciertos,
+30,regla pelvis,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,en rango,aciertos,
+30,regla pelvis,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,tardia,,
+30,regla pelvis,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,tardia,aciertos,
+30,regla pelvis,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,regla pelvis,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,en rango,,
+30,regla pelvis,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,tardia,,
+30,regla pelvis,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,regla pelvis,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,regla pelvis,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,regla pelvis,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,regla pelvis,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,umbral pico,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral pico,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,umbral pico,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral pico,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pico,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral pico,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,umbral pico,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,umbral pico,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,umbral pico,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral pico,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral pico,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,
+30,umbral pico,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,
+30,umbral pico,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,
+30,umbral pico,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,
+30,umbral pico,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,
+30,umbral pico,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,
+30,umbral pico,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,
+30,umbral pico,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,
+30,umbral pico,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,umbral pico,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pico,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,en rango,,
+30,umbral pico,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,en rango,,
+30,umbral pico,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,en rango,,
+30,umbral pico,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,en rango,,
+30,umbral pico,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,umbral pico,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pico,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,umbral pico,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,umbral pico,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,
+30,umbral pico,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,
+30,umbral pico,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,temprana,falsos_avisos,
+30,umbral pico,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,en rango,aciertos,
+30,umbral pico,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+30,umbral pico,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,temprana,falsos_avisos,
+30,umbral pico,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,temprana,falsos_avisos,
+30,umbral pico,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral pico,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,en rango,aciertos,
+30,umbral pico,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,en rango,aciertos,
+30,umbral pico,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,temprana,falsos_avisos,
+30,umbral pico,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,
+30,umbral pico,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,temprana,,
+30,umbral pico,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,temprana,sentido_opuesto,
+30,umbral pico,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,umbral pico,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,en rango,,
+30,umbral pico,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,
+30,umbral pico,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,umbral pico,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,umbral pico,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,umbral pico,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,umbral pico,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,umbral meseta_6,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral meseta_6,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,umbral meseta_6,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral meseta_6,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral meseta_6,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral meseta_6,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,umbral meseta_6,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,umbral meseta_6,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,umbral meseta_6,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral meseta_6,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral meseta_6,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,
+30,umbral meseta_6,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,
+30,umbral meseta_6,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,
+30,umbral meseta_6,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,
+30,umbral meseta_6,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,
+30,umbral meseta_6,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,
+30,umbral meseta_6,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,
+30,umbral meseta_6,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,
+30,umbral meseta_6,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,umbral meseta_6,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral meseta_6,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,en rango,,
+30,umbral meseta_6,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,en rango,,
+30,umbral meseta_6,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,en rango,,
+30,umbral meseta_6,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,en rango,,
+30,umbral meseta_6,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,umbral meseta_6,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral meseta_6,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,umbral meseta_6,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,umbral meseta_6,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,
+30,umbral meseta_6,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,
+30,umbral meseta_6,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,
+30,umbral meseta_6,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,en rango,aciertos,
+30,umbral meseta_6,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+30,umbral meseta_6,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,
+30,umbral meseta_6,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,
+30,umbral meseta_6,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral meseta_6,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,en rango,aciertos,
+30,umbral meseta_6,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,temprana,falsos_avisos,
+30,umbral meseta_6,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,en rango,aciertos,
+30,umbral meseta_6,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,
+30,umbral meseta_6,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,en rango,,
+30,umbral meseta_6,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,en rango,omisiones,
+30,umbral meseta_6,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,umbral meseta_6,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,en rango,,
+30,umbral meseta_6,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,
+30,umbral meseta_6,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,umbral meseta_6,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,umbral meseta_6,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,umbral meseta_6,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,umbral meseta_6,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,umbral pelvis,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral pelvis,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,
+30,umbral pelvis,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral pelvis,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pelvis,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral pelvis,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,temprana,,
+30,umbral pelvis,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,
+30,umbral pelvis,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,
+30,umbral pelvis,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,
+30,umbral pelvis,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+30,umbral pelvis,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,
+30,umbral pelvis,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,
+30,umbral pelvis,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,
+30,umbral pelvis,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,
+30,umbral pelvis,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,
+30,umbral pelvis,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,
+30,umbral pelvis,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,
+30,umbral pelvis,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,
+30,umbral pelvis,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,
+30,umbral pelvis,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pelvis,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,abstencion,,
+30,umbral pelvis,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,abstencion,,
+30,umbral pelvis,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,abstencion,,
+30,umbral pelvis,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,abstencion,,
+30,umbral pelvis,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+30,umbral pelvis,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,
+30,umbral pelvis,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,
+30,umbral pelvis,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,
+30,umbral pelvis,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,
+30,umbral pelvis,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,
+30,umbral pelvis,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,
+30,umbral pelvis,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,temprana,falsos_avisos,
+30,umbral pelvis,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,
+30,umbral pelvis,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,
+30,umbral pelvis,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,
+30,umbral pelvis,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,
+30,umbral pelvis,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,temprana,falsos_avisos,
+30,umbral pelvis,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,temprana,falsos_avisos,
+30,umbral pelvis,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,temprana,falsos_avisos,
+30,umbral pelvis,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,
+30,umbral pelvis,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,en rango,,
+30,umbral pelvis,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,en rango,omisiones,
+30,umbral pelvis,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,
+30,umbral pelvis,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,temprana,,
+30,umbral pelvis,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,
+30,umbral pelvis,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,temprana,aciertos,
+30,umbral pelvis,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,temprana,aciertos,
+30,umbral pelvis,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,temprana,aciertos,
+30,umbral pelvis,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,temprana,aciertos,
+30,umbral pelvis,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,temprana,aciertos,
+30,bosque 2,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+30,bosque 2,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,0
+30,bosque 2,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,0
+30,bosque 2,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,0
+30,bosque 2,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+30,bosque 2,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,0
+30,bosque 2,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,0
+30,bosque 2,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,0
+30,bosque 2,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,0
+30,bosque 2,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+30,bosque 2,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,0
+30,bosque 2,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,0
+30,bosque 2,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,0
+30,bosque 2,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,0
+30,bosque 2,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,0
+30,bosque 2,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,0
+30,bosque 2,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,0
+30,bosque 2,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,0
+30,bosque 2,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,0
+30,bosque 2,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,0
+30,bosque 2,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,abstencion,,0
+30,bosque 2,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,abstencion,,0
+30,bosque 2,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,abstencion,,0
+30,bosque 2,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,abstencion,,0
+30,bosque 2,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,0
+30,bosque 2,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,0
+30,bosque 2,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,0
+30,bosque 2,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,0
+30,bosque 2,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,0
+30,bosque 2,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,0
+30,bosque 2,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,0
+30,bosque 2,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,temprana,falsos_avisos,20
+30,bosque 2,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,13
+30,bosque 2,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,3
+30,bosque 2,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,0
+30,bosque 2,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+30,bosque 2,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,temprana,falsos_avisos,20
+30,bosque 2,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,temprana,falsos_avisos,20
+30,bosque 2,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,temprana,falsos_avisos,19
+30,bosque 2,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,20
+30,bosque 2,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,en rango,,0
+30,bosque 2,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,en rango,omisiones,0
+30,bosque 2,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,0
+30,bosque 2,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,temprana,,20
+30,bosque 2,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,0
+30,bosque 2,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,en rango,omisiones,4
+30,bosque 2,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,en rango,omisiones,4
+30,bosque 2,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,en rango,omisiones,4
+30,bosque 2,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,en rango,omisiones,4
+30,bosque 2,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,en rango,omisiones,4
+30,bosque 3,T1-01,P1,reserva principal,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+30,bosque 3,T1-02,P1,reserva principal,Habitual,100.0,66.6,0.0,en rango,aciertos,0
+30,bosque 3,T1-03,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,0
+30,bosque 3,T1-04,P1,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,8
+30,bosque 3,T1-05,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+30,bosque 3,T1-06,P1,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,0
+30,bosque 3,T1-07,P1,reserva principal,Dudoso,100.0,0.0,0.0,en rango,,0
+30,bosque 3,T1-08,P1,reserva principal,Dudoso,100.0,66.6,0.0,en rango,,0
+30,bosque 3,T1-09,P1,reserva principal,Dudoso,133.3,66.6,0.0,en rango,,0
+30,bosque 3,T1-10,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+30,bosque 3,T2-01,P2,reserva principal,Dudoso,200.0,66.6,0.0,en rango,,0
+30,bosque 3,T2-02,P2,reserva principal,Dudoso,133.3,33.4,0.0,en rango,,0
+30,bosque 3,T2-03,P2,reserva principal,Dudoso,133.3,66.7,0.0,en rango,,0
+30,bosque 3,T2-04,P2,reserva principal,Dudoso,133.3,33.3,33.3,en rango,,0
+30,bosque 3,T2-05,P2,reserva principal,Dudoso,200.0,100.0,33.3,en rango,,0
+30,bosque 3,T2-06,P2,reserva principal,Habitual,166.7,100.0,33.3,en rango,aciertos,0
+30,bosque 3,T2-07,P2,reserva principal,Dudoso,133.3,66.7,66.7,en rango,,0
+30,bosque 3,T2-08,P2,reserva principal,Dudoso,133.3,100.0,66.7,en rango,,0
+30,bosque 3,T2-09,P2,reserva principal,Dudoso,166.6,66.6,66.6,en rango,,0
+30,bosque 3,T2-10,P2,reserva principal,Dudoso,166.6,100.0,33.3,en rango,,0
+30,bosque 3,T5-01,P2,reserva adicional,Dudoso,100.0,0.0,nan,abstencion,,0
+30,bosque 3,T5-02,P2,reserva adicional,Dudoso,166.7,33.3,nan,abstencion,,0
+30,bosque 3,T5-03,P2,reserva adicional,Dudoso,66.7,-133.3,nan,abstencion,,0
+30,bosque 3,T5-04,P2,reserva adicional,Dudoso,100.0,-33.3,nan,abstencion,,0
+30,bosque 3,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,0
+30,bosque 3,T5-06,P2,reserva adicional,Dudoso,166.6,100.0,33.3,en rango,,0
+30,bosque 3,T5-07,P2,reserva adicional,Dudoso,100.0,66.7,33.3,en rango,,0
+30,bosque 3,T5-08,P2,reserva adicional,Temprana confirmada,100.0,33.3,33.3,en rango,omisiones,0
+30,bosque 3,T5-09,P2,reserva adicional,Temprana confirmada,166.6,100.0,33.3,en rango,omisiones,0
+30,bosque 3,T5-10,P2,reserva adicional,Temprana confirmada,133.3,66.7,66.7,en rango,omisiones,0
+30,bosque 3,T3-01,P3,Ajuste,Habitual,266.6,66.6,0.0,en rango,aciertos,0
+30,bosque 3,T3-02,P3,Ajuste,Habitual,66.6,0.0,33.3,temprana,falsos_avisos,20
+30,bosque 3,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,12
+30,bosque 3,T3-04,P3,Ajuste,Habitual,166.6,33.3,0.0,en rango,aciertos,3
+30,bosque 3,T3-05,P3,Ajuste,Habitual,133.3,66.6,0.0,en rango,aciertos,0
+30,bosque 3,T3-06,P3,Reserva interna,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+30,bosque 3,T3-07,P3,Reserva interna,Habitual,66.7,33.3,33.3,temprana,falsos_avisos,20
+30,bosque 3,T3-08,P3,Reserva interna,Habitual,100.0,66.7,33.3,temprana,falsos_avisos,20
+30,bosque 3,T3-09,P3,Reserva interna,Habitual,199.9,66.6,33.3,temprana,falsos_avisos,19
+30,bosque 3,T3-10,P3,Reserva interna,Habitual,233.3,100.0,66.7,temprana,falsos_avisos,20
+30,bosque 3,T6-01,P3,Exploratorio,Dudoso,299.9,-33.3,-166.6,en rango,,0
+30,bosque 3,T6-02,P3,Ajuste,Tardía confirmada,200.0,-66.6,-299.9,en rango,omisiones,0
+30,bosque 3,T6-03,P3,Exploratorio,Dudoso,33.3,-33.3,-100.0,en rango,,0
+30,bosque 3,T6-04,P3,Exploratorio,Compatible con habitual,99.9,33.3,33.3,temprana,,20
+30,bosque 3,T6-05,P3,Exploratorio,Dudoso,66.6,-66.7,-133.3,en rango,,0
+30,bosque 3,T6-06,P3,Ajuste,Temprana confirmada,366.6,233.3,200.0,en rango,omisiones,1
+30,bosque 3,T6-07,P3,Ajuste,Temprana confirmada,299.9,233.3,200.0,en rango,omisiones,1
+30,bosque 3,T6-08,P3,Reserva interna,Temprana confirmada,299.9,233.3,233.3,en rango,omisiones,1
+30,bosque 3,T6-09,P3,Reserva interna,Temprana confirmada,366.6,266.6,199.9,en rango,omisiones,1
+30,bosque 3,T6-10,P3,Reserva interna,Temprana confirmada,333.3,266.6,199.9,en rango,omisiones,1
+60,regla pico,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,temprana,falsos_avisos,
+60,regla pico,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,regla pico,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,temprana,,
+60,regla pico,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,temprana,,
+60,regla pico,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,temprana,,
+60,regla pico,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,temprana,,
+60,regla pico,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,regla pico,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,temprana,,
+60,regla pico,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,temprana,,
+60,regla pico,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,temprana,,
+60,regla pico,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,temprana,,
+60,regla pico,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,temprana,,
+60,regla pico,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,temprana,,
+60,regla pico,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,temprana,,
+60,regla pico,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,temprana,,
+60,regla pico,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,temprana,falsos_avisos,
+60,regla pico,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,regla pico,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,temprana,,
+60,regla pico,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,temprana,,
+60,regla pico,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,temprana,,
+60,regla pico,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,en rango,,
+60,regla pico,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,temprana,,
+60,regla pico,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,en rango,,
+60,regla pico,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,en rango,,
+60,regla pico,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,regla pico,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,temprana,,
+60,regla pico,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,temprana,,
+60,regla pico,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,regla pico,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,temprana,aciertos,
+60,regla pico,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,regla pico,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,temprana,falsos_avisos,
+60,regla pico,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,regla pico,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla pico,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,regla pico,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,
+60,regla pico,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,temprana,falsos_avisos,
+60,regla pico,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,en rango,aciertos,
+60,regla pico,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla pico,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,temprana,falsos_avisos,
+60,regla pico,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,
+60,regla pico,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,en rango,,
+60,regla pico,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,en rango,omisiones,
+60,regla pico,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,regla pico,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,regla pico,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,en rango,,
+60,regla pico,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,regla pico,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,regla pico,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,regla pico,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,regla pico,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,regla meseta_6,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,
+60,regla meseta_6,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,regla meseta_6,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,
+60,regla meseta_6,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,
+60,regla meseta_6,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,
+60,regla meseta_6,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+60,regla meseta_6,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,regla meseta_6,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla meseta_6,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,
+60,regla meseta_6,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,
+60,regla meseta_6,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,
+60,regla meseta_6,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla meseta_6,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,
+60,regla meseta_6,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,
+60,regla meseta_6,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,temprana,,
+60,regla meseta_6,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,
+60,regla meseta_6,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,regla meseta_6,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,temprana,,
+60,regla meseta_6,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,
+60,regla meseta_6,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,
+60,regla meseta_6,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,en rango,,
+60,regla meseta_6,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,en rango,,
+60,regla meseta_6,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,en rango,,
+60,regla meseta_6,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,en rango,,
+60,regla meseta_6,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,regla meseta_6,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,
+60,regla meseta_6,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla meseta_6,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,regla meseta_6,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,
+60,regla meseta_6,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,regla meseta_6,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,temprana,falsos_avisos,
+60,regla meseta_6,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,regla meseta_6,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla meseta_6,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,regla meseta_6,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,
+60,regla meseta_6,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,
+60,regla meseta_6,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,en rango,aciertos,
+60,regla meseta_6,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla meseta_6,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,en rango,aciertos,
+60,regla meseta_6,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,en rango,aciertos,
+60,regla meseta_6,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,en rango,,
+60,regla meseta_6,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,en rango,omisiones,
+60,regla meseta_6,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,regla meseta_6,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,regla meseta_6,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,en rango,,
+60,regla meseta_6,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,regla meseta_6,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,regla meseta_6,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,regla meseta_6,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,regla meseta_6,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,regla pelvis,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,
+60,regla pelvis,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,regla pelvis,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,
+60,regla pelvis,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,
+60,regla pelvis,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,
+60,regla pelvis,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+60,regla pelvis,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,regla pelvis,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla pelvis,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,
+60,regla pelvis,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,
+60,regla pelvis,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,
+60,regla pelvis,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla pelvis,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,
+60,regla pelvis,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,
+60,regla pelvis,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,
+60,regla pelvis,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,
+60,regla pelvis,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,regla pelvis,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,en rango,,
+60,regla pelvis,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,
+60,regla pelvis,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,
+60,regla pelvis,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,abstencion,,
+60,regla pelvis,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,abstencion,,
+60,regla pelvis,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,abstencion,,
+60,regla pelvis,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,abstencion,,
+60,regla pelvis,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,regla pelvis,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,
+60,regla pelvis,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,
+60,regla pelvis,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,regla pelvis,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,
+60,regla pelvis,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,regla pelvis,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,en rango,aciertos,
+60,regla pelvis,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,regla pelvis,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla pelvis,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,regla pelvis,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,
+60,regla pelvis,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,
+60,regla pelvis,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,en rango,aciertos,
+60,regla pelvis,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,regla pelvis,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,en rango,aciertos,
+60,regla pelvis,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,en rango,aciertos,
+60,regla pelvis,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,tardia,,
+60,regla pelvis,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,tardia,aciertos,
+60,regla pelvis,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,regla pelvis,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,regla pelvis,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,tardia,,
+60,regla pelvis,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,regla pelvis,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,regla pelvis,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,regla pelvis,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,regla pelvis,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,umbral pico,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,
+60,umbral pico,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,umbral pico,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,
+60,umbral pico,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,
+60,umbral pico,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,
+60,umbral pico,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+60,umbral pico,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,umbral pico,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pico,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,
+60,umbral pico,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,
+60,umbral pico,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,
+60,umbral pico,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pico,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,
+60,umbral pico,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,
+60,umbral pico,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,
+60,umbral pico,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,
+60,umbral pico,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,umbral pico,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,temprana,,
+60,umbral pico,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,
+60,umbral pico,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,
+60,umbral pico,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,en rango,,
+60,umbral pico,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,en rango,,
+60,umbral pico,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,en rango,,
+60,umbral pico,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,en rango,,
+60,umbral pico,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,umbral pico,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,
+60,umbral pico,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pico,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,umbral pico,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,
+60,umbral pico,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,umbral pico,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,temprana,falsos_avisos,
+60,umbral pico,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,umbral pico,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,umbral pico,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,umbral pico,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,
+60,umbral pico,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,
+60,umbral pico,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,en rango,aciertos,
+60,umbral pico,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,umbral pico,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,en rango,aciertos,
+60,umbral pico,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,
+60,umbral pico,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,en rango,,
+60,umbral pico,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,en rango,omisiones,
+60,umbral pico,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,umbral pico,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,umbral pico,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,en rango,,
+60,umbral pico,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,umbral pico,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,umbral pico,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,umbral pico,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,umbral pico,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,umbral meseta_6,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,
+60,umbral meseta_6,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,umbral meseta_6,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,
+60,umbral meseta_6,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,
+60,umbral meseta_6,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,
+60,umbral meseta_6,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+60,umbral meseta_6,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,umbral meseta_6,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral meseta_6,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,
+60,umbral meseta_6,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,
+60,umbral meseta_6,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,
+60,umbral meseta_6,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral meseta_6,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,
+60,umbral meseta_6,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,
+60,umbral meseta_6,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,
+60,umbral meseta_6,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,
+60,umbral meseta_6,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,umbral meseta_6,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,en rango,,
+60,umbral meseta_6,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,
+60,umbral meseta_6,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,
+60,umbral meseta_6,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,en rango,,
+60,umbral meseta_6,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,en rango,,
+60,umbral meseta_6,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,en rango,,
+60,umbral meseta_6,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,en rango,,
+60,umbral meseta_6,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,umbral meseta_6,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,
+60,umbral meseta_6,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral meseta_6,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,umbral meseta_6,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,
+60,umbral meseta_6,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,umbral meseta_6,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,temprana,falsos_avisos,
+60,umbral meseta_6,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,umbral meseta_6,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,umbral meseta_6,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,umbral meseta_6,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,temprana,falsos_avisos,
+60,umbral meseta_6,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,
+60,umbral meseta_6,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,en rango,aciertos,
+60,umbral meseta_6,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,en rango,aciertos,
+60,umbral meseta_6,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,en rango,aciertos,
+60,umbral meseta_6,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,
+60,umbral meseta_6,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,en rango,,
+60,umbral meseta_6,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,en rango,omisiones,
+60,umbral meseta_6,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,umbral meseta_6,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,umbral meseta_6,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,en rango,,
+60,umbral meseta_6,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,umbral meseta_6,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,umbral meseta_6,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,umbral meseta_6,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,umbral meseta_6,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,umbral pelvis,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,
+60,umbral pelvis,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,
+60,umbral pelvis,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,
+60,umbral pelvis,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,
+60,umbral pelvis,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,
+60,umbral pelvis,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,
+60,umbral pelvis,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,
+60,umbral pelvis,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pelvis,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,
+60,umbral pelvis,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,
+60,umbral pelvis,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,
+60,umbral pelvis,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pelvis,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,
+60,umbral pelvis,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,
+60,umbral pelvis,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,
+60,umbral pelvis,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,
+60,umbral pelvis,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,
+60,umbral pelvis,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,en rango,,
+60,umbral pelvis,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,
+60,umbral pelvis,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,
+60,umbral pelvis,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,abstencion,,
+60,umbral pelvis,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,abstencion,,
+60,umbral pelvis,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,abstencion,,
+60,umbral pelvis,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,abstencion,,
+60,umbral pelvis,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,
+60,umbral pelvis,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,
+60,umbral pelvis,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,
+60,umbral pelvis,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,
+60,umbral pelvis,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,
+60,umbral pelvis,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,
+60,umbral pelvis,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,en rango,aciertos,
+60,umbral pelvis,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,en rango,aciertos,
+60,umbral pelvis,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,
+60,umbral pelvis,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,
+60,umbral pelvis,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,
+60,umbral pelvis,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,
+60,umbral pelvis,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,temprana,falsos_avisos,
+60,umbral pelvis,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,
+60,umbral pelvis,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,temprana,falsos_avisos,
+60,umbral pelvis,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,
+60,umbral pelvis,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,en rango,,
+60,umbral pelvis,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,en rango,omisiones,
+60,umbral pelvis,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,en rango,,
+60,umbral pelvis,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,en rango,,
+60,umbral pelvis,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,en rango,,
+60,umbral pelvis,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,
+60,umbral pelvis,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,
+60,umbral pelvis,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,
+60,umbral pelvis,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,
+60,umbral pelvis,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,
+60,bosque 2,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,0
+60,bosque 2,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,0
+60,bosque 2,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,0
+60,bosque 2,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,0
+60,bosque 2,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,0
+60,bosque 2,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+60,bosque 2,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,0
+60,bosque 2,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 2,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,0
+60,bosque 2,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,0
+60,bosque 2,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,0
+60,bosque 2,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 2,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,0
+60,bosque 2,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,0
+60,bosque 2,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,0
+60,bosque 2,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,0
+60,bosque 2,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,0
+60,bosque 2,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,en rango,,0
+60,bosque 2,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,0
+60,bosque 2,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,0
+60,bosque 2,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,abstencion,,0
+60,bosque 2,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,abstencion,,0
+60,bosque 2,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,abstencion,,0
+60,bosque 2,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,abstencion,,0
+60,bosque 2,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,0
+60,bosque 2,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,0
+60,bosque 2,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 2,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,0
+60,bosque 2,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,0
+60,bosque 2,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,0
+60,bosque 2,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,en rango,aciertos,0
+60,bosque 2,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,temprana,falsos_avisos,20
+60,bosque 2,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,20
+60,bosque 2,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+60,bosque 2,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,0
+60,bosque 2,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,0
+60,bosque 2,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,temprana,falsos_avisos,20
+60,bosque 2,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,20
+60,bosque 2,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,temprana,falsos_avisos,18
+60,bosque 2,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,20
+60,bosque 2,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,temprana,,5
+60,bosque 2,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,temprana,sentido_opuesto,5
+60,bosque 2,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,temprana,,5
+60,bosque 2,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,temprana,,17
+60,bosque 2,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,temprana,,5
+60,bosque 2,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,20
+60,bosque 2,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,20
+60,bosque 2,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,20
+60,bosque 2,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,20
+60,bosque 2,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,20
+60,bosque 3,T1-01,P1,reserva principal,Habitual,116.6,33.3,16.7,en rango,aciertos,0
+60,bosque 3,T1-02,P1,reserva principal,Habitual,100.0,50.0,0.0,en rango,aciertos,0
+60,bosque 3,T1-03,P1,reserva principal,Dudoso,133.3,83.3,16.7,en rango,,0
+60,bosque 3,T1-04,P1,reserva principal,Dudoso,150.0,66.7,16.7,en rango,,0
+60,bosque 3,T1-05,P1,reserva principal,Dudoso,150.0,66.6,16.7,en rango,,0
+60,bosque 3,T1-06,P1,reserva principal,Dudoso,133.3,66.6,33.3,en rango,,0
+60,bosque 3,T1-07,P1,reserva principal,Dudoso,83.3,0.0,-16.7,en rango,,0
+60,bosque 3,T1-08,P1,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 3,T1-09,P1,reserva principal,Dudoso,150.0,50.0,-16.7,en rango,,0
+60,bosque 3,T1-10,P1,reserva principal,Dudoso,133.3,66.6,16.6,en rango,,0
+60,bosque 3,T2-01,P2,reserva principal,Dudoso,166.6,66.6,0.0,en rango,,0
+60,bosque 3,T2-02,P2,reserva principal,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 3,T2-03,P2,reserva principal,Dudoso,116.6,66.7,0.0,en rango,,0
+60,bosque 3,T2-04,P2,reserva principal,Dudoso,100.0,50.0,33.3,en rango,,0
+60,bosque 3,T2-05,P2,reserva principal,Dudoso,166.6,116.6,33.3,en rango,,0
+60,bosque 3,T2-06,P2,reserva principal,Habitual,166.7,83.4,0.0,en rango,aciertos,0
+60,bosque 3,T2-07,P2,reserva principal,Dudoso,100.0,66.7,33.3,en rango,,0
+60,bosque 3,T2-08,P2,reserva principal,Dudoso,316.6,116.7,50.0,en rango,,0
+60,bosque 3,T2-09,P2,reserva principal,Dudoso,150.0,66.6,83.3,en rango,,0
+60,bosque 3,T2-10,P2,reserva principal,Dudoso,150.0,100.0,33.3,en rango,,0
+60,bosque 3,T5-01,P2,reserva adicional,Dudoso,66.7,0.0,nan,abstencion,,0
+60,bosque 3,T5-02,P2,reserva adicional,Dudoso,133.3,33.3,nan,abstencion,,0
+60,bosque 3,T5-03,P2,reserva adicional,Dudoso,83.3,-33.3,nan,abstencion,,0
+60,bosque 3,T5-04,P2,reserva adicional,Dudoso,83.3,-16.7,nan,abstencion,,0
+60,bosque 3,T5-05,P2,reserva adicional,Dudoso,nan,nan,nan,abstencion,,0
+60,bosque 3,T5-06,P2,reserva adicional,Dudoso,133.3,83.4,16.7,en rango,,0
+60,bosque 3,T5-07,P2,reserva adicional,Dudoso,116.6,50.0,0.0,en rango,,0
+60,bosque 3,T5-08,P2,reserva adicional,Temprana confirmada,83.3,16.7,16.7,en rango,omisiones,0
+60,bosque 3,T5-09,P2,reserva adicional,Temprana confirmada,133.3,83.3,33.3,en rango,omisiones,0
+60,bosque 3,T5-10,P2,reserva adicional,Temprana confirmada,100.0,66.7,50.0,en rango,omisiones,0
+60,bosque 3,T3-01,P3,Ajuste,Habitual,266.6,150.0,0.0,en rango,aciertos,0
+60,bosque 3,T3-02,P3,Ajuste,Habitual,50.0,0.0,16.7,temprana,falsos_avisos,20
+60,bosque 3,T3-03,P3,Ajuste,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,20
+60,bosque 3,T3-04,P3,Ajuste,Habitual,100.0,33.3,0.0,en rango,aciertos,0
+60,bosque 3,T3-05,P3,Ajuste,Habitual,100.0,66.6,0.0,en rango,aciertos,0
+60,bosque 3,T3-06,P3,Reserva interna,Habitual,116.6,16.7,16.7,en rango,aciertos,0
+60,bosque 3,T3-07,P3,Reserva interna,Habitual,50.0,33.3,33.3,temprana,falsos_avisos,20
+60,bosque 3,T3-08,P3,Reserva interna,Habitual,100.0,33.3,33.3,temprana,falsos_avisos,19
+60,bosque 3,T3-09,P3,Reserva interna,Habitual,133.3,50.0,33.3,temprana,falsos_avisos,18
+60,bosque 3,T3-10,P3,Reserva interna,Habitual,216.6,100.0,50.0,temprana,falsos_avisos,20
+60,bosque 3,T6-01,P3,Exploratorio,Dudoso,33.3,-33.3,-150.0,temprana,,6
+60,bosque 3,T6-02,P3,Ajuste,Tardía confirmada,33.3,-50.0,-299.9,temprana,sentido_opuesto,6
+60,bosque 3,T6-03,P3,Exploratorio,Dudoso,16.6,-50.0,-100.0,temprana,,6
+60,bosque 3,T6-04,P3,Exploratorio,Compatible con habitual,99.9,16.6,16.6,temprana,,19
+60,bosque 3,T6-05,P3,Exploratorio,Dudoso,-33.3,-83.3,-116.7,temprana,,6
+60,bosque 3,T6-06,P3,Ajuste,Temprana confirmada,299.9,216.6,183.3,temprana,aciertos,20
+60,bosque 3,T6-07,P3,Ajuste,Temprana confirmada,283.3,216.6,183.3,temprana,aciertos,20
+60,bosque 3,T6-08,P3,Reserva interna,Temprana confirmada,299.9,216.6,233.3,temprana,aciertos,20
+60,bosque 3,T6-09,P3,Reserva interna,Temprana confirmada,333.3,249.9,199.9,temprana,aciertos,20
+60,bosque 3,T6-10,P3,Reserva interna,Temprana confirmada,316.6,266.6,199.9,temprana,aciertos,20

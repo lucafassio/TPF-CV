@@ -1,0 +1,187 @@
+tiro,tirador,uso,gesto_visual,pose_fps,rejilla,suelta_visual_desde,suelta_visual_hasta,cuadro_suelta,cambio_cuadros,escenario,metodo,cuadro_evento,evento_menos_suelta_ms,motivo_abstencion,variacion_contacto_cuadros,aviso,resultado,cambia_anclada a la marca_0,cambia_anclada a la marca_1,cambia_anclada a la marca_2,cambia_fija_0,cambia_fija_1,cambia_fija_2,distancia_al_intervalo_visual_ms
+T1-01,P1,reserva principal,Habitual,30,anclada a la marca,371,372,371,0,visual y perturbaciones,pico,377,99.9889,,0,en rango,aciertos,0,0,1,0,1,1,0.0
+T1-01,P1,reserva principal,Habitual,30,anclada a la marca,371,372,371,0,visual y perturbaciones,meseta_6,373,33.3333,,0,en rango,aciertos,0,0,0,0,0,0,0.0
+T1-01,P1,reserva principal,Habitual,30,anclada a la marca,371,372,371,0,visual y perturbaciones,pelvis,371,0.0,,0,en rango,aciertos,0,0,0,0,0,0,-33.33
+T1-01,P1,reserva principal,Habitual,60,anclada a la marca,371,372,371,0,visual y perturbaciones,pico,378,116.6444,,0,suelta temprana,falsos avisos,1,1,1,1,1,1,16.66
+T1-01,P1,reserva principal,Habitual,60,anclada a la marca,371,372,371,0,visual y perturbaciones,meseta_6,373,33.3333,,0,en rango,aciertos,0,0,0,0,0,0,0.0
+T1-01,P1,reserva principal,Habitual,60,anclada a la marca,371,372,371,0,visual y perturbaciones,pelvis,372,16.6667,,0,en rango,aciertos,0,0,0,0,0,0,-16.67
+T1-02,P1,reserva principal,Habitual,30,anclada a la marca,823,824,823,0,visual y perturbaciones,pico,829,99.9667,,0,en rango,aciertos,0,1,1,0,1,1,0.0
+T1-02,P1,reserva principal,Habitual,30,anclada a la marca,823,824,823,0,visual y perturbaciones,meseta_6,827,66.6444,,0,en rango,aciertos,0,0,0,0,0,0,0.0
+T1-02,P1,reserva principal,Habitual,30,anclada a la marca,823,824,823,0,visual y perturbaciones,pelvis,823,0.0,,0,en rango,aciertos,0,0,0,0,0,0,-33.31
+T1-02,P1,reserva principal,Habitual,60,anclada a la marca,823,824,823,0,visual y perturbaciones,pico,829,99.9667,,0,en rango,aciertos,0,1,1,0,1,1,0.0
+T1-02,P1,reserva principal,Habitual,60,anclada a la marca,823,824,823,0,visual y perturbaciones,meseta_6,826,49.9778,,0,en rango,aciertos,0,0,0,0,0,0,0.0
+T1-02,P1,reserva principal,Habitual,60,anclada a la marca,823,824,823,0,visual y perturbaciones,pelvis,823,0.0,,0,en rango,aciertos,0,0,0,0,0,0,-33.31
+T1-03,P1,reserva principal,Dudoso,30,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,pico,1254,133.2889,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,16.63
+T1-03,P1,reserva principal,Dudoso,30,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,meseta_6,1250,66.6333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-03,P1,reserva principal,Dudoso,30,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,pelvis,1246,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.63
+T1-03,P1,reserva principal,Dudoso,60,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,pico,1254,133.2889,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,16.63
+T1-03,P1,reserva principal,Dudoso,60,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,meseta_6,1251,83.3,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,0.0
+T1-03,P1,reserva principal,Dudoso,60,anclada a la marca,1246,1247,1246,0,visual y perturbaciones,pelvis,1247,16.6556,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.98
+T1-04,P1,reserva principal,Dudoso,30,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,pico,1762,166.6222,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,0,16.66
+T1-04,P1,reserva principal,Dudoso,30,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,meseta_6,1758,99.9778,,0,en rango,sin referencia confirmada,0,0,1,0,1,1,0.0
+T1-04,P1,reserva principal,Dudoso,30,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,pelvis,1754,33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T1-04,P1,reserva principal,Dudoso,60,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,pico,1761,149.9667,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,0.0
+T1-04,P1,reserva principal,Dudoso,60,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,meseta_6,1756,66.6556,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.66
+T1-04,P1,reserva principal,Dudoso,60,anclada a la marca,1752,1753,1752,0,visual y perturbaciones,pelvis,1753,16.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.64
+T1-05,P1,reserva principal,Dudoso,30,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,pico,2245,133.3111,,0,suelta temprana,sin referencia confirmada,1,1,1,0,1,1,0.0
+T1-05,P1,reserva principal,Dudoso,30,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,meseta_6,2241,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-05,P1,reserva principal,Dudoso,30,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,pelvis,2239,33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T1-05,P1,reserva principal,Dudoso,60,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,pico,2246,149.9667,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,0.0
+T1-05,P1,reserva principal,Dudoso,60,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,meseta_6,2241,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-05,P1,reserva principal,Dudoso,60,anclada a la marca,2237,2238,2237,0,visual y perturbaciones,pelvis,2238,16.6556,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T1-06,P1,reserva principal,Dudoso,30,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,pico,2637,166.6222,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,0,16.67
+T1-06,P1,reserva principal,Dudoso,30,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,meseta_6,2631,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-06,P1,reserva principal,Dudoso,30,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,pelvis,2631,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-06,P1,reserva principal,Dudoso,60,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,pico,2635,133.3,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T1-06,P1,reserva principal,Dudoso,60,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,meseta_6,2631,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-06,P1,reserva principal,Dudoso,60,anclada a la marca,2627,2628,2627,0,visual y perturbaciones,pelvis,2629,33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.66
+T1-07,P1,reserva principal,Dudoso,30,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,pico,3012,99.9667,,0,en rango,sin referencia confirmada,0,0,1,0,1,1,0.0
+T1-07,P1,reserva principal,Dudoso,30,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,meseta_6,3006,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T1-07,P1,reserva principal,Dudoso,30,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,pelvis,3006,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.64
+T1-07,P1,reserva principal,Dudoso,60,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,pico,3011,83.3111,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,0.0
+T1-07,P1,reserva principal,Dudoso,60,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,meseta_6,3006,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T1-07,P1,reserva principal,Dudoso,60,anclada a la marca,3006,3007,3006,0,visual y perturbaciones,pelvis,3005,-16.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.31
+T1-08,P1,reserva principal,Dudoso,30,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,pico,3501,99.9667,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,0.0
+T1-08,P1,reserva principal,Dudoso,30,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,meseta_6,3499,66.6333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-08,P1,reserva principal,Dudoso,30,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,pelvis,3495,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.3
+T1-08,P1,reserva principal,Dudoso,60,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,pico,3502,116.6333,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T1-08,P1,reserva principal,Dudoso,60,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,meseta_6,3498,49.9778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-08,P1,reserva principal,Dudoso,60,anclada a la marca,3495,3496,3495,0,visual y perturbaciones,pelvis,3495,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.3
+T1-09,P1,reserva principal,Dudoso,30,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,pico,3933,133.2889,,0,suelta temprana,sin referencia confirmada,1,1,1,0,1,1,0.0
+T1-09,P1,reserva principal,Dudoso,30,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,meseta_6,3929,66.6333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-09,P1,reserva principal,Dudoso,30,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,pelvis,3925,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.63
+T1-09,P1,reserva principal,Dudoso,60,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,pico,3934,149.9556,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,16.67
+T1-09,P1,reserva principal,Dudoso,60,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,meseta_6,3928,49.9778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T1-09,P1,reserva principal,Dudoso,60,anclada a la marca,3925,3926,3925,0,visual y perturbaciones,pelvis,3924,-16.6778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.31
+T1-10,P1,reserva principal,Dudoso,30,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,pico,4345,133.2667,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T1-10,P1,reserva principal,Dudoso,30,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,meseta_6,4341,66.6333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T1-10,P1,reserva principal,Dudoso,30,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,pelvis,4339,33.2889,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.34
+T1-10,P1,reserva principal,Dudoso,60,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,pico,4345,133.2667,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T1-10,P1,reserva principal,Dudoso,60,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,meseta_6,4341,66.6333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T1-10,P1,reserva principal,Dudoso,60,anclada a la marca,4337,4338,4337,0,visual y perturbaciones,pelvis,4338,16.6222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-100.01
+T2-01,P2,reserva principal,Dudoso,30,anclada a la marca,124,125,124,0,visual y perturbaciones,pico,136,199.9556,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,49.99
+T2-01,P2,reserva principal,Dudoso,30,anclada a la marca,124,125,124,0,visual y perturbaciones,meseta_6,128,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.67
+T2-01,P2,reserva principal,Dudoso,30,anclada a la marca,124,125,124,0,visual y perturbaciones,pelvis,124,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-99.98
+T2-01,P2,reserva principal,Dudoso,60,anclada a la marca,124,125,124,0,visual y perturbaciones,pico,134,166.6222,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,16.66
+T2-01,P2,reserva principal,Dudoso,60,anclada a la marca,124,125,124,0,visual y perturbaciones,meseta_6,128,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.67
+T2-01,P2,reserva principal,Dudoso,60,anclada a la marca,124,125,124,0,visual y perturbaciones,pelvis,124,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-99.98
+T2-02,P2,reserva principal,Dudoso,30,anclada a la marca,597,598,597,0,visual y perturbaciones,pico,605,133.3,,0,suelta temprana,sin referencia confirmada,1,1,1,0,1,1,16.67
+T2-02,P2,reserva principal,Dudoso,30,anclada a la marca,597,598,597,0,visual y perturbaciones,meseta_6,599,33.3667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.61
+T2-02,P2,reserva principal,Dudoso,30,anclada a la marca,597,598,597,0,visual y perturbaciones,pelvis,597,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.64
+T2-02,P2,reserva principal,Dudoso,60,anclada a la marca,597,598,597,0,visual y perturbaciones,pico,604,116.6333,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T2-02,P2,reserva principal,Dudoso,60,anclada a la marca,597,598,597,0,visual y perturbaciones,meseta_6,600,49.9778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-02,P2,reserva principal,Dudoso,60,anclada a la marca,597,598,597,0,visual y perturbaciones,pelvis,597,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.64
+T2-03,P2,reserva principal,Dudoso,30,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,pico,1056,133.3,,0,suelta temprana,sin referencia confirmada,1,1,1,0,1,1,0.0
+T2-03,P2,reserva principal,Dudoso,30,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,meseta_6,1052,66.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-03,P2,reserva principal,Dudoso,30,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,pelvis,1048,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.67
+T2-03,P2,reserva principal,Dudoso,60,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,pico,1055,116.6444,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T2-03,P2,reserva principal,Dudoso,60,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,meseta_6,1052,66.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-03,P2,reserva principal,Dudoso,60,anclada a la marca,1048,1049,1048,0,visual y perturbaciones,pelvis,1048,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.67
+T2-04,P2,reserva principal,Dudoso,30,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,pico,1452,133.3444,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T2-04,P2,reserva principal,Dudoso,30,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,meseta_6,1446,33.3444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.33
+T2-04,P2,reserva principal,Dudoso,30,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,pelvis,1446,33.3444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.33
+T2-04,P2,reserva principal,Dudoso,60,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,pico,1450,100.0222,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T2-04,P2,reserva principal,Dudoso,60,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,meseta_6,1447,50.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.68
+T2-04,P2,reserva principal,Dudoso,60,anclada a la marca,1444,1445,1444,0,visual y perturbaciones,pelvis,1446,33.3444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.33
+T2-05,P2,reserva principal,Dudoso,30,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,pico,1934,199.9556,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,66.63
+T2-05,P2,reserva principal,Dudoso,30,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,meseta_6,1928,99.9778,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,0.0
+T2-05,P2,reserva principal,Dudoso,30,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,pelvis,1924,33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T2-05,P2,reserva principal,Dudoso,60,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,pico,1932,166.6333,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,33.31
+T2-05,P2,reserva principal,Dudoso,60,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,meseta_6,1929,116.6444,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T2-05,P2,reserva principal,Dudoso,60,anclada a la marca,1922,1923,1922,0,visual y perturbaciones,pelvis,1924,33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T2-06,P2,reserva principal,Habitual,30,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,pico,2522,166.6556,,0,suelta temprana,falsos avisos,0,0,1,0,0,0,66.66
+T2-06,P2,reserva principal,Habitual,30,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,meseta_6,2518,100.0,,0,en rango,aciertos,0,1,1,0,1,1,0.0
+T2-06,P2,reserva principal,Habitual,30,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,pelvis,2514,33.3444,,0,en rango,aciertos,0,0,0,0,0,0,-16.67
+T2-06,P2,reserva principal,Habitual,60,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,pico,2522,166.6556,,0,suelta temprana,falsos avisos,0,0,0,0,0,0,66.66
+T2-06,P2,reserva principal,Habitual,60,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,meseta_6,2517,83.3778,,0,en rango,aciertos,0,1,1,0,1,1,0.0
+T2-06,P2,reserva principal,Habitual,60,anclada a la marca,2512,2513,2512,0,visual y perturbaciones,pelvis,2512,0.0,,0,en rango,aciertos,0,0,0,0,0,0,-50.01
+T2-07,P2,reserva principal,Dudoso,30,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,pico,2955,133.3444,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,0.0
+T2-07,P2,reserva principal,Dudoso,30,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,meseta_6,2951,66.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-07,P2,reserva principal,Dudoso,30,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,pelvis,2951,66.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.67
+T2-07,P2,reserva principal,Dudoso,60,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,pico,2953,99.9889,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,0.0
+T2-07,P2,reserva principal,Dudoso,60,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,meseta_6,2951,66.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-07,P2,reserva principal,Dudoso,60,anclada a la marca,2947,2948,2947,0,visual y perturbaciones,pelvis,2949,33.3333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-50.0
+T2-08,P2,reserva principal,Dudoso,30,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,pico,3377,133.2889,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T2-08,P2,reserva principal,Dudoso,30,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,meseta_6,3375,99.9667,,0,en rango,sin referencia confirmada,1,1,1,0,1,1,0.0
+T2-08,P2,reserva principal,Dudoso,30,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,pelvis,3373,66.6778,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,-33.29
+T2-08,P2,reserva principal,Dudoso,60,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,pico,3388,316.5778,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,133.3
+T2-08,P2,reserva principal,Dudoso,60,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,meseta_6,3376,116.6556,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T2-08,P2,reserva principal,Dudoso,60,anclada a la marca,3369,3370,3369,0,visual y perturbaciones,pelvis,3372,49.9778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T2-09,P2,reserva principal,Dudoso,30,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,pico,3685,166.6222,,0,suelta temprana,sin referencia confirmada,0,0,0,0,0,0,0.0
+T2-09,P2,reserva principal,Dudoso,30,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,meseta_6,3679,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T2-09,P2,reserva principal,Dudoso,30,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,pelvis,3679,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-16.67
+T2-09,P2,reserva principal,Dudoso,60,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,pico,3684,149.9556,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,0.0
+T2-09,P2,reserva principal,Dudoso,60,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,meseta_6,3679,66.6444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-33.32
+T2-09,P2,reserva principal,Dudoso,60,anclada a la marca,3675,3676,3675,0,visual y perturbaciones,pelvis,3680,83.3111,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,0.0
+T2-10,P2,reserva principal,Dudoso,30,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,pico,4077,166.6333,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,0,0.0
+T2-10,P2,reserva principal,Dudoso,30,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,meseta_6,4073,99.9889,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,-16.67
+T2-10,P2,reserva principal,Dudoso,30,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,pelvis,4069,33.3333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.32
+T2-10,P2,reserva principal,Dudoso,60,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,pico,4076,149.9778,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,0.0
+T2-10,P2,reserva principal,Dudoso,60,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,meseta_6,4073,99.9889,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,-16.67
+T2-10,P2,reserva principal,Dudoso,60,anclada a la marca,4067,4068,4067,0,visual y perturbaciones,pelvis,4069,33.3333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.32
+T5-01,P2,reserva adicional,Dudoso,30,anclada a la marca,287,288,287,0,visual y perturbaciones,pico,293,100.0111,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,
+T5-01,P2,reserva adicional,Dudoso,30,anclada a la marca,287,288,287,0,visual y perturbaciones,meseta_6,287,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-01,P2,reserva adicional,Dudoso,30,anclada a la marca,287,288,287,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-01,P2,reserva adicional,Dudoso,60,anclada a la marca,287,288,287,0,visual y perturbaciones,pico,291,66.6667,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,
+T5-01,P2,reserva adicional,Dudoso,60,anclada a la marca,287,288,287,0,visual y perturbaciones,meseta_6,287,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-01,P2,reserva adicional,Dudoso,60,anclada a la marca,287,288,287,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-02,P2,reserva adicional,Dudoso,30,anclada a la marca,738,739,738,0,visual y perturbaciones,pico,748,166.6556,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,0,
+T5-02,P2,reserva adicional,Dudoso,30,anclada a la marca,738,739,738,0,visual y perturbaciones,meseta_6,740,33.3111,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-02,P2,reserva adicional,Dudoso,30,anclada a la marca,738,739,738,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-02,P2,reserva adicional,Dudoso,60,anclada a la marca,738,739,738,0,visual y perturbaciones,pico,746,133.3222,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,1,
+T5-02,P2,reserva adicional,Dudoso,60,anclada a la marca,738,739,738,0,visual y perturbaciones,meseta_6,740,33.3111,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-02,P2,reserva adicional,Dudoso,60,anclada a la marca,738,739,738,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-03,P2,reserva adicional,Dudoso,30,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,pico,1146,66.6556,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-03,P2,reserva adicional,Dudoso,30,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,meseta_6,1134,-133.3,,0,suelta tardía,sin referencia confirmada,0,0,1,0,0,1,
+T5-03,P2,reserva adicional,Dudoso,30,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-03,P2,reserva adicional,Dudoso,60,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,pico,1147,83.3111,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,
+T5-03,P2,reserva adicional,Dudoso,60,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,meseta_6,1140,-33.3222,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-03,P2,reserva adicional,Dudoso,60,anclada a la marca,1142,1143,1142,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-04,P2,reserva adicional,Dudoso,30,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,pico,1594,99.9778,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,
+T5-04,P2,reserva adicional,Dudoso,30,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,meseta_6,1586,-33.3,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-04,P2,reserva adicional,Dudoso,30,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-04,P2,reserva adicional,Dudoso,60,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,pico,1593,83.3111,,0,en rango,sin referencia confirmada,0,0,1,0,0,1,
+T5-04,P2,reserva adicional,Dudoso,60,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,meseta_6,1587,-16.6667,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,
+T5-04,P2,reserva adicional,Dudoso,60,anclada a la marca,1588,1589,1588,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,30,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,pico,,,No se distingue una extensión clara de rodilla,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,30,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,meseta_6,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,30,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,60,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,pico,,,No se distingue una extensión clara de rodilla,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,60,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,meseta_6,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,0,0,0,0,0,
+T5-05,P2,reserva adicional,Dudoso,60,anclada a la marca,2041,2042,2041,0,visual y perturbaciones,pelvis,,,El cambio desde el fondo es insuficiente,0,sin veredicto,sin referencia confirmada,0,1,1,0,0,0,
+T5-06,P2,reserva adicional,Dudoso,30,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,pico,2614,166.6222,,0,suelta temprana,sin referencia confirmada,0,0,1,0,0,0,0.0
+T5-06,P2,reserva adicional,Dudoso,30,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,meseta_6,2610,99.9889,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,0.0
+T5-06,P2,reserva adicional,Dudoso,30,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,pelvis,2606,33.3333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-83.32
+T5-06,P2,reserva adicional,Dudoso,60,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,pico,2612,133.3111,,0,suelta temprana,sin referencia confirmada,0,1,1,0,1,1,0.0
+T5-06,P2,reserva adicional,Dudoso,60,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,meseta_6,2609,83.3667,,0,en rango,sin referencia confirmada,0,1,1,0,1,1,0.0
+T5-06,P2,reserva adicional,Dudoso,60,anclada a la marca,2604,2605,2604,0,visual y perturbaciones,pelvis,2605,16.6778,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-99.98
+T5-07,P2,reserva adicional,Dudoso,30,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,pico,3167,99.9889,,0,en rango,sin referencia confirmada,0,0,1,0,1,1,-16.66
+T5-07,P2,reserva adicional,Dudoso,30,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,meseta_6,3165,66.6556,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-49.99
+T5-07,P2,reserva adicional,Dudoso,30,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,pelvis,3163,33.3333,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-116.64
+T5-07,P2,reserva adicional,Dudoso,60,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,pico,3168,116.6444,,0,suelta temprana,sin referencia confirmada,1,1,1,1,1,1,0.0
+T5-07,P2,reserva adicional,Dudoso,60,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,meseta_6,3164,50.0444,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-66.6
+T5-07,P2,reserva adicional,Dudoso,60,anclada a la marca,3161,3162,3161,0,visual y perturbaciones,pelvis,3161,0.0,,0,en rango,sin referencia confirmada,0,0,0,0,0,0,-149.98
+T5-08,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,pico,3528,99.9778,,0,en rango,omisiones,0,1,1,0,1,1,-66.66
+T5-08,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,meseta_6,3524,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,-133.31
+T5-08,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,pelvis,3524,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,-99.99
+T5-08,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,pico,3527,83.3222,,0,en rango,omisiones,0,0,1,0,0,1,-83.31
+T5-08,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,meseta_6,3523,16.6667,,0,en rango,omisiones,0,0,0,0,0,0,-149.97
+T5-08,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3522,3523,3522,0,visual y perturbaciones,pelvis,3523,16.6667,,0,en rango,omisiones,0,0,0,0,0,0,-116.64
+T5-09,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,pico,3969,166.6222,,0,suelta temprana,aciertos,0,0,1,0,0,0,0.0
+T5-09,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,meseta_6,3965,99.9778,,0,en rango,omisiones,0,0,1,0,1,1,-49.99
+T5-09,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,pelvis,3961,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,-99.98
+T5-09,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,pico,3967,133.3,,0,suelta temprana,aciertos,0,1,1,0,1,1,-16.67
+T5-09,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,meseta_6,3964,83.3444,,0,en rango,omisiones,0,0,1,0,0,1,-66.62
+T5-09,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,3959,3960,3959,0,visual y perturbaciones,pelvis,3961,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,-99.98
+T5-10,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,pico,4321,133.3222,,0,suelta temprana,aciertos,1,1,1,0,1,1,-66.63
+T5-10,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,meseta_6,4317,66.6556,,0,en rango,omisiones,0,0,0,0,0,0,-133.3
+T5-10,P2,reserva adicional,Temprana confirmada,30,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,pelvis,4317,66.6556,,0,en rango,omisiones,0,0,0,0,0,0,-116.63
+T5-10,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,pico,4319,99.9778,,0,en rango,omisiones,0,1,1,0,1,1,-99.98
+T5-10,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,meseta_6,4317,66.6556,,0,en rango,omisiones,0,0,0,0,0,0,-133.3
+T5-10,P2,reserva adicional,Temprana confirmada,60,anclada a la marca,4313,4314,4313,0,visual y perturbaciones,pelvis,4316,49.9889,,0,en rango,omisiones,0,0,0,0,0,0,-133.3
+T6-02,P3,ajuste previo,Tardía confirmada,30,anclada a la marca,627,628,627,0,visual y perturbaciones,pico,629,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,166.63
+T6-02,P3,ajuste previo,Tardía confirmada,30,anclada a la marca,627,628,627,0,visual y perturbaciones,meseta_6,625,-33.3333,,0,en rango,omisiones,0,0,0,0,0,0,99.98
+T6-02,P3,ajuste previo,Tardía confirmada,30,anclada a la marca,627,628,627,0,visual y perturbaciones,pelvis,611,-266.6111,,0,suelta tardía,aciertos,0,0,0,0,0,0,-116.64
+T6-02,P3,ajuste previo,Tardía confirmada,60,anclada a la marca,627,628,627,0,visual y perturbaciones,pico,629,33.3222,,0,en rango,omisiones,0,0,0,0,0,0,166.63
+T6-02,P3,ajuste previo,Tardía confirmada,60,anclada a la marca,627,628,627,0,visual y perturbaciones,meseta_6,625,-33.3333,,0,en rango,omisiones,0,0,0,0,0,0,99.98
+T6-02,P3,ajuste previo,Tardía confirmada,60,anclada a la marca,627,628,627,0,visual y perturbaciones,pelvis,609,-299.9333,,0,suelta tardía,aciertos,0,0,0,0,0,0,-149.97

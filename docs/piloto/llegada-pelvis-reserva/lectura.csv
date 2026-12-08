@@ -1,0 +1,31 @@
+tiro,contacto_desde,contacto_hasta,separado,rodilla_desde,rodilla_hasta,pelvis_desde,pelvis_hasta,observacion
+T1-01,371,372,373,373,377,373,377,Flexión residual tras el empuje.
+T1-02,823,824,825,825,829,825,829,Extensión local antes de inclinarse.
+T1-03,1246,1247,1248,1249,1253,1250,1255,La pelvis sigue subiendo cerca del umbral.
+T1-04,1752,1753,1754,1757,1761,1757,1763,La pierna continúa abriendo después del contacto.
+T1-05,2237,2238,2239,2240,2246,2241,2246,La inclinación posterior dificulta fijar el fin.
+T1-06,2627,2628,2629,2631,2636,2630,2635,Posición del tirador corrida hacia la derecha.
+T1-07,3006,3007,3008,3009,3013,3010,3015,Se separa antes de la meseta de la cadera.
+T1-08,3495,3496,3497,3498,3504,3500,3505,Apoyo escalonado y leve avance posterior.
+T1-09,3925,3926,3927,3928,3933,3929,3935,Leve ascenso mientras se inclina el tronco.
+T1-10,4337,4338,4339,4343,4348,4344,4350,Sigue ascendiendo al terminar el gesto.
+T2-01,124,125,126,129,133,130,135,Fase final de subida poco pronunciada.
+T2-02,597,598,599,600,604,601,606,Solapamiento parcial de las piernas.
+T2-03,1048,1049,1050,1051,1056,1052,1058,La pelvis sigue subiendo con las rodillas aún flexionadas.
+T2-04,1444,1445,1446,1448,1452,1448,1454,El avance posterior es distinguible del empuje.
+T2-05,1922,1923,1924,1926,1930,1926,1931,El pantalón cubre parte de la rodilla.
+T2-06,2512,2513,2514,2515,2518,2515,2518,Meseta corta tras el ascenso.
+T2-07,2947,2948,2949,2951,2956,2952,2957,Pequeña extensión antes del paso.
+T2-08,3369,3370,3371,3374,3380,3375,3380,Continúa subiendo antes de avanzar.
+T2-09,3675,3676,3677,3681,3686,3680,3686,Continúa subiendo antes de avanzar.
+T2-10,4067,4068,4069,4074,4078,4074,4079,Fin cerca del límite y seguido de un paso.
+T5-01,287,288,289,,,,,Movimiento pequeño sin un fin separable en video.
+T5-02,738,739,740,,,,,Movimiento pequeño sin un fin separable en video.
+T5-03,1142,1143,1144,,,,,Movimiento pequeño sin un fin separable en video.
+T5-04,1588,1589,1590,,,,,Movimiento pequeño sin un fin separable en video.
+T5-05,2041,2042,2043,,,,,Movimiento pequeño sin un fin separable en video.
+T5-06,2604,2605,2606,2609,2614,2611,2617,La fase final se confunde con el balanceo.
+T5-07,3161,3162,3163,3168,3174,3170,3176,La extensión de rodilla puede empezar a estabilizarse justo en el límite.
+T5-08,3522,3523,3524,3532,3538,3530,3537,La rodilla y la pelvis continúan el empuje después de separarse la pelota.
+T5-09,3959,3960,3961,3968,3974,3967,3973,El empuje de ambas piernas continúa después del contacto.
+T5-10,4313,4314,4315,4325,4333,4324,4331,La separación ocurre antes de la extensión y antes del paso.

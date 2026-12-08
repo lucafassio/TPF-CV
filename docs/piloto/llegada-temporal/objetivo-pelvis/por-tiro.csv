@@ -1,0 +1,651 @@
+tiro,tirador,consigna,gesto_visual,clase,objetivo_ms,metodo,valor,aviso,semillas_temprana,semillas,error_intervalo_ms
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,regla_pico,249.95,temprana,,,183.2833
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,regla_meseta_6,116.65,temprana,,,49.9833
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,regla_pelvis,-16.65,en rango,,,49.9833
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,intervalo_visual,83.3333,en rango,,,0.0
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,bosque,,temprana,19,20,
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,red_clasificacion,0.0,en rango,0,20,
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,red_evento,44.3704,en rango,0,20,0.0
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,red_evento_sin_muneca,50.9099,en rango,1,20,0.0
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,red_evento_rodilla,22.7121,en rango,0,20,10.6213
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,lineal_evento,85.3165,en rango,0,1,0.0
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,meseta_6_calibrada,141.5737,temprana,1,1,8.2404
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,pelvis_calibrada,103.8843,temprana,1,1,0.0
+T3-01,P3,Tiro normal,Habitual,habitual,83.3333,constante_evento,132.0,temprana,1,1,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,regla_pico,66.6,en rango,,,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,regla_meseta_6,0.0,en rango,,,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,regla_pelvis,33.3,en rango,,,16.7
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,bosque,,temprana,20,20,
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,red_clasificacion,0.0,en rango,0,20,
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,red_evento,61.1674,en rango,1,20,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_sin_muneca,73.7965,en rango,5,20,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_rodilla,19.1716,en rango,0,20,30.8284
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,lineal_evento,88.1476,en rango,0,1,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,meseta_6_calibrada,118.3017,temprana,1,1,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,pelvis_calibrada,137.8821,temprana,1,1,0.0
+T3-02,P3,Tiro normal,Habitual,habitual,116.6667,constante_evento,132.0,temprana,1,1,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,regla_pico,116.65,temprana,,,16.65
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,regla_meseta_6,49.95,en rango,,,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,regla_pelvis,49.95,en rango,,,16.7167
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,bosque,,temprana,20,20,
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,red_clasificacion,0.0066,en rango,6,20,
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,red_evento,65.8725,en rango,1,20,0.7941
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_sin_muneca,79.813,en rango,6,20,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_rodilla,53.3024,en rango,0,20,13.3642
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,lineal_evento,95.4314,en rango,0,1,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,meseta_6_calibrada,128.2669,temprana,1,1,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,pelvis_calibrada,149.2147,temprana,1,1,0.0
+T3-03,P3,Tiro normal,Habitual,habitual,116.6667,constante_evento,132.0,temprana,1,1,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,regla_pico,166.6,temprana,,,83.2667
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,regla_meseta_6,33.3,en rango,,,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,regla_pelvis,0.0,en rango,,,50.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,bosque,,en rango,0,20,
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,red_clasificacion,0.0,en rango,1,20,
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,red_evento,38.1508,en rango,0,20,11.8492
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,red_evento_sin_muneca,59.1237,en rango,1,20,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,red_evento_rodilla,113.4465,temprana,14,20,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,lineal_evento,89.9079,en rango,0,1,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,meseta_6_calibrada,124.9452,temprana,1,1,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,pelvis_calibrada,115.2169,temprana,1,1,0.0
+T3-04,P3,Tiro normal,Habitual,habitual,108.3333,constante_evento,132.0,temprana,1,1,0.0
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,regla_pico,149.95,temprana,,,66.6167
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,regla_meseta_6,83.35,en rango,,,0.0167
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,regla_pelvis,16.65,en rango,,,33.35
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,intervalo_visual,100.0,en rango,,,0.0
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,bosque,,temprana,20,20,
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,red_clasificacion,0.0,en rango,0,20,
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,red_evento,48.0408,en rango,0,20,1.9592
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,red_evento_sin_muneca,49.0446,en rango,1,20,0.9554
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,red_evento_rodilla,48.2031,en rango,1,20,1.7969
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,lineal_evento,92.3105,en rango,0,1,0.0
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,meseta_6_calibrada,134.9303,temprana,1,1,0.0
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,pelvis_calibrada,126.5495,temprana,1,1,0.0
+T3-05,P3,Tiro normal,Habitual,habitual,100.0,constante_evento,132.0,temprana,1,1,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,regla_pico,83.35,en rango,,,33.35
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,regla_meseta_6,16.65,en rango,,,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,regla_pelvis,16.65,en rango,,,16.6833
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,intervalo_visual,83.3333,en rango,,,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,bosque,,en rango,0,20,
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,red_clasificacion,0.0,en rango,0,20,
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,red_evento,49.2786,en rango,0,20,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,red_evento_sin_muneca,67.9234,en rango,1,20,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,red_evento_rodilla,9.48,en rango,0,20,23.8533
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,lineal_evento,92.2442,en rango,0,1,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,meseta_6_calibrada,121.6235,temprana,1,1,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,pelvis_calibrada,126.5495,temprana,1,1,0.0
+T3-06,P3,Tiro normal,Habitual,habitual,83.3333,constante_evento,132.0,temprana,1,1,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,regla_pico,66.7,en rango,,,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,regla_meseta_6,33.4,en rango,,,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,regla_pelvis,33.4,en rango,,,16.6
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,bosque,,temprana,20,20,
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,red_clasificacion,0.0,en rango,0,20,
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,red_evento,51.1628,en rango,1,20,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,red_evento_sin_muneca,61.9689,en rango,3,20,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,red_evento_rodilla,39.1658,en rango,0,20,10.8342
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,lineal_evento,73.8798,en rango,0,1,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,meseta_6_calibrada,124.9651,temprana,1,1,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,pelvis_calibrada,137.9501,temprana,1,1,0.0
+T3-07,P3,Tiro normal,Habitual,habitual,108.3333,constante_evento,132.0,temprana,1,1,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,regla_pico,116.65,temprana,,,33.3167
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,regla_meseta_6,50.05,en rango,,,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,regla_pelvis,50.05,en rango,,,16.6167
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,bosque,,temprana,20,20,
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,red_clasificacion,0.0,en rango,0,20,
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,red_evento,56.6745,en rango,1,20,9.9922
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_sin_muneca,69.7947,en rango,3,20,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,red_evento_rodilla,32.1558,en rango,0,20,34.5109
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,lineal_evento,103.4448,temprana,1,1,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,meseta_6_calibrada,128.2869,temprana,1,1,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,pelvis_calibrada,149.2827,temprana,1,1,0.0
+T3-08,P3,Tiro normal,Habitual,habitual,116.6667,constante_evento,132.0,temprana,1,1,0.0
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,regla_pico,183.35,temprana,,,83.35
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,regla_meseta_6,50.05,en rango,,,0.0
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,regla_pelvis,16.65,en rango,,,66.6833
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,intervalo_visual,133.3333,temprana,,,0.0
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,bosque,,en rango,0,20,
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,red_clasificacion,0.0,en rango,0,20,
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,red_evento,69.458,en rango,1,20,13.8753
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,red_evento_sin_muneca,78.3918,en rango,5,20,4.9415
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,red_evento_rodilla,55.3612,en rango,1,20,27.9722
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,lineal_evento,81.5044,en rango,0,1,1.8289
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,meseta_6_calibrada,128.2869,temprana,1,1,0.0
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,pelvis_calibrada,126.5495,temprana,1,1,0.0
+T3-09,P3,Tiro normal,Habitual,habitual,133.3333,constante_evento,132.0,temprana,1,1,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,regla_pico,200.0,temprana,,,100.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,regla_meseta_6,133.3,temprana,,,33.3
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,regla_pelvis,66.7,en rango,,,16.6333
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,intervalo_visual,141.6667,temprana,,,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,bosque,,temprana,20,20,
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,red_clasificacion,0.0008,en rango,2,20,
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,red_evento,91.9883,en rango,8,20,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,red_evento_sin_muneca,108.7137,temprana,11,20,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,red_evento_rodilla,75.0795,en rango,4,20,8.2538
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,lineal_evento,94.5563,en rango,0,1,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,meseta_6_calibrada,144.8955,temprana,1,1,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,pelvis_calibrada,160.6153,temprana,1,1,0.0
+T3-10,P3,Tiro normal,Habitual,habitual,141.6667,constante_evento,132.0,temprana,1,1,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,regla_pico,166.7,temprana,,,150.0333
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,regla_meseta_6,-33.3,en rango,,,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,regla_pelvis,-166.6,tardia,,,99.9333
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,intervalo_visual,8.3333,en rango,,,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,bosque,,en rango,0,20,
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,red_clasificacion,0.0,en rango,0,20,
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,red_evento,47.9822,en rango,0,20,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,red_evento_sin_muneca,-21.1119,en rango,0,20,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,red_evento_rodilla,-20.789,en rango,0,20,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,lineal_evento,13.4751,en rango,0,1,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,meseta_6_calibrada,111.6583,temprana,1,1,28.325
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,pelvis_calibrada,1.8228,en rango,0,1,0.0
+T6-01,P3,Soltar después de subir el cuerpo,Dudoso,,8.3333,constante_evento,132.0,temprana,1,1,48.6667
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,regla_pico,16.7,en rango,,,150.0333
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,regla_meseta_6,-50.0,en rango,,,83.3333
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,regla_pelvis,-283.3,tardia,,,133.3
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,intervalo_visual,-91.6667,en rango,,,0.0
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,bosque,,en rango,0,20,
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,red_clasificacion,0.0,en rango,0,20,
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,red_evento,89.914,en rango,6,20,123.2474
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,red_evento_sin_muneca,-2.0953,en rango,0,20,31.238
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,red_evento_rodilla,2.4883,en rango,2,20,35.8216
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,lineal_evento,8.3015,en rango,0,1,41.6348
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,meseta_6_calibrada,108.3266,temprana,1,1,141.6599
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,pelvis_calibrada,-77.6075,en rango,0,1,0.0
+T6-02,P3,Soltar después de subir el cuerpo,Tardía confirmada,tardia,-91.6667,constante_evento,132.0,temprana,1,1,165.3333
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,regla_pico,33.3,en rango,,,16.6333
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,regla_meseta_6,-33.3,en rango,,,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,regla_pelvis,-100.0,en rango,,,66.6667
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,intervalo_visual,25.0,en rango,,,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,bosque,,en rango,0,20,
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,red_clasificacion,0.0,en rango,0,20,
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,red_evento,1.2889,en rango,0,20,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,red_evento_sin_muneca,-25.7504,en rango,0,20,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,red_evento_rodilla,-10.1593,en rango,0,20,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,lineal_evento,-13.0238,en rango,0,1,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,meseta_6_calibrada,111.6583,temprana,1,1,28.325
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,pelvis_calibrada,47.1532,en rango,0,1,0.0
+T6-03,P3,Soltar después de subir el cuerpo,Dudoso,,25.0,constante_evento,132.0,temprana,1,1,48.6667
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,regla_pico,99.9,en rango,,,0.0
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,regla_meseta_6,33.3,en rango,,,0.0333
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,regla_pelvis,33.3,en rango,,,33.3667
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,intervalo_visual,125.0,temprana,,,0.0
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,bosque,,temprana,20,20,
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,red_clasificacion,0.0,en rango,1,20,
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,red_evento,-0.1287,en rango,0,20,66.7953
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,red_evento_sin_muneca,44.5301,en rango,0,20,22.1365
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,red_evento_rodilla,29.9772,en rango,0,20,36.6894
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,lineal_evento,34.6661,en rango,0,1,32.0006
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,meseta_6_calibrada,124.9452,temprana,1,1,0.0
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,pelvis_calibrada,137.8821,temprana,1,1,0.0
+T6-04,P3,Soltar después de subir el cuerpo,Compatible con habitual,,125.0,constante_evento,132.0,temprana,1,1,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,regla_pico,16.65,en rango,,,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,regla_meseta_6,-83.35,en rango,,,33.35
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,regla_pelvis,-116.65,tardia,,,99.9833
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,intervalo_visual,33.3333,en rango,,,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,bosque,,en rango,0,20,
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,red_clasificacion,0.0,en rango,0,20,
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,red_evento,39.4136,en rango,0,20,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,red_evento_sin_muneca,-13.0983,en rango,0,20,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,red_evento_rodilla,33.021,en rango,1,20,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,lineal_evento,18.8052,en rango,0,1,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,meseta_6_calibrada,101.6732,temprana,1,1,18.3399
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,pelvis_calibrada,35.8206,en rango,0,1,0.0
+T6-05,P3,Soltar después de subir el cuerpo,Dudoso,,33.3333,constante_evento,132.0,temprana,1,1,48.6667
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,regla_pico,333.3,temprana,,,49.9667
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,regla_meseta_6,233.3,temprana,,,0.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,regla_pelvis,200.0,temprana,,,50.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,intervalo_visual,300.0,temprana,,,0.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,bosque,,temprana,20,20,
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,red_clasificacion,1.0,temprana,18,20,
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,red_evento,265.5477,temprana,20,20,0.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,red_evento_sin_muneca,253.699,temprana,20,20,0.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,red_evento_rodilla,169.7845,temprana,20,20,80.2155
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,lineal_evento,226.5743,temprana,1,1,23.4257
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,meseta_6_calibrada,164.8457,temprana,1,1,85.1543
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,pelvis_calibrada,251.3442,temprana,1,1,0.0
+T6-06,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,300.0,constante_evento,132.0,temprana,1,1,118.0
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_pico,299.9,temprana,,,0.0
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_meseta_6,233.2,temprana,,,0.1333
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_pelvis,200.0,temprana,,,66.6667
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,intervalo_visual,325.0,temprana,,,0.0
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,bosque,,temprana,20,20,
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_clasificacion,0.9993,temprana,18,20,
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento,211.9595,temprana,20,20,54.7071
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento_sin_muneca,200.0623,temprana,20,20,66.6043
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento_rodilla,187.4325,temprana,20,20,79.2341
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,lineal_evento,185.9944,temprana,1,1,80.6722
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,meseta_6_calibrada,164.8258,temprana,1,1,101.8409
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,pelvis_calibrada,251.3442,temprana,1,1,15.3225
+T6-07,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,constante_evento,132.0,temprana,1,1,134.6667
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_pico,299.9,temprana,,,0.0
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_meseta_6,233.3,temprana,,,0.0
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,regla_pelvis,233.3,temprana,,,33.3667
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,intervalo_visual,325.0,temprana,,,0.0
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,bosque,,temprana,20,20,
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_clasificacion,1.0,temprana,18,20,
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento,274.6609,temprana,20,20,0.0
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento_sin_muneca,253.0863,temprana,20,20,13.5803
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,red_evento_rodilla,160.6654,temprana,19,20,106.0013
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,lineal_evento,224.201,temprana,1,1,42.4657
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,meseta_6_calibrada,164.8457,temprana,1,1,101.8209
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,pelvis_calibrada,274.0094,temprana,1,1,0.0
+T6-08,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,325.0,constante_evento,132.0,temprana,1,1,134.6667
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,regla_pico,,,,,
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,regla_meseta_6,283.25,temprana,,,0.0
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,regla_pelvis,216.55,temprana,,,83.45
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,intervalo_visual,350.0,temprana,,,0.0
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,bosque,,,0,20,
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,red_clasificacion,0.9999,temprana,18,20,
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,red_evento,253.1585,temprana,20,20,46.8415
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,red_evento_sin_muneca,210.2227,temprana,20,20,89.7773
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,red_evento_rodilla,159.3162,temprana,18,20,140.6838
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,lineal_evento,200.7928,temprana,1,1,99.2072
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,meseta_6_calibrada,174.8109,temprana,1,1,125.1891
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,pelvis_calibrada,262.6087,temprana,1,1,37.3913
+T6-09,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,350.0,constante_evento,132.0,temprana,1,1,168.0
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,regla_pico,316.65,temprana,,,0.0
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,regla_meseta_6,283.25,temprana,,,0.0
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,regla_pelvis,216.65,temprana,,,83.35
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,intervalo_visual,366.6667,temprana,,,0.0
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,bosque,,temprana,20,20,
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,red_clasificacion,1.0,temprana,17,20,
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,red_evento,254.5527,temprana,20,20,45.4473
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,red_evento_sin_muneca,232.0938,temprana,20,20,67.9062
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,red_evento_rodilla,143.5872,temprana,16,20,156.4128
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,lineal_evento,208.9255,temprana,1,1,91.0745
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,meseta_6_calibrada,174.8109,temprana,1,1,125.1891
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,pelvis_calibrada,262.6768,temprana,1,1,37.3232
+T6-10,P3,Soltar antes de terminar de subir,Temprana confirmada,temprana,366.6667,constante_evento,132.0,temprana,1,1,168.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,regla_pico,83.25,en rango,,,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,regla_meseta_6,49.95,en rango,,,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,regla_pelvis,-16.65,en rango,,,49.9833
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,intervalo_visual,66.6667,en rango,,,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,bosque,,en rango,0,20,
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,red_clasificacion,0.0764,en rango,6,20,
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,red_evento,78.5628,en rango,3,20,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,red_evento_sin_muneca,77.9271,en rango,0,20,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,red_evento_rodilla,64.0965,en rango,0,20,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,lineal_evento,83.8194,en rango,0,1,0.0
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,meseta_6_calibrada,116.399,temprana,1,1,16.399
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,pelvis_calibrada,103.8931,temprana,1,1,3.8931
+T1-01,P1,Tiro normal,Habitual,habitual,66.6667,constante_evento,145.2381,temprana,1,1,45.2381
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,regla_pico,116.6,temprana,,,16.6
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,regla_meseta_6,50.0,en rango,,,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,regla_pelvis,-16.7,en rango,,,50.0333
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,intervalo_visual,66.6667,en rango,,,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,bosque,,en rango,0,20,
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,red_clasificacion,0.018,en rango,6,20,
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,red_evento,87.3429,en rango,5,20,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,red_evento_sin_muneca,68.1648,en rango,1,20,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,red_evento_rodilla,85.329,en rango,2,20,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,lineal_evento,86.1384,en rango,0,1,0.0
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,meseta_6_calibrada,116.4486,temprana,1,1,16.4486
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,pelvis_calibrada,103.8492,temprana,1,1,3.8492
+T1-02,P1,Tiro normal,Habitual,habitual,66.6667,constante_evento,145.2381,temprana,1,1,45.2381
+T1-03,P1,Tiro normal,Dudoso,,108.3333,regla_pico,166.6,temprana,,,49.9333
+T1-03,P1,Tiro normal,Dudoso,,108.3333,regla_meseta_6,66.7,en rango,,,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,regla_pelvis,33.3,en rango,,,33.3667
+T1-03,P1,Tiro normal,Dudoso,,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,bosque,,en rango,0,20,
+T1-03,P1,Tiro normal,Dudoso,,108.3333,red_clasificacion,0.7797,temprana,11,20,
+T1-03,P1,Tiro normal,Dudoso,,108.3333,red_evento,122.1871,temprana,19,20,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,red_evento_sin_muneca,144.5511,temprana,20,20,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,red_evento_rodilla,132.7107,temprana,20,20,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,lineal_evento,114.9135,temprana,1,1,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,meseta_6_calibrada,133.0045,temprana,1,1,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,pelvis_calibrada,147.7199,temprana,1,1,0.0
+T1-03,P1,Tiro normal,Dudoso,,108.3333,constante_evento,145.2381,temprana,1,1,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,regla_pico,166.6,temprana,,,16.6
+T1-04,P1,Tiro normal,Dudoso,,133.3333,regla_meseta_6,99.9,en rango,,,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,regla_pelvis,33.3,en rango,,,50.0333
+T1-04,P1,Tiro normal,Dudoso,,133.3333,intervalo_visual,133.3333,temprana,,,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,bosque,,en rango,0,20,
+T1-04,P1,Tiro normal,Dudoso,,133.3333,red_clasificacion,0.9986,temprana,19,20,
+T1-04,P1,Tiro normal,Dudoso,,133.3333,red_evento,129.6734,temprana,20,20,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,red_evento_sin_muneca,138.7695,temprana,20,20,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,red_evento_rodilla,175.5241,temprana,20,20,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,lineal_evento,142.4518,temprana,1,1,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,meseta_6_calibrada,165.9182,temprana,1,1,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,pelvis_calibrada,147.7199,temprana,1,1,0.0
+T1-04,P1,Tiro normal,Dudoso,,133.3333,constante_evento,145.2381,temprana,1,1,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,regla_pico,149.95,temprana,,,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,regla_meseta_6,83.25,en rango,,,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,regla_pelvis,49.95,en rango,,,16.7167
+T1-05,P1,Tiro normal,Dudoso,,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,bosque,,en rango,9,20,
+T1-05,P1,Tiro normal,Dudoso,,108.3333,red_clasificacion,0.9992,temprana,19,20,
+T1-05,P1,Tiro normal,Dudoso,,108.3333,red_evento,138.3117,temprana,20,20,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,red_evento_sin_muneca,129.9415,temprana,20,20,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,red_evento_rodilla,178.0282,temprana,20,20,28.0282
+T1-05,P1,Tiro normal,Dudoso,,108.3333,lineal_evento,130.1991,temprana,1,1,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,meseta_6_calibrada,149.4118,temprana,1,1,0.0
+T1-05,P1,Tiro normal,Dudoso,,108.3333,pelvis_calibrada,162.3289,temprana,1,1,12.3289
+T1-05,P1,Tiro normal,Dudoso,,108.3333,constante_evento,145.2381,temprana,1,1,0.0
+T1-06,P1,Tiro normal,Dudoso,,91.6667,regla_pico,183.35,temprana,,,33.35
+T1-06,P1,Tiro normal,Dudoso,,91.6667,regla_meseta_6,83.35,en rango,,,0.0
+T1-06,P1,Tiro normal,Dudoso,,91.6667,regla_pelvis,50.05,en rango,,,0.0
+T1-06,P1,Tiro normal,Dudoso,,91.6667,intervalo_visual,91.6667,en rango,,,0.0
+T1-06,P1,Tiro normal,Dudoso,,91.6667,bosque,,temprana,20,20,
+T1-06,P1,Tiro normal,Dudoso,,91.6667,red_clasificacion,1.0,temprana,20,20,
+T1-06,P1,Tiro normal,Dudoso,,91.6667,red_evento,212.6583,temprana,20,20,79.325
+T1-06,P1,Tiro normal,Dudoso,,91.6667,red_evento_sin_muneca,171.9687,temprana,20,20,38.6354
+T1-06,P1,Tiro normal,Dudoso,,91.6667,red_evento_rodilla,227.7582,temprana,20,20,94.4248
+T1-06,P1,Tiro normal,Dudoso,,91.6667,lineal_evento,159.5924,temprana,1,1,26.259
+T1-06,P1,Tiro normal,Dudoso,,91.6667,meseta_6_calibrada,149.5109,temprana,1,1,16.1776
+T1-06,P1,Tiro normal,Dudoso,,91.6667,pelvis_calibrada,162.4166,temprana,1,1,29.0833
+T1-06,P1,Tiro normal,Dudoso,,91.6667,constante_evento,145.2381,temprana,1,1,11.9048
+T1-07,P1,Tiro normal,Dudoso,,108.3333,regla_pico,133.3,temprana,,,16.6333
+T1-07,P1,Tiro normal,Dudoso,,108.3333,regla_meseta_6,33.3,en rango,,,16.7
+T1-07,P1,Tiro normal,Dudoso,,108.3333,regla_pelvis,33.3,en rango,,,33.3667
+T1-07,P1,Tiro normal,Dudoso,,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,bosque,,en rango,0,20,
+T1-07,P1,Tiro normal,Dudoso,,108.3333,red_clasificacion,1.0,temprana,19,20,
+T1-07,P1,Tiro normal,Dudoso,,108.3333,red_evento,116.8505,temprana,16,20,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,red_evento_sin_muneca,104.5769,temprana,12,20,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,red_evento_rodilla,126.2867,temprana,20,20,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,lineal_evento,102.5365,temprana,1,1,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,meseta_6_calibrada,99.8926,en rango,0,1,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,pelvis_calibrada,147.7199,temprana,1,1,0.0
+T1-07,P1,Tiro normal,Dudoso,,108.3333,constante_evento,145.2381,temprana,1,1,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,regla_pico,116.65,temprana,,,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,regla_meseta_6,50.05,en rango,,,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,regla_pelvis,16.65,en rango,,,66.6833
+T1-08,P1,Tiro normal,Dudoso,,125.0,intervalo_visual,125.0,temprana,,,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,bosque,,en rango,0,20,
+T1-08,P1,Tiro normal,Dudoso,,125.0,red_clasificacion,0.9955,temprana,18,20,
+T1-08,P1,Tiro normal,Dudoso,,125.0,red_evento,115.7493,temprana,15,20,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,red_evento_sin_muneca,99.7182,en rango,10,20,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,red_evento_rodilla,141.5818,temprana,20,20,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,lineal_evento,107.7352,temprana,1,1,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,meseta_6_calibrada,116.4981,temprana,1,1,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,pelvis_calibrada,133.111,temprana,1,1,0.0
+T1-08,P1,Tiro normal,Dudoso,,125.0,constante_evento,145.2381,temprana,1,1,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,regla_pico,116.65,temprana,,,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,regla_meseta_6,49.95,en rango,,,0.05
+T1-09,P1,Tiro normal,Dudoso,,116.6667,regla_pelvis,16.65,en rango,,,50.0167
+T1-09,P1,Tiro normal,Dudoso,,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,bosque,,en rango,0,20,
+T1-09,P1,Tiro normal,Dudoso,,116.6667,red_clasificacion,0.9875,temprana,18,20,
+T1-09,P1,Tiro normal,Dudoso,,116.6667,red_evento,116.1117,temprana,16,20,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,red_evento_sin_muneca,95.9494,en rango,8,20,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,red_evento_rodilla,129.9255,temprana,20,20,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,lineal_evento,99.2072,en rango,0,1,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,meseta_6_calibrada,116.399,temprana,1,1,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,pelvis_calibrada,133.111,temprana,1,1,0.0
+T1-09,P1,Tiro normal,Dudoso,,116.6667,constante_evento,145.2381,temprana,1,1,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,regla_pico,116.65,temprana,,,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,regla_meseta_6,50.05,en rango,,,49.95
+T1-10,P1,Tiro normal,Dudoso,,166.6667,regla_pelvis,50.05,en rango,,,66.6167
+T1-10,P1,Tiro normal,Dudoso,,166.6667,intervalo_visual,166.6667,temprana,,,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,bosque,,en rango,0,20,
+T1-10,P1,Tiro normal,Dudoso,,166.6667,red_clasificacion,0.9999,temprana,19,20,
+T1-10,P1,Tiro normal,Dudoso,,166.6667,red_evento,140.2617,temprana,20,20,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,red_evento_sin_muneca,117.2506,temprana,18,20,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,red_evento_rodilla,151.6891,temprana,20,20,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,lineal_evento,123.3712,temprana,1,1,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,meseta_6_calibrada,116.4981,temprana,1,1,0.1685
+T1-10,P1,Tiro normal,Dudoso,,166.6667,pelvis_calibrada,162.4166,temprana,1,1,0.0
+T1-10,P1,Tiro normal,Dudoso,,166.6667,constante_evento,145.2381,temprana,1,1,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,regla_pico,199.9,temprana,,,49.9
+T2-01,P2,Tiro normal,Dudoso,,141.6667,regla_meseta_6,99.9,en rango,,,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,regla_pelvis,0.0,en rango,,,100.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,intervalo_visual,141.6667,temprana,,,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,bosque,,en rango,0,20,
+T2-01,P2,Tiro normal,Dudoso,,141.6667,red_clasificacion,0.0,en rango,0,20,
+T2-01,P2,Tiro normal,Dudoso,,141.6667,red_evento,93.7069,en rango,8,20,6.2931
+T2-01,P2,Tiro normal,Dudoso,,141.6667,red_evento_sin_muneca,107.0314,temprana,16,20,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,red_evento_rodilla,96.9745,en rango,9,20,3.0255
+T2-01,P2,Tiro normal,Dudoso,,141.6667,lineal_evento,92.7392,en rango,0,1,7.2608
+T2-01,P2,Tiro normal,Dudoso,,141.6667,meseta_6_calibrada,156.6294,temprana,1,1,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,pelvis_calibrada,103.9902,temprana,1,1,0.0
+T2-01,P2,Tiro normal,Dudoso,,141.6667,constante_evento,132.2222,temprana,1,1,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,regla_pico,116.6,temprana,,,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,regla_meseta_6,50.0,en rango,,,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,regla_pelvis,-16.7,en rango,,,83.3667
+T2-02,P2,Tiro normal,Dudoso,,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,bosque,,en rango,0,20,
+T2-02,P2,Tiro normal,Dudoso,,108.3333,red_clasificacion,0.0,en rango,0,20,
+T2-02,P2,Tiro normal,Dudoso,,108.3333,red_evento,112.8968,temprana,18,20,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,red_evento_sin_muneca,103.9547,temprana,13,20,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,red_evento_rodilla,79.4098,en rango,0,20,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,lineal_evento,115.5339,temprana,1,1,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,meseta_6_calibrada,105.4672,temprana,1,1,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,pelvis_calibrada,89.0992,en rango,0,1,0.0
+T2-02,P2,Tiro normal,Dudoso,,108.3333,constante_evento,132.2222,temprana,1,1,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,regla_pico,266.6,temprana,,,133.2667
+T2-03,P2,Tiro normal,Dudoso,,116.6667,regla_meseta_6,66.7,en rango,,,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,regla_pelvis,0.0,en rango,,,66.6667
+T2-03,P2,Tiro normal,Dudoso,,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,bosque,,en rango,0,20,
+T2-03,P2,Tiro normal,Dudoso,,116.6667,red_clasificacion,0.0,en rango,0,20,
+T2-03,P2,Tiro normal,Dudoso,,116.6667,red_evento,136.8591,temprana,20,20,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,red_evento_sin_muneca,126.8762,temprana,20,20,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,red_evento_rodilla,108.7722,temprana,17,20,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,lineal_evento,136.4838,temprana,1,1,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,meseta_6_calibrada,122.5896,temprana,1,1,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,pelvis_calibrada,103.9902,temprana,1,1,0.0
+T2-03,P2,Tiro normal,Dudoso,,116.6667,constante_evento,132.2222,temprana,1,1,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,regla_pico,133.4,temprana,,,0.0667
+T2-04,P2,Tiro normal,Dudoso,,116.6667,regla_meseta_6,33.4,en rango,,,33.2667
+T2-04,P2,Tiro normal,Dudoso,,116.6667,regla_pelvis,0.0,en rango,,,66.6667
+T2-04,P2,Tiro normal,Dudoso,,116.6667,intervalo_visual,116.6667,temprana,,,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,bosque,,en rango,0,20,
+T2-04,P2,Tiro normal,Dudoso,,116.6667,red_clasificacion,0.0,en rango,0,20,
+T2-04,P2,Tiro normal,Dudoso,,116.6667,red_evento,128.0706,temprana,16,20,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,red_evento_sin_muneca,124.4478,temprana,15,20,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,red_evento_rodilla,71.4999,en rango,0,20,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,lineal_evento,99.6397,en rango,0,1,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,meseta_6_calibrada,88.4473,en rango,0,1,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,pelvis_calibrada,103.9902,temprana,1,1,0.0
+T2-04,P2,Tiro normal,Dudoso,,116.6667,constante_evento,132.2222,temprana,1,1,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,regla_pico,166.6,temprana,,,33.2667
+T2-05,P2,Tiro normal,Dudoso,,108.3333,regla_meseta_6,99.9,en rango,,,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,regla_pelvis,33.3,en rango,,,33.3667
+T2-05,P2,Tiro normal,Dudoso,,108.3333,intervalo_visual,108.3333,temprana,,,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,bosque,,en rango,0,20,
+T2-05,P2,Tiro normal,Dudoso,,108.3333,red_clasificacion,0.0,en rango,0,20,
+T2-05,P2,Tiro normal,Dudoso,,108.3333,red_evento,145.7748,temprana,20,20,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,red_evento_sin_muneca,150.2814,temprana,20,20,0.2814
+T2-05,P2,Tiro normal,Dudoso,,108.3333,red_evento_rodilla,129.0924,temprana,20,20,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,lineal_evento,135.2191,temprana,1,1,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,meseta_6_calibrada,156.6294,temprana,1,1,6.6294
+T2-05,P2,Tiro normal,Dudoso,,108.3333,pelvis_calibrada,133.6831,temprana,1,1,0.0
+T2-05,P2,Tiro normal,Dudoso,,108.3333,constante_evento,132.2222,temprana,1,1,0.0
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,regla_pico,133.3,temprana,,,33.3
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,regla_meseta_6,66.7,en rango,,,0.0
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,regla_pelvis,0.0,en rango,,,50.0
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,intervalo_visual,75.0,en rango,,,0.0
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,bosque,,en rango,0,20,
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,red_clasificacion,0.0,en rango,0,20,
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,red_evento,128.8476,temprana,20,20,28.8476
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,red_evento_sin_muneca,128.295,temprana,20,20,28.295
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,red_evento_rodilla,111.8768,temprana,18,20,11.8768
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,lineal_evento,124.1112,temprana,1,1,24.1112
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,meseta_6_calibrada,122.5896,temprana,1,1,22.5896
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,pelvis_calibrada,103.9902,temprana,1,1,3.9902
+T2-06,P2,Tiro normal,Habitual,habitual,75.0,constante_evento,132.2222,temprana,1,1,32.2222
+T2-07,P2,Tiro normal,Dudoso,,125.0,regla_pico,150.05,temprana,,,0.05
+T2-07,P2,Tiro normal,Dudoso,,125.0,regla_meseta_6,83.35,en rango,,,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,regla_pelvis,16.65,en rango,,,66.6833
+T2-07,P2,Tiro normal,Dudoso,,125.0,intervalo_visual,125.0,temprana,,,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,bosque,,en rango,0,20,
+T2-07,P2,Tiro normal,Dudoso,,125.0,red_clasificacion,0.0,en rango,0,20,
+T2-07,P2,Tiro normal,Dudoso,,125.0,red_evento,149.5665,temprana,20,20,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,red_evento_sin_muneca,151.4609,temprana,20,20,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,red_evento_rodilla,130.3775,temprana,19,20,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,lineal_evento,150.2449,temprana,1,1,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,meseta_6_calibrada,139.6607,temprana,1,1,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,pelvis_calibrada,118.8366,temprana,1,1,0.0
+T2-07,P2,Tiro normal,Dudoso,,125.0,constante_evento,132.2222,temprana,1,1,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,regla_pico,,,,,
+T2-08,P2,Tiro normal,Dudoso,,141.6667,regla_meseta_6,116.7,temprana,,,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,regla_pelvis,50.0,en rango,,,50.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,intervalo_visual,141.6667,temprana,,,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,bosque,,,0,20,
+T2-08,P2,Tiro normal,Dudoso,,141.6667,red_clasificacion,0.0,en rango,0,20,
+T2-08,P2,Tiro normal,Dudoso,,141.6667,red_evento,173.4621,temprana,20,20,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,red_evento_sin_muneca,182.9581,temprana,20,20,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,red_evento_rodilla,133.357,temprana,19,20,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,lineal_evento,158.6661,temprana,1,1,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,meseta_6_calibrada,173.8543,temprana,1,1,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,pelvis_calibrada,148.5741,temprana,1,1,0.0
+T2-08,P2,Tiro normal,Dudoso,,141.6667,constante_evento,132.2222,temprana,1,1,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,regla_pico,316.55,temprana,,,133.2167
+T2-09,P2,Tiro normal,Dudoso,,133.3333,regla_meseta_6,83.25,en rango,,,16.75
+T2-09,P2,Tiro normal,Dudoso,,133.3333,regla_pelvis,83.25,en rango,,,0.0833
+T2-09,P2,Tiro normal,Dudoso,,133.3333,intervalo_visual,133.3333,temprana,,,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,bosque,,en rango,0,20,
+T2-09,P2,Tiro normal,Dudoso,,133.3333,red_clasificacion,0.0,en rango,0,20,
+T2-09,P2,Tiro normal,Dudoso,,133.3333,red_evento,153.3787,temprana,20,20,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,red_evento_sin_muneca,163.3389,temprana,20,20,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,red_evento_rodilla,121.0594,temprana,19,20,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,lineal_evento,142.0903,temprana,1,1,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,meseta_6_calibrada,139.5582,temprana,1,1,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,pelvis_calibrada,178.2224,temprana,1,1,0.0
+T2-09,P2,Tiro normal,Dudoso,,133.3333,constante_evento,132.2222,temprana,1,1,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,regla_pico,216.65,temprana,,,33.3167
+T2-10,P2,Tiro normal,Dudoso,,158.3333,regla_meseta_6,83.35,en rango,,,33.3167
+T2-10,P2,Tiro normal,Dudoso,,158.3333,regla_pelvis,49.95,en rango,,,66.7167
+T2-10,P2,Tiro normal,Dudoso,,158.3333,intervalo_visual,158.3333,temprana,,,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,bosque,,en rango,0,20,
+T2-10,P2,Tiro normal,Dudoso,,158.3333,red_clasificacion,0.0,en rango,0,20,
+T2-10,P2,Tiro normal,Dudoso,,158.3333,red_evento,155.6388,temprana,20,20,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,red_evento_sin_muneca,160.6719,temprana,20,20,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,red_evento_rodilla,121.9974,temprana,19,20,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,lineal_evento,136.4377,temprana,1,1,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,meseta_6_calibrada,139.6607,temprana,1,1,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,pelvis_calibrada,148.5295,temprana,1,1,0.0
+T2-10,P2,Tiro normal,Dudoso,,158.3333,constante_evento,132.2222,temprana,1,1,0.0
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,regla_pico,83.35,en rango,,,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,regla_meseta_6,16.65,en rango,,,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,regla_pelvis,,,,,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,intervalo_visual,,,,,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,bosque,,,0,20,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,red_clasificacion,0.0,en rango,0,20,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,red_evento,-7.4513,en rango,0,20,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,red_evento_sin_muneca,14.5862,en rango,0,20,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,red_evento_rodilla,-28.9774,en rango,0,20,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,lineal_evento,54.4812,en rango,0,1,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,meseta_6_calibrada,71.2736,en rango,0,1,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,pelvis_calibrada,,,0,1,
+T5-01,P2,Sin flexionar las piernas,Dudoso,,,constante_evento,132.2222,temprana,1,1,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,regla_pico,99.9,en rango,,,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,regla_meseta_6,0.0,en rango,,,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,regla_pelvis,,,,,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,intervalo_visual,,,,,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,bosque,,,0,20,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,red_clasificacion,0.0,en rango,0,20,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,red_evento,-5.6071,en rango,0,20,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,red_evento_sin_muneca,-12.2026,en rango,0,20,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,red_evento_rodilla,-63.5984,en rango,0,20,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,lineal_evento,53.9692,en rango,0,1,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,meseta_6_calibrada,54.2024,en rango,0,1,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,pelvis_calibrada,,,0,1,
+T5-02,P2,Sin flexionar las piernas,Dudoso,,,constante_evento,132.2222,temprana,1,1,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,regla_pico,99.9,en rango,,,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,regla_meseta_6,-566.6,tardia,,,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,regla_pelvis,,,,,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,intervalo_visual,,,,,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,bosque,,,0,20,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,red_clasificacion,0.0,en rango,0,20,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,red_evento,-56.8784,en rango,0,20,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,red_evento_sin_muneca,-62.8512,en rango,0,20,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,red_evento_rodilla,-126.6453,tardia,0,20,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,lineal_evento,10.6193,en rango,0,1,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,meseta_6_calibrada,-526.7296,tardia,0,1,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,pelvis_calibrada,,,0,1,
+T5-03,P2,Sin flexionar las piernas,Dudoso,,,constante_evento,132.2222,temprana,1,1,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,regla_pico,133.3,temprana,,,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,regla_meseta_6,0.0,en rango,,,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,regla_pelvis,,,,,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,intervalo_visual,,,,,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,bosque,,,0,20,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,red_clasificacion,0.0,en rango,0,20,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,red_evento,-38.6574,en rango,0,20,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,red_evento_sin_muneca,-18.8314,en rango,0,20,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,red_evento_rodilla,-79.6453,en rango,0,20,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,lineal_evento,23.6604,en rango,0,1,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,meseta_6_calibrada,54.2024,en rango,0,1,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,pelvis_calibrada,,,0,1,
+T5-04,P2,Sin flexionar las piernas,Dudoso,,,constante_evento,132.2222,temprana,1,1,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,regla_pico,,,,,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,regla_meseta_6,,,,,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,regla_pelvis,50.0,en rango,,,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,intervalo_visual,,,,,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,bosque,,,0,20,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,red_clasificacion,0.0,en rango,0,20,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,red_evento,-51.2677,en rango,0,20,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,red_evento_sin_muneca,-45.0905,en rango,0,20,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,red_evento_rodilla,-128.9724,tardia,0,20,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,lineal_evento,16.5514,en rango,0,1,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,meseta_6_calibrada,,,0,1,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,pelvis_calibrada,148.5741,temprana,1,1,
+T5-05,P2,Sin flexionar las piernas,Dudoso,,,constante_evento,132.2222,temprana,1,1,
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,regla_pico,166.7,temprana,,,0.0333
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,regla_meseta_6,66.7,en rango,,,16.6333
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,regla_pelvis,0.0,en rango,,,116.6667
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,intervalo_visual,166.6667,temprana,,,0.0
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,bosque,,en rango,0,20,
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,red_clasificacion,0.0,en rango,0,20,
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,red_evento,143.0781,temprana,20,20,0.0
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,red_evento_sin_muneca,108.0811,temprana,16,20,8.5855
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,red_evento_rodilla,123.3846,temprana,20,20,0.0
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,lineal_evento,158.2846,temprana,1,1,0.0
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,meseta_6_calibrada,122.5896,temprana,1,1,0.0
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,pelvis_calibrada,103.9902,temprana,1,1,12.6765
+T5-06,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,166.6667,constante_evento,132.2222,temprana,1,1,0.0
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,regla_pico,116.6,temprana,,,0.0667
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,regla_meseta_6,50.0,en rango,,,66.6667
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,regla_pelvis,16.6,en rango,,,133.4
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,intervalo_visual,200.0,temprana,,,0.0
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,bosque,,en rango,0,20,
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,red_clasificacion,0.0,en rango,0,20,
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,red_evento,145.467,temprana,20,20,4.533
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,red_evento_sin_muneca,113.6831,temprana,19,20,36.3169
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,red_evento_rodilla,104.5412,temprana,15,20,45.4588
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,lineal_evento,154.0078,temprana,1,1,0.0
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,meseta_6_calibrada,105.4672,temprana,1,1,44.5328
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,pelvis_calibrada,118.7921,temprana,1,1,31.2079
+T5-07,P2,"Sin cargar el tiro, sin latigazo",Dudoso,,200.0,constante_evento,132.2222,temprana,1,1,17.7778
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,regla_pico,100.0,en rango,,,66.6667
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,regla_meseta_6,33.4,en rango,,,133.2667
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,regla_pelvis,33.4,en rango,,,99.9333
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,intervalo_visual,191.6667,temprana,,,0.0
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,bosque,,en rango,0,20,
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,red_clasificacion,0.0,en rango,0,20,
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,red_evento,151.9102,temprana,20,20,0.0
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,red_evento_sin_muneca,140.001,temprana,20,20,0.0
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,red_evento_rodilla,117.7993,temprana,18,20,15.534
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,lineal_evento,157.6056,temprana,1,1,0.0
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,meseta_6_calibrada,88.4473,en rango,0,1,44.8861
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,pelvis_calibrada,133.7723,temprana,1,1,0.0
+T5-08,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,191.6667,constante_evento,132.2222,temprana,1,1,1.1111
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,regla_pico,149.95,temprana,,,0.05
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,regla_meseta_6,83.35,en rango,,,66.65
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,regla_pelvis,50.05,en rango,,,83.2833
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,intervalo_visual,183.3333,temprana,,,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,bosque,,en rango,0,20,
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,red_clasificacion,0.0,en rango,0,20,
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,red_evento,164.884,temprana,20,20,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,red_evento_sin_muneca,165.3113,temprana,20,20,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,red_evento_rodilla,143.0446,temprana,20,20,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,lineal_evento,180.2825,temprana,1,1,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,meseta_6_calibrada,139.6607,temprana,1,1,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,pelvis_calibrada,148.6187,temprana,1,1,0.0
+T5-09,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,183.3333,constante_evento,132.2222,temprana,1,1,1.1111
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,regla_pico,149.95,temprana,,,50.05
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,regla_meseta_6,83.35,en rango,,,116.65
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,regla_pelvis,50.05,en rango,,,133.2833
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,intervalo_visual,241.6667,temprana,,,0.0
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,bosque,,en rango,0,20,
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,red_clasificacion,0.0,en rango,0,20,
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,red_evento,151.6479,temprana,20,20,31.6854
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,red_evento_sin_muneca,158.1293,temprana,20,20,25.204
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,red_evento_rodilla,112.3841,temprana,16,20,70.9492
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,lineal_evento,146.4481,temprana,1,1,36.8852
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,meseta_6_calibrada,139.6607,temprana,1,1,43.6726
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,pelvis_calibrada,148.6187,temprana,1,1,34.7146
+T5-10,P2,"Sin cargar el tiro, sin latigazo",Temprana confirmada,temprana,241.6667,constante_evento,132.2222,temprana,1,1,51.1111

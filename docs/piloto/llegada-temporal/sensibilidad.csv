@@ -1,0 +1,601 @@
+tiro,tirador,clase,metodo,aviso_-2,aviso_-1,aviso_+0,aviso_+1,aviso_+2,cambia_1,cambia_2
+T3-01,P3,habitual,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T3-01,P3,habitual,regla_meseta_6,temprana,temprana,temprana,en rango,en rango,1,1
+T3-01,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,bosque,temprana,temprana,temprana,temprana,temprana,0,0
+T3-01,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-01,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-01,P3,habitual,pelvis_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T3-01,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-02,P3,habitual,regla_pico,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T3-02,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-02,P3,habitual,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T3-02,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T3-02,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-03,P3,habitual,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T3-03,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,bosque,temprana,temprana,temprana,temprana,en rango,0,1
+T3-03,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T3-03,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-03,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-03,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-03,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-04,P3,habitual,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T3-04,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-04,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-04,P3,habitual,bosque,temprana,en rango,en rango,en rango,en rango,0,1
+T3-04,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-04,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-04,P3,habitual,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T3-04,P3,habitual,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T3-04,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-04,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T3-04,P3,habitual,pelvis_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T3-04,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-05,P3,habitual,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T3-05,P3,habitual,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T3-05,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T3-05,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-05,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-05,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T3-05,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-06,P3,habitual,regla_pico,temprana,en rango,en rango,en rango,en rango,0,1
+T3-06,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,bosque,temprana,temprana,en rango,en rango,en rango,1,1
+T3-06,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-06,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T3-06,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T3-06,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-07,P3,habitual,regla_pico,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T3-07,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T3-07,P3,habitual,red_evento_rodilla,temprana,en rango,en rango,en rango,en rango,0,1
+T3-07,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-07,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T3-07,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T3-07,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-08,P3,habitual,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T3-08,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T3-08,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-08,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-08,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T3-08,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-09,P3,habitual,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T3-09,P3,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T3-09,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-09,P3,habitual,bosque,temprana,temprana,en rango,en rango,en rango,1,1
+T3-09,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-09,P3,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-09,P3,habitual,red_evento_sin_muneca,temprana,temprana,en rango,en rango,en rango,1,1
+T3-09,P3,habitual,red_evento_rodilla,temprana,temprana,en rango,en rango,en rango,1,1
+T3-09,P3,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T3-09,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-09,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T3-09,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T3-10,P3,habitual,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T3-10,P3,habitual,regla_meseta_6,temprana,temprana,temprana,temprana,en rango,0,1
+T3-10,P3,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T3-10,P3,habitual,bosque,temprana,temprana,temprana,temprana,temprana,0,0
+T3-10,P3,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T3-10,P3,habitual,red_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T3-10,P3,habitual,red_evento_sin_muneca,temprana,temprana,temprana,en rango,en rango,1,1
+T3-10,P3,habitual,red_evento_rodilla,temprana,temprana,temprana,en rango,en rango,1,1
+T3-10,P3,habitual,lineal_evento,temprana,en rango,en rango,en rango,en rango,0,1
+T3-10,P3,habitual,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-10,P3,habitual,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T3-10,P3,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-01,P3,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T6-01,P3,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,regla_pelvis,tardia,tardia,tardia,tardia,tardia,0,0
+T6-01,P3,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-01,P3,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-02,P3,tardia,regla_pico,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,regla_pelvis,tardia,tardia,tardia,tardia,tardia,0,0
+T6-02,P3,tardia,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-02,P3,tardia,pelvis_calibrada,tardia,tardia,tardia,tardia,tardia,0,0
+T6-02,P3,tardia,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-03,P3,,regla_pico,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,regla_pelvis,en rango,en rango,en rango,tardia,tardia,1,1
+T6-03,P3,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-03,P3,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-04,P3,,regla_pico,temprana,temprana,en rango,en rango,en rango,1,1
+T6-04,P3,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T6-04,P3,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-04,P3,,meseta_6_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T6-04,P3,,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T6-04,P3,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-05,P3,,regla_pico,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,regla_meseta_6,en rango,en rango,en rango,en rango,tardia,0,1
+T6-05,P3,,regla_pelvis,en rango,en rango,tardia,tardia,tardia,1,1
+T6-05,P3,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T6-05,P3,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,regla_pico,,temprana,temprana,temprana,temprana,0,1
+T6-06,P3,temprana,regla_meseta_6,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,regla_pelvis,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,bosque,,temprana,temprana,temprana,temprana,0,1
+T6-06,P3,temprana,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-06,P3,temprana,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,regla_meseta_6,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,regla_pelvis,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,bosque,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-07,P3,temprana,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,regla_meseta_6,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,regla_pelvis,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,bosque,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-08,P3,temprana,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,regla_pico,,,,temprana,temprana,1,1
+T6-09,P3,temprana,regla_meseta_6,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,regla_pelvis,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,bosque,,,,temprana,temprana,1,1
+T6-09,P3,temprana,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-09,P3,temprana,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,regla_meseta_6,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,regla_pelvis,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,bosque,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,meseta_6_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T6-10,P3,temprana,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-01,P1,habitual,regla_pico,temprana,en rango,en rango,en rango,en rango,0,1
+T1-01,P1,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T1-01,P1,habitual,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T1-01,P1,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-02,P1,habitual,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T1-02,P1,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,lineal_evento,temprana,en rango,en rango,en rango,en rango,0,1
+T1-02,P1,habitual,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T1-02,P1,habitual,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T1-02,P1,habitual,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-03,P1,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T1-03,P1,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-03,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-03,P1,,bosque,temprana,en rango,en rango,en rango,en rango,0,1
+T1-03,P1,,red_clasificacion,temprana,temprana,temprana,en rango,en rango,1,1
+T1-03,P1,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T1-03,P1,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T1-03,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T1-03,P1,,lineal_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T1-03,P1,,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T1-03,P1,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T1-03,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-04,P1,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T1-04,P1,,regla_meseta_6,temprana,temprana,en rango,en rango,en rango,1,1
+T1-04,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-04,P1,,bosque,temprana,en rango,en rango,en rango,en rango,0,1
+T1-04,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-04,P1,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T1-04,P1,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T1-04,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T1-04,P1,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-04,P1,,meseta_6_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T1-04,P1,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T1-04,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T1-05,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-05,P1,,bosque,temprana,temprana,en rango,en rango,en rango,1,1
+T1-05,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T1-05,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-05,P1,,meseta_6_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T1-05,P1,,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T1-05,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T1-06,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-06,P1,,bosque,temprana,temprana,temprana,en rango,en rango,1,1
+T1-06,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-06,P1,,meseta_6_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T1-06,P1,,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T1-06,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-07,P1,,regla_pico,temprana,temprana,temprana,temprana,en rango,0,1
+T1-07,P1,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-07,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-07,P1,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T1-07,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-07,P1,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T1-07,P1,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T1-07,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T1-07,P1,,lineal_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T1-07,P1,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T1-07,P1,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T1-07,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-08,P1,,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T1-08,P1,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-08,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-08,P1,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T1-08,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-08,P1,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-08,P1,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T1-08,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T1-08,P1,,lineal_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T1-08,P1,,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T1-08,P1,,pelvis_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T1-08,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-09,P1,,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T1-09,P1,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-09,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-09,P1,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T1-09,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-09,P1,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-09,P1,,red_evento_sin_muneca,temprana,temprana,en rango,en rango,en rango,1,1
+T1-09,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T1-09,P1,,lineal_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T1-09,P1,,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T1-09,P1,,pelvis_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T1-09,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-10,P1,,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T1-10,P1,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T1-10,P1,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T1-10,P1,,bosque,temprana,en rango,en rango,en rango,en rango,0,1
+T1-10,P1,,red_clasificacion,temprana,temprana,temprana,temprana,temprana,0,0
+T1-10,P1,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-10,P1,,red_evento_sin_muneca,temprana,temprana,temprana,en rango,en rango,1,1
+T1-10,P1,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T1-10,P1,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T1-10,P1,,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T1-10,P1,,pelvis_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T1-10,P1,,constante_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T2-01,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-01,P2,,regla_meseta_6,temprana,temprana,en rango,en rango,en rango,1,1
+T2-01,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,red_evento_rodilla,temprana,temprana,en rango,en rango,en rango,1,1
+T2-01,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,meseta_6_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T2-01,P2,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-01,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T2-02,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,red_evento,temprana,en rango,en rango,en rango,en rango,0,1
+T2-02,P2,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-02,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-03,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,red_evento,temprana,temprana,en rango,en rango,en rango,1,1
+T2-03,P2,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T2-03,P2,,red_evento_rodilla,temprana,en rango,en rango,en rango,en rango,0,1
+T2-03,P2,,lineal_evento,temprana,temprana,en rango,en rango,en rango,1,1
+T2-03,P2,,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T2-03,P2,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-03,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,regla_pico,temprana,temprana,temprana,temprana,en rango,0,1
+T2-04,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,red_evento,temprana,en rango,en rango,en rango,en rango,0,1
+T2-04,P2,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T2-04,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-04,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-05,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-05,P2,,regla_meseta_6,temprana,temprana,en rango,en rango,en rango,1,1
+T2-05,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-05,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-05,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-05,P2,,red_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T2-05,P2,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T2-05,P2,,red_evento_rodilla,temprana,temprana,temprana,en rango,en rango,1,1
+T2-05,P2,,lineal_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T2-05,P2,,meseta_6_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T2-05,P2,,pelvis_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T2-05,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,regla_pico,temprana,temprana,temprana,temprana,en rango,0,1
+T2-06,P2,habitual,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,red_evento,temprana,temprana,en rango,en rango,en rango,1,1
+T2-06,P2,habitual,red_evento_sin_muneca,temprana,temprana,en rango,en rango,en rango,1,1
+T2-06,P2,habitual,red_evento_rodilla,temprana,temprana,en rango,en rango,en rango,1,1
+T2-06,P2,habitual,lineal_evento,temprana,temprana,en rango,en rango,en rango,1,1
+T2-06,P2,habitual,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T2-06,P2,habitual,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T2-06,P2,habitual,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-07,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-07,P2,,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T2-07,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-07,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-07,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-07,P2,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T2-07,P2,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T2-07,P2,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T2-07,P2,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T2-07,P2,,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T2-07,P2,,pelvis_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T2-07,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-08,P2,,regla_pico,,,,temprana,temprana,1,1
+T2-08,P2,,regla_meseta_6,temprana,temprana,temprana,en rango,en rango,1,1
+T2-08,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-08,P2,,bosque,,,,en rango,en rango,1,1
+T2-08,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-08,P2,,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T2-08,P2,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T2-08,P2,,red_evento_rodilla,temprana,temprana,temprana,temprana,temprana,0,0
+T2-08,P2,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T2-08,P2,,meseta_6_calibrada,temprana,temprana,temprana,temprana,en rango,0,1
+T2-08,P2,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T2-08,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-09,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-09,P2,,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T2-09,P2,,regla_pelvis,temprana,en rango,en rango,en rango,en rango,0,1
+T2-09,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-09,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-09,P2,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T2-09,P2,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T2-09,P2,,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T2-09,P2,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T2-09,P2,,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T2-09,P2,,pelvis_calibrada,temprana,temprana,temprana,temprana,temprana,0,0
+T2-09,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T2-10,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T2-10,P2,,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T2-10,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T2-10,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T2-10,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T2-10,P2,,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T2-10,P2,,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T2-10,P2,,red_evento_rodilla,temprana,temprana,temprana,en rango,en rango,1,1
+T2-10,P2,,lineal_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T2-10,P2,,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T2-10,P2,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T2-10,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,regla_pico,temprana,en rango,en rango,en rango,en rango,0,1
+T5-01,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,regla_pelvis,,,,,,0,0
+T5-01,P2,,bosque,,,,,,0,0
+T5-01,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-01,P2,,pelvis_calibrada,,,,,,0,0
+T5-01,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,regla_pico,temprana,temprana,en rango,en rango,en rango,1,1
+T5-02,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,regla_pelvis,,,,,,0,0
+T5-02,P2,,bosque,,,,,,0,0
+T5-02,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-02,P2,,pelvis_calibrada,,,,,,0,0
+T5-02,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-03,P2,,regla_pico,temprana,temprana,en rango,en rango,en rango,1,1
+T5-03,P2,,regla_meseta_6,tardia,tardia,tardia,tardia,tardia,0,0
+T5-03,P2,,regla_pelvis,,,,,,0,0
+T5-03,P2,,bosque,,,,,,0,0
+T5-03,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-03,P2,,red_evento,tardia,tardia,tardia,tardia,tardia,0,0
+T5-03,P2,,red_evento_sin_muneca,tardia,tardia,tardia,tardia,tardia,0,0
+T5-03,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T5-03,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-03,P2,,meseta_6_calibrada,tardia,tardia,tardia,tardia,tardia,0,0
+T5-03,P2,,pelvis_calibrada,,,,,,0,0
+T5-03,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,regla_pico,temprana,temprana,temprana,temprana,en rango,0,1
+T5-04,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,regla_pelvis,,,,,,0,0
+T5-04,P2,,bosque,,,,,,0,0
+T5-04,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,red_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,red_evento_sin_muneca,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-04,P2,,pelvis_calibrada,,,,,,0,0
+T5-04,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-05,P2,,regla_pico,,,,,,0,0
+T5-05,P2,,regla_meseta_6,,,,,,0,0
+T5-05,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-05,P2,,bosque,,,,,,0,0
+T5-05,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-05,P2,,red_evento,tardia,tardia,tardia,tardia,tardia,0,0
+T5-05,P2,,red_evento_sin_muneca,tardia,tardia,tardia,en rango,en rango,1,1
+T5-05,P2,,red_evento_rodilla,en rango,en rango,en rango,en rango,en rango,0,0
+T5-05,P2,,lineal_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-05,P2,,meseta_6_calibrada,,,,,,0,0
+T5-05,P2,,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T5-05,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T5-06,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,red_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T5-06,P2,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T5-06,P2,,red_evento_rodilla,temprana,temprana,en rango,en rango,en rango,1,1
+T5-06,P2,,lineal_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T5-06,P2,,meseta_6_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T5-06,P2,,pelvis_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-06,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,regla_pico,temprana,temprana,temprana,en rango,en rango,1,1
+T5-07,P2,,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,red_evento,temprana,temprana,en rango,en rango,en rango,1,1
+T5-07,P2,,red_evento_sin_muneca,temprana,en rango,en rango,en rango,en rango,0,1
+T5-07,P2,,red_evento_rodilla,temprana,en rango,en rango,en rango,en rango,0,1
+T5-07,P2,,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T5-07,P2,,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-07,P2,,pelvis_calibrada,temprana,en rango,en rango,en rango,en rango,0,1
+T5-07,P2,,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,regla_pico,temprana,temprana,en rango,en rango,en rango,1,1
+T5-08,P2,temprana,regla_meseta_6,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,red_evento,temprana,temprana,temprana,en rango,en rango,1,1
+T5-08,P2,temprana,red_evento_sin_muneca,temprana,temprana,temprana,en rango,en rango,1,1
+T5-08,P2,temprana,red_evento_rodilla,temprana,temprana,en rango,en rango,en rango,1,1
+T5-08,P2,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T5-08,P2,temprana,meseta_6_calibrada,en rango,en rango,en rango,en rango,en rango,0,0
+T5-08,P2,temprana,pelvis_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T5-08,P2,temprana,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-09,P2,temprana,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T5-09,P2,temprana,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T5-09,P2,temprana,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-09,P2,temprana,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T5-09,P2,temprana,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-09,P2,temprana,red_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T5-09,P2,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,temprana,0,0
+T5-09,P2,temprana,red_evento_rodilla,temprana,temprana,temprana,temprana,en rango,0,1
+T5-09,P2,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T5-09,P2,temprana,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T5-09,P2,temprana,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T5-09,P2,temprana,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0
+T5-10,P2,temprana,regla_pico,temprana,temprana,temprana,temprana,temprana,0,0
+T5-10,P2,temprana,regla_meseta_6,temprana,en rango,en rango,en rango,en rango,0,1
+T5-10,P2,temprana,regla_pelvis,en rango,en rango,en rango,en rango,en rango,0,0
+T5-10,P2,temprana,bosque,en rango,en rango,en rango,en rango,en rango,0,0
+T5-10,P2,temprana,red_clasificacion,en rango,en rango,en rango,en rango,en rango,0,0
+T5-10,P2,temprana,red_evento,temprana,temprana,temprana,temprana,en rango,0,1
+T5-10,P2,temprana,red_evento_sin_muneca,temprana,temprana,temprana,temprana,en rango,0,1
+T5-10,P2,temprana,red_evento_rodilla,temprana,temprana,temprana,en rango,en rango,1,1
+T5-10,P2,temprana,lineal_evento,temprana,temprana,temprana,temprana,temprana,0,0
+T5-10,P2,temprana,meseta_6_calibrada,temprana,temprana,en rango,en rango,en rango,1,1
+T5-10,P2,temprana,pelvis_calibrada,temprana,temprana,temprana,en rango,en rango,1,1
+T5-10,P2,temprana,constante_evento,en rango,en rango,en rango,en rango,en rango,0,0

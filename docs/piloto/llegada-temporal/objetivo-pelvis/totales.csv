@@ -1,0 +1,14 @@
+metodo,tempranas_avisadas,tempranas,tempranas_p2,falsos_avisos_habituales,falsos_avisos_p3,habituales,tardia_avisada,abstenciones,exactitud_balanceada,confirmados_que_cambian_1,confirmados_que_cambian_2
+regla_pico,6,8,2,9,7,13,0,1,0.53,5,9
+regla_meseta_6,5,8,0,2,2,13,0,0,0.74,1,5
+regla_pelvis,5,8,0,0,0,13,1,0,0.81,0,0
+intervalo_visual,8,8,3,7,7,13,0,0,0.73,,
+bosque,4,8,0,7,7,13,0,1,0.48,7,10
+red_clasificacion,5,8,0,0,0,13,0,0,0.81,0,0
+red_evento,8,8,3,1,0,13,0,0,0.96,1,4
+red_evento_sin_muneca,8,8,3,2,1,13,0,0,0.92,1,9
+red_evento_rodilla,8,8,3,2,1,13,0,0,0.92,1,6
+lineal_evento,8,8,3,2,1,13,0,0,0.92,7,11
+meseta_6_calibrada,7,8,2,13,10,13,0,0,0.44,3,4
+pelvis_calibrada,8,8,3,13,10,13,0,0,0.5,4,6
+constante_evento,8,8,3,13,10,13,0,0,0.5,,

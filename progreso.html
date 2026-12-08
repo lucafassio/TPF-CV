@@ -207,7 +207,8 @@
         <p>25 avances registrados para el demo</p>
       </div>
       <div class="status-text">
-        <p><b>Después de la defensa, 4 decisiones registradas.</b> RF-DETR ya se puede activar en el demo con placa NVIDIA. En el flujo web quedó a un cuadro o menos de la marca visual en seis de siete tomas. Si la pelota queda oculta, el demo puede estimar la suelta a partir del brazo. Cuando tampoco encuentra una señal de suelta, muestra un mensaje y no da devoluciones. <a href="docs/piloto/rfdetr-demo/README.md">Ver los resultados por tiro</a>.</p>
+        <p><b>Después de la defensa, 5 decisiones registradas.</b> RF-DETR ya se puede activar en el demo con placa NVIDIA. En el flujo web quedó a un cuadro o menos de la marca visual en seis de siete tomas. Si la pelota queda oculta, el demo puede estimar la suelta a partir del brazo. Cuando tampoco encuentra una señal de suelta, muestra un mensaje y no da devoluciones. <a href="docs/piloto/rfdetr-demo/README.md">Ver los resultados por tiro</a>.</p>
+        <p><b>Una cámara de perfil alcanzó para medir la subida de la pelvis en los cuatro tiros de prueba.</b> La vista adicional permitió ver dos codos tapados desde atrás. El ángulo cambió al correr un cuadro y todavía falta una referencia independiente para dar una corrección nueva. <a href="https://github.com/lucafassio/TPF-CV/issues/90#issuecomment-7507698120">Ver la comparación por tiro</a>.</p>
         <p><b>Revisamos 20 tiros de perfil para comparar cuándo se suelta la pelota.</b> En cinco tiros la pelota salió claramente antes de terminar de estirar la rodilla y en uno, después. Los diez tiros habituales del mismo tirador sirvieron de referencia. La única suelta tardía confirmada se usará para ajustar la regla. Los tiros guardados para probarla incluyen habituales y tempranos. <a href="docs/piloto/coordinacion-visual/README.md">Ver los resultados por tiro</a>.</p>
         <p><b>El informe y el demo web muestran los 19 chequeos.</b> Se guardaron cinco imágenes de respaldo. Los ejemplos de perfil muestran poca flexión de rodilla y el ejemplo desde atrás marca codo abierto. La apertura de pies explica por qué queda sin veredicto. <a href="docs/piloto/evaluacion-19.md">Ver los resultados y los ejemplos</a>.</p>
         <p><b>La presentación incluye resultados de los 61 tiros.</b> La evaluación reúne tres avisos por tiro y la auditoría de la suelta automática. <a href="docs/presentacion/index.html">Abrir la presentación</a> · <a href="docs/piloto/estabilidad-demo/README.md">Ver las pruebas por tiro</a>.</p>
@@ -246,7 +247,7 @@
     <div class="section-head">
       <h2 id="ruta">La ruta</h2>
       <p>El alcance del primer demo de perfil está completo. El arranque de rodilla, tronco y brazo se puede activar para probarlo. Desde atrás se pueden revisar el codo abierto, la alineación del antebrazo y la dirección final del brazo. La apertura anticipada de la muñeca y los avisos de dedos desde atrás siguen pendientes. La prueba de profundidad quedó documentada y la validación de los ángulos del cuerpo se pospuso.</p>
-      <p>La opción de RF-DETR ya se verificó en el demo web. La subida de la pelota sirve de referencia al medir el arranque de perfil si se ve desde el principio. Desde atrás quedó tapada en las cuatro tomas. El aviso del demo sigue usando el movimiento del cuerpo. Ya revisamos en video cuándo se suelta la pelota en relación con la rodilla. Queda probar una regla con las marcas y los videos disponibles. También falta comprobar qué medidas se sostienen en 3D y comparar la consistencia entre tiros de un mismo tirador.</p>
+      <p>La opción de RF-DETR ya se verificó en el demo web. La subida de la pelota sirve de referencia al medir el arranque de perfil si se ve desde el principio. Desde atrás quedó tapada en las cuatro tomas. El aviso del demo sigue usando el movimiento del cuerpo. Ya revisamos en video cuándo se suelta la pelota en relación con la rodilla. Queda probar una regla con las marcas y los videos disponibles. La prueba con varias cámaras dejó una forma de revisar codos tapados. También falta comparar la consistencia entre tiros de un mismo tirador.</p>
     </div>
     <div class="route">
       <div class="stage is-done">
@@ -311,6 +312,7 @@
         <div class="ticket"><a href="https://github.com/lucafassio/TPF-CV/issues/62">Medir la coordinación al arrancar el tiro</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/arranque-pelota/README.md">Probar la subida de la pelota como referencia del arranque</a></div>
         <div class="ticket"><span class="chip done">Hecho</span><a href="docs/piloto/coordinacion-visual/README.md">Revisar en video los tiros de coordinación</a></div>
+        <div class="ticket"><span class="chip done">Hecho</span><a href="https://github.com/lucafassio/TPF-CV/issues/90#issuecomment-7507698120">Comparar qué se puede medir con varias cámaras</a></div>
         <div class="ticket">Informe (8 paginas, IEEE) y poster A0/A1</div>
       </div>
     </div>

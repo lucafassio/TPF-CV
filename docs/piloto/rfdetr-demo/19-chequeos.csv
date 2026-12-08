@@ -1,0 +1,134 @@
+toma,vista_fisica,chequeo,vista_requerida,aplica_en_vista_fisica,habitual_valor,habitual_estado,habitual_direccion,habitual_abstencion,habitual_detalle,rfdetr_valor,rfdetr_estado,rfdetr_direccion,rfdetr_abstencion,rfdetr_detalle,manual_valor,manual_estado,manual_direccion,manual_abstencion,manual_detalle,habitual_coincide,rfdetr_coincide,cambio
+T1-07-perfil,perfil,rodilla,perfil,True,112.91877996832112,ok,,False,Dentro del rango,112.91877996832112,ok,,False,Dentro del rango,112.91877996832112,ok,,False,Dentro del rango,True,True,False
+T1-07-perfil,perfil,muneca,perfil,True,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,True,True,False
+T1-07-perfil,perfil,codo-armado,perfil,True,68.1,ok,,False,Dentro del rango,68.1,ok,,False,Dentro del rango,68.1,ok,,False,Dentro del rango,True,True,False
+T1-07-perfil,perfil,codo-estirado,perfil,True,166.7,ok,,False,Dentro del rango,166.7,ok,,False,Dentro del rango,166.7,ok,,False,Dentro del rango,True,True,False
+T1-07-perfil,perfil,hombro-90,perfil,True,107.0,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,107.0,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,107.0,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,True,True,False
+T1-07-perfil,perfil,brazo-final,perfil,True,56.3,ok,,False,Dentro del rango,56.3,ok,,False,Dentro del rango,56.3,ok,,False,Dentro del rango,True,True,False
+T1-07-perfil,perfil,arranque-coordinado,perfil,True,164.17945543207856,prueba,,False,Hasta 200 ms. Cambia con la cadencia | Rodilla 2.051 s  |  Tronco 2.059 s  |  Brazo 1.895 s,165.8850882492371,prueba,,False,Hasta 200 ms. Cambia con la cadencia | Rodilla 2.046 s  |  Tronco 2.059 s  |  Brazo 1.893 s,165.8850882492371,prueba,,False,Hasta 200 ms. Cambia con la cadencia | Rodilla 2.046 s  |  Tronco 2.059 s  |  Brazo 1.893 s,True,True,False
+T1-07-perfil,perfil,llegada-coordinada,perfil,True,100.02080389492151,corregir,La rodilla termina de extenderse después de soltar,False,La rodilla termina de extenderse después de soltar,100.02080389492151,corregir,La rodilla termina de extenderse después de soltar,False,La rodilla termina de extenderse después de soltar,100.02080389492151,corregir,La rodilla termina de extenderse después de soltar,False,La rodilla termina de extenderse después de soltar,True,True,False
+T1-07-perfil,perfil,liberacion-frente,perfil,True,11.252866490164473,ok,,False,La muñeca supera la frente estimada,10.256948722963623,ok,,False,La muñeca supera la frente estimada,10.256948722963623,ok,,False,La muñeca supera la frente estimada,True,True,False
+T1-07-perfil,perfil,tronco-quebrado,perfil,True,1.2,ok,,False,Dentro del rango | Cuadro 141 (2.350 s),1.0,ok,,False,Dentro del rango | Cuadro 140 (2.334 s),1.0,ok,,False,Dentro del rango | Cuadro 140 (2.334 s),True,True,False
+T1-07-perfil,perfil,cuerpo-inclinado,perfil,True,6.5,ok,,False,Dentro del rango | Cuadro 129 (2.150 s),6.7,ok,,False,Dentro del rango | Cuadro 130 (2.167 s),6.7,ok,,False,Dentro del rango | Cuadro 130 (2.167 s),True,True,False
+T1-07-perfil,perfil,pie-adelantado,perfil,True,11.7,corregir,Pie de tiro muy adelantado,False,Pie de tiro muy adelantado | Cuadro 119 (1.984 s),12.0,corregir,Pie de tiro muy adelantado,False,Pie de tiro muy adelantado | Cuadro 118 (1.967 s),12.0,corregir,Pie de tiro muy adelantado,False,Pie de tiro muy adelantado | Cuadro 118 (1.967 s),True,True,False
+T1-07-perfil,perfil,codo-cuerpo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,antebrazo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,brazo-aro,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,apertura-pies,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,dedos-separados,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,dedo-medio,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-perfil,perfil,mano-apoyo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,rodilla,perfil,True,101.05791262113232,ok,,False,Dentro del rango,101.05791262113232,ok,,False,Dentro del rango,101.05791262113232,ok,,False,Dentro del rango,True,True,False
+T3-07-perfil,perfil,muneca,perfil,True,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,True,True,False
+T3-07-perfil,perfil,codo-armado,perfil,True,56.3,ok,,False,Dentro del rango,56.3,ok,,False,Dentro del rango,56.3,ok,,False,Dentro del rango,True,True,False
+T3-07-perfil,perfil,codo-estirado,perfil,True,166.4,ok,,False,Dentro del rango,166.4,ok,,False,Dentro del rango,166.4,ok,,False,Dentro del rango,True,True,False
+T3-07-perfil,perfil,hombro-90,perfil,True,101.8,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,101.8,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,101.8,corregir,Bajá un poco el codo al arrancar,False,Bajá un poco el codo al arrancar,True,True,False
+T3-07-perfil,perfil,brazo-final,perfil,True,49.7,ok,,False,Dentro del rango,49.7,ok,,False,Dentro del rango,49.7,ok,,False,Dentro del rango,True,True,False
+T3-07-perfil,perfil,arranque-coordinado,perfil,True,291.69070676791995,prueba,,False,Sobre 200 ms | Rodilla 2.017 s  |  Tronco 1.892 s  |  Brazo 1.725 s,291.69070676791995,prueba,,False,Sobre 200 ms | Rodilla 2.017 s  |  Tronco 1.892 s  |  Brazo 1.725 s,291.69070676791995,prueba,,False,Sobre 200 ms | Rodilla 2.017 s  |  Tronco 1.892 s  |  Brazo 1.725 s,True,True,False
+T3-07-perfil,perfil,llegada-coordinada,perfil,True,99.97655534005423,ok,,False,La rodilla y la suelta llegan coordinadas,99.97655534005423,ok,,False,La rodilla y la suelta llegan coordinadas,99.97655534005423,ok,,False,La rodilla y la suelta llegan coordinadas,True,True,False
+T3-07-perfil,perfil,liberacion-frente,perfil,True,10.612194726578132,ok,,False,La muñeca supera la frente estimada,10.612194726578132,ok,,False,La muñeca supera la frente estimada,10.612194726578132,ok,,False,La muñeca supera la frente estimada,True,True,False
+T3-07-perfil,perfil,tronco-quebrado,perfil,True,-5.2,corregir,Tronco hacia atras,False,Tronco hacia atras | Cuadro 142 (2.366 s),-5.2,corregir,Tronco hacia atras,False,Tronco hacia atras | Cuadro 142 (2.366 s),-5.2,corregir,Tronco hacia atras,False,Tronco hacia atras | Cuadro 142 (2.366 s),True,True,False
+T3-07-perfil,perfil,cuerpo-inclinado,perfil,True,7.4,ok,,False,Dentro del rango | Cuadro 104 (1.733 s),7.4,ok,,False,Dentro del rango | Cuadro 104 (1.733 s),7.4,ok,,False,Dentro del rango | Cuadro 104 (1.733 s),True,True,False
+T3-07-perfil,perfil,pie-adelantado,perfil,True,6.3,ok,,False,Dentro del rango | Cuadro 116 (1.933 s),6.3,ok,,False,Dentro del rango | Cuadro 116 (1.933 s),6.3,ok,,False,Dentro del rango | Cuadro 116 (1.933 s),True,True,False
+T3-07-perfil,perfil,codo-cuerpo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,antebrazo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,brazo-aro,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,apertura-pies,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,dedos-separados,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,dedo-medio,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-perfil,perfil,mano-apoyo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,rodilla,perfil,True,111.43403575837723,ok,,False,Dentro del rango,111.43403575837723,ok,,False,Dentro del rango,111.43403575837723,ok,,False,Dentro del rango,True,True,False
+T5-08-perfil,perfil,muneca,perfil,True,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,,NA,,True,Faltan cuadros claros de la muñeca en la carga,True,True,False
+T5-08-perfil,perfil,codo-armado,perfil,True,62.8,ok,,False,Dentro del rango,62.8,ok,,False,Dentro del rango,62.8,ok,,False,Dentro del rango,True,True,False
+T5-08-perfil,perfil,codo-estirado,perfil,True,159.8,corregir,Brazo corto,False,Brazo corto,159.8,corregir,Brazo corto,False,Brazo corto,159.8,corregir,Brazo corto,False,Brazo corto,True,True,False
+T5-08-perfil,perfil,hombro-90,perfil,True,68.3,corregir,Subí un poco el codo al arrancar,False,Subí un poco el codo al arrancar,68.3,corregir,Subí un poco el codo al arrancar,False,Subí un poco el codo al arrancar,68.3,corregir,Subí un poco el codo al arrancar,False,Subí un poco el codo al arrancar,True,True,False
+T5-08-perfil,perfil,brazo-final,perfil,True,43.4,corregir,Terminá con el brazo un poco más alto,False,Terminá con el brazo un poco más alto,43.4,corregir,Terminá con el brazo un poco más alto,False,Terminá con el brazo un poco más alto,43.4,corregir,Terminá con el brazo un poco más alto,False,Terminá con el brazo un poco más alto,True,True,False
+T5-08-perfil,perfil,arranque-coordinado,perfil,True,63.190477779201615,prueba,,False,Hasta 200 ms | Rodilla 2.043 s  |  Tronco 2.009 s  |  Brazo 1.979 s,45.08551829340646,prueba,,False,Hasta 200 ms | Rodilla 2.025 s  |  Tronco 1.997 s  |  Brazo 1.980 s,45.08551829340646,prueba,,False,Hasta 200 ms | Rodilla 2.025 s  |  Tronco 1.997 s  |  Brazo 1.980 s,True,True,False
+T5-08-perfil,perfil,llegada-coordinada,perfil,True,133.30346068870736,corregir,La rodilla termina de extenderse después de soltar,False,La rodilla termina de extenderse después de soltar,99.97759551653074,ok,,False,La rodilla y la suelta llegan coordinadas,99.97759551653074,ok,,False,La rodilla y la suelta llegan coordinadas,False,True,True
+T5-08-perfil,perfil,liberacion-frente,perfil,True,-11.71512243840015,corregir,La muñeca no supera la frente estimada,False,La muñeca no supera la frente estimada,-0.1855410400223341,corregir,La muñeca no supera la frente estimada,False,La muñeca no supera la frente estimada,-0.1855410400223341,corregir,La muñeca no supera la frente estimada,False,La muñeca no supera la frente estimada,True,True,False
+T5-08-perfil,perfil,tronco-quebrado,perfil,True,4.9,ok,,False,Dentro del rango | Cuadro 140 (2.333 s),6.2,corregir,Tronco hacia adelante,False,Tronco hacia adelante | Cuadro 141 (2.349 s),6.2,corregir,Tronco hacia adelante,False,Tronco hacia adelante | Cuadro 141 (2.349 s),False,True,True
+T5-08-perfil,perfil,cuerpo-inclinado,perfil,True,12.6,corregir,Cuerpo hacia adelante,False,Cuerpo hacia adelante | Cuadro 132 (2.200 s),12.8,corregir,Cuerpo hacia adelante,False,Cuerpo hacia adelante | Cuadro 135 (2.249 s),12.8,corregir,Cuerpo hacia adelante,False,Cuerpo hacia adelante | Cuadro 135 (2.249 s),True,True,False
+T5-08-perfil,perfil,pie-adelantado,perfil,True,4.3,ok,,False,Dentro del rango | Cuadro 118 (1.966 s),4.3,ok,,False,Dentro del rango | Cuadro 119 (1.983 s),4.3,ok,,False,Dentro del rango | Cuadro 119 (1.983 s),True,True,False
+T5-08-perfil,perfil,codo-cuerpo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,antebrazo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,brazo-aro,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,apertura-pies,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,dedos-separados,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,dedo-medio,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-perfil,perfil,mano-apoyo,atras,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,rodilla,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,muneca,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,codo-armado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,codo-estirado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,hombro-90,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,brazo-final,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,arranque-coordinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,llegada-coordinada,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,liberacion-frente,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,tronco-quebrado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,cuerpo-inclinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,pie-adelantado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T1-07-atras,atras,codo-cuerpo,atras,True,,NA,,True,El ángulo cruza un límite cerca del inicio,,NA,,True,El ángulo cruza un límite cerca del inicio,,NA,,True,El ángulo cruza un límite cerca del inicio,True,True,False
+T1-07-atras,atras,antebrazo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T1-07-atras,atras,brazo-aro,atras,True,170.0,corregir,Brazo termina hacia afuera,False,Brazo termina hacia afuera,4.1,ok,,False,Dentro del rango,5.7,ok,,False,Dentro del rango,False,True,True
+T1-07-atras,atras,apertura-pies,atras,True,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,True,True,False
+T1-07-atras,atras,dedos-separados,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T1-07-atras,atras,dedo-medio,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T1-07-atras,atras,mano-apoyo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T3-07-atras,atras,rodilla,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,muneca,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,codo-armado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,codo-estirado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,hombro-90,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,brazo-final,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,arranque-coordinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,llegada-coordinada,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,liberacion-frente,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,tronco-quebrado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,cuerpo-inclinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,pie-adelantado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T3-07-atras,atras,codo-cuerpo,atras,True,,NA,,True,No se distingue el inicio del empuje,,NA,,True,El ángulo cruza un límite cerca del inicio,,NA,,True,El ángulo cruza un límite cerca del inicio,True,True,False
+T3-07-atras,atras,antebrazo,atras,True,,NA,,True,El codo no se distingue en el inicio del lanzamiento,,NA,,True,La muñeca se superpone a la cabeza,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T3-07-atras,atras,brazo-aro,atras,True,171.6,corregir,Brazo termina hacia afuera,False,Brazo termina hacia afuera,-8.1,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,-9.7,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,False,True,True
+T3-07-atras,atras,apertura-pies,atras,True,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,True,True,False
+T3-07-atras,atras,dedos-separados,atras,True,,NA,,True,Las puntas no se distinguen en los tres cuadros,,NA,,True,Las puntas no se distinguen en los tres cuadros,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T3-07-atras,atras,dedo-medio,atras,True,,NA,,True,La punta del medio o la pelota quedan ambiguas,,NA,,True,La punta del medio o la pelota quedan ambiguas,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T3-07-atras,atras,mano-apoyo,atras,True,,NA,,True,La palma de apoyo o la pelota quedan ambiguas,,NA,,True,La palma de apoyo o la pelota quedan ambiguas,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T5-08-atras,atras,rodilla,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,muneca,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,codo-armado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,codo-estirado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,hombro-90,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,brazo-final,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,arranque-coordinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,llegada-coordinada,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,liberacion-frente,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,tronco-quebrado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,cuerpo-inclinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,pie-adelantado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T5-08-atras,atras,codo-cuerpo,atras,True,11.5,corregir,Codo abierto,False,Codo abierto,11.5,corregir,Codo abierto,False,Codo abierto,11.5,corregir,Codo abierto,False,Codo abierto,True,True,False
+T5-08-atras,atras,antebrazo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T5-08-atras,atras,brazo-aro,atras,True,,NA,,True,La muñeca se superpone a la cabeza,-31.0,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,-31.0,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,False,True,True
+T5-08-atras,atras,apertura-pies,atras,True,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,True,True,False
+T5-08-atras,atras,dedos-separados,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T5-08-atras,atras,dedo-medio,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T5-08-atras,atras,mano-apoyo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T6-08-atras,atras,rodilla,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,muneca,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,codo-armado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,codo-estirado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,hombro-90,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,brazo-final,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,arranque-coordinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,llegada-coordinada,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,liberacion-frente,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,tronco-quebrado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,cuerpo-inclinado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,pie-adelantado,perfil,False,,sin-camara,,False,,,sin-camara,,False,,,sin-camara,,False,,True,True,False
+T6-08-atras,atras,codo-cuerpo,atras,True,,NA,,True,El ángulo cruza un límite cerca del inicio,,NA,,True,El ángulo cruza un límite cerca del inicio,,NA,,True,El ángulo cruza un límite cerca del inicio,True,True,False
+T6-08-atras,atras,antebrazo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T6-08-atras,atras,brazo-aro,atras,True,-15.0,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,-15.0,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,-15.0,corregir,Brazo termina hacia adentro,False,Brazo termina hacia adentro,True,True,False
+T6-08-atras,atras,apertura-pies,atras,True,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,,NA,,True,Falta una vista que permita verificar talón y punta de ambos pies,True,True,False
+T6-08-atras,atras,dedos-separados,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T6-08-atras,atras,dedo-medio,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False
+T6-08-atras,atras,mano-apoyo,atras,True,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,,NA,,True,No se distingue el inicio del lanzamiento,True,True,False

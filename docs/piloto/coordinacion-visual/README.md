@@ -41,7 +41,19 @@ Se volvieron a revisar las secuencias de perfil con el encuadre fijo, mirando po
 | T6-04 | −6 a −2 cuadros | −11 a −4 cuadros |
 | T6-05 | −1 a +3 cuadros | −5 a +1 cuadros |
 
-T6-01 es el candidato dudoso más cercano a una suelta tardía respecto de la rodilla. La extensión se vuelve gradual cerca de la suelta y el intervalo del fin de la subida de la pelvis atraviesa ese mismo momento. T6-03 y T6-05 también admiten una diferencia breve, con intervalos que incluyen la coincidencia. En T6-04 se ve que la rodilla y la pelvis siguen subiendo al soltar. En T6-02 la mano conserva la pelota después de que la rodilla y la pelvis se ven estables. «Confirmada» indica que el orden queda claro con estas marcas de video.
+T6-01 es el candidato dudoso más cercano a una suelta tardía respecto de la rodilla. La extensión se vuelve gradual cerca de la suelta y el intervalo del fin de la subida de la pelvis atraviesa ese mismo momento. T6-03 y T6-05 también admiten una diferencia breve, con intervalos que incluyen la coincidencia. En T6-04 se ve que la pierna sigue estirándose y la pelvis sigue subiendo al soltar. En T6-02 la mano conserva la pelota después de que la rodilla y la pelvis se ven estables. «Confirmada» indica que el orden queda claro con estas marcas de video.
+
+## Tiros para observar al probar la regla
+
+| Tiro | Qué conviene observar |
+| --- | --- |
+| T6-01 | Revisar primero. Ver si aparece una pausa antes de la suelta al medir el inicio de la meseta de rodilla y el fin de la subida de pelvis por separado. |
+| T6-02 | Usar como tardío confirmado de ajuste. Comparar el aviso con la marca aproximada y la visual para ver cuánto cambia al corregir la suelta. |
+| T6-03 | Usar como caso de borde. Ver si mover la suelta uno o dos cuadros cambia la dirección del aviso cerca del fin de la extensión de rodilla. |
+| T6-04 | Usar como control de un aviso discordante. La diferencia visual cae en el rango de los habituales de P3. Revisar cuánto aportan al aviso la marca de suelta y el pico estimado de extensión. |
+| T6-05 | Usar como otro caso de borde. Ver si el veredicto cambia al usar el fin de subida de pelvis y al mover la marca uno o dos cuadros. |
+
+La columna `motivo_revision_regla` del CSV permite ubicar estos tiros por separado. Los cuatro casos exploratorios sirven para informar estabilidad, cambios de dirección y abstenciones. El recuento de tardías confirmadas sigue usando la clasificación visual.
 
 ## Ajuste y reserva con los videos disponibles
 

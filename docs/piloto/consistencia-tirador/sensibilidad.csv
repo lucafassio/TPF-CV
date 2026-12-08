@@ -1,0 +1,36 @@
+fuente,cambio,medida,pares,total,p50_abs,p90_abs
+Propios,30 vs 60 fps,rodilla_deg,30,30,0.76,1.09
+Propios,30 vs 60 fps,codo_final_deg,30,30,2.63,5.12
+Propios,30 vs 60 fps,pico_ms,30,30,16.67,40.02
+Propios,30 vs 60 fps,meseta_ms,30,30,16.64,16.68
+Propios,30 vs 60 fps,pelvis_ms,30,30,16.66,33.32
+SPL,10 pies,rodilla_deg,583,583,0.3,0.62
+SPL,10 pies,codo_final_deg,583,583,0.13,0.35
+SPL,10 pies,pico_ms,516,583,0.0,0.0
+SPL,10 pies,meseta_ms,579,583,0.0,0.0
+SPL,10 pies,pelvis_ms,579,583,0.0,0.0
+SPL,25 pies,rodilla_deg,583,583,0.23,0.51
+SPL,25 pies,codo_final_deg,583,583,0.1,0.27
+SPL,25 pies,pico_ms,517,583,0.0,0.0
+SPL,25 pies,meseta_ms,579,583,0.0,0.0
+SPL,25 pies,pelvis_ms,580,583,0.0,0.0
+SPL,30 vs 60 fps,rodilla_deg,458,458,0.18,0.5
+SPL,30 vs 60 fps,codo_final_deg,458,458,0.89,1.45
+SPL,30 vs 60 fps,pico_ms,453,458,16.0,17.0
+SPL,30 vs 60 fps,meseta_ms,456,458,16.0,17.0
+SPL,30 vs 60 fps,pelvis_ms,458,458,0.0,17.0
+SPL,atrás,rodilla_deg,583,583,46.7,52.5
+SPL,atrás,codo_final_deg,583,583,7.64,14.38
+SPL,atrás,pico_ms,210,583,67.0,150.0
+SPL,atrás,meseta_ms,267,583,116.0,183.4
+SPL,atrás,pelvis_ms,579,583,0.0,0.0
+SPL,giro +15°,rodilla_deg,583,583,1.63,3.25
+SPL,giro +15°,codo_final_deg,583,583,1.34,3.18
+SPL,giro +15°,pico_ms,517,583,0.0,17.0
+SPL,giro +15°,meseta_ms,579,583,0.0,17.0
+SPL,giro +15°,pelvis_ms,580,583,0.0,0.0
+SPL,giro -15°,rodilla_deg,583,583,3.59,5.14
+SPL,giro -15°,codo_final_deg,583,583,1.43,3.23
+SPL,giro -15°,pico_ms,501,583,0.0,33.0
+SPL,giro -15°,meseta_ms,576,583,0.0,17.0
+SPL,giro -15°,pelvis_ms,579,583,0.0,0.0

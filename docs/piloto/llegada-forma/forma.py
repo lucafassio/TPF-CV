@@ -553,7 +553,7 @@ def graficar(filas, barajadas, destino):
         eje.scatter(posicion + azar.uniform(-0.15, 0.15, len(valores)), valores, color=color, s=28,
                     alpha=0.8, label=None)
     pelvis = next(float(f['exactitud_balanceada']) for f in filas if f['metodo'] == 'regla_pelvis')
-    eje.axhline(pelvis, color='black', lw=0.8, ls='--', label='Regla de pelvis (aviso vigente)')
+    eje.axhline(pelvis, color='black', lw=0.8, ls='--', label='Regla de pelvis sola')
     eje.set_xticks(range(len(familias)), [nombre for _, nombre, _ in familias])
     eje.set_ylabel('Exactitud balanceada con un tirador afuera')
     eje.set_ylim(0.3, 1.04)

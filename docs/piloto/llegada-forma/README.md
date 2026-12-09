@@ -1,6 +1,21 @@
 # Llegada coordinada: variables de forma con regla, bosque y mini red
 
-**Las variables de forma no mejoran a la curva: el ganador es la regresion lineal sobre la trayectoria de la prueba anterior, sin ninguna variable con nombre.** Con un tirador afuera aviso las 8 tempranas confirmadas sin falsos avisos (exactitud balanceada 1,00 contra 0,81 de la regla de pelvis) y supero a la mejor combinacion de las 20 corridas con las entradas barajadas, que llego a 0,75. Sumar forma, velocidad o encadenamiento a la mini red no la llevo por encima de la regresion, y sumarle los tiempos de las reglas la empeoro. El Random Forest no recupero ninguna temprana de P2 con ninguna combinacion. La unica variable que ayuda a la regla de pelvis es el encadenamiento entre el fin de las piernas y el comienzo de la subida de la muneca: recupera las tres tempranas de P2 y conserva la tardia, pero da un falso aviso y marca 7 de 8 tiros dudosos de P1. El ganador arrastra los limites ya conocidos: pierde la tardia T6-02, da aviso en los 8 dudosos de P1 y su ganancia depende de tres tiros de una misma consigna. El demo conserva el aviso vigente hasta decidir si se incorpora.
+**Ningun intento de mejorar la deteccion de la llegada funciono.** El mejor resultado sigue siendo el de la [prueba anterior](../llegada-temporal/README.md): una regresion lineal sobre la curva de la pierna y la muneca, sin cambios. Sumarle medidas de la forma del movimiento no la mejoro, y ningun otro modelo la supero. Esta prueba no cambia nada en el demo.
+
+## Que se hizo
+
+1. **Se midieron 8 variables nuevas por tiro**, ademas de los tres tiempos que ya usan las reglas: cuanto flexiona la rodilla, a que angulo llega al estirarse y cuanto recorre; la mayor velocidad con que se estira, cuando ocurre y cuanto dura el estiramiento; y cuanto separa el final de la rodilla del de la pelvis, y el final de las piernas del comienzo de la subida de la muneca.
+2. **Se probaron 41 combinaciones** de modelos y variables: la regla de pelvis sola y con un umbral sobre cada variable nueva, un Random Forest con cada combinacion de grupos de variables, la mini red de la prueba anterior con la curva sola y con cada combinacion sumada, y la regresion lineal sobre la curva.
+3. **Se eligio un ganador con un criterio fijado antes de correr**: separar mejor las sueltas tempranas de las habituales con un tirador que el modelo no vio, y desempatar por menos falsos avisos, menos cambios al mover la suelta y menos variables.
+4. **Se repitio todo 20 veces con los datos mezclados** dentro de cada tirador, para descartar que el ganador saliera por azar al elegir entre tantas combinaciones.
+
+## Que dio
+
+- **Gano la regresion lineal sobre la curva, la misma de la prueba anterior.** Aviso las 8 tempranas sin falsos avisos (exactitud balanceada 1,00 contra 0,81 de la regla de pelvis), y ninguna de las 20 corridas mezcladas paso de 0,75: no es azar. No usa ninguna variable nueva.
+- **La mini red no mejoro con las variables nuevas.** Con forma y velocidad empato con la regresion, pero cambia mas avisos al mover la suelta un cuadro. Con los tiempos de las reglas empeoro.
+- **El Random Forest no funciono con ninguna combinacion.** No encontro ninguna de las tres tempranas del segundo tirador.
+- **A la regla de pelvis solo la ayudo una variable**, cuanto antes del final de las piernas empieza a subir la muneca: encuentra las tres tempranas que faltaban y conserva la tardia, pero marca un tiro habitual y 7 de 8 tiros dudosos del primer tirador. Puede estar midiendo el estilo de ese tirador.
+- **La regresion lineal sola mantiene sus limites**: pierde la unica tardia confirmada (T6-02), avisa los 8 dudosos de P1 y su ventaja depende de tres tiros de una misma consigna. El demo ya la usa por otro camino: la [llegada con suelta automatica](../llegada-automatica/README.md) avisa temprana con la regresion y tardia con la pelvis, y asi recupera T6-02.
 
 ## Muestra
 
@@ -19,7 +34,7 @@ La lista se fijo en el ticket antes de correr. Se miden sobre la curva desde 1 s
 
 41 candidatos en una sola corrida, todos validados dejando un tirador afuera:
 
-- **Regla de pelvis** sola, el aviso vigente, y la regla de pelvis con un umbral sobre cada una de las 8 variables de los otros grupos. El umbral y su sentido se ajustan en los tiradores de entrenamiento para la regla combinada: aviso si la pelvis o la variable lo marcan.
+- **Regla de pelvis** sola, la referencia de las pruebas anteriores, y la regla de pelvis con un umbral sobre cada una de las 8 variables de los otros grupos. El umbral y su sentido se ajustan en los tiradores de entrenamiento para la regla combinada: aviso si la pelvis o la variable lo marcan.
 - **Random Forest** de profundidad 2 con cada una de las 15 combinaciones de grupos, con y sin los tiempos. Aprende temprana contra habitual con los tiros confirmados. 20 semillas.
 - **Mini red de evento**, la de la prueba anterior: aprende el instante visual del fin de extension de rodilla a partir de la curva, y el aviso sale de comparar ese instante con el margen de ±100 ms. Se corrio con la curva sola y con cada una de las 15 combinaciones de grupos sumadas antes de la salida. 20 semillas, aviso por mayoria.
 - **Regresion lineal** con regularizacion sobre la curva aplanada, como referencia.
@@ -102,13 +117,13 @@ Supera a la prueba barajada: la mejor combinacion de cada repeticion quedo entre
 
 ## Decision
 
-Con el criterio fijado, el ganador es la regresion lineal sobre la curva y supera a la regla de pelvis y a la prueba barajada. Las variables de forma con nombre no aportan sobre la curva: el ganador no usa ninguna, y la mejor regla con una variable (la pelvis o el encadenamiento con la muneca) queda tercera, detras de esa regresion y de la red con forma y velocidad, por un falso aviso.
+Se cierra la prueba sin cambios en el demo. Ninguna variable de forma mejoro a la curva y ningun modelo supero a la regresion lineal de la prueba anterior. Esa regresion ya esta en el demo, combinada con la pelvis para las tardias, por la [llegada con suelta automatica](../llegada-automatica/README.md); esta prueba no le agrega nada. La regla de pelvis con el encadenamiento de la muneca mejora a la pelvis sola en estos tiros, pero suma un falso aviso y marca casi todos los dudosos de un tirador, asi que no se incorpora.
 
-El criterio solo mira tempranas y habituales. Si el demo pasara a la regresion, dejaria de avisar la unica tardia confirmada y daria aviso en los 8 dudosos de P1, y la ganancia sigue dependiendo de tres tiros de una consigna. Por eso este ticket no la incorpora. El demo conserva el aviso vigente y queda para el equipo decidir si se incorpora con esos costos o se esperan las trayectorias pedidas en la prueba anterior: tempranas de otra consigna y de otro tirador, tardias fuera de P3 y habituales de tiro normal de P1 y P2.
+Para volver a intentarlo hacen falta tiros nuevos, no mas combinaciones: tempranas de otra consigna y de otro tirador, tardias fuera de P3 y habituales de tiro normal de P1 y P2, cada uno con su marca visual de fin de extension.
 
 ## Vigencia de los numeros
 
-No se integra ningun modelo al demo, asi que el evento, el desfase, las abstenciones y la cobertura de llegada no cambian, y las cifras del informe se mantienen. Si se incorpora el ganador, cambia la medida de coordinacion: hay que volver a medir los tiros de referencia y contrastar dispersion y cobertura antes de reutilizar las cifras. [Vigencia de los numeros](../consistencia-tirador/catalogo.md#vigencia-de-los-números)
+Esta prueba no integra nada al demo, asi que no cambia ninguna medida ni cifra del informe. Los cambios del aviso de llegada y su vigencia estan en la [llegada con suelta automatica](../llegada-automatica/README.md).
 
 ## Reproduccion
 

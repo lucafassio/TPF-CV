@@ -354,7 +354,8 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimado
 
     registro = {}
     _, resultados = analizar(Path(video), mano, suelta, chequeos_para(vista), modelos, hilos, dispositivo,
-                             vista=vista_demo(vista), registro=registro, caja_para=caja_para)
+                             vista=vista_demo(vista), registro=registro, caja_para=caja_para,
+                             llegada_con_rfdetr=(metodo == 'pelota-rfdetr' and vista == 'perfil'))
     if vista == 'frente':
         resultados.update({clave: ('NA', None, 'Requiere una vista desde atrás')
                            for clave in CHEQUEOS_POR_VISTA['atras'] if clave not in resultados})

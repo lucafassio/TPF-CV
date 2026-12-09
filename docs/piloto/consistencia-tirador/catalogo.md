@@ -4,6 +4,8 @@
 
 ![Figura para el póster. Dispersión de cada tirador propio en 13 chequeos, relativa a la mediana de SPL](consistencia-poster.svg)
 
+La corrida del 8 de diciembre usa el pico de rodilla para Llegada coordinada. Para el modo En vivo con suelta de RF-DETR en perfil, la prueba del 9 de diciembre registra por separado el fin de extensión estimado y la subida de pelvis, con cobertura y dispersión por tirador en 30 tiros. [Comparación con la medición automática](../llegada-automatica/README.md#resultados)
+
 ## Diferencias por tirador
 
 | Tirador | Chequeos con mayor dispersión que la mediana de SPL, 60 fps | Chequeos sobre el percentil 90 de SPL | Ejemplo de mayor variación |
@@ -26,7 +28,7 @@ IQR es el ancho del intervalo que contiene la mitad central de los tiros. Las ce
 | Apertura del hombro | 457 | 3,42× (10) | 2,82× (9) | 0,99× (10) |
 | Altura final del brazo | 458 | 2,13× (10) | 3,37× (10) | 1,35× (10) |
 | Arranque coordinado | 444 | 0,95× (9) | 1,42× (8) | 0,84× (10) |
-| Llegada coordinada | 454 | 1,22× (10) | 1,83× (10) | 1,52× (10) |
+| Llegada (pico de rodilla) | 454 | 1,22× (10) | 1,83× (10) | 1,52× (10) |
 | Altura de liberación | 458 | 2,46× (10) | 1,24× (10) | 0,65× (10) |
 | Quiebre del tronco | 454 | 0,87× (10) | 3,53× (10) | 4,05× (10) |
 | Inclinación del cuerpo | 458 | 1,27× (10) | 3,65× (10) | 3,73× (10) |

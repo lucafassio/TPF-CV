@@ -1,0 +1,111 @@
+tiro,tirador,grupo,modo,fuente,vista,cuadro_visual,cuadro_central,diferencia_visual,cambio_cuadros,vigente,combinado,desacuerdo,lineal,pelvis,pico_ms,lineal_ms,pelvis_ms,motivo_vigente,motivo_pelvis,registro
+T1-01,P1,habitual,rfdetr_activado,pelota-rfdetr,perfil,371,371,0,0,en rango,en rango,0,en rango,en rango,100.0,86.43,0.0,,,medido
+T1-01,P1,habitual,respaldo,pelota,perfil,371,372,1,0,en rango,en rango,0,en rango,en rango,66.67,74.85,0.0,,,medido
+T1-01,P1,habitual,visual,manual,perfil,371,371,0,0,en rango,en rango,0,en rango,en rango,100.0,86.43,0.0,,,medido
+T1-02,P1,habitual,rfdetr_activado,pelota-rfdetr,perfil,823,823,0,0,en rango,en rango,0,en rango,en rango,100.0,94.74,0.0,,,medido
+T1-02,P1,habitual,respaldo,pelota,perfil,823,824,1,0,en rango,en rango,0,en rango,en rango,100.0,81.56,-33.33,,,medido
+T1-02,P1,habitual,visual,manual,perfil,823,823,0,0,en rango,en rango,0,en rango,en rango,100.0,94.74,0.0,,,medido
+T1-03,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,1246,1247,1,0,temprana,temprana,0,temprana,en rango,133.29,108.38,0.0,,,medido
+T1-03,P1,dudoso P1,respaldo,pelota,perfil,1246,1248,2,0,temprana,en rango,0,en rango,en rango,133.3,91.09,-33.32,,,medido
+T1-03,P1,dudoso P1,visual,manual,perfil,1246,1246,0,0,temprana,temprana,0,temprana,en rango,166.62,118.34,0.0,,,medido
+T1-04,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,1752,1752,0,0,temprana,temprana,0,temprana,en rango,133.33,140.96,33.33,,,medido
+T1-04,P1,dudoso P1,respaldo,pelota,perfil,1752,1753,1,0,temprana,temprana,0,temprana,en rango,133.33,126.3,0.0,,,medido
+T1-04,P1,dudoso P1,visual,manual,perfil,1752,1752,0,0,temprana,temprana,0,temprana,en rango,133.33,140.96,33.33,,,medido
+T1-05,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,2237,2238,1,0,temprana,temprana,0,temprana,en rango,133.33,109.93,0.0,,,medido
+T1-05,P1,dudoso P1,respaldo,pelota,perfil,2237,2239,2,0,en rango,en rango,0,en rango,en rango,100.0,97.56,0.0,,,medido
+T1-05,P1,dudoso P1,visual,manual,perfil,2237,2237,0,0,temprana,temprana,0,temprana,en rango,133.33,128.69,33.33,,,medido
+T1-06,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,2627,2628,1,0,temprana,temprana,0,temprana,en rango,133.33,149.25,33.33,,,medido
+T1-06,P1,dudoso P1,respaldo,pelota,perfil,2627,2629,2,0,temprana,temprana,0,temprana,en rango,133.33,133.66,0.0,,,medido
+T1-06,P1,dudoso P1,visual,manual,perfil,2627,2627,0,0,temprana,temprana,0,temprana,en rango,166.67,164.05,33.33,,,medido
+T1-07,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,3006,3005,-1,0,temprana,sin veredicto,0,,en rango,133.29,,33.32,,,medido
+T1-07,P1,dudoso P1,respaldo,pelota,perfil,3006,3008,2,0,en rango,sin veredicto,0,,en rango,66.64,,-33.33,,,medido
+T1-07,P1,dudoso P1,visual,manual,perfil,3006,3006,0,0,en rango,sin veredicto,0,,en rango,99.98,,0.0,,,medido
+T1-08,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,3495,3495,0,0,temprana,temprana,0,temprana,en rango,133.29,115.44,33.31,,,medido
+T1-08,P1,dudoso P1,respaldo,pelota,perfil,3495,3496,1,0,en rango,temprana,0,temprana,en rango,99.98,105.37,0.0,,,medido
+T1-08,P1,dudoso P1,visual,manual,perfil,3495,3495,0,0,temprana,temprana,0,temprana,en rango,133.29,115.44,33.31,,,medido
+T1-09,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,3925,3926,1,0,temprana,temprana,0,temprana,en rango,133.33,102.67,0.0,,,medido
+T1-09,P1,dudoso P1,respaldo,pose,perfil,3925,3831,-94,0,sin veredicto,sin veredicto,0,,,,,,El recorte no cubre la extensión de rodilla,El cambio desde el fondo es insuficiente,medido
+T1-09,P1,dudoso P1,visual,manual,perfil,3925,3925,0,0,temprana,temprana,0,temprana,en rango,133.33,116.67,0.0,,,medido
+T1-10,P1,dudoso P1,rfdetr_activado,pelota-rfdetr,perfil,4337,4338,1,0,en rango,temprana,0,temprana,en rango,100.0,126.05,33.33,,,medido
+T1-10,P1,dudoso P1,respaldo,pelota,perfil,4337,4339,2,0,en rango,temprana,0,temprana,en rango,100.0,109.07,33.33,,,medido
+T1-10,P1,dudoso P1,visual,manual,perfil,4337,4337,0,0,temprana,temprana,0,temprana,en rango,133.33,137.59,66.67,,,medido
+T2-01,P2,otros,visual,manual,perfil,124,124,0,0,temprana,en rango,0,en rango,en rango,166.67,74.14,0.0,,,medido
+T2-02,P2,otros,visual,manual,perfil,597,597,0,0,temprana,en rango,0,en rango,en rango,133.33,86.92,0.0,,,medido
+T2-03,P2,otros,visual,manual,perfil,1048,1048,0,0,sin veredicto,temprana,0,temprana,en rango,,105.11,33.33,La rodilla sigue extendiéndose al final,,medido
+T2-04,P2,otros,visual,manual,perfil,1444,1444,0,0,temprana,en rango,0,en rango,en rango,200.0,76.31,33.33,,,medido
+T2-05,P2,otros,visual,manual,perfil,1922,1922,0,0,temprana,temprana,0,temprana,en rango,166.67,112.82,33.33,,,medido
+T2-06,P2,habitual,rfdetr_activado,pelota-rfdetr,perfil,2512,2512,0,0,temprana,temprana,0,temprana,en rango,200.0,104.05,0.0,,,medido
+T2-06,P2,habitual,respaldo,pose,perfil,2512,2553,41,0,sin veredicto,sin veredicto,0,,tardia,,,-666.67,El recorte no cubre la extensión de rodilla,,medido
+T2-06,P2,habitual,visual,manual,perfil,2512,2512,0,0,temprana,temprana,0,temprana,en rango,200.0,104.05,0.0,,,medido
+T2-07,P2,otros,visual,manual,perfil,2947,2947,0,0,temprana,temprana,0,temprana,en rango,133.33,124.59,33.33,,,medido
+T2-08,P2,otros,visual,manual,perfil,3369,3369,0,0,temprana,temprana,0,temprana,en rango,133.33,137.94,66.67,,,medido
+T2-09,P2,otros,visual,manual,perfil,3675,3675,0,0,temprana,temprana,0,temprana,en rango,166.67,119.66,66.67,,,medido
+T2-10,P2,otros,visual,manual,perfil,4067,4067,0,0,temprana,temprana,0,temprana,temprana,133.33,109.03,100.0,,,medido
+T3-01,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,103,103,0,0,temprana,en rango,0,en rango,en rango,266.67,5.77,0.0,,,medido
+T3-01,P3,habitual,respaldo,pose,perfil,103,99,-4,0,temprana,temprana,0,temprana,en rango,333.33,101.19,66.67,,,medido
+T3-01,P3,habitual,visual,manual,perfil,103,103,0,0,temprana,en rango,0,en rango,en rango,266.67,5.77,0.0,,,medido
+T3-02,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,562,562,0,0,en rango,en rango,0,en rango,en rango,66.67,22.89,33.33,,,medido
+T3-02,P3,habitual,respaldo,pelota,perfil,562,562,0,0,en rango,en rango,0,en rango,en rango,66.67,22.89,33.33,,,medido
+T3-02,P3,habitual,visual,manual,perfil,562,562,0,0,en rango,en rango,0,en rango,en rango,66.67,22.89,33.33,,,medido
+T3-03,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,981,981,0,0,en rango,en rango,0,en rango,en rango,100.0,10.0,33.33,,,medido
+T3-03,P3,habitual,respaldo,pelota,perfil,981,982,1,0,en rango,en rango,0,en rango,en rango,66.67,-12.71,33.33,,,medido
+T3-03,P3,habitual,visual,manual,perfil,981,981,0,0,en rango,en rango,0,en rango,en rango,100.0,10.0,33.33,,,medido
+T3-04,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,1370,1370,0,0,temprana,en rango,0,en rango,en rango,266.67,10.23,33.33,,,medido
+T3-04,P3,habitual,respaldo,pose,perfil,1370,1372,2,0,temprana,en rango,0,en rango,en rango,233.33,-21.7,0.0,,,medido
+T3-04,P3,habitual,visual,manual,perfil,1370,1370,0,0,temprana,en rango,0,en rango,en rango,266.67,10.23,33.33,,,medido
+T3-05,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,1811,1811,0,0,temprana,en rango,0,en rango,en rango,233.33,13.56,0.0,,,medido
+T3-05,P3,habitual,respaldo,pose,perfil,1811,1809,-2,0,temprana,en rango,0,en rango,en rango,266.67,57.4,33.33,,,medido
+T3-05,P3,habitual,visual,manual,perfil,1811,1811,0,0,temprana,en rango,0,en rango,en rango,233.33,13.56,0.0,,,medido
+T3-06,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,2255,2255,0,0,en rango,en rango,0,en rango,en rango,66.67,26.2,33.33,,,medido
+T3-06,P3,habitual,respaldo,pose,perfil,2255,2250,-5,0,temprana,temprana,0,temprana,temprana,166.67,138.76,133.33,,,medido
+T3-06,P3,habitual,visual,manual,perfil,2255,2255,0,0,en rango,en rango,0,en rango,en rango,66.67,26.2,33.33,,,medido
+T3-07,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,2534,2534,0,0,sin veredicto,en rango,0,en rango,en rango,,7.88,33.33,La rodilla sigue extendiéndose al final,,medido
+T3-07,P3,habitual,respaldo,pelota,perfil,2534,2534,0,0,sin veredicto,en rango,0,en rango,en rango,,7.88,33.33,La rodilla sigue extendiéndose al final,,medido
+T3-07,P3,habitual,visual,manual,perfil,2534,2534,0,0,sin veredicto,en rango,0,en rango,en rango,,7.88,33.33,La rodilla sigue extendiéndose al final,,medido
+T3-08,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,2949,2949,0,0,en rango,en rango,0,en rango,en rango,100.0,22.43,33.33,,,medido
+T3-08,P3,habitual,respaldo,pose,perfil,2949,2945,-4,0,temprana,temprana,0,temprana,temprana,166.67,112.22,100.0,,,medido
+T3-08,P3,habitual,visual,manual,perfil,2949,2949,0,0,en rango,en rango,0,en rango,en rango,100.0,22.43,33.33,,,medido
+T3-09,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,3499,3499,0,0,temprana,en rango,0,en rango,en rango,133.33,16.86,33.33,,,medido
+T3-09,P3,habitual,respaldo,pose,perfil,3499,3498,-1,0,temprana,en rango,0,en rango,en rango,133.33,40.05,66.67,,,medido
+T3-09,P3,habitual,visual,manual,perfil,3499,3499,0,0,temprana,en rango,0,en rango,en rango,133.33,16.86,33.33,,,medido
+T3-10,P3,habitual,rfdetr_activado,pelota-rfdetr,perfil,3908,3908,0,0,temprana,en rango,0,en rango,en rango,266.67,33.3,66.67,,,medido
+T3-10,P3,habitual,respaldo,pose,perfil,3908,3905,-3,0,temprana,temprana,0,temprana,en rango,333.33,111.77,100.0,,,medido
+T3-10,P3,habitual,visual,manual,perfil,3908,3908,0,0,temprana,en rango,0,en rango,en rango,266.67,33.3,66.67,,,medido
+T5-01,P2,otros,visual,manual,perfil,287,287,0,0,temprana,sin veredicto,0,en rango,,133.33,32.43,,,El cambio desde el fondo es insuficiente,medido
+T5-02,P2,otros,visual,manual,perfil,738,738,0,0,en rango,sin veredicto,0,en rango,,100.0,27.82,,,El cambio desde el fondo es insuficiente,medido
+T5-03,P2,otros,visual,manual,perfil,1142,1142,0,0,en rango,sin veredicto,0,en rango,,66.67,-23.94,,,El cambio desde el fondo es insuficiente,medido
+T5-04,P2,otros,visual,manual,perfil,1588,1588,0,0,en rango,sin veredicto,0,en rango,,100.0,-0.83,,,El cambio desde el fondo es insuficiente,medido
+T5-05,P2,otros,visual,manual,perfil,2041,2041,0,0,temprana,sin veredicto,0,en rango,,200.0,3.16,,,El cambio desde el fondo es insuficiente,medido
+T5-06,P2,otros,visual,manual,perfil,2604,2604,0,0,temprana,temprana,0,temprana,en rango,166.67,118.13,0.0,,,medido
+T5-07,P2,otros,visual,manual,perfil,3161,3161,0,0,temprana,temprana,0,temprana,en rango,133.33,114.37,0.0,,,medido
+T5-08,P2,temprana,rfdetr_activado,pelota-rfdetr,perfil,3522,3523,1,0,en rango,temprana,0,temprana,en rango,66.67,115.71,33.33,,,medido
+T5-08,P2,temprana,respaldo,pelota,perfil,3522,3519,-3,0,temprana,temprana,0,temprana,en rango,133.33,143.71,100.0,,,medido
+T5-08,P2,temprana,visual,manual,perfil,3522,3522,0,0,en rango,temprana,0,temprana,en rango,100.0,122.85,33.33,,,medido
+T5-09,P2,temprana,rfdetr_activado,pelota-rfdetr,perfil,3959,3960,1,0,temprana,temprana,0,temprana,en rango,166.67,143.23,33.33,,,medido
+T5-09,P2,temprana,respaldo,pose,perfil,3959,3957,-2,0,temprana,temprana,0,temprana,en rango,200.0,161.14,66.67,,,medido
+T5-09,P2,temprana,visual,manual,perfil,3959,3959,0,0,temprana,temprana,0,temprana,en rango,166.67,146.94,33.33,,,medido
+T5-10,P2,temprana,rfdetr_activado,pelota-rfdetr,perfil,4313,4314,1,0,temprana,temprana,0,temprana,en rango,133.33,114.71,33.33,,,medido
+T5-10,P2,temprana,respaldo,pelota,perfil,4313,4314,1,0,temprana,temprana,0,temprana,en rango,133.33,114.71,33.33,,,medido
+T5-10,P2,temprana,visual,manual,perfil,4313,4313,0,0,temprana,temprana,0,temprana,en rango,166.67,124.66,66.67,,,medido
+T6-01,P3,otros,visual,manual,perfil,152,152,0,0,en rango,tardia,0,en rango,tardia,33.33,-36.54,-166.67,,,medido
+T6-02,P3,tardia,rfdetr_activado,pelota-rfdetr,perfil,627,626,-1,0,en rango,tardia,0,en rango,tardia,33.33,-14.52,-266.67,,,medido
+T6-02,P3,tardia,respaldo,pose,perfil,627,626,-1,0,en rango,tardia,0,en rango,tardia,33.33,-14.52,-266.67,,,medido
+T6-02,P3,tardia,visual,manual,perfil,627,627,0,0,en rango,tardia,0,en rango,tardia,33.33,-15.59,-300.0,,,medido
+T6-03,P3,otros,visual,manual,perfil,1008,1008,0,0,sin veredicto,en rango,0,en rango,en rango,,-78.3,-100.0,La rodilla sigue extendiéndose al final,,medido
+T6-04,P3,otros,visual,manual,perfil,1468,1468,0,0,en rango,en rango,0,en rango,en rango,66.67,-62.25,33.33,,,medido
+T6-05,P3,otros,visual,manual,perfil,2045,2045,0,0,en rango,en rango,0,en rango,en rango,66.67,-32.33,-100.0,,,medido
+T6-06,P3,temprana,rfdetr_activado,pelota-rfdetr,perfil,2332,2332,0,0,temprana,temprana,0,temprana,temprana,300.0,293.97,200.0,,,medido
+T6-06,P3,temprana,respaldo,pelota,perfil,2332,2333,1,0,temprana,temprana,0,temprana,temprana,333.33,260.47,200.0,,,medido
+T6-06,P3,temprana,visual,manual,perfil,2332,2332,0,0,temprana,temprana,0,temprana,temprana,300.0,293.97,200.0,,,medido
+T6-07,P3,temprana,rfdetr_activado,pelota-rfdetr,perfil,2900,2900,0,0,temprana,temprana,0,temprana,temprana,300.0,229.47,200.0,,,medido
+T6-07,P3,temprana,respaldo,pelota,perfil,2900,2891,-9,0,sin veredicto,sin veredicto,0,temprana,,,417.08,,La rodilla sigue extendiéndose al final,No se observa una meseta sostenida,medido
+T6-07,P3,temprana,visual,manual,perfil,2900,2900,0,0,temprana,temprana,0,temprana,temprana,300.0,229.47,200.0,,,medido
+T6-08,P3,temprana,rfdetr_activado,pelota-rfdetr,perfil,3410,3410,0,0,temprana,temprana,0,temprana,temprana,300.0,281.59,233.33,,,medido
+T6-08,P3,temprana,respaldo,pose,perfil,3410,3406,-4,0,sin veredicto,temprana,0,temprana,temprana,,365.67,300.0,La rodilla sigue extendiéndose al final,,medido
+T6-08,P3,temprana,visual,manual,perfil,3410,3410,0,0,temprana,temprana,0,temprana,temprana,300.0,281.59,233.33,,,medido
+T6-09,P3,temprana,rfdetr_activado,pelota-rfdetr,perfil,3927,3927,0,0,temprana,temprana,0,temprana,temprana,300.0,244.68,200.0,,,medido
+T6-09,P3,temprana,respaldo,pose,perfil,3927,3924,-3,0,sin veredicto,temprana,0,temprana,temprana,,324.22,233.33,La rodilla sigue extendiéndose al final,,medido
+T6-09,P3,temprana,visual,manual,perfil,3927,3927,0,0,temprana,temprana,0,temprana,temprana,300.0,244.68,200.0,,,medido
+T6-10,P3,temprana,rfdetr_activado,pelota-rfdetr,perfil,4479,4479,0,0,temprana,temprana,0,temprana,temprana,333.33,262.33,200.0,,,medido
+T6-10,P3,temprana,respaldo,pose,perfil,4479,4476,-3,0,sin veredicto,temprana,0,temprana,temprana,,335.36,266.67,La rodilla sigue extendiéndose al final,,medido
+T6-10,P3,temprana,visual,manual,perfil,4479,4479,0,0,temprana,temprana,0,temprana,temprana,333.33,262.33,200.0,,,medido

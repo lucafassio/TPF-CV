@@ -1,0 +1,47 @@
+[
+  {
+    "tiro": "T5-08",
+    "origen_suelta": "pelota-rfdetr",
+    "vista": "perfil",
+    "cuadro_clip": 100,
+    "devolucion": {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": 154.4815139963252,
+      "medida": "+154.5 ms",
+      "detalle": "La pelota sale antes de que termines de extender la rodilla",
+      "vista": "perfil"
+    }
+  },
+  {
+    "tiro": "T6-02",
+    "origen_suelta": "pelota-rfdetr",
+    "vista": "perfil",
+    "cuadro_clip": 98,
+    "devolucion": {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "corregir",
+      "valor": -266.66666666666663,
+      "medida": "-266.7 ms",
+      "detalle": "La pelota sale después de que terminás de subir la pelvis",
+      "vista": "perfil"
+    }
+  },
+  {
+    "tiro": "T3-01",
+    "origen_suelta": "pelota-rfdetr",
+    "vista": "perfil",
+    "cuadro_clip": 99,
+    "devolucion": {
+      "clave": "llegada-coordinada",
+      "nombre": "Llegada coordinada",
+      "estado": "ok",
+      "valor": null,
+      "medida": "",
+      "detalle": "La suelta y el final del empuje llegan coordinados",
+      "vista": "perfil"
+    }
+  }
+]

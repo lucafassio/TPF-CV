@@ -41,6 +41,7 @@ class SueltaOpcionalTest(unittest.TestCase):
         salida, chequeos, habitual, refinamiento = self.probar(estimador)
         self.assertEqual((salida['suelta'], salida['metodo_suelta']), (0.25, 'pelota-rfdetr'))
         self.assertEqual(chequeos.call_args.args[2], 0.25)
+        self.assertTrue(chequeos.call_args.kwargs['llegada_con_rfdetr'])
         estimador.assert_called_once()
         habitual.assert_not_called()
         refinamiento.assert_not_called()
@@ -51,6 +52,7 @@ class SueltaOpcionalTest(unittest.TestCase):
                 salida, chequeos, habitual, refinamiento = self.probar(estimador)
                 self.assertEqual((salida['suelta'], salida['metodo_suelta']), (0.2, 'pelota'))
                 self.assertEqual(chequeos.call_args.args[2], 0.2)
+                self.assertFalse(chequeos.call_args.kwargs['llegada_con_rfdetr'])
                 habitual.assert_called_once()
                 refinamiento.assert_called_once()
 
@@ -59,6 +61,7 @@ class SueltaOpcionalTest(unittest.TestCase):
         salida, chequeos, habitual, refinamiento = self.probar(estimador, cuadro_suelta=0)
         self.assertEqual((salida['suelta'], salida['metodo_suelta']), (0, 'manual'))
         self.assertEqual(chequeos.call_args.args[2], 0)
+        self.assertFalse(chequeos.call_args.kwargs['llegada_con_rfdetr'])
         estimador.assert_not_called()
         habitual.assert_not_called()
         refinamiento.assert_not_called()

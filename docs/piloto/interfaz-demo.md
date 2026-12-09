@@ -47,6 +47,12 @@ La comparación de consistencia se volvió a ejecutar con sus marcas de referenc
 Coincidieron todos los valores y recuentos de las tablas por tiro y por tirador,
 y las posiciones y rótulos de la figura. [Datos de la comparación](consistencia-tirador/catalogo.md)
 
+En vivo aplica la nueva Llegada coordinada en tomas de perfil con una marca de RF-DETR.
+La trayectoria de la rodilla ayuda a detectar una suelta temprana, y el fin de la subida de la pelvis ayuda a detectar una tardía.
+Si faltan puntos o las dos referencias indican sentidos opuestos, el chequeo muestra «Sin veredicto».
+El pico de rodilla es la referencia de la marca manual, las vistas oblicuas y la suelta de respaldo.
+[Validación por tiro](llegada-automatica/README.md)
+
 ## Que hace el producto
 
 Recibe uno o dos videos de un tiro y la mano de tiro, y devuelve las correcciones. No hay

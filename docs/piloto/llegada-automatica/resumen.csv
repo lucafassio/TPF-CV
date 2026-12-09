@@ -1,0 +1,91 @@
+modo,grupo,metodo,total,temprana,tardia,en_rango,abstenciones,cobertura,aciertos,omisiones,sentido_opuesto,falsos_avisos,desacuerdos,cambian_con_1_cuadro
+visual,temprana,vigente,8,7,0,1,0,8,7,1,0,,,3
+visual,temprana,combinado,8,8,0,0,0,8,8,0,0,,0,0
+visual,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+visual,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+visual,habitual,vigente,13,6,0,6,1,12,6,,,6,,2
+visual,habitual,combinado,13,1,0,12,0,13,12,,,1,0,3
+visual,dudoso P1,vigente,8,7,0,1,0,8,,,,,,3
+visual,dudoso P1,combinado,8,7,0,0,1,7,,,,,0,0
+visual,otros,vigente,20,12,0,6,2,18,,,,,,4
+visual,otros,combinado,20,8,1,6,5,15,,,,,0,4
+visual,todos,vigente,50,32,0,15,3,47,,,,,,12
+visual,todos,combinado,50,24,2,18,6,44,,,,,0,7
+RF-DETR activado,temprana,vigente,8,7,0,1,0,8,7,1,0,,,3
+RF-DETR activado,temprana,combinado,8,8,0,0,0,8,8,0,0,,0,0
+RF-DETR activado,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+RF-DETR activado,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+RF-DETR activado,habitual,vigente,13,6,0,6,1,12,6,,,6,,2
+RF-DETR activado,habitual,combinado,13,1,0,12,0,13,12,,,1,0,3
+RF-DETR activado,dudoso P1,vigente,8,7,0,1,0,8,,,,,,5
+RF-DETR activado,dudoso P1,combinado,8,7,0,0,1,7,,,,,0,3
+RF-DETR activado,todos,vigente,30,20,0,9,1,29,,,,,,10
+RF-DETR activado,todos,combinado,30,16,1,12,1,29,,,,,0,6
+respaldo,temprana,vigente,8,4,0,0,4,4,4,0,0,,,2
+respaldo,temprana,combinado,8,7,0,0,1,7,7,0,0,,0,1
+respaldo,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+respaldo,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+respaldo,habitual,vigente,13,7,0,4,2,11,4,,,7,,1
+respaldo,habitual,combinado,13,4,0,8,1,12,8,,,4,0,3
+respaldo,dudoso P1,vigente,8,3,0,4,1,7,,,,,,5
+respaldo,dudoso P1,combinado,8,4,0,2,2,6,,,,,0,4
+respaldo,todos,vigente,30,14,0,9,7,23,,,,,,8
+respaldo,todos,combinado,30,15,1,10,4,26,,,,,0,8
+visual / mismos tiros,temprana,vigente,8,7,0,1,0,8,7,1,0,,,3
+visual / mismos tiros,temprana,combinado,8,8,0,0,0,8,8,0,0,,0,0
+visual / mismos tiros,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+visual / mismos tiros,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+visual / mismos tiros,habitual,vigente,13,6,0,6,1,12,6,,,6,,2
+visual / mismos tiros,habitual,combinado,13,1,0,12,0,13,12,,,1,0,3
+visual / mismos tiros,dudoso P1,vigente,8,7,0,1,0,8,,,,,,3
+visual / mismos tiros,dudoso P1,combinado,8,7,0,0,1,7,,,,,0,0
+visual / mismos tiros,todos,vigente,30,20,0,9,1,29,,,,,,8
+visual / mismos tiros,todos,combinado,30,16,1,12,1,29,,,,,0,3
+RF-DETR activado / pelota-rfdetr,temprana,vigente,8,7,0,1,0,8,7,1,0,,,3
+RF-DETR activado / pelota-rfdetr,temprana,combinado,8,8,0,0,0,8,8,0,0,,0,0
+RF-DETR activado / pelota-rfdetr,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+RF-DETR activado / pelota-rfdetr,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+RF-DETR activado / pelota-rfdetr,habitual,vigente,13,6,0,6,1,12,6,,,6,,2
+RF-DETR activado / pelota-rfdetr,habitual,combinado,13,1,0,12,0,13,12,,,1,0,3
+RF-DETR activado / pelota-rfdetr,dudoso P1,vigente,8,7,0,1,0,8,,,,,,5
+RF-DETR activado / pelota-rfdetr,dudoso P1,combinado,8,7,0,0,1,7,,,,,0,3
+RF-DETR activado / pelota-rfdetr,todos,vigente,30,20,0,9,1,29,,,,,,10
+RF-DETR activado / pelota-rfdetr,todos,combinado,30,16,1,12,1,29,,,,,0,6
+RF-DETR activado / pareados,temprana,vigente,8,7,0,1,0,8,7,1,0,,,3
+RF-DETR activado / pareados,temprana,combinado,8,8,0,0,0,8,8,0,0,,0,0
+RF-DETR activado / pareados,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+RF-DETR activado / pareados,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+RF-DETR activado / pareados,habitual,vigente,13,6,0,6,1,12,6,,,6,,2
+RF-DETR activado / pareados,habitual,combinado,13,1,0,12,0,13,12,,,1,0,3
+RF-DETR activado / pareados,dudoso P1,vigente,8,7,0,1,0,8,,,,,,5
+RF-DETR activado / pareados,dudoso P1,combinado,8,7,0,0,1,7,,,,,0,3
+RF-DETR activado / pareados,todos,vigente,30,20,0,9,1,29,,,,,,10
+RF-DETR activado / pareados,todos,combinado,30,16,1,12,1,29,,,,,0,6
+respaldo / pelota,temprana,vigente,4,3,0,0,1,3,3,0,0,,,0
+respaldo / pelota,temprana,combinado,4,3,0,0,1,3,3,0,0,,0,1
+respaldo / pelota,habitual,vigente,5,0,0,4,1,4,4,,,0,,0
+respaldo / pelota,habitual,combinado,5,0,0,5,0,5,5,,,0,0,0
+respaldo / pelota,dudoso P1,vigente,7,3,0,4,0,7,,,,,,5
+respaldo / pelota,dudoso P1,combinado,7,4,0,2,1,6,,,,,0,4
+respaldo / pelota,todos,vigente,16,6,0,8,2,14,,,,,,5
+respaldo / pelota,todos,combinado,16,7,0,7,2,14,,,,,0,5
+respaldo / pose,temprana,vigente,4,1,0,0,3,1,1,0,0,,,2
+respaldo / pose,temprana,combinado,4,4,0,0,0,4,4,0,0,,0,0
+respaldo / pose,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+respaldo / pose,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+respaldo / pose,habitual,vigente,8,7,0,0,1,7,0,,,7,,1
+respaldo / pose,habitual,combinado,8,4,0,3,1,7,3,,,4,0,3
+respaldo / pose,dudoso P1,vigente,1,0,0,0,1,0,,,,,,0
+respaldo / pose,dudoso P1,combinado,1,0,0,0,1,0,,,,,0,0
+respaldo / pose,todos,vigente,14,8,0,1,5,9,,,,,,3
+respaldo / pose,todos,combinado,14,8,1,3,2,12,,,,,0,3
+respaldo / pareados,temprana,vigente,8,4,0,0,4,4,4,0,0,,,2
+respaldo / pareados,temprana,combinado,8,7,0,0,1,7,7,0,0,,0,1
+respaldo / pareados,tardia,vigente,1,0,0,1,0,1,0,1,0,,,0
+respaldo / pareados,tardia,combinado,1,0,1,0,0,1,1,0,0,,0,0
+respaldo / pareados,habitual,vigente,13,7,0,4,2,11,4,,,7,,1
+respaldo / pareados,habitual,combinado,13,4,0,8,1,12,8,,,4,0,3
+respaldo / pareados,dudoso P1,vigente,8,3,0,4,1,7,,,,,,5
+respaldo / pareados,dudoso P1,combinado,8,4,0,2,2,6,,,,,0,4
+respaldo / pareados,todos,vigente,30,14,0,9,7,23,,,,,,8
+respaldo / pareados,todos,combinado,30,15,1,10,4,26,,,,,0,8

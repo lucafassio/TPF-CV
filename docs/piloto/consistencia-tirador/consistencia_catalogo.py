@@ -188,6 +188,7 @@ def graficar(contrastes, salida):
              if f['fps_analisis'] == 60 and f['razon'] is not None}
     medidas = [m for m in CATALOGO if any((m, p) in datos for p in ('P1', 'P2', 'P3'))]
     nombres = demo.NOMBRES | {'hombro-90': 'Apertura del hombro', 'brazo-final': 'Altura final del brazo',
+                             'llegada-coordinada': 'Llegada (pico de rodilla)',
                              'brazo-aro': 'Brazo al aro desde atrás', 'codo-cuerpo': 'Codo cerca del cuerpo desde atrás'}
     colores = {'P1': '#087496', 'P2': '#AA4D10', 'P3': '#7040A0'}
     letra = '#182739'

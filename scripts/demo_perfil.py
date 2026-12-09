@@ -10,6 +10,7 @@ import cv2
 import numpy as np
 
 import chequeos_mano_demo as mano_trasera
+import llegada_modelada
 import mano_firme as mf
 import piloto_common as pc
 from demo_rodilla import (
@@ -576,7 +577,7 @@ def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
 
 
 def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None,
-             caja_para=None):
+             caja_para=None, llegada_con_rfdetr=False):
     """Si `registro` es un dict, se completa con los tiempos y las poses leidas, para dibujarlas."""
     solicitados = tuple(chequeos)
     if any(clave not in NOMBRES for clave in solicitados):
@@ -623,8 +624,10 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             if cuadros_alineacion[-1] < ultimo:
                 cuadros_alineacion = (*cuadros_alineacion, ultimo)
         if 'llegada-coordinada' in chequeos:
-            previos = ceil(LLEGADA_PREVIA_S * fps / salto_30)
-            posteriores = ceil(LLEGADA_SEGUIMIENTO_S * fps / salto_30)
+            previa = llegada_modelada.ANTES_S if llegada_con_rfdetr else LLEGADA_PREVIA_S
+            seguimiento = llegada_modelada.DESPUES_S if llegada_con_rfdetr else LLEGADA_SEGUIMIENTO_S
+            previos = ceil(previa * fps / salto_30)
+            posteriores = ceil(seguimiento * fps / salto_30)
             primero = cuadro_suelta - min(previos, cuadro_suelta // salto_30) * salto_30
             ultimo = min(total - 1, cuadro_suelta + posteriores * salto_30)
             cuadros_llegada = range(primero, ultimo + 1, salto_30)
@@ -690,9 +693,13 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             )
         if 'llegada-coordinada' in chequeos:
             indices = np.searchsorted(cuadros_cuerpo, cuadros_llegada)
-            resultados['llegada-coordinada'] = medir_llegada(
-                tiempos[indices], poses[indices], cuadros_llegada.index(cuadro_suelta), mano, salto_30 / fps,
-            )
+            argumentos = tiempos[indices], poses[indices], cuadros_llegada.index(cuadro_suelta), mano, salto_30 / fps
+            if llegada_con_rfdetr:
+                resultados['llegada-coordinada'] = llegada_modelada.medir(
+                    *argumentos, LLEGADA_PREVIA_S, LLEGADA_SEGUIMIENTO_S,
+                )
+            else:
+                resultados['llegada-coordinada'] = medir_llegada(*argumentos)
         if 'liberacion-frente' in chequeos:
             indice = np.searchsorted(cuadros_cuerpo, cuadro_suelta)
             resultados['liberacion-frente'] = medir_liberacion(poses[indice], mano)

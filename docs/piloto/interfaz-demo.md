@@ -29,6 +29,24 @@ Si se abstiene, el demo usa el estimador habitual e indica `pelota` o `pose` seg
 señal usada. Cuando ambas señales son insuficientes, el demo informa el error y no
 genera devoluciones para ese análisis. La ejecución sin `--rfdetr-suelta` usa el modo habitual.
 
+Brazo al aro, Codo estirado y Altura de liberación solo dan veredicto cuando la suelta
+proviene de RF-DETR o de una marca manual. Con `pelota` o `pose`, cada fila aplicable
+muestra «Sin veredicto» y aclara que la suelta se estimó con un método de respaldo.
+El demo sigue evaluando los demás chequeos con la suelta disponible. La pestaña
+Pruebas aplica la misma regla cuando muestra análisis guardados.
+
+La verificación del 8 de diciembre de 2026 usó una RTX 4060 y el flujo En vivo.
+
+| Toma | Origen de la suelta | Resultado |
+| --- | --- | --- |
+| T5-08 de perfil, pelota visible | RF-DETR | Codo estirado y Altura de liberación conservaron sus valores y veredictos. |
+| Copia de T5-08 de perfil con la pelota oculta | Pose | Codo estirado y Altura de liberación mostraron «Sin veredicto» y el motivo. Flexión de rodilla conservó su veredicto. |
+| T3-07 desde atrás, pelota visible | RF-DETR | Brazo al aro dio el veredicto «Brazo termina hacia adentro». |
+
+La comparación de consistencia se volvió a ejecutar con sus marcas de referencia.
+Coincidieron todos los valores y recuentos de las tablas por tiro y por tirador,
+y las posiciones y rótulos de la figura. [Datos de la comparación](consistencia-tirador/catalogo.md)
+
 ## Que hace el producto
 
 Recibe uno o dos videos de un tiro y la mano de tiro, y devuelve las correcciones. No hay

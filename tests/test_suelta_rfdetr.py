@@ -13,7 +13,8 @@ from suelta_rfdetr import crear_estimador, estimar_desde_video
 
 
 class SueltaOpcionalTest(unittest.TestCase):
-    def probar(self, estimador, *, cuadro_suelta=None, error_habitual=None):
+    def probar(self, estimador, *, cuadro_suelta=None, error_habitual=None, vista='perfil',
+               metodo_habitual='pelota', resultados=None):
         imagen = np.zeros((80, 60, 3), dtype=np.uint8)
         captura = Mock()
         captura.get.side_effect = {cv2.CAP_PROP_FPS: 60, cv2.CAP_PROP_FRAME_COUNT: 30}.__getitem__
@@ -23,13 +24,13 @@ class SueltaOpcionalTest(unittest.TestCase):
         with (
             patch('cv2.VideoCapture', return_value=captura),
             patch('demo_rodilla.cargar_modelos', return_value=(detector, cuerpo)),
-            patch('demo_perfil.analizar', return_value=(None, {})) as chequeos,
+            patch('demo_perfil.analizar', return_value=(None, dict(resultados or {}))) as chequeos,
             patch.object(analisis_auto, '_cargar_pelota'),
             patch.object(analisis_auto, '_pelotas', return_value=[]),
-            patch.object(analisis_auto, 'clasificar_vista', return_value='perfil'),
+            patch.object(analisis_auto, 'clasificar_vista', return_value=vista),
             patch.object(analisis_auto, 'detectar_suelta', return_value=(0.1, 'pose'),
                          side_effect=error_habitual) as habitual,
-            patch.object(analisis_auto, '_refinar_suelta', return_value=(0.2, 'pelota')) as refinamiento,
+            patch.object(analisis_auto, '_refinar_suelta', return_value=(0.2, metodo_habitual)) as refinamiento,
         ):
             salida = analisis_auto.analizar_video('tiro.mp4', 'derecha', modelos=Path('modelos'),
                                                    estimador_suelta=estimador, cuadro_suelta=cuadro_suelta)
@@ -61,6 +62,32 @@ class SueltaOpcionalTest(unittest.TestCase):
         estimador.assert_not_called()
         habitual.assert_not_called()
         refinamiento.assert_not_called()
+
+    def test_los_avisos_sensibles_exigen_rfdetr_o_marca_manual(self):
+        for vista, sensibles, otro in (
+            ('perfil', ('codo-estirado', 'liberacion-frente'), 'rodilla'),
+            ('atras', ('brazo-aro',), 'codo-cuerpo'),
+        ):
+            resultados = {clave: ('corregir', 12.0, 'Ajustá el gesto') for clave in (*sensibles, otro)}
+            for metodo, estimador, cuadro in (
+                ('pelota-rfdetr', Mock(return_value=15), None),
+                ('manual', None, 0),
+                ('pelota', None, None),
+                ('pose', Mock(return_value=None), None),
+            ):
+                with self.subTest(vista=vista, metodo=metodo):
+                    salida, *_ = self.probar(estimador, cuadro_suelta=cuadro, vista=vista,
+                                             metodo_habitual=metodo, resultados=resultados)
+                    self.assertEqual(salida['metodo_suelta'], metodo)
+                    self.assertEqual(salida['resultados'].keys(), resultados.keys())
+                    self.assertEqual(salida['resultados'][otro], resultados[otro])
+                    for clave in sensibles:
+                        if metodo in ('pelota', 'pose'):
+                            estado, valor, detalle = salida['resultados'][clave]
+                            self.assertEqual((estado, valor), ('NA', None))
+                            self.assertIn('método de respaldo', detalle)
+                        else:
+                            self.assertEqual(salida['resultados'][clave], resultados[clave])
 
     def test_rechaza_marca_manual_fuera_del_video(self):
         for cuadro in (-1, 30, 0.5, True):

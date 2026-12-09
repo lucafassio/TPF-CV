@@ -1,0 +1,2051 @@
+metodo,tiro,tirador,clase,aviso_-2,aviso_-1,aviso_+0,aviso_+1,aviso_+2,cambia_1,cambia_2
+regla_pelvis,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+regla_pelvis,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+regla_pelvis,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+regla_pelvis,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T6-05,P3,,en rango,en rango,tardia,tardia,tardia,1,1
+regla_pelvis,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+regla_pelvis,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+regla_pelvis,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+regla_pelvis,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+regla_pelvis,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+regla_pelvis,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+regla_pelvis,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-01,P2,,,,,,,0,0
+regla_pelvis,T5-02,P2,,,,,,,0,0
+regla_pelvis,T5-03,P2,,,,,,,0,0
+regla_pelvis,T5-04,P2,,,,,,,0,0
+regla_pelvis,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+regla_pelvis,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T3-01,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-02,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-03,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-04,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-05,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-06,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-07,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-08,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-09,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+fondo_rodilla,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+fondo_rodilla,T6-03,P3,,temprana,temprana,temprana,tardia,tardia,1,1
+pelvis+fondo_rodilla,T6-04,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-05,P3,,temprana,temprana,tardia,tardia,tardia,1,1
+pelvis+fondo_rodilla,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-01,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-02,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-04,P1,,en rango,temprana,en rango,temprana,en rango,1,1
+pelvis+fondo_rodilla,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T1-10,P1,,temprana,en rango,temprana,en rango,temprana,1,1
+pelvis+fondo_rodilla,T2-01,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-02,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T2-04,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T2-06,P2,habitual,en rango,temprana,en rango,temprana,en rango,1,1
+pelvis+fondo_rodilla,T2-07,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T2-10,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T5-01,P2,,,,,,,0,0
+pelvis+fondo_rodilla,T5-02,P2,,,,,,,0,0
+pelvis+fondo_rodilla,T5-03,P2,,,,,,,0,0
+pelvis+fondo_rodilla,T5-04,P2,,,,,,,0,0
+pelvis+fondo_rodilla,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+fondo_rodilla,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+fondo_rodilla,T5-10,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-04,P3,habitual,en rango,temprana,en rango,temprana,en rango,1,1
+pelvis+meseta_rodilla,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+meseta_rodilla,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+meseta_rodilla,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+pelvis+meseta_rodilla,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T6-05,P3,,en rango,en rango,tardia,tardia,tardia,1,1
+pelvis+meseta_rodilla,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+meseta_rodilla,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+meseta_rodilla,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-01,P2,,,,,,,0,0
+pelvis+meseta_rodilla,T5-02,P2,,,,,,,0,0
+pelvis+meseta_rodilla,T5-03,P2,,,,,,,0,0
+pelvis+meseta_rodilla,T5-04,P2,,,,,,,0,0
+pelvis+meseta_rodilla,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+meseta_rodilla,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+amplitud_extension,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+amplitud_extension,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+pelvis+amplitud_extension,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T6-05,P3,,en rango,en rango,tardia,tardia,tardia,1,1
+pelvis+amplitud_extension,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+amplitud_extension,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+amplitud_extension,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+amplitud_extension,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+amplitud_extension,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+amplitud_extension,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+amplitud_extension,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-01,P2,,,,,,,0,0
+pelvis+amplitud_extension,T5-02,P2,,,,,,,0,0
+pelvis+amplitud_extension,T5-03,P2,,,,,,,0,0
+pelvis+amplitud_extension,T5-04,P2,,,,,,,0,0
+pelvis+amplitud_extension,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+amplitud_extension,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+velocidad_maxima,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+velocidad_maxima,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+pelvis+velocidad_maxima,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T6-05,P3,,temprana,temprana,tardia,tardia,tardia,1,1
+pelvis+velocidad_maxima,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+velocidad_maxima,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+velocidad_maxima,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+velocidad_maxima,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+velocidad_maxima,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+velocidad_maxima,T1-01,P1,habitual,temprana,en rango,temprana,en rango,temprana,1,1
+pelvis+velocidad_maxima,T1-02,P1,habitual,temprana,en rango,temprana,en rango,temprana,1,1
+pelvis+velocidad_maxima,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+velocidad_maxima,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-01,P2,,,,,,,0,0
+pelvis+velocidad_maxima,T5-02,P2,,,,,,,0,0
+pelvis+velocidad_maxima,T5-03,P2,,,,,,,0,0
+pelvis+velocidad_maxima,T5-04,P2,,,,,,,0,0
+pelvis+velocidad_maxima,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+velocidad_maxima,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T3-01,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T3-02,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-03,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-04,P3,habitual,en rango,en rango,en rango,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-05,P3,habitual,en rango,temprana,temprana,temprana,temprana,0,1
+pelvis+momento_velocidad_ms,T3-06,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-07,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-08,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-09,P3,habitual,en rango,en rango,temprana,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T3-10,P3,habitual,en rango,en rango,en rango,en rango,temprana,0,1
+pelvis+momento_velocidad_ms,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+momento_velocidad_ms,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+momento_velocidad_ms,T6-03,P3,,en rango,temprana,temprana,tardia,tardia,1,1
+pelvis+momento_velocidad_ms,T6-04,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T6-05,P3,,temprana,temprana,tardia,tardia,tardia,1,1
+pelvis+momento_velocidad_ms,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T1-01,P1,habitual,en rango,en rango,en rango,temprana,temprana,1,1
+pelvis+momento_velocidad_ms,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-03,P1,,en rango,en rango,en rango,en rango,temprana,0,1
+pelvis+momento_velocidad_ms,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-07,P1,,en rango,en rango,en rango,en rango,temprana,0,1
+pelvis+momento_velocidad_ms,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-01,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+momento_velocidad_ms,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+momento_velocidad_ms,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T5-01,P2,,,,,,,0,0
+pelvis+momento_velocidad_ms,T5-02,P2,,,,,,,0,0
+pelvis+momento_velocidad_ms,T5-03,P2,,,,,,,0,0
+pelvis+momento_velocidad_ms,T5-04,P2,,,,,,,0,0
+pelvis+momento_velocidad_ms,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+momento_velocidad_ms,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+momento_velocidad_ms,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-02,P3,habitual,temprana,en rango,temprana,en rango,temprana,1,1
+pelvis+duracion_extension_ms,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+duracion_extension_ms,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+duracion_extension_ms,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+pelvis+duracion_extension_ms,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T6-05,P3,,en rango,en rango,tardia,tardia,tardia,1,1
+pelvis+duracion_extension_ms,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T1-02,P1,habitual,en rango,temprana,en rango,temprana,en rango,1,1
+pelvis+duracion_extension_ms,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T1-04,P1,,temprana,en rango,temprana,en rango,temprana,1,1
+pelvis+duracion_extension_ms,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+duracion_extension_ms,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T5-01,P2,,,,,,,0,0
+pelvis+duracion_extension_ms,T5-02,P2,,,,,,,0,0
+pelvis+duracion_extension_ms,T5-03,P2,,,,,,,0,0
+pelvis+duracion_extension_ms,T5-04,P2,,,,,,,0,0
+pelvis+duracion_extension_ms,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+duracion_extension_ms,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+duracion_extension_ms,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T3-02,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-03,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-04,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-05,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-06,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-07,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-08,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-09,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+rodilla_pelvis_ms,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+rodilla_pelvis_ms,T6-03,P3,,temprana,temprana,temprana,tardia,tardia,1,1
+pelvis+rodilla_pelvis_ms,T6-04,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-05,P3,,temprana,temprana,tardia,tardia,tardia,1,1
+pelvis+rodilla_pelvis_ms,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T1-01,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T1-02,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-04,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+rodilla_pelvis_ms,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+rodilla_pelvis_ms,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-01,P2,,,,,,,0,0
+pelvis+rodilla_pelvis_ms,T5-02,P2,,,,,,,0,0
+pelvis+rodilla_pelvis_ms,T5-03,P2,,,,,,,0,0
+pelvis+rodilla_pelvis_ms,T5-04,P2,,,,,,,0,0
+pelvis+rodilla_pelvis_ms,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+rodilla_pelvis_ms,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T6-01,P3,,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+piernas_muneca_ms,T6-02,P3,tardia,tardia,tardia,tardia,tardia,tardia,0,0
+pelvis+piernas_muneca_ms,T6-03,P3,,en rango,en rango,en rango,tardia,tardia,1,1
+pelvis+piernas_muneca_ms,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T6-05,P3,,en rango,en rango,tardia,tardia,tardia,1,1
+pelvis+piernas_muneca_ms,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T1-02,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T2-09,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+pelvis+piernas_muneca_ms,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T5-01,P2,,,,,,,0,0
+pelvis+piernas_muneca_ms,T5-02,P2,,,,,,,0,0
+pelvis+piernas_muneca_ms,T5-03,P2,,,,,,,0,0
+pelvis+piernas_muneca_ms,T5-04,P2,,,,,,,0,0
+pelvis+piernas_muneca_ms,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+pelvis+piernas_muneca_ms,T5-06,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T5-07,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T5-08,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+pelvis+piernas_muneca_ms,T5-10,P2,temprana,en rango,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos,T3-01,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos,T3-02,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T3-03,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+bosque:tiempos,T3-04,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos,T3-05,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T3-06,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos,T3-07,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T3-08,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T3-09,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T6-04,P3,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos,T6-09,P3,temprana,,,,temprana,temprana,1,1
+bosque:tiempos,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T1-03,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos,T1-04,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos,T1-05,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos,T1-06,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T1-10,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T5-01,P2,,,,,,,0,0
+bosque:tiempos,T5-02,P2,,,,,,,0,0
+bosque:tiempos,T5-03,P2,,,,,,,0,0
+bosque:tiempos,T5-04,P2,,,,,,,0,0
+bosque:tiempos,T5-05,P2,,,,,,,0,0
+bosque:tiempos,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-04,P3,habitual,en rango,temprana,en rango,temprana,en rango,1,1
+bosque:forma,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,temprana,0,1
+bosque:velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,temprana,0,1
+bosque:velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-01,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-05,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-01,P1,habitual,en rango,en rango,temprana,en rango,temprana,1,1
+bosque:velocidad,T1-02,P1,habitual,en rango,en rango,en rango,temprana,temprana,1,1
+bosque:velocidad,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-05,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:velocidad,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-01,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:velocidad,T5-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,temprana,0,1
+bosque:encadenamiento,T1-02,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T1-10,P1,,en rango,temprana,temprana,temprana,temprana,0,1
+bosque:encadenamiento,T2-01,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,temprana,0,1
+bosque:encadenamiento,T2-04,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:encadenamiento,T2-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T2-10,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:encadenamiento,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T3-03,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma,T3-04,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma,T3-05,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+forma,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+bosque:tiempos+forma,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos+forma,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+forma,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+forma,T6-09,P3,temprana,,,,temprana,temprana,1,1
+bosque:tiempos+forma,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+forma,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+forma,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T5-01,P2,,,,,,,0,0
+bosque:tiempos+forma,T5-02,P2,,,,,,,0,0
+bosque:tiempos+forma,T5-03,P2,,,,,,,0,0
+bosque:tiempos+forma,T5-04,P2,,,,,,,0,0
+bosque:tiempos+forma,T5-05,P2,,,,,,,0,0
+bosque:tiempos+forma,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T3-02,P3,habitual,temprana,en rango,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad,T3-03,P3,habitual,temprana,en rango,en rango,temprana,en rango,1,1
+bosque:tiempos+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T3-05,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad,T3-09,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T6-04,P3,,temprana,en rango,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos+velocidad,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad,T6-09,P3,temprana,,,,temprana,temprana,1,1
+bosque:tiempos+velocidad,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T1-03,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad,T1-04,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad,T1-05,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad,T1-06,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T1-08,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T1-10,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+velocidad,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T5-01,P2,,,,,,,0,0
+bosque:tiempos+velocidad,T5-02,P2,,,,,,,0,0
+bosque:tiempos+velocidad,T5-03,P2,,,,,,,0,0
+bosque:tiempos+velocidad,T5-04,P2,,,,,,,0,0
+bosque:tiempos+velocidad,T5-05,P2,,,,,,,0,0
+bosque:tiempos+velocidad,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T3-02,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-03,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+bosque:tiempos+encadenamiento,T3-04,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+encadenamiento,T3-05,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-06,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-07,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-08,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-09,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T6-04,P3,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+bosque:tiempos+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T1-03,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T1-04,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+encadenamiento,T1-05,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+bosque:tiempos+encadenamiento,T1-07,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T1-08,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+encadenamiento,T1-09,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+bosque:tiempos+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:tiempos+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:tiempos+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:tiempos+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:tiempos+encadenamiento,T5-05,P2,,,,,,,0,0
+bosque:tiempos+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:forma+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:forma+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:forma+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:forma+encadenamiento,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,temprana,en rango,temprana,1,1
+bosque:velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-05,P3,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad+encadenamiento,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T1-02,P1,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad+encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T1-05,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:velocidad+encadenamiento,T1-06,P1,,en rango,temprana,en rango,temprana,en rango,1,1
+bosque:velocidad+encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T1-08,P1,,temprana,en rango,temprana,en rango,temprana,1,1
+bosque:velocidad+encadenamiento,T1-09,P1,,temprana,en rango,temprana,en rango,temprana,1,1
+bosque:velocidad+encadenamiento,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-01,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:velocidad+encadenamiento,T5-05,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:velocidad+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:velocidad+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-06,P3,temprana,,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+velocidad,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T6-09,P3,temprana,,,,en rango,en rango,1,1
+bosque:tiempos+forma+velocidad,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+forma+velocidad,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T5-01,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad,T5-02,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad,T5-03,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad,T5-04,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad,T5-05,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-06,P3,temprana,,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T6-09,P3,temprana,,,,en rango,en rango,1,1
+bosque:tiempos+forma+encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-03,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-06,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+forma+encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T1-10,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+forma+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:tiempos+forma+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:tiempos+forma+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:tiempos+forma+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:tiempos+forma+encadenamiento,T5-05,P2,,,,,,,0,0
+bosque:tiempos+forma+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T3-02,P3,habitual,temprana,en rango,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T3-03,P3,habitual,temprana,en rango,temprana,temprana,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T3-05,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-04,P3,,temprana,en rango,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+bosque:tiempos+velocidad+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+bosque:tiempos+velocidad+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+bosque:tiempos+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T1-03,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T1-04,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T1-05,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T1-07,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T1-08,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T1-09,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+velocidad+encadenamiento,T1-10,P1,,temprana,temprana,en rango,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+velocidad+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-05,P2,,,,,,,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+velocidad+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-06,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-09,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-03,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-05,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-06,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-08,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:forma+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:forma+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:forma+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:forma+velocidad+encadenamiento,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:forma+velocidad+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T3-10,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-06,P3,temprana,,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+velocidad+encadenamiento,T6-07,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-08,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T6-09,P3,temprana,,,,en rango,en rango,1,1
+bosque:tiempos+forma+velocidad+encadenamiento,T6-10,P3,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-03,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+velocidad+encadenamiento,T1-04,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-05,P1,,temprana,en rango,en rango,en rango,en rango,0,1
+bosque:tiempos+forma+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+bosque:tiempos+forma+velocidad+encadenamiento,T1-07,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-08,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-09,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T1-10,P1,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-06,P2,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-08,P2,,,,,en rango,en rango,1,1
+bosque:tiempos+forma+velocidad+encadenamiento,T2-09,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T2-10,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-05,P2,,,,,,,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-06,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-07,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-08,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-09,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+bosque:tiempos+forma+velocidad+encadenamiento,T5-10,P2,temprana,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T2-02,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva,T2-04,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T2-10,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T5-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T5-03,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva,T5-06,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva,T5-10,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos,T2-02,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos,T2-04,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos,T2-07,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T2-08,P2,,,,,temprana,temprana,1,1
+red:curva+tiempos,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T2-10,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos,T5-01,P2,,,,,,,0,0
+red:curva+tiempos,T5-02,P2,,,,,,,0,0
+red:curva+tiempos,T5-03,P2,,,,,,,0,0
+red:curva+tiempos,T5-04,P2,,,,,,,0,0
+red:curva+tiempos,T5-05,P2,,,,,,,0,0
+red:curva+tiempos,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma,T2-04,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma,T5-02,P2,,tardia,tardia,en rango,en rango,en rango,1,1
+red:curva+forma,T5-03,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma,T5-04,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T2-01,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad,T2-02,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad,T2-04,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad,T2-05,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T2-06,P2,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T2-10,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T5-02,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+velocidad,T5-03,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+velocidad,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+encadenamiento,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+encadenamiento,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+encadenamiento,T2-08,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+encadenamiento,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+forma,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+forma,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma,T2-01,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T2-08,P2,,,,,temprana,temprana,1,1
+red:curva+tiempos+forma,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+forma,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+forma,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+forma,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+forma,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+forma,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T5-08,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma,T5-09,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+velocidad,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+velocidad,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad,T2-01,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad,T2-08,P2,,,,,temprana,temprana,1,1
+red:curva+tiempos+velocidad,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+velocidad,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+velocidad,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+velocidad,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+velocidad,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+velocidad,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T5-08,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad,T5-09,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T3-03,P3,habitual,en rango,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+encadenamiento,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T2-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T2-08,P2,,,,,temprana,en rango,1,1
+red:curva+tiempos+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+encadenamiento,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T3-10,P3,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+velocidad,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T2-09,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad,T5-02,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma+velocidad,T5-03,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma+velocidad,T5-04,P2,,tardia,tardia,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma+velocidad,T5-06,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+encadenamiento,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T2-08,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+forma+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+forma+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+forma+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+forma+encadenamiento,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T2-08,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+velocidad+encadenamiento,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+velocidad+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T5-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+velocidad+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+velocidad+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+velocidad+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+forma+velocidad,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+forma+velocidad,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T2-07,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T2-08,P2,,,,,temprana,temprana,1,1
+red:curva+tiempos+forma+velocidad,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T5-08,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad,T5-09,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+forma+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+forma+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T2-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T2-08,P2,,,,,temprana,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+forma+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+forma+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+forma+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+forma+encadenamiento,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+forma+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T5-07,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+velocidad+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+velocidad+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+velocidad+encadenamiento,T2-01,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+velocidad+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T2-06,P2,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T2-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T2-08,P2,,,,,temprana,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+velocidad+encadenamiento,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+velocidad+encadenamiento,T5-06,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T5-08,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+velocidad+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+velocidad+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T1-02,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T2-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+forma+velocidad+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T2-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T2-08,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+forma+velocidad+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+forma+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+forma+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+forma+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+forma+velocidad+encadenamiento,T5-05,P2,,tardia,tardia,tardia,tardia,tardia,0,0
+red:curva+forma+velocidad+encadenamiento,T5-06,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T5-08,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+forma+velocidad+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+forma+velocidad+encadenamiento,T5-10,P2,temprana,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-07,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-08,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-09,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T3-10,P3,habitual,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-06,P3,temprana,,temprana,temprana,temprana,temprana,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-09,P3,temprana,,,,temprana,temprana,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-03,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-04,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-07,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-09,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-03,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-05,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-06,P2,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-07,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-08,P2,,,,,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-09,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-01,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-02,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-03,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-04,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-05,P2,,,,,,,0,0
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-06,P2,,temprana,en rango,en rango,en rango,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-07,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-08,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-09,P2,temprana,temprana,temprana,temprana,temprana,en rango,0,1
+red:curva+tiempos+forma+velocidad+encadenamiento,T5-10,P2,temprana,temprana,temprana,en rango,en rango,en rango,1,1
+lineal:curva,T3-01,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-02,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-03,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-04,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-05,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-06,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-07,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-08,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-09,P3,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T3-10,P3,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+lineal:curva,T6-01,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T6-02,P3,tardia,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T6-03,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T6-04,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T6-05,P3,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T6-06,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T6-07,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T6-08,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T6-09,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T6-10,P3,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T1-01,P1,habitual,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T1-02,P1,habitual,temprana,en rango,en rango,en rango,en rango,0,1
+lineal:curva,T1-03,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+lineal:curva,T1-04,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T1-05,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T1-06,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T1-07,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+lineal:curva,T1-08,P1,,temprana,temprana,temprana,temprana,en rango,0,1
+lineal:curva,T1-09,P1,,temprana,temprana,temprana,en rango,en rango,1,1
+lineal:curva,T1-10,P1,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T2-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T2-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T2-03,P2,,temprana,temprana,en rango,en rango,en rango,1,1
+lineal:curva,T2-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T2-05,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+lineal:curva,T2-06,P2,habitual,temprana,temprana,en rango,en rango,en rango,1,1
+lineal:curva,T2-07,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T2-08,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T2-09,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T2-10,P2,,temprana,temprana,temprana,en rango,en rango,1,1
+lineal:curva,T5-01,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T5-02,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T5-03,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T5-04,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T5-05,P2,,en rango,en rango,en rango,en rango,en rango,0,0
+lineal:curva,T5-06,P2,,temprana,temprana,temprana,temprana,en rango,0,1
+lineal:curva,T5-07,P2,,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T5-08,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T5-09,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0
+lineal:curva,T5-10,P2,temprana,temprana,temprana,temprana,temprana,temprana,0,0

@@ -1,0 +1,42 @@
+metodo,familia,grupos,variables,complejidad,exactitud_balanceada,tempranas_avisadas,tempranas,tempranas_p2,tempranas_p3,falsos_avisos_habituales,habituales_en_rango,habituales,abstenciones_confirmados,tardias_avisadas,aviso_t6_02,avisos_dudosos_p1,abstenciones_dudosos_p1,dudosos_p1,confirmados_que_cambian_1,confirmados_que_cambian_2,puesto
+lineal:curva,lineal,,3,1,1.0,8,8,3,5,0,13,13,0,0,en rango,8,0,8,1,3,1
+red:curva+forma+velocidad,red,forma+velocidad,9,3,1.0,8,8,3,5,0,13,13,0,0,en rango,8,0,8,4,5,2
+pelvis+piernas_muneca_ms,regla,piernas_muneca_ms,2,0,0.9615,8,8,3,5,1,12,13,0,1,tardia,7,0,8,0,1,3
+red:curva+encadenamiento,red,encadenamiento,5,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,2,6,4
+red:curva+velocidad+encadenamiento,red,velocidad+encadenamiento,8,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,2,6,5
+red:curva,red,,3,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,3,4,6
+red:curva+forma+encadenamiento,red,forma+encadenamiento,8,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,3,7,7
+red:curva+forma,red,forma,6,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,4,4,8
+red:curva+forma+velocidad+encadenamiento,red,forma+velocidad+encadenamiento,11,3,0.9615,8,8,3,5,1,12,13,0,0,en rango,8,0,8,4,5,9
+red:curva+velocidad,red,velocidad,6,3,0.9231,8,8,3,5,2,11,13,0,0,en rango,8,0,8,4,6,10
+red:curva+tiempos,red,tiempos,6,3,0.899,7,8,3,4,1,12,13,1,0,en rango,8,0,8,4,9,11
+red:curva+tiempos+forma+encadenamiento,red,tiempos+forma+encadenamiento,11,3,0.899,7,8,3,4,1,12,13,1,0,en rango,8,0,8,4,8,12
+red:curva+tiempos+encadenamiento,red,tiempos+encadenamiento,8,3,0.899,7,8,3,4,1,12,13,1,0,en rango,8,0,8,5,11,13
+red:curva+tiempos+velocidad+encadenamiento,red,tiempos+velocidad+encadenamiento,11,3,0.8365,6,8,2,4,1,12,13,1,0,en rango,8,0,8,3,9,14
+red:curva+tiempos+forma,red,tiempos+forma,9,3,0.8365,6,8,2,4,1,12,13,1,0,en rango,8,0,8,5,8,15
+red:curva+tiempos+velocidad,red,tiempos+velocidad,9,3,0.8365,6,8,2,4,1,12,13,1,0,en rango,8,0,8,5,8,16
+red:curva+tiempos+forma+velocidad,red,tiempos+forma+velocidad,12,3,0.8365,6,8,2,4,1,12,13,1,0,en rango,8,0,8,5,7,17
+regla_pelvis,regla,,1,0,0.8125,5,8,0,5,0,13,13,0,1,tardia,0,0,8,0,0,18
+pelvis+amplitud_extension,regla,amplitud_extension,2,0,0.8125,5,8,0,5,0,13,13,0,1,tardia,0,0,8,0,0,19
+pelvis+meseta_rodilla,regla,meseta_rodilla,2,0,0.8125,5,8,0,5,0,13,13,0,1,tardia,0,0,8,1,1,20
+pelvis+duracion_extension_ms,regla,duracion_extension_ms,2,0,0.774,5,8,0,5,1,12,13,0,1,tardia,7,0,8,2,2,21
+red:curva+tiempos+forma+velocidad+encadenamiento,red,tiempos+forma+velocidad+encadenamiento,14,3,0.774,5,8,1,4,1,12,13,1,0,en rango,8,0,8,3,11,22
+pelvis+velocidad_maxima,regla,velocidad_maxima,2,0,0.7356,5,8,0,5,2,11,13,0,1,tardia,0,0,8,2,2,23
+bosque:tiempos+forma,bosque,tiempos+forma,6,2,0.7115,4,8,0,4,1,12,13,1,0,en rango,0,0,8,2,8,24
+bosque:tiempos+velocidad,bosque,tiempos+velocidad,6,2,0.6731,4,8,0,4,2,11,13,1,0,en rango,1,0,8,5,7,25
+bosque:tiempos+velocidad+encadenamiento,bosque,tiempos+velocidad+encadenamiento,8,2,0.6346,4,8,0,4,3,10,13,1,0,en rango,2,0,8,4,7,26
+bosque:tiempos+encadenamiento,bosque,tiempos+encadenamiento,5,2,0.5192,4,8,0,4,6,7,13,1,0,en rango,3,0,8,7,10,27
+pelvis+momento_velocidad_ms,regla,momento_velocidad_ms,2,0,0.5048,5,8,0,5,8,5,13,0,1,tardia,0,0,8,8,10,28
+bosque:forma+encadenamiento,bosque,forma+encadenamiento,5,2,0.5,0,8,0,0,0,13,13,0,0,en rango,0,0,8,0,0,29
+bosque:forma+velocidad,bosque,forma+velocidad,6,2,0.5,0,8,0,0,0,13,13,0,0,en rango,0,0,8,0,0,30
+bosque:forma+velocidad+encadenamiento,bosque,forma+velocidad+encadenamiento,8,2,0.5,0,8,0,0,0,13,13,0,0,en rango,0,0,8,0,0,31
+bosque:forma,bosque,forma,3,2,0.5,0,8,0,0,0,13,13,0,0,en rango,0,0,8,1,1,32
+bosque:tiempos+forma+encadenamiento,bosque,tiempos+forma+encadenamiento,8,2,0.5,0,8,0,0,0,13,13,1,0,en rango,1,0,8,1,2,33
+bosque:tiempos+forma+velocidad,bosque,tiempos+forma+velocidad,9,2,0.5,0,8,0,0,0,13,13,1,0,en rango,0,0,8,1,2,34
+bosque:tiempos+forma+velocidad+encadenamiento,bosque,tiempos+forma+velocidad+encadenamiento,11,2,0.5,0,8,0,0,0,13,13,1,0,en rango,1,0,8,1,2,35
+bosque:tiempos,bosque,tiempos,3,2,0.4808,4,8,0,4,7,6,13,1,0,en rango,1,0,8,7,10,36
+bosque:encadenamiento,bosque,encadenamiento,2,2,0.4615,0,8,0,0,1,12,13,0,0,en rango,6,0,8,0,1,37
+bosque:velocidad,bosque,velocidad,3,2,0.4615,0,8,0,0,1,12,13,0,0,en rango,0,0,8,2,4,38
+bosque:velocidad+encadenamiento,bosque,velocidad+encadenamiento,5,2,0.4231,0,8,0,0,2,11,13,0,0,en rango,3,0,8,1,1,39
+pelvis+fondo_rodilla,regla,fondo_rodilla,2,0,0.4135,6,8,1,5,12,1,13,0,1,tardia,6,0,8,1,1,40
+pelvis+rodilla_pelvis_ms,regla,rodilla_pelvis_ms,2,0,0.3894,5,8,0,5,11,2,13,0,1,tardia,1,0,8,0,0,41

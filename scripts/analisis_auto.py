@@ -13,6 +13,8 @@ VISTAS_DETECTADAS = ('perfil', 'oblicua', 'atras', 'frente')
 CHEQUEOS_VISTA = dict(CHEQUEOS_POR_VISTA)
 CHEQUEOS_VISTA['oblicua'] = CHEQUEOS_VISTA['perfil']
 CHEQUEOS_VISTA['frente'] = CHEQUEOS_TRASEROS
+CHEQUEOS_CON_SUELTA_CONFIRMADA = ('brazo-aro', 'codo-estirado', 'liberacion-frente')
+MOTIVO_SUELTA_DE_RESPALDO = 'La suelta se estimó con un método de respaldo.'
 
 # Medido en la grabacion: de perfil 0,16 a 0,33 y desde atras 0,41 a 0,54 (50 videos).
 RAZON_PERFIL, RAZON_ANCHA = 0.35, 0.40
@@ -56,6 +58,10 @@ def chequeos_para(vista):
     if vista not in CHEQUEOS_VISTA:
         raise ValueError(f'Vista desconocida: {vista}')
     return CHEQUEOS_VISTA[vista]
+
+
+def requiere_abstencion_suelta(clave, metodo):
+    return clave in CHEQUEOS_CON_SUELTA_CONFIRMADA and metodo not in ('pelota-rfdetr', 'manual')
 
 
 def vista_demo(vista):
@@ -352,5 +358,8 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimado
     if vista == 'frente':
         resultados.update({clave: ('NA', None, 'Requiere una vista desde atrás')
                            for clave in CHEQUEOS_POR_VISTA['atras'] if clave not in resultados})
+    for clave in resultados:
+        if requiere_abstencion_suelta(clave, metodo):
+            resultados[clave] = ('NA', None, MOTIVO_SUELTA_DE_RESPALDO)
     return {'vista': vista, 'suelta': round(suelta, 3), 'metodo_suelta': metodo,
             'resultados': resultados, 'registro': registro}

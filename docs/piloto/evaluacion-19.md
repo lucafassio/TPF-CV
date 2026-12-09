@@ -87,6 +87,8 @@ Los números de cuadro son índices desde cero del video original. Los ejemplos 
 
 En los 19 chequeos se conserva «Sin veredicto» cuando la vista, el cuadro o los puntos visibles son insuficientes. La fuerza de la evidencia describe cuánto confiar en la lectura presentada. La gravedad del desvío sigue los márgenes y pesos del catálogo.
 
+El demo actual también muestra «Sin veredicto» en Brazo al aro, Codo estirado y Liberación sobre la frente si usa la suelta del estimador habitual o de la pose. Los recuentos R/A de la tabla corresponden a las corridas de referencia anteriores a esta regla de presentación. [Regla del demo](interfaz-demo.md#opción-de-suelta-con-rf-detr-en-gpu)
+
 [registro]: ../grabacion/tiros.csv
 [estabilidad]: https://github.com/lucafassio/TPF-CV/blob/221d1b11bed5fadcd549b7f170c3da8cfa703a59/docs/piloto/estabilidad-demo/README.md
 [corridas]: https://github.com/lucafassio/TPF-CV/blob/221d1b11bed5fadcd549b7f170c3da8cfa703a59/docs/piloto/estabilidad-demo/por-corrida.csv

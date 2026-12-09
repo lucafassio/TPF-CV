@@ -264,7 +264,10 @@ function renderLista(panel, { grupos = {}, esperado = {} } = {}) {
       else if (r.estado === 'ok') filas.ok.push(fila('ok', c.nombre, vista, r.medida, '', esEsperado, detalle));
       else {
         const motivo = r.estado === 'prueba' ? 'Experimental' : 'Sin veredicto';
-        filas.dudosa.push(fila('dudosa', c.nombre, vista, [motivo, r.medida].filter(Boolean).join(' · '), '', esEsperado, detalle));
+        const detalleVisible = r.estado === 'NA' && ['brazo-aro', 'codo-estirado', 'liberacion-frente'].includes(c.clave)
+          ? detalle : '';
+        filas.dudosa.push(fila('dudosa', c.nombre, vista, [motivo, r.medida].filter(Boolean).join(' · '),
+          detalleVisible, esEsperado, detalle));
       }
     }
   }

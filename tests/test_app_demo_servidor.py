@@ -241,6 +241,23 @@ class AppDemoServidorTests(unittest.TestCase):
         self.assertEqual(self.analysis_calls, [])
         self.assertEqual(self.conversion_calls, [])
 
+    def test_prueba_aplica_la_abstencion_a_resultados_guardados(self):
+        anterior = {'clave': 'codo-estirado', 'nombre': 'Codo estirado', 'estado': 'corregir',
+                    'valor': 145.0, 'medida': '145°', 'detalle': 'Estirá el codo'}
+        for metodo in ('pose', 'pelota', 'pelota-rfdetr', 'manual'):
+            with self.subTest(metodo=metodo):
+                guardado = dict(self.saved_profile, metodo_suelta=metodo, chequeos=[*self.profile_checks, anterior])
+                self._write_json('pruebas/T1-01-perfil.json', guardado)
+                status, payload = self._json_request('/api/pruebas/T1-01/perfil')
+                self.assertEqual(status, 200)
+                otro, codo = payload['chequeos']
+                self.assertEqual(otro, self.profile_checks[0])
+                if metodo in ('pose', 'pelota'):
+                    self.assertEqual((codo['estado'], codo['valor'], codo['medida']), ('NA', None, ''))
+                    self.assertIn('método de respaldo', codo['detalle'])
+                else:
+                    self.assertEqual(codo, anterior)
+
     def test_prueba_returns_none_for_each_missing_or_failed_camera(self):
         for view, saved in [('perfil', self.saved_profile), ('atras', self.saved_rear)]:
             other = 'atras' if view == 'perfil' else 'perfil'

@@ -26,7 +26,7 @@ from urllib.parse import unquote, urlsplit
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analisis_auto import vista_demo  # noqa: E402
+from analisis_auto import MOTIVO_SUELTA_DE_RESPALDO, requiere_abstencion_suelta, vista_demo  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parents[1]
 CARPETA_APP = RAIZ / 'app'
@@ -216,7 +216,13 @@ def _leer_prueba(carpeta_datos, id_tiro, vista):
         contenido = json.loads(ruta.read_text(encoding='utf-8'))
     except (OSError, json.JSONDecodeError):
         return None
-    return None if 'error' in contenido else contenido
+    if 'error' in contenido:
+        return None
+    metodo = contenido.get('metodo_suelta')
+    for chequeo in contenido.get('chequeos', []):
+        if requiere_abstencion_suelta(chequeo['clave'], metodo):
+            chequeo.update(estado='NA', valor=None, medida='', detalle=MOTIVO_SUELTA_DE_RESPALDO)
+    return contenido
 
 
 # ---------------------------------------------------------------- servidor

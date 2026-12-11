@@ -1,16 +1,43 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from analisis_auto import (
-    CHEQUEOS_VISTA, chequeos_para, clasificar_vista, detectar_suelta,
+    CHEQUEOS_VISTA, _leer_cuadros_escaneo, chequeos_para, clasificar_vista, detectar_suelta,
     seguir_tirador, vista_demo,
 )
 from demo_perfil import CHEQUEOS_POR_VISTA
+
+
+class LeerCuadrosEscaneoTests(unittest.TestCase):
+    def test_lee_solo_los_cuadros_pedidos_sin_buscar_en_el_video(self):
+        captura = Mock()
+        captura.grab.return_value = True
+        captura.get.side_effect = [1, 4]
+        captura.retrieve.side_effect = [(True, 'primero'), (True, 'cuarto')]
+
+        self.assertEqual(list(_leer_cuadros_escaneo(captura, [0, 3])),
+                         [(0, 'primero'), (3, 'cuarto')])
+        self.assertEqual(captura.grab.call_count, 4)
+        captura.set.assert_not_called()
+        captura.read.assert_not_called()
+
+    def test_reintenta_con_busqueda_si_falla_la_lectura_secuencial(self):
+        captura = Mock()
+        captura.grab.side_effect = [True, False, True, True]
+        captura.get.side_effect = [1, 6]
+        captura.retrieve.side_effect = [(True, 'primero'), (True, 'sexto')]
+        captura.read.return_value = (True, 'cuarto')
+
+        self.assertEqual(list(_leer_cuadros_escaneo(captura, [0, 3, 5])),
+                         [(0, 'primero'), (3, 'cuarto'), (5, 'sexto')])
+        captura.set.assert_called_once()
+        self.assertEqual(captura.set.call_args.args[1], 3)
 
 
 class ClasificarVistaTests(unittest.TestCase):

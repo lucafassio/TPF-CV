@@ -25,6 +25,7 @@ SIN_VOLVER_S = 0.30
 CLASE_PELOTA = 0
 ESCANEO_HZ = 10
 REFINAR_S = 0.25
+MEMORIA_MAX_CUADROS_ESCANEO = 256 * 1024**2
 
 
 # ---------------------------------------------------------------- funciones puras
@@ -275,6 +276,28 @@ def _refinar_suelta(captura, fps, total, suelta, metodo, mano, pelota, caja_para
     return suelta, metodo
 
 
+def _leer_cuadros_escaneo(captura, cuadros):
+    """Lee los índices crecientes y conserva la búsqueda puntual como respaldo."""
+    import cv2
+
+    siguiente = 0
+    for cuadro in cuadros:
+        ok = False
+        for _ in range(siguiente, cuadro + 1):
+            if not captura.grab():
+                break
+        else:
+            if captura.get(cv2.CAP_PROP_POS_FRAMES) == cuadro + 1:
+                ok, imagen = captura.retrieve()
+        if not ok:
+            captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro)
+            ok, imagen = captura.read()
+        if not ok:
+            break
+        siguiente = cuadro + 1
+        yield cuadro, imagen
+
+
 def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimador_suelta=None,
                    cuadro_suelta=None):
     """Corre el producto completo sobre un video con un solo tiro."""
@@ -298,11 +321,13 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimado
 
         # 1. Escaneo: personas y pelota en todo el video.
         personas, pelotas_crudas, tiempos = [], [], []
-        for cuadro in cuadros:
-            captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro)
-            ok, imagen = captura.read()
-            if not ok:
-                break
+        # Reutilizar imágenes entre pasadas sin retener un video largo completo.
+        imagenes = {}
+        presupuesto = MEMORIA_MAX_CUADROS_ESCANEO
+        for cuadro, imagen in _leer_cuadros_escaneo(captura, cuadros):
+            if imagen.nbytes <= presupuesto:
+                imagenes[cuadro] = imagen
+                presupuesto -= imagen.nbytes
             tiempos.append(cuadro / fps)
             personas.append(np.asarray(detector(imagen)).reshape(-1, 4))
             pelotas_crudas.append(_pelotas(pelota, imagen))
@@ -327,10 +352,15 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimado
                 poses.append(np.full((17, 2), np.nan))
                 pelotas.append(None)
                 continue
-            captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro)
-            ok, imagen = captura.read()
-            poses.append(pose_en(imagen, caja_para(cuadro)) if ok else np.full((17, 2), np.nan))
+            imagen = imagenes.pop(cuadro, None)
+            if imagen is None:
+                captura.set(cv2.CAP_PROP_POS_FRAMES, cuadro)
+                ok, imagen = captura.read()
+                if not ok:
+                    imagen = None
+            poses.append(pose_en(imagen, caja_para(cuadro)) if imagen is not None else np.full((17, 2), np.nan))
             pelotas.append(_centro_radio(_pelota_mas_cercana(pelotas_cuadro, caja)))
+        imagenes.clear()
         poses = np.asarray(poses)
         # 3. La marca visual, cuando se proporciona, sirve de control de los avisos.
         if cuadro_suelta is not None:

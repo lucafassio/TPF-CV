@@ -302,12 +302,14 @@ function activarPestana(nombre) {
 
 // ------------------------------------------------------------ Video: el producto
 
+const SIN_CAMARA = '-';
+
 const Video = (() => {
   const monitor = new Monitor($('#monitor-video'), $('#controles-video'));
   const caja = $('#monitor-video');
   // vivas: camaras abiertas en vivo [{id, flujo}], una por cada video que falta.
   // Se ven siempre; grabar solo prende el MediaRecorder sobre esos mismos flujos.
-  const estado = { subidos: [], grabadores: [], vivas: [], analizando: false, conResultado: false, apertura: 0 };
+  const estado = { subidos: [], grabadores: [], vivas: [], grabadas: [], analizando: false, conResultado: false, apertura: 0 };
   const camaras = () => Number($('input[name="camaras"]:checked').value);
   const aviso = (texto, error = false) => { $('#estado').textContent = texto; $('#estado').classList.toggle('error', error); };
 
@@ -333,10 +335,13 @@ const Video = (() => {
     renderLista($('#lista-video'));
   }
 
-  // ids elegidos para los lugares que todavia no tienen video
+  // Camaras a tener en vivo: las elegidas (sin las puestas en "-" ni las que ya grabaron),
+  // como mucho tantas como videos falten; el resto de los videos se sube como archivo.
   function idsFaltantes() {
     const n = Math.max(0, camaras() - estado.subidos.length);
-    return [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(estado.subidos.length, estado.subidos.length + n);
+    const elegidas = [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(0, camaras())
+      .filter((id) => id !== SIN_CAMARA && !estado.grabadas.includes(id));
+    return n ? elegidas.slice(-n) : [];
   }
 
   function cerrarCamaras() {
@@ -416,7 +421,9 @@ const Video = (() => {
     try {
       for (const item of tomados) await subir(item.blob, item.nombre);
       const restan = camaras() - estado.subidos.length;
-      aviso(restan ? `Falta el video de la camara ${estado.subidos.length + 1}.` : 'Listo para analizar.');
+      if (!restan) aviso('Listo para analizar.');
+      else aviso(idsFaltantes().length ? `Falta el video de la camara ${estado.subidos.length + 1}.`
+        : `Falta el video de la camara ${estado.subidos.length + 1}: subilo con Subir video.`);
     } catch (error) {
       aviso(`No se pudo usar el video: ${error.message}`, true);
     }
@@ -433,9 +440,11 @@ const Video = (() => {
     ['#dispositivo-1', '#dispositivo-2'].forEach((sel, k) => {
       const nodo = $(sel);
       const previo = nodo.value;
-      nodo.replaceChildren(...lista.map((d, i) => crear('option', { value: d.deviceId, texto: d.label || `Camara ${i + 1}` })));
-      if (previo && lista.some((d) => d.deviceId === previo)) nodo.value = previo;
-      else if (lista[k]) nodo.value = lista[k].deviceId;
+      nodo.replaceChildren(crear('option', { value: SIN_CAMARA, texto: '-' }),
+        ...lista.map((d, i) => crear('option', { value: d.deviceId, texto: d.label || `Camara ${i + 1}` })));
+      if (previo === SIN_CAMARA || (previo && lista.some((d) => d.deviceId === previo))) nodo.value = previo;
+      // con una sola camara conectada, la segunda arranca en "-"
+      else nodo.value = lista[k] ? lista[k].deviceId : SIN_CAMARA;
     });
     estado.hayDispositivos = lista.length > 0;
     $('#opcion-dispositivo-1').hidden = !lista.length;
@@ -448,15 +457,21 @@ const Video = (() => {
     const n = camaras() - estado.subidos.length;
     if (n <= 0) { aviso('Ya estan los videos. Para cambiarlos, toca Cancelar.', true); return; }
     await abrirCamaras();
-    if (estado.vivas.length !== n) {
-      if (estado.hayDispositivos) aviso(n > 1 ? 'Hacen falta las dos camaras abiertas para grabar.' : 'No hay camara abierta.', true);
-      else aviso('No se encontro ninguna camara.', true);
+    const esperadas = idsFaltantes().length;
+    if (!esperadas) {
+      aviso(estado.hayDispositivos ? 'No hay camara elegida: elegi una o subi el video.' : 'No se encontro ninguna camara.', true);
+      return;
+    }
+    if (estado.vivas.length !== esperadas) {
+      const ids = idsFaltantes();
+      aviso(ids.length === 2 && ids[0] === ids[1] ? 'Elegi dos camaras distintas.' : 'No se pudieron abrir las camaras elegidas.', true);
       return;
     }
     if (estado.grabadores.length) return;
     const tipo = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
     const piezas = estado.vivas.map(() => []);
     let pendientes = estado.vivas.length;
+    const usadas = estado.vivas.map((v) => v.id);
     caja.classList.add('en-grabacion');
     estado.grabadores = estado.vivas.map(({ flujo }, i) => {
       const g = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: 12000000 });
@@ -465,6 +480,7 @@ const Video = (() => {
         pendientes -= 1;
         if (pendientes) return;
         terminarGrabacion();
+        estado.grabadas.push(...usadas);
         await subirVarios(piezas.map((p, k) => ({
           blob: new Blob(p, { type: 'video/webm' }), nombre: `camara-${estado.subidos.length + k + 1}.webm`,
         })));
@@ -545,6 +561,7 @@ const Video = (() => {
     terminarGrabacion();
     const ids = estado.subidos.map((s) => s.id);
     estado.subidos = [];
+    estado.grabadas = [];
     estado.conResultado = false;
     aviso('');
     previa();
@@ -576,7 +593,10 @@ const Video = (() => {
       actualizarBotones();
       abrirCamaras();
     }));
-    ['#dispositivo-1', '#dispositivo-2'].forEach((sel) => $(sel).addEventListener('change', () => abrirCamaras()));
+    ['#dispositivo-1', '#dispositivo-2'].forEach((sel) => $(sel).addEventListener('change', () => {
+      if ($('#estado').classList.contains('error')) aviso('');
+      abrirCamaras();
+    }));
     // camara enchufada o desenchufada con la pagina abierta
     if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
       navigator.mediaDevices.addEventListener('devicechange', async () => { await listarDispositivos(); abrirCamaras(); });

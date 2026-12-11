@@ -12,7 +12,7 @@ const CATALOGO = [
   ['arranque-coordinado', 'Arranque coordinado', 'perfil'],
   ['llegada-coordinada', 'Subida coordinada', 'perfil'],
   ['liberacion-frente', 'Altura de liberacion', 'perfil'],
-  ['tronco-quebrado', 'Quiebre del tronco', 'perfil'],
+  ['tronco-quebrado', 'Torso adelantado al soltar la pelota', 'perfil'],
   ['cuerpo-inclinado', 'Inclinacion del cuerpo', 'perfil'],
   ['pie-adelantado', 'Pie adelantado', 'perfil'],
   ['codo-cuerpo', 'Distancia lateral del codo al cuerpo', 'atras'],

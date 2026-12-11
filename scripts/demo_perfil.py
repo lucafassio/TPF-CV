@@ -57,8 +57,11 @@ CHEQUEOS_POR_VISTA = {'perfil': tuple(clave for clave in NOMBRES if clave not in
                      'atras': SOLO_ATRAS}
 REGLAS = {regla['key']: regla for regla in CHECK_RULES}
 CORRECCIONES_BRAZO = {
-    'hombro-90': ('Subí un poco el codo al arrancar', 'Bajá un poco el codo al arrancar'),
+    'hombro-90': ('Subi el brazo antes del latigazo', 'Baja el brazo antes del latigazo'),
     'brazo-final': ('Terminá con el brazo un poco más alto', 'Terminá con el brazo un poco más bajo'),
+}
+CORRECCIONES_POSTURA = {
+    'cuerpo-inclinado': ('Cuerpo muy inclinado para atras', 'Cuerpo muy inclinado para adelante'),
 }
 FRACCION_VELOCIDAD_LANZAMIENTO = 0.3
 MIN_APERTURA_LANZAMIENTO = 15
@@ -327,7 +330,11 @@ def evaluar_postura(cuadros, tiempos, poses, indice_suelta, mano, paso, chequeos
         if not np.isfinite(valor):
             resultados[chequeo] = ('NA', None, motivo + cuadro)
             continue
-        juicio = judge_check(REGLAS[clave], {clave: valor})
+        regla = REGLAS[clave]
+        if chequeo in CORRECCIONES_POSTURA:
+            bajo, alto = CORRECCIONES_POSTURA[chequeo]
+            regla = dict(regla, low_text=bajo, high_text=alto)
+        juicio = judge_check(regla, {clave: valor})
         detalle = juicio['text'].capitalize() or 'Dentro del rango'
         resultados[chequeo] = (juicio['state'], juicio['value'], detalle + cuadro)
     return resultados

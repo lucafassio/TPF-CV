@@ -1,0 +1,71 @@
+<!doctype html><meta charset="utf-8"><title>Medición de latencia</title>
+<pre id="log">Preparando medición…</pre>
+<iframe id="demo" title="Demo" style="width:100%;height:75vh"></iframe>
+<script>
+const log = document.querySelector('#log');
+const params = new URLSearchParams(location.search);
+const count = params.get('camaras');
+const shots = ['T1-07', 'T5-08', 'T1-07'];
+const frame = document.querySelector('#demo');
+const waitUntil = async (test, timeout) => {
+  const deadline = performance.now() + timeout;
+  while (!test()) {
+    if (performance.now() > deadline) throw Error('Se agotó el tiempo de espera');
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+};
+async function run() {
+  const doc = frame.contentDocument;
+  const win = frame.contentWindow;
+  const select = doc.querySelector(`input[name="camaras"][value="${count}"]`);
+  select.click();
+  const button = doc.querySelector('#analizar');
+  const status = doc.querySelector('#estado');
+  for (const [i, shot] of shots.entries()) {
+    const views = count === '1' ? ['perfil'] : ['perfil', 'atras'];
+    const transfer = new win.DataTransfer();
+    for (const view of views) {
+      const name = `${shot}-${view}.mp4`;
+      const response = await fetch(`/clip/${name}`);
+      if (!response.ok) throw Error(`No se pudo leer ${name}: ${response.status}`);
+      transfer.items.add(new win.File([await response.blob()], name, {type: 'video/mp4'}));
+    }
+    const input = doc.querySelector('#archivo');
+    input.files = transfer.files;
+    input.dispatchEvent(new win.Event('change', {bubbles: true}));
+    await waitUntil(() => !button.disabled, 120000);
+    const panel = doc.querySelector('#lista-video');
+    const result = await new Promise((resolve, reject) => {
+      const observer = new win.MutationObserver(() => {
+        if (panel.querySelector('h2')?.textContent.includes('Correcciones')) {
+          observer.disconnect();
+          stateObserver.disconnect();
+          resolve((performance.now() - start) / 1000);
+        }
+      });
+      const stateObserver = new win.MutationObserver(() => {
+        if (!button.disabled && !status.textContent.startsWith('Analizado')) {
+          observer.disconnect();
+          stateObserver.disconnect();
+          reject(Error(status.textContent));
+        }
+      });
+      observer.observe(panel, {childList: true, subtree: true});
+      stateObserver.observe(status, {childList: true, subtree: true});
+      const start = performance.now();
+      button.click();
+    });
+    await fetch('/medicion', {method: 'POST', body: JSON.stringify({i, shot, views, segundos: result})});
+    log.textContent += `\n${shot} · ${i + 1} · ${result.toFixed(2)} s`;
+    if (i + 1 < shots.length) doc.querySelector('#reiniciar').click();
+  }
+  log.textContent += '\nMedición terminada.';
+  if (params.has('siguiente')) {
+    const [next, ...rest] = params.get('siguiente').split(',');
+    const [port, cameras] = next.split('-');
+    location.href = `http://127.0.0.1:${port}/medir?camaras=${cameras}${rest.length ? '&siguiente=' + rest.join(',') : ''}`;
+  }
+}
+frame.addEventListener('load', () => run().catch(error => {log.textContent += `\n${error}`;}), {once: true});
+frame.src = '/';
+</script>

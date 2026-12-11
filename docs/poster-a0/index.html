@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué corrijo de mi tiro libre? · Póster A0</title>
+<!--
+  Fuente editable del póster A0 (841 × 1189 mm, vertical).
+  Lienzo de 1180 × 1668 px CSS (1 px = 0,713 mm); al imprimir se escala ×2,69368 a A0.
+  Los gráficos se dibujan con el script del final a partir del objeto DATOS;
+  la secuencia del encabezado sale de img/cronofoto.js (scripts/poster_cronofoto.py).
+  Cómo exportar a PDF y PNG: README.md de esta carpeta.
+-->
+<style>
+:root{
+  --ink:#14201f; --ink2:#2a3735; --muted:#53605d; --quiet:#86928f;
+  --paper:#f5f1e8; --card:#fffdf8; --line:#d8d2c4; --wash:#e9e3d6;
+  --orange:#c2461b; --bright:#ff8a4c; --teal:#17685a; --tealbg:#dcebe5; --mint:#8fd1bd;
+  --dark:#132120; --darker:#0c1716;
+  --disp:"Bahnschrift","DIN Alternate","Arial Narrow",Arial,sans-serif;
+  --cond:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#cfcfc9;color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;line-height:1.28;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,ul{margin:0;padding:0}
+ul{list-style:none}
+b,strong{font-weight:700}
+svg,img{display:block}
+.poster{position:relative;width:1180px;height:1668px;margin:20px auto;background:var(--paper);overflow:hidden}
+.kick{font-family:var(--disp);font-weight:600;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums}
+.o{color:var(--orange)} .t{color:var(--teal)}
+.cap{font-size:10.6px;line-height:1.3;color:var(--muted)}
+.sec{position:absolute;left:0;right:0}
+h2{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.02;letter-spacing:-.005em}
+h3{font-family:var(--disp);font-weight:700;font-size:16px;line-height:1.08}
+.secno{display:inline-flex;align-items:center;gap:7px}
+.secno i{font-style:normal;display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--teal);color:#fff;font-size:10.5px;letter-spacing:0}
+.rule{position:absolute;left:40px;right:40px;height:1px;background:var(--line)}
+sup{font-size:.68em;line-height:0}
+
+/* ================= HERO ================= */
+.hero{top:0;height:420px;background:var(--dark);color:#fff;overflow:hidden}
+.hero-left{position:absolute;left:40px;top:30px;width:486px}
+.hero .kick{color:var(--bright)}
+h1{font-family:var(--cond);font-weight:700;font-size:76px;line-height:.88;letter-spacing:-.02em;margin-top:15px}
+h1 span{color:var(--bright)}
+.subtitle{margin-top:15px;font-size:16.6px;line-height:1.26;color:#d4e2dc}
+.subtitle b{color:#fff;font-weight:600}
+.authors{margin-top:15px;font-family:var(--cond);font-size:22px;font-weight:600;letter-spacing:.005em;white-space:nowrap}
+.mails{margin-top:4px;font-size:11px;line-height:1.35;color:#a5b8b2}
+.hook{display:flex;gap:12px;margin-top:17px}
+.hook div{flex:1;border-top:2px solid var(--bright);padding-top:6px;font-size:12px;line-height:1.22;color:#e3ece8}
+.hook div:nth-child(2){border-color:var(--mint)}
+.hook div:nth-child(3){border-color:#fff}
+.hook b{display:block;font-family:var(--disp);font-size:14px;color:#fff;margin-bottom:2px;font-weight:600}
+.film{position:absolute;left:558px;top:28px;width:584px}
+.film .lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.film .lbl span{font-size:10.6px;color:#a5b8b2}
+.film .lbl strong{font-family:var(--disp);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bright);font-weight:600}
+#film{width:584px;height:372px;overflow:visible}
+
+/* ================= MARCADOR DE HIPÓTESIS ================= */
+.score{top:420px;height:78px;background:var(--darker);color:#fff;display:grid;grid-template-columns:150px 1fr 1fr 1fr}
+.score .head{padding:13px 0 0 40px}
+.score .head .kick{color:#a5b8b2;font-size:10.6px}
+.score .head p:last-child{font-family:var(--disp);font-size:19px;font-weight:700;line-height:1.02;margin-top:6px}
+.hyp{display:grid;grid-template-columns:62px 1fr;gap:13px;align-items:center;padding:0 24px 0 18px;border-left:1px solid #26403c}
+.hyp .badge{height:52px;border-radius:4px;display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:23px}
+.hyp .badge small{display:block;font-size:9.6px;letter-spacing:.14em;font-weight:600;text-align:center;margin-bottom:-5px;opacity:.85}
+.hyp.si .badge{background:var(--teal);color:#fff}
+.hyp.no .badge{color:var(--bright);border:2px solid var(--bright)}
+.hyp p{font-size:12.2px;line-height:1.24;color:#d9e4e0}
+.hyp p b{font-family:var(--disp);font-size:14.5px;color:#fff;display:block;font-weight:600;margin-bottom:2px}
+
+/* ================= SISTEMA ================= */
+.system{top:498px;height:240px;padding:15px 40px 0;display:grid;grid-template-columns:1fr 252px;gap:22px}
+.sys-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.legend{display:flex;gap:14px;font-size:10.8px;color:var(--muted);align-items:center}
+.chip{display:inline-block;font-size:10px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;white-space:nowrap}
+.chip.pre{border:1.3px solid var(--ink2);color:var(--ink2);background:var(--card)}
+.chip.own{background:var(--orange);color:#fff;border:1.3px solid var(--orange)}
+.pipe{display:grid;grid-template-columns:1.05fr .95fr .95fr 1fr 1fr 1.05fr}
+.step{position:relative;padding:7px 8px;background:var(--card);border:1px solid var(--line);margin-right:13px;border-radius:3px;height:114px}
+.step:last-child{margin-right:0}
+.step:not(:last-child):after{content:"";position:absolute;right:-12px;top:42%;border:5px solid transparent;border-left:7px solid var(--ink2)}
+.step .n{font-family:var(--disp);font-size:10.6px;color:var(--quiet);font-weight:600;margin-right:3px}
+.step h4{font-family:var(--disp);font-size:13.6px;line-height:1.05;margin:0 0 5px}
+.step p{font-size:10.9px;line-height:1.22;color:var(--ink2);margin-top:5px}
+.step .chips{display:flex;flex-wrap:wrap;gap:3px}
+.step.out{background:var(--ink);color:#fff;border-color:var(--ink)}
+.step.out .n{color:#a5b8b2}
+.verdicts{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.verdicts span{font-size:10.9px;font-weight:600;display:flex;align-items:center;gap:6px;line-height:1.1}
+.verdicts i{width:9px;height:9px;border-radius:50%;flex:none}
+.exp{margin-top:10px;border:1.2px dashed #a89f8c;border-radius:3px;padding:5px 9px;font-size:10.9px;line-height:1.25;color:var(--ink2);display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.exp b{font-family:var(--disp);font-size:12px}
+.demo{display:flex;flex-direction:column;gap:6px}
+.demo .frame{background:var(--ink);padding:4px;border-radius:5px}
+.demo img{width:100%;border-radius:2px}
+.demo .cap b{color:var(--ink)}
+
+/* ================= DATOS ================= */
+.datos{top:744px;height:76px;padding:0 40px;display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:20px;align-items:start}
+.datos .lead h3{font-size:17px;margin-top:5px;line-height:1.1}
+.dset{border-top:3px solid var(--ink);padding-top:6px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:end}
+.dset .big{font-size:36px;font-weight:700;line-height:.84;grid-row:span 2}
+.dset h4{font-family:var(--disp);font-size:13.5px;line-height:1.1}
+.dset .use{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--teal)}
+.dset p{font-size:11.1px;line-height:1.25;color:var(--ink2);grid-column:1/-1;margin-top:5px}
+.dset.own{border-color:var(--orange)} .dset.own .big,.dset.own .use{color:var(--orange)}
+
+/* ================= H1 · CANCHA ================= */
+.cancha{top:836px;height:228px;padding:0 40px}
+.rhead{display:grid;grid-template-columns:1fr auto;align-items:end;gap:20px}
+.rhead .proof{display:flex;align-items:flex-end;gap:10px}
+.rhead .proof .num{font-size:52px;font-weight:700;line-height:.8;color:var(--teal)}
+.rhead .proof p{font-size:11.4px;line-height:1.2;color:var(--ink2);width:140px}
+.plots{display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:14px;margin-top:10px}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:10px;height:146px}
+.plot.time{grid-template-columns:1fr;border-top:3px solid var(--orange)}
+.plot .pics{display:flex;gap:4px;grid-row:1/4}
+.plot .pics figure{width:50px}
+.plot .pics img{width:50px;height:110px;object-fit:cover;border-radius:2px}
+.plot .pics figcaption{font-family:var(--disp);font-size:10.6px;line-height:1.1;margin-top:4px;font-weight:700;text-align:center}
+.plot h3{font-size:14.5px}
+.plot h3 span{font-weight:400;color:var(--muted);font-size:11.5px}
+.plot svg{width:100%;height:84px;align-self:center}
+.plot .stat{font-size:11.2px;line-height:1.24;color:var(--ink2)}
+.plot .stat b{font-family:var(--disp);font-size:13px;color:var(--ink)}
+.plotlegend{display:flex;gap:16px;font-size:10.6px;color:var(--muted);margin-top:7px;align-items:center}
+.plotlegend i{display:inline-block;vertical-align:-1px;margin-right:4px}
+
+/* ================= INSTANTE ================= */
+.instante{top:1074px;height:262px;padding:0 40px;display:grid;grid-template-columns:478px 1fr;gap:30px}
+.card-h{margin-bottom:7px}
+.card-h h2{font-size:21px;margin-top:4px}
+.card-h p{font-size:11.6px;color:var(--ink2);line-height:1.26;margin-top:4px}
+.suelta-body{display:grid;grid-template-columns:1fr 150px;gap:14px}
+.waffle-row{display:grid;grid-template-columns:56px 1fr 30px;align-items:center;gap:8px;margin-top:5px}
+.waffle-row .who{font-family:var(--disp);font-size:13px;font-weight:700;line-height:1}
+.waffle-row .who small{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:9.6px;color:var(--muted);margin-top:2px}
+.waffle{display:grid;grid-template-columns:repeat(17,1fr);gap:2px}
+.waffle i{aspect-ratio:1;border-radius:1px;background:#e2dccf;border:1px solid #cfc7b6}
+.waffle i.ok{background:var(--teal);border-color:var(--teal)}
+.waffle i.far{background:var(--card);border:1.5px solid var(--orange)}
+.waffle-row .num{font-size:22px;font-weight:700;text-align:right}
+.mini-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--muted)}
+.mini-legend i{display:inline-block;width:9px;height:9px;margin-right:3px;vertical-align:-1px;border-radius:1px}
+.fix{margin-top:8px;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:7px}
+.fix .num{font-size:28px;font-weight:700;color:var(--teal);line-height:.9;white-space:nowrap}
+.fix p{font-size:11px;line-height:1.24;color:var(--ink2)}
+.seq{display:flex;flex-direction:column;gap:4px}
+.seq figure{position:relative}
+.seq img{width:150px;height:62px;object-fit:cover;border-radius:2px}
+.seq figcaption{position:absolute;left:3px;bottom:3px;font-size:9.6px;font-weight:700;color:#fff;background:#132120d0;padding:1px 5px;border-radius:2px}
+.coord-body{display:grid;grid-template-columns:232px 1fr;gap:14px}
+#curvas{width:232px;height:132px}
+#metodos{width:100%;height:132px}
+.demo-note{font-size:10.8px;line-height:1.25;color:var(--ink2);background:#f6dccd;border-left:3px solid var(--orange);padding:4px 7px;margin-top:4px}
+
+/* ================= H2 · H3 · CONSISTENCIA ================= */
+.labs{top:1348px;height:188px;padding:0 40px;display:grid;grid-template-columns:1.42fr 1fr .9fr;gap:28px}
+.lab .tag{display:flex;align-items:center;gap:8px}
+.tagpill{font-family:var(--disp);font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 5px;border-radius:3px;line-height:1}
+.tagpill.no{border:1.4px solid var(--orange);color:var(--orange)}
+.tagpill.obs{border:1.4px solid var(--teal);color:var(--teal)}
+.lab h2{font-size:20px;margin-top:4px}
+.lab > p{font-size:11.2px;color:var(--ink2);line-height:1.25;margin-top:3px}
+#mb{width:100%;height:108px;margin-top:4px}
+#relleno{width:100%;height:104px;margin-top:4px}
+.disp-bars{display:grid;gap:5px;margin-top:7px}
+.dbar{display:grid;grid-template-columns:20px 1fr 40px;align-items:center;gap:6px;font-size:11.5px}
+.dbar .track{position:relative;height:12px;background:var(--wash);border-radius:1px}
+.dbar .track i{position:absolute;left:0;top:0;bottom:0;background:var(--orange);border-radius:1px}
+.dbar .track:after{content:"";position:absolute;top:-3px;bottom:-3px;left:var(--one);border-left:1.6px dashed var(--ink)}
+.dbar b{font-family:var(--disp);font-size:13px;text-align:right}
+
+/* ================= CIERRE ================= */
+.close{top:1536px;height:132px;background:var(--dark);color:#fff;padding:14px 40px 0;display:grid;grid-template-columns:280px 1fr 1fr 214px;grid-template-rows:auto 1fr;column-gap:24px}
+.close .kick{color:var(--bright);font-size:10.6px}
+.close h2{font-size:20px;line-height:1.06;margin-top:4px}
+.close h2 span{color:var(--bright)}
+.close ul{margin-top:4px;display:grid;gap:1px}
+.close li{font-size:10.9px;line-height:1.22;color:#dbe6e2;padding-left:10px;position:relative}
+.close li:before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;background:var(--bright);border-radius:50%}
+.close .col2 li:before{background:var(--mint)}
+.qr{grid-column:4;grid-row:1/3;display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;align-self:start}
+.qr .code{background:#fff;padding:5px;border-radius:4px;width:104px;height:104px}
+.qr .code img{width:94px;height:94px}
+.qr p{font-family:var(--disp);font-size:12.5px;font-weight:600;line-height:1.12}
+.qr p small{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:9.6px;color:#a5b8b2;margin-top:3px;line-height:1.25}
+.refs{grid-column:1/4;grid-row:2;align-self:end;border-top:1px solid #33504b;padding:4px 0 6px;font-size:9.4px;line-height:1.3;color:#9fb3ad}
+.refs b{color:#d9e4e0;font-weight:600}
+
+@page{size:841mm 1189mm;margin:0}
+@media print{
+  body{background:#fff}
+  .poster{margin:0;zoom:2.69368;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="poster" id="poster">
+
+  <!-- ================= HERO ================= -->
+  <header class="sec hero">
+    <div class="hero-left">
+      <p class="kick">I308 Visión Artificial · Trabajo final · 2026</p>
+      <h1>¿Qué corrijo de<br><span>mi tiro libre?</span></h1>
+      <p class="subtitle"><b>Chequeos biomecánicos con pose 2D desde un celular</b>: la suelta ubicada por la pelota, y por qué el 3D no ayudó.</p>
+      <p class="authors">Franco Needleman · Lautaro García Conejero · Luca Fassio</p>
+      <p class="mails">Universidad de San Andrés · Departamento de Ingeniería<br>fneedleman@udesa.edu.ar · lgarciaconejero@udesa.edu.ar · lfassio@udesa.edu.ar</p>
+      <div class="hook">
+        <div><b>1 · Te filmás</b>un tiro libre con un celular fijo, de perfil o desde atrás.</div>
+        <div><b>2 · Medimos</b>19 chequeos de ángulos y tiempos sobre tu esqueleto.</div>
+        <div><b>3 · Te decimos</b>qué corregir, o que no hay evidencia para opinar.</div>
+      </div>
+    </div>
+    <div class="film">
+      <div class="lbl"><strong>Un tiro real, medido por el sistema</strong><span>Tiro habitual T2-01 · perfil · pose RTMW</span></div>
+      <svg id="film" viewBox="0 0 584 372" role="img" aria-label="Cinco cuadros de un tiro real con el esqueleto estimado, los ángulos medidos y la curva de rodilla alrededor de la suelta"></svg>
+    </div>
+  </header>
+
+  <!-- ================= MARCADOR ================= -->
+  <section class="sec score" aria-label="Tres hipótesis">
+    <div class="head"><p class="kick">3 hipótesis</p><p>1 sí,<br>2 no</p></div>
+    <div class="hyp si"><div class="badge"><div><small>H1</small>SÍ</div></div>
+      <p><b>Una cámara y pose 2D alcanzan</b>para la postura: rodilla y codo, 10 de 10 errores pedidos.</p></div>
+    <div class="hyp no"><div class="badge"><div><small>H2</small>NO</div></div>
+      <p><b>Pasar a 3D mejora los avisos</b>Bajó el error en cm, pero discrepó más: 197 contra 107 del 2D.</p></div>
+    <div class="hyp no"><div class="badge"><div><small>H3</small>NO</div></div>
+      <p><b>Una red propia rellena mejor</b>Savitzky–Golay tuvo menos error en los 8 escenarios.</p></div>
+  </section>
+
+  <!-- ================= SISTEMA ================= -->
+  <section class="sec system" aria-labelledby="t-sis">
+    <div>
+      <div class="sys-head">
+        <div><p class="kick secno"><i>1</i>Cómo funciona</p><h2 id="t-sis" style="margin-top:4px">Del video al aviso</h2></div>
+        <div class="legend"><span><span class="chip pre">Modelo</span> preexistente, pesos públicos</span><span><span class="chip own">Propio</span> desarrollado por nosotros</span></div>
+      </div>
+      <div class="pipe">
+        <div class="step"><h4><span class="n">01</span>Personas y pelota</h4>
+          <div class="chips"><span class="chip pre">YOLOX<sup>2</sup></span><span class="chip pre">E-BARD<sup>3</sup></span><span class="chip pre">RF-DETR<sup>4</sup></span></div>
+          <p>RF-DETR, si hay GPU.</p></div>
+        <div class="step"><h4><span class="n">02</span>¿Quién tira?</h4>
+          <div class="chips"><span class="chip own">Tirador</span></div>
+          <p>La persona que tiene la pelota, seguida por IoU.</p></div>
+        <div class="step"><h4><span class="n">03</span>Pose 2D</h4>
+          <div class="chips"><span class="chip pre">RTMW<sup>1</sup></span></div>
+          <p>133 puntos: cuerpo, pies, cara y manos.</p></div>
+        <div class="step"><h4><span class="n">04</span>Suelta y vista</h4>
+          <div class="chips"><span class="chip own">Suelta</span><span class="chip own">Vista</span></div>
+          <p>La pelota se aleja de la muñeca. Hombros vs. torso.</p></div>
+        <div class="step"><h4><span class="n">05</span>19 chequeos</h4>
+          <div class="chips"><span class="chip own">Catálogo</span><span class="chip own">Abstención</span></div>
+          <p>12 de perfil y 7 de atrás, con rangos de la técnica.</p></div>
+        <div class="step out"><h4><span class="n">06</span>Devolución</h4>
+          <div class="verdicts"><span><i style="background:var(--mint)"></i>En rango</span><span><i style="background:var(--bright)"></i>Corregir, en palabras</span><span><i style="background:#9fb0ab"></i>Sin veredicto, con motivo</span></div></div>
+      </div>
+      <div class="exp"><b>Probados y descartados del demo:</b><span><span class="chip pre">MotionBERT<sup>5</sup></span> + <span class="chip own">ajuste</span> 2D→3D (H2)</span><span><span class="chip own">Red de relleno</span> (H3)</span><span><span class="chip own">Triangulación</span> con 2 celulares, sin patrón</span></div>
+    </div>
+    <figure class="demo">
+      <div class="frame"><img src="img/demo-t504.jpg" alt="Captura del demo con dos vistas sincronizadas y la lista de chequeos"></div>
+      <figcaption class="cap"><b>Captura real del demo web.</b> Tiro T5-04, consigna “sin flexionar”: rodilla <b class="o">155,5°</b> → “Flexiona poco”.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= DATOS ================= -->
+  <section class="sec datos" aria-label="Datos">
+    <div class="lead"><p class="kick secno"><i>2</i>Datos</p><h3>Entrenar con unos, evaluar con otros</h3></div>
+    <div class="dset"><span class="big num">583</span><h4>tiros de SPL Open Data<sup>6</sup></h4><span class="use">Entrenar y validar</span>
+      <p>Captura 3D de 5 tiradores, sin video: la proyectamos a cámaras virtuales con el ruido medido de RTMW.</p></div>
+    <div class="dset own"><span class="big num">61</span><h4>tiros propios, 3 tiradores</h4><span class="use">Solo evaluación</span>
+      <p>Dos celulares a la vez. En 31 pedimos un error a propósito: <b>la consigna es la etiqueta</b>.</p></div>
+    <div class="dset"><span class="big num">51</span><h4>clips de la NBA (BARD<sup>3</sup>)</h4><span class="use">Revisión cualitativa</span>
+      <p>¿El esqueleto aguanta lejos y con gente alrededor? Toda partición, por tirador.</p></div>
+  </section>
+
+  <div class="rule" style="top:828px"></div>
+
+  <!-- ================= H1 · CANCHA ================= -->
+  <section class="sec cancha" aria-labelledby="t-can">
+    <div class="rhead">
+      <div><p class="kick secno"><i>3</i>Prueba en cancha · H1</p><h2 id="t-can" style="margin-top:4px">La postura se ve. El instante, no tanto.</h2></div>
+      <div class="proof"><span class="num">10/10</span><p>errores pedidos de rodilla y codo, detectados</p></div>
+    </div>
+    <div class="plots">
+      <article class="plot">
+        <div class="pics">
+          <figure><img src="img/rodilla-normal.jpg" alt="Rodilla flexionada en la carga"><figcaption class="t">114°</figcaption></figure>
+          <figure><img src="img/rodilla-sin-flexionar.jpg" alt="Rodilla casi estirada en la carga"><figcaption class="o">153°</figcaption></figure>
+        </div>
+        <h3>Flexión de rodilla <span>· perfil</span></h3>
+        <svg id="p-rod" viewBox="0 0 240 84"></svg>
+        <p class="stat"><b>5/5</b> “sin flexionar” avisados · <b>0/28</b> habituales con ese aviso</p>
+      </article>
+      <article class="plot">
+        <div class="pics">
+          <figure><img src="img/codo-normal.jpg" alt="Codo cerca del cuerpo, desde atrás"><figcaption class="t">en rango</figcaption></figure>
+          <figure><img src="img/codo-abierto.jpg" alt="Codo hacia afuera, desde atrás"><figcaption class="o">31°</figcaption></figure>
+        </div>
+        <h3>Codo cerca del cuerpo <span>· atrás</span></h3>
+        <svg id="p-codo" viewBox="0 0 240 84"></svg>
+        <p class="stat"><b>5/5</b> “codo abierto” avisados · <b>4/21</b> habituales, todos del tirador zurdo</p>
+      </article>
+      <article class="plot time">
+        <h3>Desfase rodilla → suelta <span>· perfil</span></h3>
+        <svg id="p-des" viewBox="0 0 320 84"></svg>
+        <p class="stat"><b>5/5</b> “soltar antes” avisados, pero también <b>14/29</b> habituales. “Soltar después”: <b>0/5</b>.</p>
+      </article>
+    </div>
+    <div class="plotlegend">
+      <span><svg width="10" height="10" style="display:inline-block;vertical-align:-1px"><circle cx="5" cy="5" r="3.6" fill="#5d6b67"/></svg> Tiro habitual</span>
+      <span><svg width="10" height="10" style="display:inline-block;vertical-align:-1px"><path d="M5 .8l4.2 4.2L5 9.2.8 5z" fill="#c2461b"/></svg> Error pedido</span>
+      <span><i style="width:16px;height:9px;background:var(--tealbg);border:1px solid #b5d2c7"></i>Rango del chequeo</span>
+      <span>Cada marca es un tiro. Cada error lo hizo un solo tirador. Con veredicto: rodilla 54/61, codo 46/61.</span>
+    </div>
+  </section>
+
+  <div class="rule" style="top:1067px"></div>
+
+  <!-- ================= INSTANTE ================= -->
+  <section class="sec instante" aria-label="El instante del tiro">
+    <article>
+      <div class="card-h">
+        <p class="kick secno"><i>4</i>El cuadro justo · suelta</p>
+        <h2>Otro detector de pelota arregló la suelta</h2>
+        <p>Casi todo se mide en la suelta. E-BARD, entrenado con TV, a veces no ve la pelota y cae a un respaldo por pose.</p>
+      </div>
+      <div class="suelta-body">
+        <div>
+          <p class="cap" style="color:var(--ink2)"><b>33 tomas:</b> ¿suelta a ±1 cuadro de la marca visual?</p>
+          <div class="waffle-row"><span class="who">E-BARD</span><div class="waffle" id="w-eb"></div><span class="num">12</span></div>
+          <div class="waffle-row"><span class="who o">RF-DETR</span><div class="waffle" id="w-rf"></div><span class="num o">32</span></div>
+          <div class="mini-legend"><span><i style="background:var(--teal)"></i>±1 cuadro (17 ms)</span><span><i style="background:#e2dccf;border:1px solid #cfc7b6"></i>más lejos</span><span><i style="border:1.5px solid var(--orange)"></i>14 cuadros o más</span></div>
+          <div class="fix"><span class="num">14/18</span><p>avisos falsos corregidos (codo estirado, liberación, brazo al aro). Sin marca de RF-DETR, esos chequeos <b>se abstienen</b>.</p></div>
+        </div>
+        <div class="seq">
+          <figure><img src="img/suelta-contacto.jpg" alt="Último contacto visible entre mano y pelota"><figcaption>135 · último contacto</figcaption></figure>
+          <figure><img src="img/suelta-vuelo.jpg" alt="Pelota separada de la mano"><figcaption>139 · pelota en vuelo</figcaption></figure>
+          <p class="cap">Círculo: detección de RF-DETR, toma T5-08.</p>
+        </div>
+      </div>
+    </article>
+    <article>
+      <div class="card-h">
+        <p class="kick secno"><i>5</i>Coordinación piernas → suelta</p>
+        <h2>La forma de la curva avisa; un número suelto, no</h2>
+        <p>¿Sale la pelota cuando las piernas terminan de empujar (±100 ms)? 22 tiros revisados en video; un tirador afuera por vez.</p>
+      </div>
+      <div class="coord-body">
+        <div><svg id="curvas" viewBox="0 0 232 132" role="img" aria-label="Curvas de rodilla de 21 tiros alineadas en la suelta"></svg>
+          <p class="cap" style="margin-top:3px">Rodilla de 21 tiros alineados en la suelta: <b class="o">tempranas</b> y <b style="color:#5d6b67">habituales</b>.</p></div>
+        <div><svg id="metodos" viewBox="0 0 400 132" role="img" aria-label="Exactitud balanceada de cada método probado"></svg>
+          <p class="demo-note"><b>En el demo</b> (regresión + pelvis, suelta de RF-DETR, 30 tiros): 8/8 tempranas, 1/13 falsos, la tardía avisada. Frágil: pocos casos.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="rule" style="top:1341px"></div>
+
+  <!-- ================= H2 · H3 · CONSISTENCIA ================= -->
+  <section class="sec labs" aria-label="Experimentos">
+    <article class="lab">
+      <div class="tag"><p class="kick secno"><i>6</i>2D vs 3D</p><span class="tagpill no">H2 · NO</span></div>
+      <h2>Menos centímetros, <span class="o">peores avisos</span></h2>
+      <p>Reentrenamos solo la cabeza de MotionBERT (512×3, <i>ridge</i> hacia los pesos originales) con 568 tiros de SPL, un tirador afuera por vez.</p>
+      <svg id="mb" viewBox="0 0 450 108"></svg>
+    </article>
+    <article class="lab">
+      <div class="tag"><p class="kick secno"><i>7</i>Relleno de huecos</p><span class="tagpill no">H3 · NO</span></div>
+      <h2>El filtro clásico le ganó a la red</h2>
+      <p>CNN temporal propia (56 k parámetros). En un tirador nuevo, Savitzky–Golay<sup>7</sup> ganó 8 de 8: la red sobreajustó.</p>
+      <svg id="relleno" viewBox="0 0 320 104"></svg>
+    </article>
+    <article class="lab">
+      <div class="tag"><p class="kick secno"><i>8</i>Consistencia</p><span class="tagpill obs">OBSERVACIÓN</span></div>
+      <h2>Variamos más que SPL</h2>
+      <p>En <b>32 de 38</b> comparaciones (13 chequeos), nuestra dispersión superó a una tanda típica de SPL.</p>
+      <div class="disp-bars" id="disp"></div>
+      <p class="cap" style="margin-top:5px">Rodilla, IQR de 10 tiros por tirador. Línea: tanda mediana de SPL. Incluye ruido de medición.</p>
+    </article>
+  </section>
+
+  <!-- ================= CIERRE ================= -->
+  <footer class="sec close">
+    <div><p class="kick">Conclusión</p><h2>El límite no es medir en 3D: es medir <span>el ángulo justo en el cuadro justo.</span></h2></div>
+    <div><p class="kick">Limitaciones</p><ul>
+      <li>Cada error pedido lo hizo un solo tirador.</li>
+      <li>2 de 19 chequeos respaldados; 16, experimentales.</li>
+      <li>Sin marcadores no medimos el error angular real.</li>
+      <li>A 30 fps, un cuadro es ⅓ del margen de ±100 ms.</li></ul></div>
+    <div class="col2"><p class="kick" style="color:var(--mint)">Con 6 meses más, primero</p><ul>
+      <li>Grabar a 120 fps, con marcadores como referencia.</li>
+      <li>Más tiradores y niveles para fijar rangos con datos.</li>
+      <li>Corregir contra el mejor tiro de cada persona.</li>
+      <li>Sueltas tardías de otros tiradores para validar.</li></ul></div>
+    <div class="qr"><div class="code"><img src="img/qr-repo.svg" alt="QR al repositorio"></div><p>Escaneá el código, el informe y la documentación<small>github.com/<br>lucafassio/TPF-CV</small></p></div>
+    <p class="refs"><b>Referencias.</b> [1] Jiang et al., RTMW, arXiv 2407.08634, 2024 · [2] Ge et al., YOLOX, arXiv 2107.08430, 2021 · [3] Giudici et al., BARD y E-BARD, CVIU 2026 · [4] Robinson et al., RF-DETR, ICLR 2026 · [5] Zhu et al., MotionBERT, ICCV 2023 · [6] MLSE SPL, SPL Open Data, 2024 · [7] Savitzky y Golay, Anal. Chem. 1964 · [8] Breiman, Random forests, 2001</p>
+  </footer>
+
+</main>
+
+<script src="img/cronofoto.js"></script>
+<script src="img/curvas_coord.js"></script>
+<script>
+/* ======================= DATOS (reales; fuentes en README.md) ======================= */
+const DATOS = {
+  rodilla:{rango:[100,140],eje:[86,166],ticks:[90,110,130,150],u:"°",
+    habitual:[91.7,91.9,92.3,96.2,101.0,101.5,102.1,103.8,107.3,107.4,107.9,109.8,110.0,112.3,112.8,113.5,114.3,115.1,116.8,116.8,117.9,118.9,119.5,119.6,120.6,123.2,128.6,130.2],
+    pedido:[144.0,144.2,151.5,156.8,162.1]},
+  codo:{rango:[-5,10],eje:[-8,38],ticks:[-5,5,15,25,35],u:"°",
+    habitual:[-4.7,-2.3,-1.2,0.5,1.2,2.1,2.3,2.8,2.8,5.5,5.5,5.7,6.3,7.3,7.7,8.0,8.3,11.2,11.3,12.4,13.6],
+    pedido:[19.7,19.8,21.2,31.0,34.8]},
+  desfase:{rango:[-100,100],eje:[-130,360],ticks:[-100,0,100,200,300],u:" ms",
+    habitual:[-33.3,0.0,33.3,33.3,33.3,33.3,66.6,66.7,66.7,66.7,66.7,100.0,100.0,100.0,100.0,133.3,133.3,133.3,133.3,133.3,133.3,166.6,166.6,166.6,233.3,266.6,333.2,333.3,333.3],
+    antes:[299.9,299.9,333.3,333.3,333.3], despues:[-66.7,0.0,66.7,100.0,166.6]},
+  // exactitud balanceada (tempranas vs habituales), 22 tiros, validación dejando afuera un tirador
+  metodos:[
+    {m:"Regla: pico de rodilla",g:"r",eb:.53,t:"6/8",f:"9/13"},
+    {m:"Regla: meseta a 6°",g:"r",eb:.74,t:"5/8",f:"2/13"},
+    {m:"Regla: subida de pelvis",g:"r",eb:.81,t:"5/8",f:"0/13",tard:true},
+    {m:"Random forest⁸",g:"a",eb:.48,t:"4/8",f:"7/13"},
+    {m:"Red temporal · clase",g:"a",eb:.81,t:"5/8",f:"0/13"},
+    {m:"Red temporal · instante",g:"a",eb:.96,t:"8/8",f:"1/13"},
+    {m:"Regresión lineal",g:"a",eb:1.00,t:"8/8",f:"0/13",best:true}],
+  mpjpe:{perfil:[8.9,6.9],atras:[13.6,8.1]},
+  discrep:[{m:"2D directo",v:107},{m:"MotionBERT original",v:183},{m:"MotionBERT ajustado",v:197}],
+  relleno:{lineal:[.210,.274,.407,null],sg:[.169,.244,.378,.843],red:[.210,.298,.488,.954]},
+  dispersion:[["P1",1.89],["P2",2.30],["P3",2.96]],
+  waffle:{eb:{ok:12,far:8},rf:{ok:32,far:0},n:33}
+};
+
+const NS="http://www.w3.org/2000/svg";
+let CUR=null;
+function el(tag,attrs={},parent,txt){
+  if(!(parent instanceof Node)){ if(parent!==undefined&&txt===undefined) txt=parent; parent=CUR; }
+  const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(txt!=null) e.textContent=txt; if(parent) parent.appendChild(e); return e;
+}
+const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
+const C={ink:"#14201f",muted:"#53605d",quiet:"#86928f",orange:"#c2461b",bright:"#ff8a4c",teal:"#17685a",tealbg:"#dcebe5",mint:"#8fd1bd",hab:"#5d6b67",grid:"#d6cfbf"};
+const F='font-family:Bahnschrift,"Segoe UI",Arial,sans-serif';
+const T=(x,y,s,o={})=>el("text",Object.assign({x,y,"font-size":10,fill:C.muted,style:F},o),s);
+
+/* ---------- strip plots (H1) ---------- */
+function strip(id,d,rows,labelW){
+  const s=document.getElementById(id); CUR=s;
+  const W=s.viewBox.baseVal.width, R=6, top=4, bot=64;
+  const x=v=>labelW+(v-d.eje[0])/(d.eje[1]-d.eje[0])*(W-labelW-R);
+  el("rect",{x:x(d.rango[0]),y:top,width:x(d.rango[1])-x(d.rango[0]),height:bot-top,fill:C.tealbg,rx:2});
+  d.ticks.forEach((t,i)=>{el("path",{d:`M${x(t)} ${top}V${bot}`,stroke:"#c9c2b2","stroke-width":.7,"stroke-dasharray":"2 2"});
+    T(x(t),bot+13,(t>0&&id==="p-des"?"+":"")+String(t).replace("-","−")+(i===d.ticks.length-1?d.u:""),{"text-anchor":"middle","font-size":10});});
+  rows.forEach(r=>{
+    T(0,r.y+3.5,r.name,{fill:C.ink,"font-weight":600,"font-size":10.2});
+    const placed=[];
+    r.vals.slice().sort((a,b)=>a-b).forEach(v=>{
+      const px=x(v); let k=0, off=0;
+      while(true){off=(k%2?1:-1)*Math.ceil(k/2)*5.4; if(!placed.some(p=>Math.abs(p[0]-px)<6.4&&p[1]===off))break;k++;}
+      placed.push([px,off]); const yy=r.y+off;
+      if(r.kind==="hab") el("circle",{cx:px,cy:yy,r:3,fill:C.hab,"fill-opacity":.85});
+      else el("path",{d:`M${px} ${yy-4.2}l4.2 4.2-4.2 4.2-4.2-4.2z`,fill:C.orange});
+    });
+  });
+}
+strip("p-rod",DATOS.rodilla,[{name:"Habitual",vals:DATOS.rodilla.habitual,kind:"hab",y:21},{name:"Sin flexionar",vals:DATOS.rodilla.pedido,kind:"ask",y:50}],64);
+strip("p-codo",DATOS.codo,[{name:"Habitual",vals:DATOS.codo.habitual,kind:"hab",y:21},{name:"Codo abierto",vals:DATOS.codo.pedido,kind:"ask",y:50}],64);
+strip("p-des",DATOS.desfase,[{name:"Habitual",vals:DATOS.desfase.habitual,kind:"hab",y:15},{name:"Soltar antes",vals:DATOS.desfase.antes,kind:"ask",y:38},{name:"Soltar después",vals:DATOS.desfase.despues,kind:"ask",y:56}],76);
+
+/* ---------- waffles (suelta) ---------- */
+function waffle(id,ok,far,n){const w=document.getElementById(id);for(let i=0;i<n;i++){const c=document.createElement("i");if(i<ok)c.className="ok";else if(i>=n-far)c.className="far";w.appendChild(c);}}
+waffle("w-eb",DATOS.waffle.eb.ok,DATOS.waffle.eb.far,DATOS.waffle.n);
+waffle("w-rf",DATOS.waffle.rf.ok,DATOS.waffle.rf.far,DATOS.waffle.n);
+
+/* ---------- curvas de rodilla (coordinación) ---------- */
+(function(curvas){
+  const s=document.getElementById("curvas"); CUR=s;
+  const W=232,L=26,R=4,Tp=12,B=118;
+  const x=t=>L+(t+700)/1200*(W-L-R), y=v=>B-(v-80)/(185-80)*(B-Tp);
+  el("rect",{x:x(-100),y:Tp,width:x(100)-x(-100),height:B-Tp,fill:C.tealbg});
+  [80,120,160].forEach(v=>{el("path",{d:`M${L} ${y(v)}H${W-R}`,stroke:C.grid,"stroke-width":.6});T(L-4,y(v)+3,v+"°",{"text-anchor":"end","font-size":9.6});});
+  const ord=["habitual","temprana_P3","temprana_P2"];
+  curvas.slice().sort((a,b)=>ord.indexOf(a.grupo)-ord.indexOf(b.grupo)).forEach(c=>{
+    const pts=c.pts.filter(p=>p[0]>=-700&&p[0]<=500), h=c.grupo==="habitual";
+    el("path",{d:"M"+pts.map(p=>x(p[0]).toFixed(1)+" "+y(p[1]).toFixed(1)).join("L"),fill:"none",stroke:h?C.hab:C.orange,"stroke-width":h?1:1.5,"stroke-opacity":h?.45:.9});});
+  el("path",{d:`M${x(0)} ${Tp-3}V${B}`,stroke:C.ink,"stroke-width":1.3});
+  T(x(0),Tp-4,"suelta",{"text-anchor":"middle",fill:C.ink,"font-weight":700,"font-size":9.6});
+  T(x(-100)+2,B-4,"±100",{fill:C.teal,"font-size":9});
+  [-600,-300,0,300].forEach(t=>T(x(t),B+12,(t>0?"+":"")+String(t).replace("-","−")+(t===300?" ms":""),{"text-anchor":"middle","font-size":9.6}));
+})(window.CURVAS);
+
+/* ---------- métodos de coordinación ---------- */
+(function(){
+  const s=document.getElementById("metodos"); CUR=s;
+  const W=400,L=138,R=104,Tp=14,rowH=16;
+  const x=v=>L+(v-.4)/(1-.4)*(W-L-R);
+  T(L,8,"Exactitud balanceada",{"font-size":9.6});
+  T(W-R+10,8,"Tempranas · falsos",{"font-size":9.6});
+  // separador reglas / aprendidos
+  el("path",{d:`M0 ${Tp+rowH*3}H${W}`,stroke:C.grid,"stroke-width":.8});
+  [.5,.75,1].forEach(v=>{el("path",{d:`M${x(v)} ${Tp-2}V${Tp+rowH*7+2}`,stroke:C.grid,"stroke-width":.6,"stroke-dasharray":"2 2"});
+    T(x(v),Tp+rowH*7+12,fmt(v,2),{"text-anchor":"middle","font-size":9.6});});
+  DATOS.metodos.forEach((m,i)=>{
+    const cy=Tp+i*rowH+rowH/2, col=m.best?C.orange:(m.g==="r"?C.hab:C.teal);
+    if(m.best) el("rect",{x:-2,y:cy-rowH/2+1,width:W+2,height:rowH-2,fill:"#f6dccd",rx:2});
+    T(0,cy+3.6,m.m,{fill:C.ink,"font-weight":m.best?700:400,"font-size":10.6});
+    el("path",{d:`M${x(.4)} ${cy}H${x(m.eb)}`,stroke:col,"stroke-width":2});
+    el("circle",{cx:x(m.eb),cy,r:4.2,fill:col});
+    T(W-R+10,cy+3.6,m.t+" · "+m.f+(m.tard?" · tardía ✓":""),{fill:C.ink,"font-weight":m.best?700:400,"font-size":10.6});
+  });
+})();
+
+/* ---------- H2: MotionBERT ---------- */
+(function(){
+  const s=document.getElementById("mb"); CUR=s;
+  const x0=24,x1=104, y=v=>90-(v-5)/(15-5)*76;
+  T(0,8,"Error 3D por articulación (cm)",{fill:C.ink,"font-weight":700,"font-size":10.2});
+  [5,10,15].forEach(v=>{el("path",{d:`M${x0} ${y(v)}H${x1}`,stroke:C.grid,"stroke-width":.6});T(x0-5,y(v)+3,v,{"text-anchor":"end","font-size":9.6});});
+  [["perfil",DATOS.mpjpe.perfil],["atrás",DATOS.mpjpe.atras]].forEach(([n,[a,b]])=>{
+    el("path",{d:`M${x0} ${y(a)}L${x1} ${y(b)}`,stroke:C.teal,"stroke-width":2.2});
+    el("circle",{cx:x0,cy:y(a),r:3.3,fill:C.teal});el("circle",{cx:x1,cy:y(b),r:3.3,fill:C.teal});
+    T(x0+5,y(a)-5,fmt(a),{"font-size":9.6});
+    T(x1+6,y(b)+(n==="perfil"?7:-1),fmt(b)+" "+n,{fill:C.teal,"font-weight":700,"font-size":10.6});
+  });
+  T(x0,104,"original",{"text-anchor":"middle","font-size":9.6});
+  T(x1,104,"ajustado",{"text-anchor":"middle","font-size":9.6});
+  T(196,54,"pero",{"text-anchor":"middle","font-size":11,fill:C.quiet,"font-style":"italic"});
+  const bx=232, bw=170, max=200;
+  T(bx,8,"Avisos distintos de la referencia SPL",{fill:C.ink,"font-weight":700,"font-size":10.2});
+  DATOS.discrep.forEach((d,i)=>{const yy=15+i*23, w=d.v/max*bw, col=i===0?C.teal:(i===1?"#9a8f7c":C.orange);
+    T(bx,yy+6,d.m,{fill:C.ink,"font-size":10});
+    el("rect",{x:bx,y:yy+9,width:w,height:10,fill:col,rx:1});
+    T(bx+w+5,yy+18.5,d.v,{fill:col,"font-weight":700,"font-size":13});});
+  T(bx,92,"de 2.840 chequeos (568 × 5) · menos es mejor",{"font-size":9.6});
+  T(bx,105,"Solo ayudó en rodilla desde atrás (44° → 15°).",{"font-size":9.6,fill:C.ink});
+})();
+
+/* ---------- H3: relleno ---------- */
+(function(){
+  const s=document.getElementById("relleno"); CUR=s;
+  const W=320,L=26,R=74,Tp=16,B=84, xs=[1,3,5,9];
+  const x=i=>L+i/(xs.length-1)*(W-L-R), y=v=>B-v*(B-Tp);
+  T(0,8,"Error en huecos del cuerpo (% nariz–tobillos)",{fill:C.ink,"font-weight":700,"font-size":10.2});
+  [0,.5,1].forEach(v=>{el("path",{d:`M${L} ${y(v)}H${W-R}`,stroke:C.grid,"stroke-width":.6});T(L-5,y(v)+3,fmt(v,v%1?1:0),{"text-anchor":"end","font-size":9.6});});
+  xs.forEach((c,i)=>T(x(i),B+12,c,{"text-anchor":"middle","font-size":9.6}));
+  T(W-R+6,B+12,"cuadros ocultos",{"font-size":9.6});
+  [["lineal",C.quiet,1.3,"3 3",2],["red",C.orange,2.4,null,3.1],["sg",C.teal,2.4,null,3.1]].forEach(([k,col,sw,da,r])=>{
+    const pts=DATOS.relleno[k].map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    const a={d:"M"+pts.map(p=>p.join(" ")).join("L"),fill:"none",stroke:col,"stroke-width":sw}; if(da)a["stroke-dasharray"]=da; el("path",a);
+    pts.forEach(p=>el("circle",{cx:p[0],cy:p[1],r,fill:col}));});
+  T(x(3)+7,y(.954)+2,"Red 0,95",{fill:C.orange,"font-weight":700,"font-size":10.6});
+  T(x(3)+7,y(.843)+11,"S–G 0,84",{fill:C.teal,"font-weight":700,"font-size":10.6});
+  T(x(2)+5,y(.407)-8,"lineal",{fill:C.quiet,"font-size":9.6});
+  T(L,B+25,"",{});
+})();
+
+/* ---------- consistencia ---------- */
+(function(){const box=document.getElementById("disp"), max=3.2;
+  DATOS.dispersion.forEach(([p,v])=>box.insertAdjacentHTML("beforeend",
+    `<div class="dbar"><span class="num">${p}</span><div class="track" style="--one:${(100/max).toFixed(2)}%"><i style="width:${(v/max*100).toFixed(2)}%"></i></div><b>${fmt(v,2)}×</b></div>`));})();
+
+/* ---------- HERO: secuencia real con esqueleto ---------- */
+(function(d){
+  const s=document.getElementById("film"); CUR=s;
+  const W=584, n=d.cuadros.length, gap=6, tw=(W-gap*(n-1))/n, sc=tw/d.ancho, th=d.alto*sc, top=17;
+  const BONES=[[5,7],[7,9],[6,8],[8,10],[5,6],[11,12],[5,11],[6,12],[11,13],[13,15],[12,14],[14,16]];
+  const NEAR=new Set(["6-8","8-10","6-12","12-14","14-16"]);
+  const defs=el("defs",{},s);
+  const halo=F+";paint-order:stroke;stroke:#132120;stroke-width:3.2px;stroke-linejoin:round";
+  d.cuadros.forEach((c,i)=>{
+    const ox=i*(tw+gap), g=el("g",{transform:`translate(${ox},${top})`},s);
+    const cp=el("clipPath",{id:"cp"+i},defs); el("rect",{width:tw,height:th,rx:2},cp);
+    const gi=el("g",{"clip-path":`url(#cp${i})`},g);
+    el("image",{href:"img/"+c.img,width:tw,height:th,preserveAspectRatio:"none"},gi);
+    const P=c.puntos.map(p=>[p[0]*sc,p[1]*sc]);
+    if(c.estela_muneca.length>1) el("path",{d:"M"+c.estela_muneca.map(p=>(p[0]*sc).toFixed(1)+" "+(p[1]*sc).toFixed(1)).join("L"),fill:"none",stroke:C.mint,"stroke-width":1.4,"stroke-dasharray":"1.4 2.4","stroke-linecap":"round"},gi);
+    BONES.forEach(([a,b])=>{const near=NEAR.has(a+"-"+b);
+      el("path",{d:`M${P[a][0]} ${P[a][1]}L${P[b][0]} ${P[b][1]}`,stroke:near?C.bright:"#fff","stroke-opacity":near?1:.5,"stroke-width":near?2.4:1.3,"stroke-linecap":"round"},gi);});
+    [5,6,7,8,9,10,11,12,13,14,15,16].forEach(k=>el("circle",{cx:P[k][0],cy:P[k][1],r:[6,8,10,12,14,16].includes(k)?2.1:1.5,fill:"#fff"},gi));
+    function arc(a,b,cc,label,sub,lx,ly){
+      const B=P[b],A=P[a],Cc=P[cc],r=12;
+      const a1=Math.atan2(A[1]-B[1],A[0]-B[0]), a2=Math.atan2(Cc[1]-B[1],Cc[0]-B[0]);
+      let da=a2-a1; while(da>Math.PI)da-=2*Math.PI; while(da<-Math.PI)da+=2*Math.PI;
+      const p1=[B[0]+r*Math.cos(a1),B[1]+r*Math.sin(a1)], p2=[B[0]+r*Math.cos(a1+da),B[1]+r*Math.sin(a1+da)];
+      el("path",{d:`M${B[0]} ${B[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 0 ${da>0?1:0} ${p2[0]} ${p2[1]}Z`,fill:C.mint,"fill-opacity":.4,stroke:C.mint,"stroke-width":1.2},gi);
+      el("path",{d:`M${B[0]} ${B[1]}L${lx} ${ly-4}`,stroke:"#fff","stroke-width":.7,"stroke-opacity":.85},gi);
+      const t=el("text",{x:lx,y:ly,"text-anchor":"end","font-size":13,"font-weight":700,fill:"#fff",style:halo},gi); t.textContent=label;
+      el("tspan",{x:lx,dy:11,"font-size":9.6,"font-weight":600,fill:C.mint},t).textContent=sub;
+    }
+    if(i===2){ arc(12,14,16,"130,7°","rodilla ✓",P[14][0]+60,P[14][1]+44); arc(6,8,10,"71,6°","codo ✓",P[8][0]-16,P[8][1]-36); }
+    if(i===4){ arc(6,8,10,"175,9°","codo ✓",P[8][0]-6,P[8][1]+46); }
+    T(ox+1,top-5,c.fase,{"font-size":11.2,"font-weight":700,fill:i===3?C.bright:"#fff"});
+    const ms=Math.round(c.rel_s*1000);
+    T(ox+tw-1,top-5,(ms>0?"+":ms<0?"−":"")+Math.abs(ms)+" ms",{"text-anchor":"end","font-size":9.8,fill:"#a5b8b2"});
+    if(i===3) el("rect",{x:ox-.5,y:top-.5,width:tw+1,height:th+1,fill:"none",stroke:C.bright,"stroke-width":2,rx:2});
+  });
+  // curva de rodilla, con cada cuadro conectado a su instante
+  const cy0=top+th+34, ch=54, t0=-1.1, t1=0.42;
+  const X=t=>(t-t0)/(t1-t0)*W, Y=v=>cy0+ch-(v-120)/(182-120)*ch;
+  d.cuadros.forEach((c,i)=>{const cx=i*(tw+gap)+tw/2; el("path",{d:`M${cx} ${top+th+3}C${cx} ${top+th+18},${X(c.rel_s)} ${cy0-16},${X(c.rel_s)} ${cy0-2}`,fill:"none",stroke:i===3?C.bright:"#7f938e","stroke-width":.9,"stroke-dasharray":"2 2"});
+    el("circle",{cx:X(c.rel_s),cy:Y(d.serie.reduce((a,b)=>Math.abs(b.t-c.rel_s)<Math.abs(a.t-c.rel_s)?b:a).rodilla),r:2.8,fill:i===3?C.bright:"#fff"});});
+  el("rect",{x:0,y:Y(140),width:W,height:Y(120)-Y(140),fill:C.mint,"fill-opacity":.12});
+  [140,160,180].forEach(v=>{el("path",{d:`M0 ${Y(v)}H${W}`,stroke:"#fff","stroke-opacity":.08});T(W,Y(v)-2,v+"°",{"text-anchor":"end","font-size":9,fill:"#7f938e"});});
+  const ser=d.serie.filter(p=>p.t>=t0&&p.t<=t1);
+  el("path",{d:"M"+ser.map(p=>X(p.t).toFixed(1)+" "+Y(p.rodilla).toFixed(1)).join("L"),fill:"none",stroke:C.bright,"stroke-width":2.2,"stroke-linejoin":"round"});
+  el("path",{d:`M${X(0)} ${cy0-8}V${cy0+ch+2}`,stroke:C.bright,"stroke-width":1.4});
+  T(4,Y(130)+3.5,"rango de la carga: 100–140°",{"font-size":9.6,fill:C.mint});
+  T(X(-1.05),Y(164)-5,"ángulo de rodilla",{"font-size":10,fill:C.bright,"font-weight":700});
+  T(X(0)+5,cy0+ch+13,"suelta, ubicada por la pelota",{"font-size":10,fill:C.bright,"font-weight":700});
+  [-1,-0.5].forEach(t=>T(X(t),cy0+ch+13,"−"+fmt(Math.abs(t))+" s",{"text-anchor":"middle","font-size":9.6,fill:"#a5b8b2"}));
+  T(W,cy0+ch+13,"+0,4 s",{"text-anchor":"end","font-size":9.6,fill:"#a5b8b2"});
+})(window.CRONO);
+</script>
+</body>
+</html>

@@ -182,7 +182,7 @@ class Monitor {
       const lienzo = crear('canvas', { 'aria-hidden': 'true' });
       const nodo = crear('div', { clase: 'pantalla' }, video, lienzo,
         c.rotulo ? crear('p', { clase: 'rotulo' }, ...c.rotulo) : null);
-      if (c.flujo) { video.srcObject = c.flujo; video.play(); } else video.src = c.src;
+      if (c.flujo) { video.srcObject = c.flujo; video.play().catch(() => {}); } else video.src = c.src;
       this.caja.append(nodo);
       this.pantallas.push({ nodo, video, lienzo, poses: c.poses, mano: c.mano, suelta: c.suelta });
     }
@@ -305,7 +305,9 @@ function activarPestana(nombre) {
 const Video = (() => {
   const monitor = new Monitor($('#monitor-video'), $('#controles-video'));
   const caja = $('#monitor-video');
-  const estado = { subidos: [], grabadores: [], analizando: false };
+  // vivas: camaras abiertas en vivo [{id, flujo}], una por cada video que falta.
+  // Se ven siempre; grabar solo prende el MediaRecorder sobre esos mismos flujos.
+  const estado = { subidos: [], grabadores: [], vivas: [], analizando: false, conResultado: false, apertura: 0 };
   const camaras = () => Number($('input[name="camaras"]:checked').value);
   const aviso = (texto, error = false) => { $('#estado').textContent = texto; $('#estado').classList.toggle('error', error); };
 
@@ -318,12 +320,86 @@ const Video = (() => {
     $('#opcion-dispositivo-2').classList.toggle('invisible', camaras() < 2);
   }
 
+  // Monitor: videos ya tomados + camaras en vivo para los que faltan
   function previa() {
-    $('#vacio-video').hidden = estado.subidos.length > 0;
-    monitor.mostrar(estado.subidos.map((s, i) => ({
-      src: s.video, rotulo: estado.subidos.length > 1 ? [crear('b', { texto: `Camara ${i + 1}` })] : null,
-    })), { velocidad: 1 });
+    if (estado.conResultado) return;
+    const total = estado.subidos.length + estado.vivas.length;
+    const rotulo = (i, extra) => (total > 1 ? [crear('b', { texto: `Camara ${i + 1}` }), extra] : extra ? [extra] : null);
+    $('#vacio-video').hidden = total > 0;
+    monitor.mostrar([
+      ...estado.subidos.map((s, i) => ({ src: s.video, rotulo: rotulo(i, null) })),
+      ...estado.vivas.map((v, k) => ({ flujo: v.flujo, rotulo: rotulo(estado.subidos.length + k, total > 1 ? ' (en vivo)' : null) })),
+    ], { velocidad: 1, controles: estado.vivas.length === 0 });
     renderLista($('#lista-video'));
+  }
+
+  // ids elegidos para los lugares que todavia no tienen video
+  function idsFaltantes() {
+    const n = Math.max(0, camaras() - estado.subidos.length);
+    return [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(estado.subidos.length, estado.subidos.length + n);
+  }
+
+  function cerrarCamaras() {
+    estado.apertura += 1;
+    estado.vivas.forEach((v) => v.flujo.getTracks().forEach((t) => t.stop()));
+    estado.vivas = [];
+  }
+
+  // Deja abiertas en vivo las camaras que faltan grabar: reusa las que ya estan
+  // abiertas en la camara elegida, apaga las que sobran y abre las que faltan.
+  async function abrirCamaras() {
+    if (estado.grabadores.length || estado.conResultado) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !estado.hayDispositivos) {
+      cerrarCamaras(); previa(); return;
+    }
+    let ids = idsFaltantes();
+    if (ids.length === 2 && ids[0] && ids[0] === ids[1]) {
+      aviso('Elegi dos camaras distintas.', true);
+      ids = ids.slice(0, 1);
+    }
+    const apagar = (f) => f.getTracks().forEach((t) => t.stop());
+    const libres = estado.vivas.filter((v) => v.flujo.getVideoTracks().some((t) => t.readyState === 'live'));
+    const plan = ids.map((id) => {
+      const k = libres.findIndex((v) => !id || v.id === id);
+      return k < 0 ? null : libres.splice(k, 1)[0];
+    });
+    const sobran = estado.vivas.filter((v) => !plan.includes(v));
+    if (plan.every(Boolean) && !sobran.length) { estado.vivas = plan; previa(); return; }
+    estado.apertura += 1;
+    const turno = estado.apertura;
+    sobran.forEach((v) => apagar(v.flujo));
+    estado.vivas = plan.filter(Boolean);
+    try {
+      for (const [k, id] of ids.entries()) {
+        if (plan[k]) continue;
+        const flujo = await navigator.mediaDevices.getUserMedia({
+          video: { deviceId: id ? { exact: id } : undefined, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } },
+          audio: false,
+        });
+        // si mientras se abria cambio algo (otra camara, cancelar, grabar), se descarta
+        if (turno !== estado.apertura) { apagar(flujo); return; }
+        const pista = flujo.getVideoTracks()[0];
+        plan[k] = { flujo, id: pista.getSettings().deviceId || id || '' };
+        pista.addEventListener('ended', () => abrirCamaras());
+      }
+    } catch (error) {
+      if (turno === estado.apertura) {
+        estado.vivas = plan.filter(Boolean);
+        aviso(`No se pudo abrir la camara: ${error.message}`, true);
+        previa();
+      }
+      return;
+    }
+    estado.vivas = plan;
+    // con el permiso ya dado aparecen los nombres; los selectores quedan en la camara abierta
+    await listarDispositivos();
+    if (turno !== estado.apertura) return;
+    estado.vivas.forEach((v, k) => {
+      const sel = $(`#dispositivo-${estado.subidos.length + k + 1}`);
+      if (v.id && [...sel.options].some((o) => o.value === v.id)) sel.value = v.id;
+    });
+    previa();
+    actualizarBotones();
   }
 
   async function subir(blob, nombre) {
@@ -332,6 +408,7 @@ const Video = (() => {
   }
 
   async function subirVarios(lista) {
+    if (estado.grabadores.length) { aviso('Primero termina de grabar.', true); return; }
     const faltan = camaras() - estado.subidos.length;
     if (faltan <= 0) { aviso('Ya estan los videos. Para cambiarlos, toca Cancelar.', true); return; }
     const tomados = lista.slice(0, faltan);
@@ -340,10 +417,13 @@ const Video = (() => {
       for (const item of tomados) await subir(item.blob, item.nombre);
       const restan = camaras() - estado.subidos.length;
       aviso(restan ? `Falta el video de la camara ${estado.subidos.length + 1}.` : 'Listo para analizar.');
-      previa();
     } catch (error) {
       aviso(`No se pudo usar el video: ${error.message}`, true);
     }
+    // con todos los videos tomados la camara se apaga; si falta alguno sigue en vivo
+    if (estado.subidos.length >= camaras()) cerrarCamaras();
+    previa();
+    await abrirCamaras();
     actualizarBotones();
   }
 
@@ -367,43 +447,33 @@ const Video = (() => {
     if (estado.grabadores.length) { estado.grabadores.forEach((g) => g.stop()); return; }
     const n = camaras() - estado.subidos.length;
     if (n <= 0) { aviso('Ya estan los videos. Para cambiarlos, toca Cancelar.', true); return; }
-    const ids = [$('#dispositivo-1').value, $('#dispositivo-2').value].slice(estado.subidos.length, estado.subidos.length + n);
-    if (n === 2 && ids[0] && ids[0] === ids[1]) { aviso('Elegi dos camaras distintas.', true); return; }
-    let flujos;
-    try {
-      flujos = await Promise.all(ids.map((id) => navigator.mediaDevices.getUserMedia({
-        video: { deviceId: id ? { exact: id } : undefined, width: { ideal: 1920 }, height: { ideal: 1080 }, frameRate: { ideal: 60 } },
-        audio: false,
-      })));
-    } catch (error) {
-      aviso(`No se pudo abrir la camara: ${error.message}`, true);
+    await abrirCamaras();
+    if (estado.vivas.length !== n) {
+      if (estado.hayDispositivos) aviso(n > 1 ? 'Hacen falta las dos camaras abiertas para grabar.' : 'No hay camara abierta.', true);
+      else aviso('No se encontro ninguna camara.', true);
       return;
     }
-    listarDispositivos();
+    if (estado.grabadores.length) return;
     const tipo = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
-    const piezas = flujos.map(() => []);
-    let pendientes = flujos.length;
-    $('#vacio-video').hidden = true;
-    monitor.mostrar(flujos.map((flujo, i) => ({ flujo, rotulo: flujos.length > 1 ? [crear('b', { texto: `Camara ${i + 1}` })] : null })),
-      { controles: false });
-    estado.grabadores = flujos.map((flujo, i) => {
+    const piezas = estado.vivas.map(() => []);
+    let pendientes = estado.vivas.length;
+    caja.classList.add('en-grabacion');
+    estado.grabadores = estado.vivas.map(({ flujo }, i) => {
       const g = new MediaRecorder(flujo, { mimeType: tipo, videoBitsPerSecond: 12000000 });
       g.ondataavailable = (e) => { if (e.data.size) piezas[i].push(e.data); };
       g.onstop = async () => {
-        flujo.getTracks().forEach((t) => t.stop());
         pendientes -= 1;
         if (pendientes) return;
-        clearInterval(estado.reloj);
-        estado.grabadores = [];
-        $('#grabando').hidden = true;
-        boton.textContent = 'Grabar';
-        boton.classList.remove('grabando-ya');
-        await subirVarios(piezas.map((p, k) => ({ blob: new Blob(p, { type: 'video/webm' }), nombre: `camara-${k + 1}.webm` })));
+        terminarGrabacion();
+        await subirVarios(piezas.map((p, k) => ({
+          blob: new Blob(p, { type: 'video/webm' }), nombre: `camara-${estado.subidos.length + k + 1}.webm`,
+        })));
       };
       g.start(250);
       return g;
     });
     const inicio = performance.now();
+    $('#reloj-grabacion').textContent = '0:00';
     $('#grabando').hidden = false;
     estado.reloj = setInterval(() => {
       const s = Math.floor((performance.now() - inicio) / 1000);
@@ -413,6 +483,15 @@ const Video = (() => {
     boton.classList.add('grabando-ya');
     aviso('Grabando. Un solo tiro por video, con unos segundos antes de tirar.');
     actualizarBotones();
+  }
+
+  function terminarGrabacion() {
+    clearInterval(estado.reloj);
+    estado.grabadores = [];
+    caja.classList.remove('en-grabacion');
+    $('#grabando').hidden = true;
+    $('#grabar').textContent = 'Grabar';
+    $('#grabar').classList.remove('grabando-ya');
   }
 
   async function analizar() {
@@ -444,6 +523,8 @@ const Video = (() => {
   }
 
   function mostrarResultado(datos) {
+    estado.conResultado = true;
+    cerrarCamaras();
     const grupos = {};
     datos.camaras.forEach((c) => {
       const g = GRUPO_DE[c.vista];
@@ -460,19 +541,15 @@ const Video = (() => {
   }
 
   async function reiniciar() {
-    estado.grabadores.forEach((g) => { g.onstop = null; g.stop(); g.stream.getTracks().forEach((t) => t.stop()); });
-    estado.grabadores = [];
-    clearInterval(estado.reloj);
-    $('#grabando').hidden = true;
-    $('#grabar').textContent = 'Grabar';
-    $('#grabar').classList.remove('grabando-ya');
+    estado.grabadores.forEach((g) => { g.onstop = null; g.stop(); });
+    terminarGrabacion();
     const ids = estado.subidos.map((s) => s.id);
     estado.subidos = [];
-    monitor.vaciar();
-    $('#vacio-video').hidden = false;
-    renderLista($('#lista-video'));
+    estado.conResultado = false;
     aviso('');
+    previa();
     actualizarBotones();
+    abrirCamaras();
     await Promise.all(ids.map((id) => fetch(`/api/videos/${id}`, { method: 'DELETE' }).catch(() => {})));
   }
 
@@ -497,13 +574,19 @@ const Video = (() => {
       if (estado.subidos.length > camaras()) aviso('Hay mas videos que camaras: toca Cancelar.', true);
       else if (estado.subidos.length && estado.subidos.length < camaras()) aviso(`Falta el video de la camara ${estado.subidos.length + 1}.`);
       actualizarBotones();
+      abrirCamaras();
     }));
+    ['#dispositivo-1', '#dispositivo-2'].forEach((sel) => $(sel).addEventListener('change', () => abrirCamaras()));
+    // camara enchufada o desenchufada con la pagina abierta
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+      navigator.mediaDevices.addEventListener('devicechange', async () => { await listarDispositivos(); abrirCamaras(); });
+    }
     document.addEventListener('keydown', (e) => {
       if ($('#video').hidden || e.target.closest('input, select, button')) return;
       if (e.key === ' ') { e.preventDefault(); monitor.alternar(); }
     });
-    listarDispositivos();
     actualizarBotones();
+    listarDispositivos().then(abrirCamaras);
   }
 
   return { iniciar };

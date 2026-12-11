@@ -108,6 +108,7 @@ main { flex: 1; min-height: 0; padding: 14px 20px; }
   gap: 2px;
 }
 .monitor.arrastrando { border-color: var(--arce); border-style: dashed; }
+.monitor.en-grabacion { border-color: #ff4d4d; }
 .pantalla { position: relative; min-width: 0; background: #000; }
 .pantalla video, .pantalla canvas {
   position: absolute;

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Poster · Corrector de tiro libre con un celular</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=block">
+<style>
+/* Poster A1 vertical (594 x 841 mm) con 3 mm de sangrado: la página mide 600 x 847 mm. Mismo sistema que la presentación:
+   noche de cancha + naranja pelota (naranja = corregir / no se cumple), verde = se cumple.
+   Inter Tight + Inter. Para A0 se escala el PDF (vectorial).
+   Figuras: scripts/graficar_poster.py. Export: Chrome headless --print-to-pdf. */
+@page{size:600mm 847mm;margin:0}
+:root{--night:#0B0F1A;--night2:#18203A;--paper:#F3F3F5;--ink:#111521;--muted:#555A6C;--muted-d:#B7BDCC;
+--orange:#F0712E;--orange-d:#C4521A;--line:#D5D8E0;--ok:#2F7A5B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:600mm;height:847mm}
+body{background:#fff;color:var(--ink);font:500 19pt/1.34 Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em}
+b,strong{font-weight:700}
+.pad{padding-left:23mm;padding-right:23mm}
+
+/* encabezado */
+header{background:var(--night);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12mm;padding-top:16mm;padding-bottom:11mm;align-items:end}
+.kick{font-size:17pt;font-weight:600;color:var(--orange)}
+h1{font-size:80pt;line-height:.98;font-weight:700;letter-spacing:-.035em;margin-top:5mm}
+.sub{font:500 26pt/1.2 "Inter Tight",sans-serif;color:var(--muted-d);margin-top:5mm;max-width:30ch}
+.sub em{font-style:normal;color:#fff}
+.autores{margin-top:6mm;font-size:23pt;font-weight:600;color:#fff}
+.autores span{color:var(--muted-d)}
+.mails{margin-top:1.5mm;font-size:17pt;color:var(--muted-d)}
+.tira{display:flex;align-items:flex-end;gap:3.5mm}
+.tira figure{width:46mm}
+.tira img{width:100%;display:block;border-radius:4mm}
+.tira figcaption{font-size:14pt;color:var(--muted-d);margin-top:2mm;text-align:center}
+.tira .flecha{color:var(--orange);font:700 30pt "Inter Tight";padding-bottom:18mm}
+.tira .aviso{width:96mm}
+.tarjeta{background:var(--night2);border-radius:4mm;padding:5mm 5mm 4.5mm;border:.4mm solid #2A3350}
+.tarjeta .tt{font:700 21pt/1.1 "Inter Tight"}
+.tarjeta .ts{font-size:14pt;color:var(--muted-d);margin-top:1mm}
+.tarjeta .fila{margin-top:4mm;border-left:1.4mm solid var(--orange);padding:2.5mm 3.5mm;background:rgba(240,113,46,.12);border-radius:0 2mm 2mm 0}
+.tarjeta .fila div{display:flex;justify-content:space-between;font-weight:700;font-size:15pt}
+.tarjeta .fila div span{color:var(--orange)}
+.tarjeta .fila p{font-size:14pt;color:#fff;margin-top:.6mm}
+.tarjeta .ok{margin-top:2.5mm;border-left:1.4mm solid var(--ok);padding:1.6mm 3.5mm;display:flex;justify-content:space-between;font-size:13.5pt;color:var(--muted-d)}
+
+/* pregunta + pipeline */
+.pregunta{background:var(--paper);padding-top:8mm;padding-bottom:7mm}
+.preg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12mm;align-items:center}
+.preg h2{font-size:36pt;line-height:1.05;font-weight:600}
+.preg h2 em{font-style:normal;color:var(--orange-d)}
+.preg p{color:var(--muted);font-size:17pt}
+.pipe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3.2mm;margin-top:7mm}
+.pipe div{background:#fff;border-radius:3.5mm;padding:3.5mm 3.5mm;font-size:14pt;line-height:1.22;position:relative;border-top:2mm solid #C5C9D4}
+.pipe div.red{border-top-color:var(--night)}
+.pipe b{display:block;font:700 16.5pt/1.12 "Inter Tight";margin-bottom:1.2mm}
+.pipe span{color:var(--muted)}
+.pipe div:not(:last-child)::after{content:"›";position:absolute;right:-3.4mm;top:50%;transform:translateY(-50%);font:700 18pt "Inter Tight";color:var(--muted)}
+.pipenota{font-size:14pt;color:var(--muted);margin-top:3mm}
+.pipenota i{display:inline-block;width:7mm;height:2mm;background:var(--night);vertical-align:middle;margin-right:2mm}
+
+/* hipótesis */
+.hyps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7mm;padding-top:8mm}
+.hyp{border-radius:5mm;padding:6mm 6.5mm 5.5mm;background:var(--paper)}
+.hyp .h{display:flex;justify-content:space-between;align-items:center;gap:4mm;font:600 15pt/1.2 "Inter Tight";color:var(--muted)}
+.hyp .v{flex:none;font:700 14pt "Inter Tight";padding:1mm 3.5mm;border-radius:99px;color:#fff;background:var(--ok)}
+.hyp.no .v{background:#fff;color:var(--orange-d);border:.5mm solid var(--orange-d)}
+.hyp h3{font-size:23pt;line-height:1.12;font-weight:700;margin-top:3.5mm}
+.hyp p{font-size:15.5pt;margin-top:3mm;color:var(--muted);line-height:1.3}
+.hyp p strong{color:var(--ink)}
+
+/* cuerpo */
+main{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:12mm;padding-top:9mm;flex:1}
+section+section{margin-top:6mm}
+.col{display:flex;flex-direction:column}
+.et{font:700 15pt "Inter Tight";color:var(--orange-d);text-transform:uppercase;letter-spacing:.06em}
+.et i{font-style:normal;display:inline-block;min-width:8mm;height:8mm;line-height:8mm;text-align:center;border-radius:99px;background:var(--night);color:#fff;margin-right:2.5mm;letter-spacing:0}
+h2.t{font-size:28pt;line-height:1.08;font-weight:600;margin-top:2mm}
+.txt{margin-top:2.5mm;font-size:18pt}
+.fig{margin-top:3mm}
+.fig img{width:100%;display:block}
+.cap{font-size:14.5pt;color:var(--muted);margin-top:1.5mm;line-height:1.3}
+.cap b{color:var(--ink)}
+.kpis{display:flex;gap:8mm;margin-top:3.5mm}
+.kpis div{flex:1}
+.num{font-size:44pt;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.num.ok{color:var(--ok)}
+.num.or{color:var(--orange-d)}
+.num small{font-size:21pt;color:var(--muted);font-weight:600}
+.kpis p{font-size:15pt;color:var(--muted);margin-top:1.5mm;line-height:1.25}
+table{width:100%;border-collapse:collapse;font-size:15pt;margin-top:3mm;font-variant-numeric:tabular-nums}
+th,td{padding:1.1mm 1.6mm;text-align:right;border-bottom:.3mm solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:700;color:var(--muted);font-size:14pt;line-height:1.15;border-bottom:.5mm solid var(--ink);vertical-align:bottom}
+td.hi{font-weight:700;color:var(--orange-d)}
+td.ok{font-weight:700;color:var(--ok)}
+tr.best td{font-weight:700}
+tr.sep td{border-top:.5mm solid var(--ink)}
+.casos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin-top:4mm}
+.casos figure{background:var(--paper);border-radius:3mm;overflow:hidden}
+.casos img{width:100%;height:54mm;object-fit:cover;object-position:center 30%;display:block}
+.casos figcaption{font-size:14pt;padding:1.6mm 2.6mm 2mm;line-height:1.15}
+.casos figcaption b{display:block;font:700 20pt "Inter Tight";color:var(--ok)}
+.casos figcaption b.c{color:var(--orange-d)}
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:7mm;align-items:center;margin-top:3mm}
+
+/* cierre */
+.cierre{background:var(--night);color:#fff;margin-top:8mm;padding-top:9mm;padding-bottom:8mm;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:9mm;align-items:center}
+.cierre .frase{font:600 36pt/1.1 "Inter Tight";letter-spacing:-.02em}
+.cierre .frase em{font-style:normal;color:var(--orange)}
+.cierre .lim{font-size:15pt;color:var(--muted-d);line-height:1.32}
+.cierre .lim b{color:#fff}
+.cierre .lim p+p{margin-top:2mm}
+.qr{display:flex;align-items:center;gap:5mm}
+.qr img{width:45mm;height:45mm;background:#fff;padding:3mm;border-radius:3mm}
+.qr div{font-size:14pt;color:var(--muted-d);line-height:1.3;width:68mm}
+.qr div b{display:block;font:700 20pt/1.15 "Inter Tight";color:var(--orange);margin-bottom:2mm}
+.refs{padding-top:3.5mm;padding-bottom:13mm;font-size:10.5pt;line-height:1.3;color:var(--muted);columns:3;column-gap:10mm}
+.refs p{break-inside:avoid;margin-bottom:.8mm}
+</style>
+</head>
+<body>
+
+<header class="pad">
+  <div>
+    <div class="kick">Universidad de San Andrés · I308 Visión Artificial · 2026</div>
+    <h1>Corrector de tiro libre con un celular</h1>
+    <p class="sub">Importa <em>medir el ángulo correcto en el instante correcto</em>, no medir en 3D.</p>
+    <p class="autores">Franco Needleman <span>·</span> Lautaro García Conejero <span>·</span> Luca Fassio</p>
+    <p class="mails">{fneedleman, lgarciaconejero, lfassio}@udesa.edu.ar</p>
+  </div>
+  <div class="tira">
+    <figure><img src="../presentacion/img/t504-video.jpg" alt=""><figcaption>Te filmás</figcaption></figure>
+    <div class="flecha">›</div>
+    <figure><img src="../presentacion/img/t504-esqueleto.jpg" alt=""><figcaption>Esqueleto 2D</figcaption></figure>
+    <div class="flecha">›</div>
+    <figure class="aviso">
+      <div class="tarjeta">
+        <div class="tt">3 cosas para corregir</div>
+        <div class="ts">7 en rango · 7 sin veredicto · 2 en prueba</div>
+        <div class="fila"><div>Flexión de rodilla <span>155,5°</span></div><p>Flexiona poco</p></div>
+        <div class="ok"><span>Codo estirado</span><span>en rango</span></div>
+      </div>
+      <figcaption>Te dice qué corregir</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="pregunta pad">
+  <div class="preg">
+    <h2>Un jugador se filma con el celular y pregunta: <em>¿qué tengo que corregir de mi tiro libre?</em></h2>
+    <p>Con uno o dos videos (de perfil o desde atrás), el sistema aplica <b>19 chequeos</b> de técnica. Cada uno da su medida y un veredicto: en rango, corregir o <b>sin veredicto</b> cuando no hay evidencia, con el motivo.</p>
+  </div>
+  <div class="pipe">
+    <div><b>Filmás</b><span>celular fijo, ~60 fps</span></div>
+    <div class="red"><b>Encuentra jugador y pelota</b><span>YOLOX + E-BARD o RF-DETR</span></div>
+    <div><b>Elige al tirador</b><span>el que tiene la pelota</span></div>
+    <div class="red"><b>Dibuja el esqueleto</b><span>RTMW, 133 puntos</span></div>
+    <div><b>Encuentra la suelta</b><span>y la vista; si duda, se abstiene</span></div>
+    <div><b>Mide 19 chequeos</b><span>ángulos y tiempos contra rangos</span></div>
+    <div><b>Te dice qué corregir</b><span>en palabras</span></div>
+  </div>
+  <p class="pipenota"><i></i>Redes preentrenadas. Aparte, <b>entrenamos desde cero</b> una red de relleno temporal y <b>ajustamos</b> MotionBERT (2D→3D), y los comparamos contra alternativas clásicas.</p>
+</div>
+
+<div class="hyps pad">
+  <div class="hyp">
+    <div class="h">H1 · ¿Alcanza una cámara y pose 2D? <span class="v">Se cumple</span></div>
+    <h3>Los dos errores de postura clásicos se detectan en 10 de 10 tiros.</h3>
+    <p>Rodilla sin flexionar y codo abierto: <strong>5 tiros cada uno</strong>, de un mismo tirador.</p>
+  </div>
+  <div class="hyp no">
+    <div class="h">H2 · ¿Pasar a 3D mejora los consejos? <span class="v">No se cumple</span></div>
+    <h3>El ajuste baja los centímetros, pero aconseja peor.</h3>
+    <p>Desde atrás, el error bajó de 13,6 a <strong>8,1 cm</strong>, pero el 3D discrepó con la referencia en <strong>197</strong> veredictos, contra <strong>107</strong> del 2D directo.</p>
+  </div>
+  <div class="hyp no">
+    <div class="h">H3 · ¿Una red propia rellena mejor? <span class="v">No se cumple</span></div>
+    <h3>Con 3 tiradores, un filtro de 1964 le gana a nuestra red.</h3>
+    <p>Savitzky–Golay tuvo menor error en <strong>8 de 8</strong> escenarios (un tirador de prueba): la red no generaliza a otro tirador.</p>
+  </div>
+</div>
+
+<main class="pad">
+  <div class="col">
+    <section>
+      <div class="et"><i>1</i>Datos y contexto</div>
+      <h2 class="t">La consigna es la etiqueta</h2>
+      <p class="txt">Filmamos <b>61 tiros</b> de 3 tiradores con dos celulares. En 31 pedimos un error a propósito (“no flexiones”, “abrí el codo”…) y medimos si el sistema lo señala. Las redes se entrenan con <b>SPL Open Data</b> (583 tiros de captura 3D), separando siempre por tirador.</p>
+      <p class="cap">Trabajos previos usan realidad aumentada (Lin et al., CHI 2021) o sensores (Miyazawa et al., 2025); ninguno, desde un celular, explica qué mide y cuándo se abstiene.</p>
+    </section>
+
+    <section>
+      <div class="et"><i>2</i>H1 · Resultados en los tiros propios</div>
+      <h2 class="t">La postura se ve; el instante, todavía no</h2>
+      <div class="kpis">
+        <div><div class="num ok">10<small>/10</small></div><p>errores de postura pedidos, detectados</p></div>
+        <div><div class="num">0<small>/28</small></div><p>avisos de rodilla en tiros normales</p></div>
+        <div><div class="num">15<small>/20</small></div><p>errores pedidos marcados (4 consignas); en tiempo, con falsas alarmas</p></div>
+      </div>
+      <div class="fig"><img src="img/tres_chequeos.png" alt="Tres chequeos en los 61 tiros"></div>
+      <p class="cap">Cada punto es un tiro; la banda verde es el rango. Rodilla y codo separan los tiros con error; en piernas y suelta juntas (un tiempo, no una postura) se mezclan. <b>Suelta revisada a mano</b>; la automática, en la sección 3.</p>
+      <table>
+        <thead><tr><th>Matriz de confusión: consigna → aviso esperado</th><th>Con error:<br>marcó</th><th>no</th><th>Normales:<br>marcó</th><th>no</th></tr></thead>
+        <tbody>
+          <tr><td>Sin flexionar → “flexiona poco”</td><td class="hi">5</td><td>0</td><td>0</td><td>28</td></tr>
+          <tr><td>Codo abierto → “codo abierto”</td><td class="hi">5</td><td>0</td><td>4</td><td>17</td></tr>
+          <tr><td>Soltar antes → la rodilla termina después</td><td class="hi">5</td><td>0</td><td>14</td><td>15</td></tr>
+          <tr><td>Soltar después → la rodilla termina antes</td><td>0</td><td>5</td><td>0</td><td>29</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Los normales no suman 30 por abstenciones (cobertura 54/61 rodilla, 46/61 codo). Los 4 avisos de codo son del zurdo, que no hizo consignas. Otras 2 consignas y el tiro a una mano (11 tiros) no tienen chequeo asociado.</p>
+      <div class="casos">
+        <figure><img src="../presentacion/img/rodilla-normal.jpg" alt="" style="object-position:center 72%"><figcaption>Rodilla, normal<b>114° en rango</b></figcaption></figure>
+        <figure><img src="../presentacion/img/rodilla-sin-flexionar.jpg" alt="" style="object-position:center 72%"><figcaption>Sin flexionar<b class="c">153° corregir</b></figcaption></figure>
+        <figure><img src="../presentacion/img/codo-normal.jpg" alt=""><figcaption>Codo, normal<b>en rango</b></figcaption></figure>
+        <figure><img src="../presentacion/img/codo-abierto.jpg" alt=""><figcaption>Codo abierto<b class="c">31° corregir</b></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="et"><i>3</i>El instante correcto: la suelta con RF-DETR</div>
+      <div class="kpis">
+        <div><div class="num ok">32<small>/33</small></div><p>sueltas a ≤1 cuadro de la marca visual (antes, con E-BARD: 12/33)</p></div>
+        <div><div class="num">14<small>/18</small></div><p>avisos falsos corregidos en los chequeos que dependen del instante</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <div class="et"><i>4</i>H2 · MotionBERT ajustado</div>
+      <h2 class="t">Menos centímetros no es mejor consejo</h2>
+      <div class="fig"><img src="img/motionbert.png" alt="Error 3D y veredictos de MotionBERT"></div>
+      <p class="cap">MotionBERT (transformer 2D→3D) ajustado con 568 tiros de captura, dejando afuera un tirador por vez. Solo se reentrena la cabeza lineal (512→3), con penalización hacia los pesos originales; converge en ~15 pasos. Referencia: veredictos sobre el 3D de SPL (captura sin marcadores). El 3D solo aportó donde el 2D es ciego: la rodilla vista desde atrás.</p>
+    </section>
+
+    <section>
+      <div class="et"><i>5</i>H3 · Red de relleno temporal</div>
+      <h2 class="t">Con pocos tiradores, gana el filtro clásico</h2>
+      <div class="duo">
+        <div>
+          <div class="num or">8<small>/8</small></div>
+          <p class="txt" style="font-size:17pt">escenarios de huecos donde Savitzky–Golay tuvo menos error que nuestra red: una CNN temporal de 56 k parámetros, entrenada desde cero con 3 tiradores.</p>
+        </div>
+        <div class="fig" style="margin:0"><img src="img/curva_relleno.png" alt="Curva de entrenamiento de la red de relleno"></div>
+      </div>
+      <p class="cap">Curva de entrenamiento: en puntos ocultos, la validación en otro tirador queda muy por encima del entrenamiento.</p>
+    </section>
+
+    <section>
+      <div class="et"><i>6</i>Coordinación piernas–suelta</div>
+      <h2 class="t">Una regresión lineal alcanza</h2>
+      <table>
+        <thead><tr><th>22 tiros confirmados en video</th><th>Tempranas<br>/8</th><th>Falsos<br>/13</th><th>Tardía<br>/1</th><th>Exact.<br>balanc.</th></tr></thead>
+        <tbody>
+          <tr><td>Regla: pico de rodilla</td><td>6</td><td>9</td><td>no</td><td>0,53</td></tr>
+          <tr><td>Regla: fin de subida de la pelvis</td><td>5</td><td class="ok">0</td><td class="ok">sí</td><td>0,81</td></tr>
+          <tr><td><i>Random forest</i></td><td>4</td><td>7</td><td>no</td><td>0,48</td></tr>
+          <tr><td>Red temporal, instante</td><td class="ok">8</td><td>1</td><td>no</td><td>0,96</td></tr>
+          <tr class="best"><td>Regresión lineal sobre la curva</td><td class="ok">8</td><td class="ok">0</td><td>no</td><td class="ok">1,00</td></tr>
+          <tr class="sep"><td>Demo: lineal + pelvis (suelta RF-DETR)</td><td class="ok">8</td><td>1</td><td class="ok">sí</td><td>–</td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Validación dejando afuera un tirador; n muy chico (2 variantes más en el informe). Las 3 tempranas recuperadas son de una misma consigna y quedan entre 12 y 53 ms por encima del margen. Ningún control con entradas permutadas superó 0,75.</p>
+    </section>
+  </div>
+</main>
+
+<div class="cierre pad">
+  <p class="frase">El cuello de botella no es medir mejor en 3D, sino <em>medir el ángulo correcto en el instante correcto.</em></p>
+  <div class="lim">
+    <p><b>Limitaciones.</b> Cada error pedido lo hizo un solo tirador, 5 veces. En tiros normales, 22 de 78 chequeos (28 %) pidieron corregir: no sabemos si son errores reales. Solo 2 de 19 chequeos tienen la corrección respaldada. Los rangos son iguales para todos: no distinguen estilo (uno o dos tiempos) ni físico.</p>
+    <p><b>Próximo.</b> 120 fps, más tiradores, más diversos, referencia con marcadores, tiro en suspensión.</p>
+  </div>
+  <div class="qr"><img src="img/qr-repo.svg" alt="QR al repositorio"><div><b>Preguntanos por el demo</b>Código, datos y cada experimento:<br><span style="white-space:nowrap">github.com/lucafassio/TPF-CV</span></div></div>
+</div>
+
+<div class="refs pad">
+  <p>RTMW: Jiang et al., arXiv:2407.08634, 2024. RTMPose: Jiang et al., arXiv:2303.07399, 2023. YOLOX: Ge et al., arXiv:2107.08430, 2021.</p>
+  <p>RF-DETR: Robinson et al., ICLR 2026. MotionBERT: Zhu et al., ICCV 2023. VideoPose3D: Pavllo et al., CVPR 2019. BARD y E-BARD: Giudici et al., CVIU 2026.</p>
+  <p>Lin et al., CHI 2021. Miyazawa et al., IJABC 2025. Okazaki et al., Sports Biomech. 2015. Savitzky y Golay, Anal. Chem. 1964. SPL Open Data, MLSE 2024.</p>
+</div>
+
+</body>
+</html>

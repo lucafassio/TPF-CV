@@ -538,15 +538,19 @@ def convertir(origen, destino, inicio=None, fin=None, *, lado=1280, calidad=23):
     return datos_video(destino)
 
 
-def crear_analizador(dispositivo='cpu', hilos=6, *, rfdetr_suelta=None):
+def crear_analizador(dispositivo='cpu', hilos=6, *, rfdetr_suelta=None, precargar=True):
     import piloto_common as pc
-    from analisis_auto import analizar_video
+    from analisis_auto import analizar_video, preparar_modelos_analisis
 
     estimador_suelta = None
     if rfdetr_suelta is not None:
         from suelta_rfdetr import crear_estimador
 
         estimador_suelta = crear_estimador(rfdetr_suelta, dispositivo)
+
+    modelos_cargados = None
+    if precargar:
+        modelos_cargados = preparar_modelos_analisis(pc.MODELS_DIR, hilos, dispositivo)
 
     def analizador(video, mano, *, cuadro_suelta=None):
         video = Path(video)
@@ -557,7 +561,8 @@ def crear_analizador(dispositivo='cpu', hilos=6, *, rfdetr_suelta=None):
                 convertir(video, copia, lado=4096, calidad=16)
             video = copia
         return analizar_video(video, mano, modelos=pc.MODELS_DIR, dispositivo=dispositivo, hilos=hilos,
-                              estimador_suelta=estimador_suelta, cuadro_suelta=cuadro_suelta)
+                              estimador_suelta=estimador_suelta, cuadro_suelta=cuadro_suelta,
+                              modelos_cargados=modelos_cargados)
 
     return analizador
 
@@ -584,7 +589,8 @@ def main():
         _prioridad_baja()
         tiros = leer_tiros(TIROS_CSV, TANDAS_CSV)
         inicio = perf_counter()
-        hechos = precalcular(tiros, CLIPS, DATOS, crear_analizador(args.dispositivo, args.hilos), convertir, ids=args.ids,
+        analizador = crear_analizador(args.dispositivo, args.hilos, precargar=False)
+        hechos = precalcular(tiros, CLIPS, DATOS, analizador, convertir, ids=args.ids,
                              vistas=args.vistas, rehacer=args.rehacer,
                              aviso=lambda texto: print(f'[{perf_counter() - inicio:7.1f} s] {texto}', flush=True))
         print(f'Listo: {len(hechos)} analisis en {perf_counter() - inicio:.0f} s')
@@ -599,8 +605,8 @@ def main():
     args = parser.parse_args()
     try:
         analizador = crear_analizador(args.dispositivo, rfdetr_suelta=args.rfdetr_suelta)
-    except ValueError as error:
-        parser.error(str(error))
+    except (OSError, RuntimeError, ValueError) as error:
+        parser.error(f'No se pudieron inicializar los modelos del demo: {error}')
     servidor = crear_servidor(DATOS, analizador=analizador, convertidor=convertir,
                               tiros=leer_tiros(TIROS_CSV, TANDAS_CSV), clips=CLIPS, puerto=args.puerto)
     url = f'http://127.0.0.1:{servidor.server_address[1]}/'

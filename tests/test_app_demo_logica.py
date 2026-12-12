@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import json
 import sys
 import unittest
@@ -15,6 +15,23 @@ from app_demo import (
     esperado, leer_tiros, poses_a_json, precalcular, resultado_a_json, resumen_pruebas,
 )
 from demo_perfil import CHEQUEOS_POR_VISTA, NOMBRES, formatear_medida
+
+
+class CrearAnalizadorTests(unittest.TestCase):
+    def test_prepara_una_vez_y_comparte_los_modelos_entre_vistas_y_tiros(self):
+        with (patch('analisis_auto.preparar_modelos_analisis') as preparar,
+              patch('analisis_auto.analizar_video') as analizar,
+              patch('app_demo._cfr', return_value=False)):
+            servidor = app_demo.crear_analizador('cuda')
+            preparar.assert_called_once()
+            for video, mano in (('perfil.mp4', 'derecha'), ('atras.mp4', 'derecha'), ('otro.mp4', 'izquierda')):
+                servidor(video, mano)
+
+        preparar.assert_called_once()
+        self.assertEqual(analizar.call_count, 3)
+        for llamada in analizar.call_args_list:
+            self.assertIs(llamada.kwargs['modelos_cargados'], preparar.return_value)
+            self.assertEqual(llamada.kwargs['dispositivo'], 'cuda')
 
 
 class LeerTirosTests(unittest.TestCase):

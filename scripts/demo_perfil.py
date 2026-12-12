@@ -584,7 +584,7 @@ def medir_alineacion_trasera(tiempos, poses, suelta, mano, paso, chequeo):
 
 
 def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vista='perfil', registro=None,
-             caja_para=None, llegada_con_rfdetr=False):
+             caja_para=None, llegada_con_rfdetr=False, modelos_cargados=None, pelota_mano=None):
     """Si `registro` es un dict, se completa con los tiempos y las poses leidas, para dibujarlas."""
     solicitados = tuple(chequeos)
     if any(clave not in NOMBRES for clave in solicitados):
@@ -659,7 +659,10 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
         if cuadros_cuerpo or cuadros_mano:
             activos = [cuadros for cuadros in (cuadros_cuerpo, cuadros_mano) if cuadros]
             incluir_mano = bool(cuadros_mano or set(mano_activa).intersection((mano_trasera.DEDOS, mano_trasera.MEDIO)))
-            cargados = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=incluir_mano)
+            if modelos_cargados is None:
+                cargados = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=incluir_mano)
+            else:
+                cargados = modelos_cargados if incluir_mano else modelos_cargados[:2]
             opciones = {'vista': vista}
             if caja_para is not None:
                 opciones['caja_para'] = caja_para
@@ -684,7 +687,7 @@ def analizar(video, mano, suelta, chequeos, modelos, hilos, dispositivo, *, vist
             else:
                 resultados.update(mano_trasera.resultados(
                     captura, cuadros_alineacion[indice], total, cargados, Path(modelos), mano, mano_activa,
-                    caja_para=caja_para,
+                    caja_para=caja_para, pelota=pelota_mano,
                 ))
         if alineaciones:
             indices = np.searchsorted(cuadros_cuerpo, cuadros_alineacion)

@@ -1,7 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, call, patch
 
 import numpy as np
 
@@ -9,9 +9,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 
 from analisis_auto import (
     CHEQUEOS_VISTA, _leer_cuadros_escaneo, chequeos_para, clasificar_vista, detectar_suelta,
-    seguir_tirador, vista_demo,
+    preparar_modelos_analisis, seguir_tirador, vista_demo,
 )
 from demo_perfil import CHEQUEOS_POR_VISTA
+
+
+class PrepararModelosAnalisisTests(unittest.TestCase):
+    def test_prepara_el_detector_de_pelota_de_mano_por_separado_en_cpu(self):
+        modelos = Path('modelos')
+        pelota_cuda, pelota_cpu = Mock(), Mock()
+        with (patch('demo_rodilla.cargar_modelos') as cargar_poses,
+              patch('analisis_auto._cargar_pelota', side_effect=[(pelota_cuda, 'cuda:0'), (pelota_cpu, 'cpu')]) as cargar,
+              patch('analisis_auto._pelotas') as iniciar):
+            resultado = preparar_modelos_analisis(modelos, 6, 'cuda')
+
+        cargar_poses.assert_called_once_with(modelos, 6, 'cuda', incluir_mano=True)
+        self.assertEqual(cargar.call_args_list, [call(modelos, 'cuda'), call(modelos, 'cpu')])
+        self.assertIs(resultado.poses, cargar_poses.return_value)
+        self.assertEqual(resultado.pelota, (pelota_cuda, 'cuda:0'))
+        self.assertIs(resultado.pelota_mano, pelota_cpu)
+        self.assertEqual(iniciar.call_count, 1)
+        self.assertEqual(iniciar.call_args.args[0], resultado.pelota)
 
 
 class LeerCuadrosEscaneoTests(unittest.TestCase):

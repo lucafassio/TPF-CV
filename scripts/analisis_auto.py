@@ -3,6 +3,7 @@
 Las funciones de arriba son puras (reciben arrays) y las de abajo corren los modelos.
 """
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -205,6 +206,25 @@ def _pelotas(modelo, imagen):
     return [fila[:5] for fila in datos if int(fila[5]) == CLASE_PELOTA]
 
 
+@dataclass(frozen=True)
+class ModelosAnalisis:
+    poses: tuple
+    pelota: tuple
+    pelota_mano: object
+
+
+def preparar_modelos_analisis(modelos, hilos, dispositivo):
+    from demo_rodilla import cargar_modelos
+
+    poses = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=True)
+    pelota = _cargar_pelota(modelos, dispositivo)
+    # Los chequeos de mano usan E-BARD en CPU incluso cuando el escaneo usa CUDA.
+    pelota_mano, _ = _cargar_pelota(modelos, 'cpu')
+    # Ultralytics inicializa el motor y mueve los pesos en la primera predicción.
+    _pelotas(pelota, np.zeros((96, 54, 3), dtype=np.uint8))
+    return ModelosAnalisis(poses, pelota, pelota_mano)
+
+
 def _pelota_mas_cercana(lista, caja):
     if not lista:
         return None
@@ -299,15 +319,21 @@ def _leer_cuadros_escaneo(captura, cuadros):
 
 
 def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimador_suelta=None,
-                   cuadro_suelta=None):
+                   cuadro_suelta=None, modelos_cargados=None):
     """Corre el producto completo sobre un video con un solo tiro."""
     import cv2
 
     from demo_perfil import analizar
     from demo_rodilla import cargar_modelos, puntos_visibles
 
-    detector, cuerpo, *_ = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=False)
-    pelota = _cargar_pelota(modelos, dispositivo)
+    if modelos_cargados is None:
+        detector, cuerpo, *_ = cargar_modelos(modelos, hilos, dispositivo, incluir_mano=False)
+        pelota = _cargar_pelota(modelos, dispositivo)
+        opciones = {}
+    else:
+        detector, cuerpo, *_ = modelos_cargados.poses
+        pelota = modelos_cargados.pelota
+        opciones = {'modelos_cargados': modelos_cargados.poses, 'pelota_mano': modelos_cargados.pelota_mano}
     captura = cv2.VideoCapture(str(video))
     try:
         fps = captura.get(cv2.CAP_PROP_FPS)
@@ -385,7 +411,7 @@ def analizar_video(video, mano, *, modelos, dispositivo='cpu', hilos=6, estimado
     registro = {}
     _, resultados = analizar(Path(video), mano, suelta, chequeos_para(vista), modelos, hilos, dispositivo,
                              vista=vista_demo(vista), registro=registro, caja_para=caja_para,
-                             llegada_con_rfdetr=(metodo == 'pelota-rfdetr' and vista == 'perfil'))
+                             llegada_con_rfdetr=(metodo == 'pelota-rfdetr' and vista == 'perfil'), **opciones)
     if vista == 'frente':
         resultados.update({clave: ('NA', None, 'Requiere una vista desde atrás')
                            for clave in CHEQUEOS_POR_VISTA['atras'] if clave not in resultados})

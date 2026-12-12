@@ -14,7 +14,7 @@ from suelta_rfdetr import crear_estimador, estimar_desde_video
 
 class SueltaOpcionalTest(unittest.TestCase):
     def probar(self, estimador, *, cuadro_suelta=None, error_habitual=None, vista='perfil',
-               metodo_habitual='pelota', resultados=None):
+               metodo_habitual='pelota', resultados=None, reutilizar=False):
         imagen = np.zeros((80, 60, 3), dtype=np.uint8)
         captura = Mock()
         posicion = 0
@@ -33,11 +33,12 @@ class SueltaOpcionalTest(unittest.TestCase):
         captura.read.return_value = (True, imagen)
         detector = Mock(return_value=[[0, 0, 60, 80]])
         cuerpo = Mock(return_value=(np.ones((1, 133, 2)), np.ones((1, 133))))
+        modelos_cargados = analisis_auto.ModelosAnalisis((detector, cuerpo, Mock()), (Mock(), 'cpu'), Mock())
         with (
             patch('cv2.VideoCapture', return_value=captura),
-            patch('demo_rodilla.cargar_modelos', return_value=(detector, cuerpo)),
+            patch('demo_rodilla.cargar_modelos', return_value=(detector, cuerpo)) as cargar,
             patch('demo_perfil.analizar', return_value=(None, dict(resultados or {}))) as chequeos,
-            patch.object(analisis_auto, '_cargar_pelota'),
+            patch.object(analisis_auto, '_cargar_pelota') as cargar_pelota,
             patch.object(analisis_auto, '_pelotas', return_value=[]),
             patch.object(analisis_auto, 'clasificar_vista', return_value=vista),
             patch.object(analisis_auto, 'detectar_suelta', return_value=(0.1, 'pose'),
@@ -45,14 +46,20 @@ class SueltaOpcionalTest(unittest.TestCase):
             patch.object(analisis_auto, '_refinar_suelta', return_value=(0.2, metodo_habitual)) as refinamiento,
         ):
             salida = analisis_auto.analizar_video('tiro.mp4', 'derecha', modelos=Path('modelos'),
-                                                   estimador_suelta=estimador, cuadro_suelta=cuadro_suelta)
+                                                   estimador_suelta=estimador, cuadro_suelta=cuadro_suelta,
+                                                   modelos_cargados=modelos_cargados if reutilizar else None)
+            if reutilizar:
+                cargar.assert_not_called()
+                cargar_pelota.assert_not_called()
+                self.assertIs(chequeos.call_args.kwargs['modelos_cargados'], modelos_cargados.poses)
+                self.assertIs(chequeos.call_args.kwargs['pelota_mano'], modelos_cargados.pelota_mano)
         self.assertEqual(captura.retrieve.call_count, 5)
         captura.read.assert_not_called()
         return salida, chequeos, habitual, refinamiento
 
     def test_estimacion_experimental_llega_a_los_chequeos(self):
         estimador = Mock(return_value=15)
-        salida, chequeos, habitual, refinamiento = self.probar(estimador)
+        salida, chequeos, habitual, refinamiento = self.probar(estimador, reutilizar=True)
         self.assertEqual((salida['suelta'], salida['metodo_suelta']), (0.25, 'pelota-rfdetr'))
         self.assertEqual(chequeos.call_args.args[2], 0.25)
         self.assertTrue(chequeos.call_args.kwargs['llegada_con_rfdetr'])

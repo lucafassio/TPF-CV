@@ -63,7 +63,18 @@ async function run() {
   if (params.has('siguiente')) {
     const [next, ...rest] = params.get('siguiente').split(',');
     const [port, cameras, first] = next.split('-');
-    location.href = `http://127.0.0.1:${port}/medir?camaras=${cameras}${first ? '&solo-primero' : ''}${rest.length ? '&siguiente=' + rest.join(',') : ''}`;
+    const url = `http://127.0.0.1:${port}/medir?camaras=${cameras}${first ? '&solo-primero' : ''}${rest.length ? '&siguiente=' + rest.join(',') : ''}`;
+    const deadline = performance.now() + 180000;
+    while (performance.now() < deadline) {
+      try {
+        await fetch(url, {mode: 'no-cors', cache: 'no-store'});
+        location.href = url;
+        return;
+      } catch {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+      }
+    }
+    throw Error('El siguiente proceso todavía no está listo');
   }
 }
 frame.addEventListener('load', () => run().catch(error => {log.textContent += `\n${error}`;}), {once: true});

@@ -2,7 +2,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, time
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
@@ -11,6 +11,7 @@ sys.path.insert(0, str(source / 'scripts'))
 import analisis_auto
 import app_demo
 import piloto_common
+import psutil
 
 device, count, port = sys.argv[1:]
 clips = ('T1-07-perfil.mp4', 'T1-07-atras.mp4', 'T5-08-perfil.mp4', 'T5-08-atras.mp4')
@@ -103,5 +104,6 @@ class Handler(server.RequestHandlerClass):
         return super()._json(datos, codigo)
 
 server.RequestHandlerClass = Handler
+save('arranque.jsonl', {'segundos': round(time() - psutil.Process().create_time(), 4)})
 print(f'http://127.0.0.1:{port}/medir?camaras={count}', flush=True)
 server.serve_forever()

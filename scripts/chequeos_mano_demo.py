@@ -121,9 +121,8 @@ def medir_cuadro_trasero(captura, cuadro, modelos, mano, pelota, chequeos, caja_
     return medir(imagen, puntos, puntajes, mano, manos[0] if manos else None, pelota, chequeos)
 
 
-def resultados(captura, cuadro, total, modelos, carpeta, mano, chequeos, *, caja_para=None):
-    pelota = None
-    if {MEDIO, APOYO}.intersection(chequeos) and (carpeta / 'ebard.pt').is_file():
+def resultados(captura, cuadro, total, modelos, carpeta, mano, chequeos, *, caja_para=None, pelota=None):
+    if pelota is None and {MEDIO, APOYO}.intersection(chequeos) and (carpeta / 'ebard.pt').is_file():
         try:
             from ultralytics import YOLO
         except ImportError:

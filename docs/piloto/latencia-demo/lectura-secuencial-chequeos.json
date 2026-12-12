@@ -1,0 +1,2505 @@
+[
+  {
+    "version": "secuencial",
+    "camaras": 1,
+    "corrida": 1,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "secuencial",
+    "camaras": 1,
+    "corrida": 2,
+    "tiro": "T5-08",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "secuencial",
+    "camaras": 1,
+    "corrida": 3,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "secuencial",
+    "camaras": 2,
+    "corrida": 1,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "secuencial",
+    "camaras": 2,
+    "corrida": 2,
+    "tiro": "T5-08",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.134,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 11.5,
+            "medida": "11.5°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.134,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 11.5,
+            "medida": "11.5°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "secuencial",
+    "camaras": 2,
+    "corrida": 3,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "repeticion-1",
+    "camaras": 1,
+    "corrida": 1,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "repeticion-2",
+    "camaras": 1,
+    "corrida": 1,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "repeticion-3",
+    "camaras": 2,
+    "corrida": 1,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "repeticion-3",
+    "camaras": 2,
+    "corrida": 2,
+    "tiro": "T5-08",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.134,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 11.5,
+            "medida": "11.5°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "perfil",
+        "suelta": 2.2,
+        "metodo_suelta": "pelota",
+        "chequeos": [
+          {
+            "clave": "rodilla",
+            "nombre": "Flexión de rodilla",
+            "estado": "ok",
+            "valor": 111.4340357583772,
+            "medida": "111.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "muneca",
+            "nombre": "Mano firme",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros claros de la muñeca en la carga"
+          },
+          {
+            "clave": "codo-armado",
+            "nombre": "Codo en el armado",
+            "estado": "ok",
+            "valor": 62.8,
+            "medida": "62.8°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "codo-estirado",
+            "nombre": "Codo estirado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "hombro-90",
+            "nombre": "Hombro a 90 grados",
+            "estado": "corregir",
+            "valor": 68.3,
+            "medida": "68.3°",
+            "detalle": "Subi el brazo antes del latigazo"
+          },
+          {
+            "clave": "brazo-final",
+            "nombre": "Altura del brazo al terminar",
+            "estado": "corregir",
+            "valor": 43.4,
+            "medida": "43.4°",
+            "detalle": "Terminá con el brazo un poco más alto"
+          },
+          {
+            "clave": "arranque-coordinado",
+            "nombre": "Arranque coordinado",
+            "estado": "prueba",
+            "valor": 64.35832569366262,
+            "medida": "64.4 ms",
+            "detalle": "Hasta 200 ms\nRodilla 2.044 s  |  Tronco 2.009 s  |  Brazo 1.979 s"
+          },
+          {
+            "clave": "llegada-coordinada",
+            "nombre": "Llegada coordinada",
+            "estado": "corregir",
+            "valor": 133.30346068870736,
+            "medida": "+133.3 ms",
+            "detalle": "La rodilla termina de extenderse después de soltar"
+          },
+          {
+            "clave": "liberacion-frente",
+            "nombre": "Altura de liberación",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "tronco-quebrado",
+            "nombre": "Quiebre del tronco",
+            "estado": "corregir",
+            "valor": 5.0,
+            "medida": "+5.0°",
+            "detalle": "Tronco hacia adelante\nCuadro 140 (2.333 s)"
+          },
+          {
+            "clave": "cuerpo-inclinado",
+            "nombre": "Inclinación del cuerpo",
+            "estado": "corregir",
+            "valor": 12.7,
+            "medida": "+12.7°",
+            "detalle": "Cuerpo muy inclinado para adelante\nCuadro 132 (2.200 s)"
+          },
+          {
+            "clave": "pie-adelantado",
+            "nombre": "Pie adelantado",
+            "estado": "ok",
+            "valor": 4.3,
+            "medida": "+4.3 % del largo",
+            "detalle": "Dentro del rango\nCuadro 118 (1.966 s)"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.134,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 11.5,
+            "medida": "11.5°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "version": "repeticion-3",
+    "camaras": 2,
+    "corrida": 3,
+    "tiro": "T1-07",
+    "coinciden": true,
+    "referencia": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ],
+    "secuencial": [
+      {
+        "vista": "frente",
+        "suelta": 0.467,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Faltan cuadros previos a la suelta"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "No se distingue el inicio del lanzamiento"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Requiere una vista desde atrás"
+          }
+        ]
+      },
+      {
+        "vista": "atras",
+        "suelta": 2.751,
+        "metodo_suelta": "pose",
+        "chequeos": [
+          {
+            "clave": "codo-cuerpo",
+            "nombre": "Codo cerca del cuerpo",
+            "estado": "corregir",
+            "valor": 35.4,
+            "medida": "35.4°",
+            "detalle": "Codo abierto"
+          },
+          {
+            "clave": "antebrazo",
+            "nombre": "Antebrazo alineado",
+            "estado": "ok",
+            "valor": -21.4,
+            "medida": "-21.4°",
+            "detalle": "Dentro del rango"
+          },
+          {
+            "clave": "brazo-aro",
+            "nombre": "Brazo derecho al aro",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La suelta se estimó con un método de respaldo."
+          },
+          {
+            "clave": "apertura-pies",
+            "nombre": "Apertura de pies",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Falta una vista que permita verificar talón y punta de ambos pies"
+          },
+          {
+            "clave": "dedos-separados",
+            "nombre": "Dedos separados",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "Las puntas no se distinguen en los tres cuadros"
+          },
+          {
+            "clave": "dedo-medio",
+            "nombre": "Dedo medio sobre la pelota",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La punta del medio o la pelota quedan ambiguas"
+          },
+          {
+            "clave": "mano-apoyo",
+            "nombre": "Mano y brazo de apoyo",
+            "estado": "NA",
+            "valor": null,
+            "medida": "",
+            "detalle": "La palma de apoyo o la pelota quedan ambiguas"
+          }
+        ]
+      }
+    ]
+  }
+]

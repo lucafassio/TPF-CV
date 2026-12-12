@@ -17,12 +17,12 @@
   --paper:#f5f1e8; --card:#fffdf8; --line:#d8d2c4; --wash:#e9e3d6;
   --orange:#c2461b; --bright:#ff8a4c; --teal:#17685a; --tealbg:#dcebe5; --mint:#8fd1bd;
   --dark:#132120; --darker:#0c1716;
-  --disp:"Bahnschrift","DIN Alternate","Arial Narrow",Arial,sans-serif;
-  --cond:"Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",Arial,sans-serif;
+  --disp:"Bahnschrift","DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif;
+  --cond:"Bahnschrift SemiCondensed","Bahnschrift","Roboto Condensed","Arial Narrow",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#cfcfc9;color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;line-height:1.28;-webkit-font-smoothing:antialiased}
+body{background:#cfcfc9;color:var(--ink);font-family:"Segoe UI","Carlito",Arial,sans-serif;font-size:13px;line-height:1.28;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,figure,ul{margin:0;padding:0}
 ul{list-style:none}
 b,strong{font-weight:700}
@@ -140,7 +140,7 @@ h1 span{color:var(--bright)}
 .suelta-body{display:grid;grid-template-columns:1fr 150px;gap:14px}
 .waffle-row{display:grid;grid-template-columns:56px 1fr 30px;align-items:center;gap:8px;margin-top:5px}
 .waffle-row .who{font-family:var(--disp);font-size:13px;font-weight:700;line-height:1}
-.waffle-row .who small{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:9.6px;color:var(--muted);margin-top:2px}
+.waffle-row .who small{display:block;font-family:"Segoe UI","Carlito",Arial,sans-serif;font-weight:400;font-size:9.6px;color:var(--muted);margin-top:2px}
 .waffle{display:grid;grid-template-columns:repeat(17,1fr);gap:2px}
 .waffle i{aspect-ratio:1;border-radius:1px;background:#e2dccf;border:1px solid #cfc7b6}
 .waffle i.ok{background:var(--teal);border-color:var(--teal)}
@@ -157,7 +157,6 @@ h1 span{color:var(--bright)}
 .seq figcaption{position:absolute;left:3px;bottom:3px;font-size:9.6px;font-weight:700;color:#fff;background:#132120d0;padding:1px 5px;border-radius:2px}
 .coord-body{display:grid;grid-template-columns:232px 1fr;gap:14px}
 #curvas{width:232px;height:132px}
-#metodos{width:100%;height:132px}
 .demo-note{font-size:10.8px;line-height:1.25;color:var(--ink2);background:#f6dccd;border-left:3px solid var(--orange);padding:4px 7px;margin-top:4px}
 
 /* ================= H2 · H3 · CONSISTENCIA ================= */
@@ -190,7 +189,7 @@ h1 span{color:var(--bright)}
 .qr .code{background:#fff;padding:5px;border-radius:4px;width:104px;height:104px}
 .qr .code img{width:94px;height:94px}
 .qr p{font-family:var(--disp);font-size:12.5px;font-weight:600;line-height:1.12}
-.qr p small{display:block;font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:9.6px;color:#a5b8b2;margin-top:3px;line-height:1.25}
+.qr p small{display:block;font-family:"Segoe UI","Carlito",Arial,sans-serif;font-weight:400;font-size:9.6px;color:#a5b8b2;margin-top:3px;line-height:1.25}
 .refs{grid-column:1/4;grid-row:2;align-self:end;border-top:1px solid #33504b;padding:4px 0 6px;font-size:9.4px;line-height:1.3;color:#9fb3ad}
 .refs b{color:#d9e4e0;font-weight:600}
 
@@ -199,6 +198,54 @@ h1 span{color:var(--bright)}
   body{background:#fff}
   .poster{margin:0;zoom:2.69368;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* Ajustes de lectura y espacio para la edición de exposición */
+.system{grid-template-columns:1fr 272px;gap:18px}
+.step{padding:7px 7px}
+.step p,.plot .stat,.close li{font-size:11.6px}
+.mails a,.refs a{color:inherit;text-decoration-color:#71938a;text-underline-offset:2px}
+.score .head p:last-child{font-size:17px}
+.hyp .badge{font-size:20px}
+.hyp.si .badge{font-size:14px}
+.datos{top:733px}
+.cancha{top:821px;height:227px}
+.instante{top:1059px;height:251px;grid-template-columns:458px 1fr;gap:27px}
+.coord-body{grid-template-columns:195px 1fr;gap:12px}
+#curvas{width:100%;height:auto}
+.coord-table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
+.coord-table th,.coord-table td{border-bottom:1px solid #cbd3ca;padding:1.5px 4px;text-align:center}
+.coord-table th:first-child{text-align:left;padding-left:0}
+.coord-table thead{color:var(--muted)}
+.coord-table .selected{color:var(--teal);background:var(--tealbg);font-weight:700}
+.demo-note{font-size:11px;margin-top:4px;padding:3px 6px}
+.waffle-row{grid-template-columns:64px 1fr 46px;gap:6px}
+.waffle-row .num{font-size:18px}
+.seq img{height:59px}
+.labs{top:1309px;height:235px;grid-template-columns:1.25fr .91fr 1fr;gap:22px}
+.lab + .lab{border-left:1px solid var(--line);padding-left:13px}
+.lab > p{font-size:11.6px}
+.lab h2{font-size:21px}
+.lab .context{line-height:1.19;margin-top:2px}
+.lab .personal{background:var(--tealbg);padding:6px 8px;border-left:3px solid var(--teal);line-height:1.19;margin-top:6px}
+.lab .disp-bars{gap:2px;margin-top:4px}
+.lab .dbar .track{height:10px}
+#relleno{height:91px}
+.close{top:1547px;height:121px;grid-template-columns:363px 1fr 1.05fr 201px;grid-template-rows:71px 1fr;gap:0 18px;padding-top:9px}
+.close h2{font-size:21px}
+.close h2 span{display:block}
+.close li{font-size:10.8px}
+.refs{font-size:9.6px;line-height:1.22;padding-bottom:4px;align-self:start}
+.qr{color:inherit;text-decoration:none;grid-template-columns:96px 1fr}
+.qr .code{width:96px;height:96px}
+.qr .code img{width:86px;height:86px}
+/* Ajustes finales de lectura */
+.authors{font-size:20.5px}
+.hyp.si .badge{font-size:20px}
+.hyp.si .badge small{font-size:8px;letter-spacing:.06em;margin-bottom:-2px}
+.coord-table{font-size:11.4px}
+.coord-table th,.coord-table td{padding:1.4px 3px}
+.lab .context{font-size:11.6px}
+.lab .personal{padding:5px 7px}
 </style>
 </head>
 <body>
@@ -209,13 +256,13 @@ h1 span{color:var(--bright)}
     <div class="hero-left">
       <p class="kick">I308 Visión Artificial · Trabajo final · 2026</p>
       <h1>¿Qué corrijo de<br><span>mi tiro libre?</span></h1>
-      <p class="subtitle"><b>Chequeos biomecánicos con pose 2D desde un celular</b>: la suelta ubicada por la pelota, y por qué el 3D no ayudó.</p>
+      <p class="subtitle"><b>Medimos la postura y la coordinación desde un video de celular</b> para mostrar qué parte del tiro conviene revisar.</p>
       <p class="authors">Franco Needleman · Lautaro García Conejero · Luca Fassio</p>
-      <p class="mails">Universidad de San Andrés · Departamento de Ingeniería<br>fneedleman@udesa.edu.ar · lgarciaconejero@udesa.edu.ar · lfassio@udesa.edu.ar</p>
+      <p class="mails">Universidad de San Andrés · Departamento de Ingeniería<br><a href="mailto:fneedleman@udesa.edu.ar">fneedleman@udesa.edu.ar</a> · <a href="mailto:lgarciaconejero@udesa.edu.ar">lgarciaconejero@udesa.edu.ar</a> · <a href="mailto:lfassio@udesa.edu.ar">lfassio@udesa.edu.ar</a></p>
       <div class="hook">
         <div><b>1 · Te filmás</b>un tiro libre con un celular fijo, de perfil o desde atrás.</div>
         <div><b>2 · Medimos</b>19 chequeos de ángulos y tiempos sobre tu esqueleto.</div>
-        <div><b>3 · Te decimos</b>qué corregir, o que no hay evidencia para opinar.</div>
+        <div><b>3 · Revisás</b>el aviso en el video y el motivo si el sistema se abstiene.</div>
       </div>
     </div>
     <div class="film">
@@ -226,11 +273,11 @@ h1 span{color:var(--bright)}
 
   <!-- ================= MARCADOR ================= -->
   <section class="sec score" aria-label="Tres hipótesis">
-    <div class="head"><p class="kick">3 hipótesis</p><p>1 sí,<br>2 no</p></div>
-    <div class="hyp si"><div class="badge"><div><small>H1</small>SÍ</div></div>
-      <p><b>Una cámara y pose 2D alcanzan</b>para la postura: rodilla y codo, 10 de 10 errores pedidos.</p></div>
+    <div class="head"><p class="kick">Hipótesis</p><p>Qué mostró<br>cada prueba</p></div>
+    <div class="hyp si"><div class="badge"><div><small>H1 · PILOTO</small>SÍ</div></div>
+      <p><b>La pose 2D detecta errores de postura</b>Respaldo preliminar: poca flexión de rodilla y codo abierto.</p></div>
     <div class="hyp no"><div class="badge"><div><small>H2</small>NO</div></div>
-      <p><b>Pasar a 3D mejora los avisos</b>Bajó el error en cm, pero discrepó más: 197 contra 107 del 2D.</p></div>
+      <p><b>El 3D ajustado mejora los avisos</b>En SPL, 197 discrepancias con 3D ajustado frente a 107 con 2D.</p></div>
     <div class="hyp no"><div class="badge"><div><small>H3</small>NO</div></div>
       <p><b>Una red propia rellena mejor</b>Savitzky–Golay tuvo menos error en los 8 escenarios.</p></div>
   </section>
@@ -248,24 +295,24 @@ h1 span{color:var(--bright)}
           <p>RF-DETR, si hay GPU.</p></div>
         <div class="step"><h4><span class="n">02</span>¿Quién tira?</h4>
           <div class="chips"><span class="chip own">Tirador</span></div>
-          <p>La persona que tiene la pelota, seguida por IoU.</p></div>
+          <p>Cercanía a la pelota. Seguimiento por IoU de cajas.</p></div>
         <div class="step"><h4><span class="n">03</span>Pose 2D</h4>
           <div class="chips"><span class="chip pre">RTMW<sup>1</sup></span></div>
           <p>133 puntos: cuerpo, pies, cara y manos.</p></div>
         <div class="step"><h4><span class="n">04</span>Suelta y vista</h4>
           <div class="chips"><span class="chip own">Suelta</span><span class="chip own">Vista</span></div>
-          <p>La pelota se aleja de la muñeca. Hombros vs. torso.</p></div>
+          <p>Separación muñeca–pelota para la suelta. Hombros y torso para la vista.</p></div>
         <div class="step"><h4><span class="n">05</span>19 chequeos</h4>
           <div class="chips"><span class="chip own">Catálogo</span><span class="chip own">Abstención</span></div>
           <p>12 de perfil y 7 de atrás, con rangos de la técnica.</p></div>
         <div class="step out"><h4><span class="n">06</span>Devolución</h4>
           <div class="verdicts"><span><i style="background:var(--mint)"></i>En rango</span><span><i style="background:var(--bright)"></i>Corregir, en palabras</span><span><i style="background:#9fb0ab"></i>Sin veredicto, con motivo</span></div></div>
       </div>
-      <div class="exp"><b>Probados y descartados del demo:</b><span><span class="chip pre">MotionBERT<sup>5</sup></span> + <span class="chip own">ajuste</span> 2D→3D (H2)</span><span><span class="chip own">Red de relleno</span> (H3)</span><span><span class="chip own">Triangulación</span> con 2 celulares, sin patrón</span></div>
+      <div class="exp"><b>Alcance de los 19 chequeos</b><span>2 con respaldo piloto</span><span>16 experimentales (4 sin umbral)</span><span>1 pendiente: apertura de pies</span></div>
     </div>
     <figure class="demo">
       <div class="frame"><img src="img/demo-t504.jpg" alt="Captura del demo con dos vistas sincronizadas y la lista de chequeos"></div>
-      <figcaption class="cap"><b>Captura real del demo web.</b> Tiro T5-04, consigna “sin flexionar”: rodilla <b class="o">155,5°</b> → “Flexiona poco”.</figcaption>
+      <figcaption class="cap"><b>Demo web · T5-04.</b> Rodilla <b class="o">155,5°</b> → “Flexiona poco”.</figcaption>
     </figure>
   </section>
 
@@ -274,19 +321,19 @@ h1 span{color:var(--bright)}
     <div class="lead"><p class="kick secno"><i>2</i>Datos</p><h3>Entrenar con unos, evaluar con otros</h3></div>
     <div class="dset"><span class="big num">583</span><h4>tiros de SPL Open Data<sup>6</sup></h4><span class="use">Entrenar y validar</span>
       <p>Captura 3D de 5 tiradores, sin video: la proyectamos a cámaras virtuales con el ruido medido de RTMW.</p></div>
-    <div class="dset own"><span class="big num">61</span><h4>tiros propios, 3 tiradores</h4><span class="use">Solo evaluación</span>
-      <p>Dos celulares a la vez. En 31 pedimos un error a propósito: <b>la consigna es la etiqueta</b>.</p></div>
+    <div class="dset own"><span class="big num">61</span><h4>tiros propios, 3 tiradores</h4><span class="use">Piloto, suelta y coordinación</span>
+      <p>6 tandas, dos celulares. 30 habituales, 30 con error pedido y 1 a una mano.</p></div>
     <div class="dset"><span class="big num">51</span><h4>clips de la NBA (BARD<sup>3</sup>)</h4><span class="use">Revisión cualitativa</span>
-      <p>¿El esqueleto aguanta lejos y con gente alrededor? Toda partición, por tirador.</p></div>
+      <p>Inspección de la pose con tiradores lejanos y otras personas en cuadro.</p></div>
   </section>
 
-  <div class="rule" style="top:828px"></div>
+  <div class="rule" style="top:813px"></div>
 
   <!-- ================= H1 · CANCHA ================= -->
   <section class="sec cancha" aria-labelledby="t-can">
     <div class="rhead">
-      <div><p class="kick secno"><i>3</i>Prueba en cancha · H1</p><h2 id="t-can" style="margin-top:4px">La postura se ve. El instante, no tanto.</h2></div>
-      <div class="proof"><span class="num">10/10</span><p>errores pedidos de rodilla y codo, detectados</p></div>
+      <div><p class="kick secno"><i>3</i>Prueba en cancha · H1</p><h2 id="t-can" style="margin-top:4px">Detectar la postura fue más fácil que medir el momento</h2></div>
+      <div class="proof"><span class="num">10/10</span><p>intentos con poca flexión o codo abierto, avisados</p></div>
     </div>
     <div class="plots">
       <article class="plot">
@@ -308,7 +355,7 @@ h1 span{color:var(--bright)}
         <p class="stat"><b>5/5</b> “codo abierto” avisados · <b>4/21</b> habituales, todos del tirador zurdo</p>
       </article>
       <article class="plot time">
-        <h3>Desfase rodilla → suelta <span>· perfil</span></h3>
+        <h3>Fin de extensión − suelta <span>· perfil</span></h3>
         <svg id="p-des" viewBox="0 0 320 84"></svg>
         <p class="stat"><b>5/5</b> “soltar antes” avisados, pero también <b>14/29</b> habituales. “Soltar después”: <b>0/5</b>.</p>
       </article>
@@ -317,90 +364,107 @@ h1 span{color:var(--bright)}
       <span><svg width="10" height="10" style="display:inline-block;vertical-align:-1px"><circle cx="5" cy="5" r="3.6" fill="#5d6b67"/></svg> Tiro habitual</span>
       <span><svg width="10" height="10" style="display:inline-block;vertical-align:-1px"><path d="M5 .8l4.2 4.2L5 9.2.8 5z" fill="#c2461b"/></svg> Error pedido</span>
       <span><i style="width:16px;height:9px;background:var(--tealbg);border:1px solid #b5d2c7"></i>Rango del chequeo</span>
-      <span>Cada marca es un tiro. Cada error lo hizo un solo tirador. Con veredicto: rodilla 54/61, codo 46/61.</span>
+      <span>La consigna fue la etiqueta; cinco intentos de un tirador por error. Con veredicto: rodilla 54/61, codo 46/61, coordinación 59/61.</span>
     </div>
   </section>
 
-  <div class="rule" style="top:1067px"></div>
+  <div class="rule" style="top:1050px"></div>
 
   <!-- ================= INSTANTE ================= -->
   <section class="sec instante" aria-label="El instante del tiro">
     <article>
       <div class="card-h">
         <p class="kick secno"><i>4</i>El cuadro justo · suelta</p>
-        <h2>Otro detector de pelota arregló la suelta</h2>
-        <p>Casi todo se mide en la suelta. E-BARD, entrenado con TV, a veces no ve la pelota y cae a un respaldo por pose.</p>
+        <h2>RF-DETR acercó la suelta a la marca visual</h2>
+        <p>33 recortes emparejados a ~60 fps: 27 de perfil y 6 desde atrás. Se fijaron pose, vista y reglas.</p>
       </div>
       <div class="suelta-body">
         <div>
-          <p class="cap" style="color:var(--ink2)"><b>33 tomas:</b> ¿suelta a ±1 cuadro de la marca visual?</p>
-          <div class="waffle-row"><span class="who">E-BARD</span><div class="waffle" id="w-eb"></div><span class="num">12</span></div>
-          <div class="waffle-row"><span class="who o">RF-DETR</span><div class="waffle" id="w-rf"></div><span class="num o">32</span></div>
-          <div class="mini-legend"><span><i style="background:var(--teal)"></i>±1 cuadro (17 ms)</span><span><i style="background:#e2dccf;border:1px solid #cfc7b6"></i>más lejos</span><span><i style="border:1.5px solid var(--orange)"></i>14 cuadros o más</span></div>
-          <div class="fix"><span class="num">14/18</span><p>avisos falsos corregidos (codo estirado, liberación, brazo al aro). Sin marca de RF-DETR, esos chequeos <b>se abstienen</b>.</p></div>
+          <p class="cap" style="color:var(--ink2)"><b>A un cuadro o menos del último contacto visible</b></p>
+          <div class="waffle-row"><span class="who">Habitual<small>E-BARD o pose</small></span><div class="waffle" id="w-eb" aria-label="12 de 33 a un cuadro o menos; 8 con error de al menos 14 cuadros"></div><span class="num">12/33</span></div>
+          <div class="waffle-row"><span class="who o">RF-DETR</span><div class="waffle" id="w-rf" aria-label="32 de 33 a un cuadro o menos; 0 con error de al menos 14 cuadros"></div><span class="num o">32/33</span></div>
+          <div class="mini-legend"><span><i style="background:var(--teal)"></i>≤1 cuadro</span><span><i style="background:#e2dccf;border:1px solid #cfc7b6"></i>2–13 cuadros</span><span><i style="border:1.5px solid var(--orange)"></i>≥14 cuadros</span></div>
+          <div class="fix"><span class="num">14/18</span><p>avisos auditados dejaron de aparecer. Con suelta de respaldo se omiten tres chequeos sensibles al instante.</p></div>
         </div>
         <div class="seq">
           <figure><img src="img/suelta-contacto.jpg" alt="Último contacto visible entre mano y pelota"><figcaption>135 · último contacto</figcaption></figure>
           <figure><img src="img/suelta-vuelo.jpg" alt="Pelota separada de la mano"><figcaption>139 · pelota en vuelo</figcaption></figure>
-          <p class="cap">Círculo: detección de RF-DETR, toma T5-08.</p>
+          <p class="cap">T5-08 · detecciones reales de RF-DETR.</p>
         </div>
       </div>
     </article>
     <article>
       <div class="card-h">
         <p class="kick secno"><i>5</i>Coordinación piernas → suelta</p>
-        <h2>La forma de la curva avisa; un número suelto, no</h2>
-        <p>¿Sale la pelota cuando las piernas terminan de empujar (±100 ms)? 22 tiros revisados en video; un tirador afuera por vez.</p>
+        <h2>Regresión y pelvis: señales complementarias</h2>
+        <p>Medimos si las piernas terminan de empujar cerca de la suelta (±100 ms). El pico de rodilla es ambiguo en una meseta.</p>
       </div>
       <div class="coord-body">
         <div><svg id="curvas" viewBox="0 0 232 132" role="img" aria-label="Curvas de rodilla de 21 tiros alineadas en la suelta"></svg>
-          <p class="cap" style="margin-top:3px">Rodilla de 21 tiros alineados en la suelta: <b class="o">tempranas</b> y <b style="color:#5d6b67">habituales</b>.</p></div>
-        <div><svg id="metodos" viewBox="0 0 400 132" role="img" aria-label="Exactitud balanceada de cada método probado"></svg>
-          <p class="demo-note"><b>En el demo</b> (regresión + pelvis, suelta de RF-DETR, 30 tiros): 8/8 tempranas, 1/13 falsos, la tardía avisada. Frágil: pocos casos.</p></div>
+          <p class="cap" style="margin-top:3px">21 curvas: <b class="o">tempranas</b> y <b style="color:#5d6b67">habituales</b>.</p>
+          <p class="cap" style="margin-top:4px">Red y ridge propios: rodilla, pelvis y muñeca como entradas.</p></div>
+        <div>
+          <p class="cap"><b>22 confirmados</b> · suelta visual, pose guardada, un tirador fuera por pliegue.</p>
+          <table class="coord-table" aria-label="Comparación de métodos en los 22 tiros confirmados">
+            <thead><tr><th>Método</th><th>Tempranas</th><th>Avisos en habituales</th><th>Tardías</th></tr></thead>
+            <tbody>
+              <tr><th>Pico de rodilla</th><td>6/8</td><td>9/13</td><td>0/1</td></tr>
+              <tr><th>Meseta</th><td>5/8</td><td>2/13</td><td>0/1</td></tr>
+              <tr><th>Bosque aleatorio</th><td>4/8</td><td>7/13</td><td>0/1</td></tr>
+              <tr><th>Red temporal de evento</th><td>8/8</td><td>1/13</td><td>0/1</td></tr>
+              <tr class="selected"><th>Regresión ridge</th><td>8/8</td><td>0/13</td><td>0/1</td></tr>
+              <tr class="selected"><th>Fin de subida de pelvis</th><td>5/8</td><td>0/13</td><td>1/1</td></tr>
+            </tbody>
+          </table>
+          <p class="demo-note"><b>30 tiros · RF-DETR + pose de la app.</b> Ridge + pelvis: 8/8 tempranas, 1/13 avisos en habituales, 1/1 tardía. Cobertura 29/30 (8 tiros sin confirmar).</p>
+        </div>
       </div>
     </article>
   </section>
 
-  <div class="rule" style="top:1341px"></div>
+  <div class="rule" style="top:1301px"></div>
 
   <!-- ================= H2 · H3 · CONSISTENCIA ================= -->
   <section class="sec labs" aria-label="Experimentos">
     <article class="lab">
       <div class="tag"><p class="kick secno"><i>6</i>2D vs 3D</p><span class="tagpill no">H2 · NO</span></div>
-      <h2>Menos centímetros, <span class="o">peores avisos</span></h2>
-      <p>Reentrenamos solo la cabeza de MotionBERT (512×3, <i>ridge</i> hacia los pesos originales) con 568 tiros de SPL, un tirador afuera por vez.</p>
+      <h2>Menos centímetros, peores avisos</h2>
+      <p>Ajustamos la salida de MotionBERT con 568 tiros diestros de SPL proyectados y un tirador fuera por pliegue. Bajó el error 3D medio.</p>
       <svg id="mb" viewBox="0 0 450 108"></svg>
+      <p class="context"><b>Dos cámaras sincronizadas por audio.</b> Triangulamos 5.094 cuadros (exploratoria). Solo 2/6 tandas pasaron el control de piso (métrica).</p>
     </article>
     <article class="lab">
       <div class="tag"><p class="kick secno"><i>7</i>Relleno de huecos</p><span class="tagpill no">H3 · NO</span></div>
       <h2>El filtro clásico le ganó a la red</h2>
-      <p>CNN temporal propia (56 k parámetros). En un tirador nuevo, Savitzky–Golay<sup>7</sup> ganó 8 de 8: la red sobreajustó.</p>
+      <p>Entrenamos una red residual temporal (55.978 parámetros, 31 cuadros). En un tirador reservado, Savitzky–Golay<sup>7</sup> obtuvo menor error espacial en los 8 escenarios simulados.</p>
       <svg id="relleno" viewBox="0 0 320 104"></svg>
+      <p class="context">La brecha entrenamiento–validación sugiere sobreajuste de la red de relleno.</p>
     </article>
     <article class="lab">
       <div class="tag"><p class="kick secno"><i>8</i>Consistencia</p><span class="tagpill obs">OBSERVACIÓN</span></div>
-      <h2>Variamos más que SPL</h2>
-      <p>En <b>32 de 38</b> comparaciones (13 chequeos), nuestra dispersión superó a una tanda típica de SPL.</p>
-      <div class="disp-bars" id="disp"></div>
-      <p class="cap" style="margin-top:5px">Rodilla, IQR de 10 tiros por tirador. Línea: tanda mediana de SPL. Incluye ruido de medición.</p>
+      <h2>Tu técnica, tu consistencia</h2>
+      <p>En <b>32 de 38</b> comparaciones (13 chequeos), variamos más que una tanda típica de SPL. Ambos grupos son no profesionales.</p>
+      <p class="context"><b>Flexión de rodilla</b> · 1× = IQR mediano de SPL</p>
+      <div class="disp-bars" id="disp" aria-label="Variación en rodilla: P1 1,89 veces; P2 2,30; P3 2,96"></div>
+      <p class="context">IQR de 10 tiros. Incluye ruido de medición.</p>
+      <p class="personal"><b>Consistencia y control.</b> No todos necesitan tirar igual. Repetir el gesto propio puede ayudar a controlar el tiro: mejorar la consistencia puede ser tan importante como ajustar la técnica.</p>
     </article>
   </section>
 
   <!-- ================= CIERRE ================= -->
   <footer class="sec close">
-    <div><p class="kick">Conclusión</p><h2>El límite no es medir en 3D: es medir <span>el ángulo justo en el cuadro justo.</span></h2></div>
+    <div><p class="kick">Conclusión</p><h2>Para dar un buen aviso hay que medir <span>el ángulo justo en el cuadro justo.</span></h2></div>
     <div><p class="kick">Limitaciones</p><ul>
-      <li>Cada error pedido lo hizo un solo tirador.</li>
-      <li>2 de 19 chequeos respaldados; 16, experimentales.</li>
-      <li>Sin marcadores no medimos el error angular real.</li>
-      <li>A 30 fps, un cuadro es ⅓ del margen de ±100 ms.</li></ul></div>
+      <li>Un tirador por error inducido.</li>
+      <li>Una sola suelta tardía confirmada.</li>
+      <li>Referencia de cancha: consigna y video.</li>
+      <li>Los dedos requieren mejor visibilidad.</li></ul></div>
     <div class="col2"><p class="kick" style="color:var(--mint)">Con 6 meses más, primero</p><ul>
-      <li>Grabar a 120 fps, con marcadores como referencia.</li>
-      <li>Más tiradores y niveles para fijar rangos con datos.</li>
-      <li>Corregir contra el mejor tiro de cada persona.</li>
-      <li>Sueltas tardías de otros tiradores para validar.</li></ul></div>
-    <div class="qr"><div class="code"><img src="img/qr-repo.svg" alt="QR al repositorio"></div><p>Escaneá el código, el informe y la documentación<small>github.com/<br>lucafassio/TPF-CV</small></p></div>
-    <p class="refs"><b>Referencias.</b> [1] Jiang et al., RTMW, arXiv 2407.08634, 2024 · [2] Ge et al., YOLOX, arXiv 2107.08430, 2021 · [3] Giudici et al., BARD y E-BARD, CVIU 2026 · [4] Robinson et al., RF-DETR, ICLR 2026 · [5] Zhu et al., MotionBERT, ICCV 2023 · [6] MLSE SPL, SPL Open Data, 2024 · [7] Savitzky y Golay, Anal. Chem. 1964 · [8] Breiman, Random forests, 2001</p>
+      <li>Grabar a 120 fps con referencia angular.</li>
+      <li>Validar con más tiradores y sueltas tardías.</li>
+      <li>Probar avisos adaptados a la técnica individual.</li></ul></div>
+    <a class="qr" href="https://github.com/lucafassio/TPF-CV"><div class="code"><img src="img/qr-repo.svg" alt="QR al repositorio"></div><p>Código, demo e informe<small>GitHub · requiere acceso</small></p></a>
+    <p class="refs"><b>Referencias.</b> [1] Jiang et al., <a href="https://arxiv.org/abs/2407.08634">RTMW</a>, 2024 · [2] Ge et al., <a href="https://arxiv.org/abs/2107.08430">YOLOX</a>, 2021 · [3] Giudici et al., <a href="https://doi.org/10.1016/j.cviu.2026.104713">BARD</a>, CVIU 2026, y <a href="https://huggingface.co/GabrieleGiudici/E-BARD-detection-models">E-BARD</a> · [4] Robinson et al., <a href="https://openreview.net/forum?id=qHm5GePxTh">RF-DETR</a>, ICLR 2026 · [5] Zhu et al., <a href="https://motionbert.github.io/">MotionBERT</a>, ICCV 2023 · [6] MLSE, <a href="https://github.com/Sport-Performance-Lab/SPL-Open-Data/tree/main/basketball/freethrow">SPL Open Data</a> · [7] Savitzky y Golay, <a href="https://doi.org/10.1021/ac60214a047">Anal. Chem.</a>, 1964 · [8] Breiman, <a href="https://doi.org/10.1023/A:1010933404324">Random forests</a>, 2001.</p>
   </footer>
 
 </main>
@@ -419,15 +483,6 @@ const DATOS = {
   desfase:{rango:[-100,100],eje:[-130,360],ticks:[-100,0,100,200,300],u:" ms",
     habitual:[-33.3,0.0,33.3,33.3,33.3,33.3,66.6,66.7,66.7,66.7,66.7,100.0,100.0,100.0,100.0,133.3,133.3,133.3,133.3,133.3,133.3,166.6,166.6,166.6,233.3,266.6,333.2,333.3,333.3],
     antes:[299.9,299.9,333.3,333.3,333.3], despues:[-66.7,0.0,66.7,100.0,166.6]},
-  // exactitud balanceada (tempranas vs habituales), 22 tiros, validación dejando afuera un tirador
-  metodos:[
-    {m:"Regla: pico de rodilla",g:"r",eb:.53,t:"6/8",f:"9/13"},
-    {m:"Regla: meseta a 6°",g:"r",eb:.74,t:"5/8",f:"2/13"},
-    {m:"Regla: subida de pelvis",g:"r",eb:.81,t:"5/8",f:"0/13",tard:true},
-    {m:"Random forest⁸",g:"a",eb:.48,t:"4/8",f:"7/13"},
-    {m:"Red temporal · clase",g:"a",eb:.81,t:"5/8",f:"0/13"},
-    {m:"Red temporal · instante",g:"a",eb:.96,t:"8/8",f:"1/13"},
-    {m:"Regresión lineal",g:"a",eb:1.00,t:"8/8",f:"0/13",best:true}],
   mpjpe:{perfil:[8.9,6.9],atras:[13.6,8.1]},
   discrep:[{m:"2D directo",v:107},{m:"MotionBERT original",v:183},{m:"MotionBERT ajustado",v:197}],
   relleno:{lineal:[.210,.274,.407,null],sg:[.169,.244,.378,.843],red:[.210,.298,.488,.954]},
@@ -444,7 +499,7 @@ function el(tag,attrs={},parent,txt){
 }
 const fmt=(v,d=1)=>v.toFixed(d).replace(".",",");
 const C={ink:"#14201f",muted:"#53605d",quiet:"#86928f",orange:"#c2461b",bright:"#ff8a4c",teal:"#17685a",tealbg:"#dcebe5",mint:"#8fd1bd",hab:"#5d6b67",grid:"#d6cfbf"};
-const F='font-family:Bahnschrift,"Segoe UI",Arial,sans-serif';
+const F='font-family:Bahnschrift,"Segoe UI","Carlito",Arial,sans-serif';
 const T=(x,y,s,o={})=>el("text",Object.assign({x,y,"font-size":10,fill:C.muted,style:F},o),s);
 
 /* ---------- strip plots (H1) ---------- */
@@ -493,27 +548,6 @@ waffle("w-rf",DATOS.waffle.rf.ok,DATOS.waffle.rf.far,DATOS.waffle.n);
   [-600,-300,0,300].forEach(t=>T(x(t),B+12,(t>0?"+":"")+String(t).replace("-","−")+(t===300?" ms":""),{"text-anchor":"middle","font-size":9.6}));
 })(window.CURVAS);
 
-/* ---------- métodos de coordinación ---------- */
-(function(){
-  const s=document.getElementById("metodos"); CUR=s;
-  const W=400,L=138,R=104,Tp=14,rowH=16;
-  const x=v=>L+(v-.4)/(1-.4)*(W-L-R);
-  T(L,8,"Exactitud balanceada",{"font-size":9.6});
-  T(W-R+10,8,"Tempranas · falsos",{"font-size":9.6});
-  // separador reglas / aprendidos
-  el("path",{d:`M0 ${Tp+rowH*3}H${W}`,stroke:C.grid,"stroke-width":.8});
-  [.5,.75,1].forEach(v=>{el("path",{d:`M${x(v)} ${Tp-2}V${Tp+rowH*7+2}`,stroke:C.grid,"stroke-width":.6,"stroke-dasharray":"2 2"});
-    T(x(v),Tp+rowH*7+12,fmt(v,2),{"text-anchor":"middle","font-size":9.6});});
-  DATOS.metodos.forEach((m,i)=>{
-    const cy=Tp+i*rowH+rowH/2, col=m.best?C.orange:(m.g==="r"?C.hab:C.teal);
-    if(m.best) el("rect",{x:-2,y:cy-rowH/2+1,width:W+2,height:rowH-2,fill:"#f6dccd",rx:2});
-    T(0,cy+3.6,m.m,{fill:C.ink,"font-weight":m.best?700:400,"font-size":10.6});
-    el("path",{d:`M${x(.4)} ${cy}H${x(m.eb)}`,stroke:col,"stroke-width":2});
-    el("circle",{cx:x(m.eb),cy,r:4.2,fill:col});
-    T(W-R+10,cy+3.6,m.t+" · "+m.f+(m.tard?" · tardía ✓":""),{fill:C.ink,"font-weight":m.best?700:400,"font-size":10.6});
-  });
-})();
-
 /* ---------- H2: MotionBERT ---------- */
 (function(){
   const s=document.getElementById("mb"); CUR=s;
@@ -530,13 +564,13 @@ waffle("w-rf",DATOS.waffle.rf.ok,DATOS.waffle.rf.far,DATOS.waffle.n);
   T(x1,104,"ajustado",{"text-anchor":"middle","font-size":9.6});
   T(196,54,"pero",{"text-anchor":"middle","font-size":11,fill:C.quiet,"font-style":"italic"});
   const bx=232, bw=170, max=200;
-  T(bx,8,"Avisos distintos de la referencia SPL",{fill:C.ink,"font-weight":700,"font-size":10.2});
+  T(bx,8,"Discrepancias con la referencia SPL",{fill:C.ink,"font-weight":700,"font-size":10.2});
   DATOS.discrep.forEach((d,i)=>{const yy=15+i*23, w=d.v/max*bw, col=i===0?C.teal:(i===1?"#9a8f7c":C.orange);
     T(bx,yy+6,d.m,{fill:C.ink,"font-size":10});
     el("rect",{x:bx,y:yy+9,width:w,height:10,fill:col,rx:1});
     T(bx+w+5,yy+18.5,d.v,{fill:col,"font-weight":700,"font-size":13});});
   T(bx,92,"de 2.840 chequeos (568 × 5) · menos es mejor",{"font-size":9.6});
-  T(bx,105,"Solo ayudó en rodilla desde atrás (44° → 15°).",{"font-size":9.6,fill:C.ink});
+  T(bx,105,"Recuperó parte de la flexión desde atrás.",{"font-size":9.6,fill:C.ink});
 })();
 
 /* ---------- H3: relleno ---------- */
@@ -588,11 +622,11 @@ waffle("w-rf",DATOS.waffle.rf.ok,DATOS.waffle.rf.far,DATOS.waffle.n);
       const p1=[B[0]+r*Math.cos(a1),B[1]+r*Math.sin(a1)], p2=[B[0]+r*Math.cos(a1+da),B[1]+r*Math.sin(a1+da)];
       el("path",{d:`M${B[0]} ${B[1]}L${p1[0]} ${p1[1]}A${r} ${r} 0 0 ${da>0?1:0} ${p2[0]} ${p2[1]}Z`,fill:C.mint,"fill-opacity":.4,stroke:C.mint,"stroke-width":1.2},gi);
       el("path",{d:`M${B[0]} ${B[1]}L${lx} ${ly-4}`,stroke:"#fff","stroke-width":.7,"stroke-opacity":.85},gi);
-      const t=el("text",{x:lx,y:ly,"text-anchor":"end","font-size":13,"font-weight":700,fill:"#fff",style:halo},gi); t.textContent=label;
-      el("tspan",{x:lx,dy:11,"font-size":9.6,"font-weight":600,fill:C.mint},t).textContent=sub;
+      const t=el("text",{x:lx,y:ly,"text-anchor":"end","font-size":16,"font-weight":700,fill:"#fff",style:halo},gi); t.textContent=label;
+      el("tspan",{x:lx,dy:12,"font-size":10.4,"font-weight":700,fill:C.mint},t).textContent=sub;
     }
-    if(i===2){ arc(12,14,16,"130,7°","rodilla ✓",P[14][0]+60,P[14][1]+44); arc(6,8,10,"71,6°","codo ✓",P[8][0]-16,P[8][1]-36); }
-    if(i===4){ arc(6,8,10,"175,9°","codo ✓",P[8][0]-6,P[8][1]+46); }
+    if(i===2){ arc(12,14,16,"130,7°","rodilla",tw-7,th-22); arc(6,8,10,"71,6°","codo",P[8][0]-16,P[8][1]-36); }
+    if(i===4){ arc(6,8,10,"175,9°","codo",P[8][0]-6,P[8][1]+46); }
     T(ox+1,top-5,c.fase,{"font-size":11.2,"font-weight":700,fill:i===3?C.bright:"#fff"});
     const ms=Math.round(c.rel_s*1000);
     T(ox+tw-1,top-5,(ms>0?"+":ms<0?"−":"")+Math.abs(ms)+" ms",{"text-anchor":"end","font-size":9.8,fill:"#a5b8b2"});
@@ -600,15 +634,15 @@ waffle("w-rf",DATOS.waffle.rf.ok,DATOS.waffle.rf.far,DATOS.waffle.n);
   });
   // curva de rodilla, con cada cuadro conectado a su instante
   const cy0=top+th+34, ch=54, t0=-1.1, t1=0.42;
-  const X=t=>(t-t0)/(t1-t0)*W, Y=v=>cy0+ch-(v-120)/(182-120)*ch;
+  const X=t=>(t-t0)/(t1-t0)*W, Y=v=>cy0+ch-(v-100)/(182-100)*ch;
   d.cuadros.forEach((c,i)=>{const cx=i*(tw+gap)+tw/2; el("path",{d:`M${cx} ${top+th+3}C${cx} ${top+th+18},${X(c.rel_s)} ${cy0-16},${X(c.rel_s)} ${cy0-2}`,fill:"none",stroke:i===3?C.bright:"#7f938e","stroke-width":.9,"stroke-dasharray":"2 2"});
     el("circle",{cx:X(c.rel_s),cy:Y(d.serie.reduce((a,b)=>Math.abs(b.t-c.rel_s)<Math.abs(a.t-c.rel_s)?b:a).rodilla),r:2.8,fill:i===3?C.bright:"#fff"});});
-  el("rect",{x:0,y:Y(140),width:W,height:Y(120)-Y(140),fill:C.mint,"fill-opacity":.12});
-  [140,160,180].forEach(v=>{el("path",{d:`M0 ${Y(v)}H${W}`,stroke:"#fff","stroke-opacity":.08});T(W,Y(v)-2,v+"°",{"text-anchor":"end","font-size":9,fill:"#7f938e"});});
+  el("rect",{x:0,y:Y(140),width:W,height:Y(100)-Y(140),fill:C.mint,"fill-opacity":.12});
+  [100,140,180].forEach(v=>{el("path",{d:`M0 ${Y(v)}H${W}`,stroke:"#fff","stroke-opacity":.14});T(W,Y(v)-2,v+"°",{"text-anchor":"end","font-size":9.6,fill:"#a5b8b2"});});
   const ser=d.serie.filter(p=>p.t>=t0&&p.t<=t1);
   el("path",{d:"M"+ser.map(p=>X(p.t).toFixed(1)+" "+Y(p.rodilla).toFixed(1)).join("L"),fill:"none",stroke:C.bright,"stroke-width":2.2,"stroke-linejoin":"round"});
   el("path",{d:`M${X(0)} ${cy0-8}V${cy0+ch+2}`,stroke:C.bright,"stroke-width":1.4});
-  T(4,Y(130)+3.5,"rango de la carga: 100–140°",{"font-size":9.6,fill:C.mint});
+  T(4,Y(119)+3.5,"Rango operativo en carga · 100–140°",{"font-size":10.7,fill:C.mint});
   T(X(-1.05),Y(164)-5,"ángulo de rodilla",{"font-size":10,fill:C.bright,"font-weight":700});
   T(X(0)+5,cy0+ch+13,"suelta, ubicada por la pelota",{"font-size":10,fill:C.bright,"font-weight":700});
   [-1,-0.5].forEach(t=>T(X(t),cy0+ch+13,"−"+fmt(Math.abs(t))+" s",{"text-anchor":"middle","font-size":9.6,fill:"#a5b8b2"}));

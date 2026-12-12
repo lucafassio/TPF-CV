@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 72" role="img">
+<title>T6-02, curvas de rodilla y pelvis del ensayo con RF-DETR</title>
+<desc>El pico de rodilla ocurre +33,3 ms y la pelvis termina de subir −266,7 ms respecto de la suelta.</desc>
+<g font-family="Bahnschrift, Segoe UI, sans-serif" font-size="8.5" fill="#14201f">
+<text x="0" y="8" font-weight="700">T6-02 · RF-DETR, perfil fijado</text>
+<rect x="137.23" y="12" width="40.62" height="47" fill="#dcebe5"/>
+<path d="M157.54 11V60" stroke="#14201f" stroke-width=".75"/>
+<text x="0" y="21" >Rodilla (°)</text>
+<text x="0" y="31" font-weight="700" fill="#c2461b">+33,3 ms</text>
+<path d="M56 31H188" stroke="#cbd3ca" stroke-width=".5"/>
+<path d="M56.00 27.75L62.77 26.25L69.54 24.80L76.31 23.52L83.08 22.06L89.85 20.60L96.62 19.27L103.38 18.39L110.15 17.78L116.92 17.37L123.69 17.10L130.46 16.77L137.23 16.65L144.00 16.25L150.77 15.81L157.54 15.31L164.31 15.09L171.08 15.10L177.85 15.11L184.61 15.03" fill="none" stroke="#c2461b" stroke-width="1.4"/>
+<circle cx="164.31" cy="15.09" r="2.1" fill="#c2461b"/>
+<text x="0" y="45" >Pelvis (Δ % L)</text>
+<text x="0" y="55" font-weight="700" fill="#17685a">-266,7 ms</text>
+<path d="M56 55H188" stroke="#cbd3ca" stroke-width=".5"/>
+<path d="M56.00 53.77L62.77 51.45L69.54 48.99L76.31 46.64L83.08 44.48L89.85 42.76L96.62 41.56L103.38 40.42L110.15 39.69L116.92 39.13L123.69 38.90L130.46 38.74L137.23 39.01L144.00 39.30L150.77 39.79L157.54 39.57L164.31 39.35L171.08 38.82L177.85 38.81L184.61 38.90" fill="none" stroke="#17685a" stroke-width="1.4"/>
+<circle cx="103.38" cy="40.42" r="2.1" fill="#17685a"/>
+<text x="56.0" y="69" text-anchor="middle">−500</text>
+<text x="106.77" y="69" text-anchor="middle">−250</text>
+<text x="157.54" y="69" text-anchor="middle">0 · suelta</text>
+<text x="193" y="69" text-anchor="end">ms</text>
+</g></svg>

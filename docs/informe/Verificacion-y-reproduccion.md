@@ -35,3 +35,19 @@ Desde esa raíz, seguir estos protocolos. Los comandos que ajustan modelos se in
 - La salida de la app usa un ajuste con 44 trayectorias, mientras que los resultados de coordinación se obtuvieron reservando un tirador por pliegue.
 - Los enlaces públicos de datos, pesos y bibliografía se contrastaron con sus páginas de proyecto o registros. Varios destinos editoriales bloquearon la apertura automatizada directa pese a figurar indexados. En esos casos se verificaron los datos bibliográficos por registros alternativos. Tampoco se verificó una descarga completa de los pesos.
 - Siguen pendientes el detalle por corrida de las permutaciones y la constancia formal de aprobación del tema, señalados en la auditoría anterior.
+
+
+## Reevaluación del visualizador final
+
+El precálculo de «Pruebas» de la revisión `2cc88c9` leyó las dos cámaras de los 61 tiros propios en una RTX 4060 Laptop. Se habilitó `rfdetr==1.13.0` con los pesos documentados en [RF-DETR en el flujo web](../piloto/rfdetr-demo/README.md). Se usó la mano según el registro. La marca de registro se usó para rodear cada tiro al recortar (hasta 3 s antes y 1,5 s después) y para sincronizar los videos. Cada cámara se analizó por separado. Se conservaron para el recuento la cámara física, la vista clasificada, el método efectivo de suelta, la dirección del aviso y el estado del chequeo correspondiente.
+
+| Chequeo esperado | Aciertos en la consigna | Avisos de esa dirección en habituales con veredicto | Cobertura en los 61 tiros |
+| --- | ---: | ---: | ---: |
+| Poca flexión | 5/5 | 0/25 | 47/61 |
+| Codo abierto | 5/5 | 2/21 | 42/61 |
+| Soltar antes | 5/5 | 10/28 | 53/61 |
+| Soltar después | 2/5 | 0/28 | 53/61 |
+
+De las 122 vistas, 112 sueltas provinieron de RF-DETR, siete de E-BARD y tres de pose. Ridge + pelvis se aplicó en 51 vistas clasificadas como perfil con suelta de RF-DETR. Tres vistas físicas de perfil se clasificaron de frente y quedaron sin sus chequeos de perfil (T1-07, T2-04, T5-10). Otras tres se clasificaron oblicuas y conservaron los chequeos de perfil con la medición por pico en coordinación. Las 61 tomas traseras se clasificaron correctamente.
+
+El cruce por ID con `modo=rfdetr_activado` de [los 30 tiros de coordinación](../piloto/llegada-automatica/por-tiro.csv) dio 7/8 tempranas, 1/13 habituales con aviso, 1/1 tardía y 28/30 con veredicto. T5-10 fue la temprana sin chequeo. La versión desplegada aplica la clasificación automática y el ajuste operativo, en tanto que la tabla experimental fija perfil y reserva a un tirador por pliegue. Los tiempos de precálculo incluyen la preparación de cada recorte y quedan fuera de la comparación de latencia web.

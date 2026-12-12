@@ -1,0 +1,83 @@
+serie,unidad,tiempo_ms,valor,evento
+rodilla,grados,-1000.00,111.84108,0
+rodilla,grados,-966.67,111.64231,0
+rodilla,grados,-933.33,110.71986,0
+rodilla,grados,-900.00,109.05804,0
+rodilla,grados,-866.67,106.45958,0
+rodilla,grados,-833.33,103.26500,0
+rodilla,grados,-800.00,99.99695,0
+rodilla,grados,-766.67,96.30498,0
+rodilla,grados,-733.33,94.12032,0
+rodilla,grados,-700.00,93.25128,0
+rodilla,grados,-666.67,94.43897,0
+rodilla,grados,-633.33,96.17738,0
+rodilla,grados,-600.00,99.12491,0
+rodilla,grados,-566.67,103.19049,0
+rodilla,grados,-533.33,108.65769,0
+rodilla,grados,-500.00,115.35999,0
+rodilla,grados,-466.67,122.43809,0
+rodilla,grados,-433.33,129.25537,0
+rodilla,grados,-400.00,135.33948,0
+rodilla,grados,-366.67,142.20706,0
+rodilla,grados,-333.33,149.11008,0
+rodilla,grados,-300.00,155.39374,0
+rodilla,grados,-266.67,159.54113,0
+rodilla,grados,-233.33,162.44406,0
+rodilla,grados,-200.00,164.38574,0
+rodilla,grados,-166.67,165.64965,0
+rodilla,grados,-133.33,167.18600,0
+rodilla,grados,-100.00,167.74240,0
+rodilla,grados,-66.67,169.64830,0
+rodilla,grados,-33.33,171.74783,0
+rodilla,grados,0.00,174.07204,0
+rodilla,grados,33.33,175.12541,1
+rodilla,grados,66.67,175.09224,0
+rodilla,grados,100.00,175.02657,0
+rodilla,grados,133.33,175.39988,0
+rodilla,grados,166.67,176.07864,0
+rodilla,grados,200.00,176.88005,0
+rodilla,grados,233.33,177.63380,0
+rodilla,grados,266.67,177.95036,0
+rodilla,grados,300.00,178.08584,0
+rodilla,grados,333.33,177.21289,0
+rodilla,grados,366.67,176.45508,0
+rodilla,grados,400.00,176.89178,0
+rodilla,grados,433.33,176.78871,0
+rodilla,grados,466.67,176.55625,0
+rodilla,grados,500.00,175.52422,0
+pelvis,% L respecto de la suelta,-766.67,-19.62717,0
+pelvis,% L respecto de la suelta,-733.33,-19.79681,0
+pelvis,% L respecto de la suelta,-700.00,-19.73564,0
+pelvis,% L respecto de la suelta,-666.67,-18.64601,0
+pelvis,% L respecto de la suelta,-633.33,-17.34242,0
+pelvis,% L respecto de la suelta,-600.00,-15.88380,0
+pelvis,% L respecto de la suelta,-566.67,-14.51063,0
+pelvis,% L respecto de la suelta,-533.33,-12.92030,0
+pelvis,% L respecto de la suelta,-500.00,-11.04182,0
+pelvis,% L respecto de la suelta,-466.67,-9.23965,0
+pelvis,% L respecto de la suelta,-433.33,-7.32431,0
+pelvis,% L respecto de la suelta,-400.00,-5.49596,0
+pelvis,% L respecto de la suelta,-366.67,-3.81511,0
+pelvis,% L respecto de la suelta,-333.33,-2.47991,0
+pelvis,% L respecto de la suelta,-300.00,-1.54467,0
+pelvis,% L respecto de la suelta,-266.67,-0.66053,1
+pelvis,% L respecto de la suelta,-233.33,-0.09547,0
+pelvis,% L respecto de la suelta,-200.00,0.34293,0
+pelvis,% L respecto de la suelta,-166.67,0.52402,0
+pelvis,% L respecto de la suelta,-133.33,0.64992,0
+pelvis,% L respecto de la suelta,-100.00,0.43596,0
+pelvis,% L respecto de la suelta,-66.67,0.20979,0
+pelvis,% L respecto de la suelta,-33.33,-0.16788,0
+pelvis,% L respecto de la suelta,0.00,0.00000,0
+pelvis,% L respecto de la suelta,33.33,0.17492,0
+pelvis,% L respecto de la suelta,66.67,0.58518,0
+pelvis,% L respecto de la suelta,100.00,0.59436,0
+pelvis,% L respecto de la suelta,133.33,0.52221,0
+pelvis,% L respecto de la suelta,166.67,-0.11062,0
+pelvis,% L respecto de la suelta,200.00,-0.77627,0
+pelvis,% L respecto de la suelta,233.33,-1.71564,0
+pelvis,% L respecto de la suelta,266.67,-2.58010,0
+pelvis,% L respecto de la suelta,300.00,-3.78796,0
+pelvis,% L respecto de la suelta,333.33,-4.75347,0
+pelvis,% L respecto de la suelta,366.67,-5.56146,0
+pelvis,% L respecto de la suelta,400.00,-5.85818,0

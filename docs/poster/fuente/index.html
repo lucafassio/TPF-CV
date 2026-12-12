@@ -246,6 +246,10 @@ h1 span{color:var(--bright)}
 .coord-table th,.coord-table td{padding:1.4px 3px}
 .lab .context{font-size:11.6px}
 .lab .personal{padding:5px 7px}
+#curvas{display:block;width:76%;margin:auto}
+.pelvis-t602{display:block;width:94%;margin:1px auto 0}
+.coord-body .demo-note{line-height:1.18;margin-top:3px}
+.coord-body .coord-table th,.coord-body .coord-table td{padding-block:.60px}
 </style>
 </head>
 <body>
@@ -266,7 +270,7 @@ h1 span{color:var(--bright)}
       </div>
     </div>
     <div class="film">
-      <div class="lbl"><strong>Un tiro real, medido por el sistema</strong><span>Tiro habitual T2-01 · perfil · pose RTMW</span></div>
+      <div class="lbl"><strong>Un tiro real, medido por el sistema</strong><span>T2-01 · perfil · corrida histórica con pose RTMW</span></div>
       <svg id="film" viewBox="0 0 584 372" role="img" aria-label="Cinco cuadros de un tiro real con el esqueleto estimado, los ángulos medidos y la curva de rodilla alrededor de la suelta"></svg>
     </div>
   </header>
@@ -292,7 +296,7 @@ h1 span{color:var(--bright)}
       <div class="pipe">
         <div class="step"><h4><span class="n">01</span>Personas y pelota</h4>
           <div class="chips"><span class="chip pre">YOLOX<sup>2</sup></span><span class="chip pre">E-BARD<sup>3</sup></span><span class="chip pre">RF-DETR<sup>4</sup></span></div>
-          <p>RF-DETR, si hay GPU.</p></div>
+          <p>RF-DETR opcional con GPU CUDA.</p></div>
         <div class="step"><h4><span class="n">02</span>¿Quién tira?</h4>
           <div class="chips"><span class="chip own">Tirador</span></div>
           <p>Cercanía a la pelota. Seguimiento por IoU de cajas.</p></div>
@@ -312,7 +316,7 @@ h1 span{color:var(--bright)}
     </div>
     <figure class="demo">
       <div class="frame"><img src="img/demo-t504.jpg" alt="Captura del demo con dos vistas sincronizadas y la lista de chequeos"></div>
-      <figcaption class="cap"><b>Demo web · T5-04.</b> Rodilla <b class="o">155,5°</b> → “Flexiona poco”.</figcaption>
+      <figcaption class="cap"><b>Demo web · T5-04.</b> Rodilla <b class="o">155,7°</b> → “Flexiona poco”.</figcaption>
     </figure>
   </section>
 
@@ -332,7 +336,7 @@ h1 span{color:var(--bright)}
   <!-- ================= H1 · CANCHA ================= -->
   <section class="sec cancha" aria-labelledby="t-can">
     <div class="rhead">
-      <div><p class="kick secno"><i>3</i>Prueba en cancha · H1</p><h2 id="t-can" style="margin-top:4px">Detectar la postura fue más fácil que medir el momento</h2></div>
+      <div><p class="kick secno"><i>3</i>Prueba en cancha · H1 · corrida base</p><h2 id="t-can" style="margin-top:4px">Detectar la postura fue más fácil que medir el momento</h2></div>
       <div class="proof"><span class="num">10/10</span><p>intentos con poca flexión o codo abierto, avisados</p></div>
     </div>
     <div class="plots">
@@ -355,7 +359,7 @@ h1 span{color:var(--bright)}
         <p class="stat"><b>5/5</b> “codo abierto” avisados · <b>4/21</b> habituales, todos del tirador zurdo</p>
       </article>
       <article class="plot time">
-        <h3>Fin de extensión − suelta <span>· perfil</span></h3>
+        <h3>Fin de extensión − suelta <span>· pico de rodilla</span></h3>
         <svg id="p-des" viewBox="0 0 320 84"></svg>
         <p class="stat"><b>5/5</b> “soltar antes” avisados, pero también <b>14/29</b> habituales. “Soltar después”: <b>0/5</b>.</p>
       </article>
@@ -397,12 +401,12 @@ h1 span{color:var(--bright)}
       <div class="card-h">
         <p class="kick secno"><i>5</i>Coordinación piernas → suelta</p>
         <h2>Regresión y pelvis: señales complementarias</h2>
-        <p>Medimos si las piernas terminan de empujar cerca de la suelta (±100 ms). El pico de rodilla es ambiguo en una meseta.</p>
+        <p>Buscamos el fin del empuje cerca de la suelta (±100 ms). El pico de rodilla es ambiguo en una meseta.</p>
       </div>
       <div class="coord-body">
         <div><svg id="curvas" viewBox="0 0 232 132" role="img" aria-label="Curvas de rodilla de 21 tiros alineadas en la suelta"></svg>
           <p class="cap" style="margin-top:3px">21 curvas: <b class="o">tempranas</b> y <b style="color:#5d6b67">habituales</b>.</p>
-          <p class="cap" style="margin-top:4px">Red y ridge propios: rodilla, pelvis y muñeca como entradas.</p></div>
+          <img class="pelvis-t602" src="img/pelvis-t602.svg" alt="T6-02: pico de rodilla 33,3 ms después de la suelta y fin de subida de pelvis 266,7 ms antes"></div>
         <div>
           <p class="cap"><b>22 confirmados</b> · suelta visual, pose guardada, un tirador fuera por pliegue.</p>
           <table class="coord-table" aria-label="Comparación de métodos en los 22 tiros confirmados">
@@ -416,7 +420,7 @@ h1 span{color:var(--bright)}
               <tr class="selected"><th>Fin de subida de pelvis</th><td>5/8</td><td>0/13</td><td>1/1</td></tr>
             </tbody>
           </table>
-          <p class="demo-note"><b>30 tiros · RF-DETR + pose de la app.</b> Ridge + pelvis: 8/8 tempranas, 1/13 avisos en habituales, 1/1 tardía. Cobertura 29/30 (8 tiros sin confirmar).</p>
+          <p class="demo-note"><b>30 tiros · RF-DETR y ridge + pelvis.</b> Perfil fijado: 8/8 tempranas, 29/30 con veredicto. Vista automática: 7/8, 28/30 (T5-10 visto de frente). Ambos: 1/13 avisos en habituales, 1/1 tardía.</p>
         </div>
       </div>
     </article>

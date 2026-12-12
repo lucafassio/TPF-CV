@@ -17,6 +17,8 @@
 \hypersetup{pdftitle={Análisis biomecánico del tiro libre con un celular},pdfauthor={Franco Needleman, Lautaro Garcia Conejero, Luca Fassio}}
 
 \graphicspath{{fig/}}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 3pt}
 
 \begin{document}
 
@@ -337,7 +339,7 @@ Soltar después $\to$ rodilla antes & 0 & 5 & 0 & 29 \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.82\textwidth]{tres_chequeos.pdf}
+\includegraphics[width=0.74\textwidth]{tres_chequeos.pdf}
 \caption{Tres chequeos en los 61 tiros propios (corrida base). Cada punto es un tiro;
 la banda verde es el rango del chequeo. Los avisos de poca flexión y codo abierto identifican los cinco tiros de su consigna respectiva; los grupos se superponen en la llegada coordinada.}
 \label{fig:tres}
@@ -345,7 +347,9 @@ la banda verde es el rango del chequeo. Los avisos de poca flexión y codo abier
 
 \textbf{Protocolo.} Cada error solicitado lo ejecutó un solo tirador. La consigna es una etiqueta débil: documenta la instrucción y no aporta una medición biomecánica independiente. Los tiros de consigna habitual pueden contener desvíos. La corrida base usa 15\,Hz para rodilla y codo y 30\,Hz para llegada. Usa la marca visual en 8/61 tiros de perfil y el tiempo aproximado del registro en los otros 53 y en las 61 vistas traseras.
 
-\textbf{Conteo.} Las cuatro consignas tuvieron cinco casos evaluables cada una (15/20 avisos en la dirección solicitada). Entre los 30 habituales, hubo 2 abstenciones de rodilla, 9 de codo y 1 de llegada. Los 78 chequeos con veredicto resultan de $28+21+29$, contando una sola vez la llegada aunque tenga dos direcciones. Hubo 18 avisos en las direcciones evaluadas ($0+4+14+0$) y cuatro más de flexión excesiva, para 22/78 (28\,\%) con alguna corrección. En el grupo de suelta tardía, los cinco obtuvieron veredicto: cuatro en rango y uno en dirección contraria. En los 61 tiros, la cobertura fue 54/61 para rodilla, 46/61 para codo y 59/61 para llegada. Los 10/10 de postura se limitan a los dos errores inducidos de la Tabla~\ref{tab:conf}. La Fig.~\ref{fig:tres} muestra también los tiros con otras consignas.
+\textbf{Conteo.} En la corrida base hubo 15/20 avisos en la dirección pedida, incluidos los 10/10 de postura. En habituales hubo 22/78 correcciones: 18 en las direcciones de la tabla y cuatro por flexión excesiva. Los 78 veredictos son $28+21+29$ (rodilla, codo y llegada). En la consigna tardía hubo cuatro en rango y uno en sentido contrario.
+
+\textbf{Reevaluación.} Con ambas cámaras y vista automática, poca flexión, codo abierto y suelta temprana conservaron 5/5 cada uno. Suelta tardía pasó de 0/5 a 2/5. En habituales con veredicto, los avisos pasaron de 0/28 a 0/25, de 4/21 a 2/21 y de 14/29 a 10/28, respectivamente. La cobertura sobre 61 tiros pasó de 54/61 a 47/61 en rodilla, de 46/61 a 42/61 en codo y de 59/61 a 53/61 en llegada. Bajaron algunos avisos y también la cobertura. La consigna es una etiqueta débil y el flujo integra cambios en recorte, suelta, vista y coordinación.
 
 \begin{figure}[t]
 \centering
@@ -415,9 +419,11 @@ Ridge + pelvis & 8 & 1 & sí & 1 & 0,96\\
 
 En la Tabla~\ref{tab:llegada}, $\mathrm{EB}=\tfrac12(C_T/8+C_H/13)$, donde $C_T$ cuenta avisos tempranos correctos y $C_H$ resultados en rango de tiros habituales. Las abstenciones permanecen en los denominadores, sin sumar aciertos. Se informa la tardía aparte. En A, el pico y el bosque se abstuvieron en la misma temprana (T6-09). Frente a pelvis (5/8), la red de evento y ridge (8/8) recuperaron tres tempranas de P2 con marca manual; ridge estimó sus desfases entre 118 y 153\,ms. Las tres provienen de una sola consigna. El registro original informa 20 corridas exploratorias con entradas permutadas sin EB superior a 0,75. Sin un registro por corrida accesible, el contraste se interpreta exclusivamente como evidencia descriptiva.
 
-En B se evaluaron, con los mismos recortes de perfil y pose de la aplicación, los 22 confirmados y ocho dudosos de P1. Los otros 20 dudosos del banco de 50 se usaron para revisión y, cuando fueron elegibles, ajuste. Ridge se reajustó con pose de la app y marcas visuales de los otros dos tiradores. Se ensayaron tres anclas sobre los mismos 30 tiros: RF-DETR, respaldo (16 E-BARD y 14 pose) y visual. Con respaldo, pico y combinación detectaron 4/8 y 7/8 tempranas, con coberturas 23/30 y 26/30. Con marca visual dieron 7/8 y 8/8, ambos con 29/30 de cobertura. Estos controles usan pose de aplicación y difieren del ensayo A.
+En B se fijó la vista de perfil y se evaluaron, con los mismos recortes y pose de la aplicación, los 22 confirmados y ocho dudosos de P1. Los otros 20 dudosos del banco de 50 se usaron para revisión y, cuando fueron elegibles, ajuste. Ridge se reajustó con pose de la app y marcas visuales de los otros dos tiradores. Se ensayaron tres anclas sobre los mismos 30 tiros: RF-DETR, respaldo (16 E-BARD y 14 pose) y visual. Con respaldo, pico y combinación detectaron 4/8 y 7/8 tempranas, con coberturas 23/30 y 26/30. Con marca visual dieron 7/8 y 8/8, ambos con 29/30 de cobertura. Estos controles usan pose de aplicación y difieren del ensayo A.
 
-La combinación avisa temprana por ridge y tardía por pelvis; se abstiene si faltan medidas o si se contradicen. La regla de pelvis usa una banda de 1,5 y exige un ascenso de 4 puntos, en centésimos del largo nariz--tobillos. Con RF-DETR recuperó una temprana (T5-08) y la única tardía en comparación con el pico. Ambos dieron 29/30 veredictos. El pico se abstuvo en un habitual; el combinado en un dudoso. Ambos avisaron en siete de ocho dudosos, cuya dirección no está confirmada. El modo automático de perfil con RF-DETR usa esta combinación; el respaldo y la marca manual conservan el pico.
+La combinación avisa temprana por ridge y tardía por pelvis; se abstiene si faltan medidas o si se contradicen. La regla de pelvis usa una banda de 1,5 y exige un ascenso de 4 puntos, en centésimos del largo nariz--tobillos. Con RF-DETR recuperó una temprana (T5-08) y la única tardía en comparación con el pico. Ambos dieron 29/30 veredictos. El pico se abstuvo en un habitual; el combinado en un dudoso. Ambos avisaron en siete de ocho dudosos, cuya dirección no está confirmada. El demo usa la combinación cuando clasifica la vista como perfil y RF-DETR aporta la suelta. Para la vista oblicua, la suelta de respaldo y la marca manual, usa el pico si corresponde el chequeo de coordinación.
+
+\textbf{Mismos 30 tiros en el visualizador.} Con detección automática de vista, el flujo integrado dio 7/8 tempranas, 1/13 avisos en habituales, 1/1 tardía y 28/30 con veredicto. T5-10 tenía suelta de RF-DETR, pero el sistema clasificó de frente la toma de perfil y omitió el chequeo de coordinación.
 
 \subsection{Casos, consistencia y reconstrucción}
 La Fig.~\ref{fig:casos} muestra ejemplos de postura y la Fig.~\ref{fig:fallos} muestra el efecto de la fase y la visibilidad. En T5-07, con la misma pose, la suelta adelantada por 14 cuadros (233\,ms) hizo que el máximo de extensión se midiera en la carga ($75{,}4^\circ$). Con la marca visual en 3162, la ventana de seguimiento dio $176{,}5^\circ$. En T6-02, la corrida base dio $+66{,}7$\,ms con el pico de rodilla; en la comparación emparejada con RF-DETR, el pico dio $+33{,}3$\,ms y el fin de subida de pelvis $-266{,}7$\,ms. La revisión visual muestra una meseta de rodilla con pelota aún en mano.
@@ -429,19 +435,18 @@ En 32 de 38 comparaciones válidas, que abarcan 13 chequeos, el rango intercuart
 La triangulación exploratoria cubrió 5094 cuadros emparejados y el 99\,\% de los puntos del modelo en ambas vistas. Las medianas de reproyección por tanda fueron 2,4--5,1\,px de perfil y 3,7--7,4\,px desde atrás. En la calibración métrica, solo 2/6 tandas pasaron el control de piso y se observaron discrepancias angulares de 1,3$^\circ$ a 16,8$^\circ$ frente a marcas manuales. Una proyección cercana puede coexistir con una profundidad o una escala sesgadas. Por ello se descartó la triangulación como referencia angular para probar H1.
 
 \section{Discusión}
-\textbf{Postura y tiempo.} Los avisos de rodilla y codo respaldan H1 para dos errores específicos y las vistas evaluadas. Cada grupo positivo procede de un solo tirador y la consigna no cuantifica el ángulo. Los resultados dependen de la visibilidad y se interpretan junto con la cobertura. Los demás chequeos son exploratorios o carecen de un veredicto utilizable. En coordinación, a 30\,Hz un cuadro equivale a 33\,ms, un tercio del margen de 100\,ms. La meseta de rodilla y los cambios de ventana hacen que un máximo aislado pueda alterar el aviso.
+\textbf{Postura y tiempo.} Los avisos de rodilla y codo respaldan H1 para dos errores específicos y las vistas evaluadas. Cada grupo positivo procede de un solo tirador y la consigna no cuantifica el ángulo. Los resultados dependen de la visibilidad y se interpretan junto con la cobertura. Los demás chequeos son exploratorios o carecen de un veredicto utilizable. En coordinación, a 30\,Hz un cuadro equivale a 33\,ms, un tercio del margen de 100\,ms. La meseta de rodilla y los cambios de ventana hacen que un máximo aislado pueda alterar el aviso. La vista detectada también limita la cobertura: el visualizador clasificó de frente tres tomas físicas de perfil y omitió sus chequeos de perfil.
 
 \textbf{Precisión espacial y utilidad del 3D.} H2 no se sostuvo para el total de cinco chequeos en SPL proyectado. El MPJPE promedia articulaciones y cuadros del gesto; cada veredicto utiliza segmentos y eventos específicos. La recuperación parcial de flexión desde atrás justifica estudiar el 3D cuando falta la vista adecuada. Para las vistas admitidas, la pose 2D directa mostró menos discrepancias globales y evitó estimar profundidad en los chequeos usados por la aplicación.
 
 \textbf{Relleno y alcance.} H3 no se sostuvo en RMSE de posición en el tirador reservado. La brecha entrenamiento--validación es compatible con sobreajuste. Savitzky--Golay carece de pesos aprendidos y usa una ventana y grado explícitos. En video propio, la menor segunda diferencia temporal mide estabilidad de la señal; el ensayo carece de referencia para medir precisión. SPL tiene cinco tiradores y usa captura sin marcadores; la selección de variantes de coordinación y la única tardía confirmada limitan la generalización.
 
-\textbf{Despliegue.} La aplicación ofrece análisis con CPU y aceleración GPU. En la prueba web con RTX 4060, agregar RF-DETR elevó la mediana de 49 a 57\,s por toma. Las mediciones son de análisis por recorte y dependen de equipo, vista, longitud y ruta de modelos. La interfaz muestra las medidas (Fig.~\ref{fig:interfaz}) y los motivos de abstención. El ajuste de coordinación de la app usa 44 trayectorias con referencia visual y pose utilizable. Los resultados de la tabla provienen de ajustes por pliegue con tirador reservado.
+\textbf{Despliegue.} El demo admite CPU y aceleración GPU. En una prueba web anterior a las optimizaciones, con RTX 4060 Laptop y siete recortes, activar RF-DETR elevó la mediana de 49 a 57\,s por toma, excluidos el arranque y la subida. En la reevaluación de 122 vistas, RF-DETR aportó la suelta en 112, E-BARD en siete y pose en tres. La combinación se aplicó en 51 vistas clasificadas como perfil. Se trata de recuentos de uso de cada ruta. El ajuste del demo usa 44 trayectorias con pose utilizable y marca visual. La Tabla~\ref{tab:llegada} usa ajustes por pliegue con tirador reservado.
 
 \begin{figure}[!b]
 \centering
-\includegraphics[viewport=105 562 650 1332,clip,height=3.6cm]{demo-t504.jpg}\quad
-\includegraphics[viewport=1430 997 1998 1362,clip,height=3.6cm]{demo-t504.jpg}
-\caption{Detalle de la interfaz del demo en T5-04. Se muestran la pose de perfil y el aviso de poca flexión durante la carga.}
+\includegraphics[height=3.3cm]{demo-t504.jpg}
+\caption{Interfaz actual en T5-04. La toma de perfil dio $155{,}7^\circ$ en rodilla y el aviso de poca flexión.}
 \label{fig:interfaz}
 \end{figure}
 

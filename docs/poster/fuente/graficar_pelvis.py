@@ -44,7 +44,7 @@ def extraer_series(adquisicion):
 
 def dibujar(filas):
     def x(ms):
-        return 56 + (float(ms) + 500) * 132 / 650
+        return 74 + (float(ms) + 500) * 114 / 650
 
     def texto(x_pos, y_pos, contenido, atributos=''):
         return f'<text x="{x_pos}" y="{y_pos}" {atributos}>{contenido}</text>'
@@ -57,8 +57,8 @@ def dibujar(filas):
               f'<rect x="{x(-100):.2f}" y="12" width="{x(100)-x(-100):.2f}" height="47" fill="#dcebe5"/>',
               f'<path d="M{x(0):.2f} 11V60" stroke="#14201f" stroke-width=".75"/>']
     for variable, etiqueta, color, arriba, rango in [
-            ('rodilla', 'Rodilla (°)', '#c2461b', 13, (100, 185)),
-            ('pelvis', 'Pelvis (Δ % L)', '#17685a', 37, (-12, 2))]:
+            ('rodilla', ('Pico de rodilla (°)',), '#c2461b', 13, (100, 185)),
+            ('pelvis', ('Fin de subida', 'de pelvis (Δ % L)'), '#17685a', 37, (-12, 2))]:
         puntos = [(float(f['tiempo_ms']), float(f['valor'])) for f in filas if f['serie'] == variable
                   and -500 <= float(f['tiempo_ms']) <= 150]
         evento = next(f for f in filas if f['serie'] == variable and int(f['evento']))
@@ -67,10 +67,12 @@ def dibujar(filas):
         def y(valor):
             return arriba + 18 - (float(valor) - bajo) * 18 / (alto - bajo)
 
-        piezas.extend([texto(0, arriba + 8, etiqueta),
-                      texto(0, arriba + 18, f'{float(evento["tiempo_ms"]):+.1f}'.replace('.', ',') + ' ms',
+        for linea, rotulo in enumerate(etiqueta):
+            piezas.append(texto(0, arriba + 5 + 9 * linea, rotulo))
+        instante = f'{float(evento["tiempo_ms"]):+.1f}'.replace('.', ',').replace('-', '−')
+        piezas.extend([texto(0, arriba + 5 + 9 * len(etiqueta), instante + ' ms',
                             f'font-weight="700" fill="{color}"'),
-                      f'<path d="M56 {arriba + 18}H188" stroke="#cbd3ca" stroke-width=".5"/>',
+                      f'<path d="M74 {arriba + 18}H188" stroke="#cbd3ca" stroke-width=".5"/>',
                       f'<path d="M'+ 'L'.join(f'{x(t):.2f} {y(v):.2f}' for t, v in puntos)
                       + f'" fill="none" stroke="{color}" stroke-width="1.4"/>',
                       f'<circle cx="{x(evento["tiempo_ms"]):.2f}" cy="{y(evento["valor"]):.2f}" r="2.1" fill="{color}"/>'])

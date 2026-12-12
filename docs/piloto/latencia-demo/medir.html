@@ -5,7 +5,7 @@
 const log = document.querySelector('#log');
 const params = new URLSearchParams(location.search);
 const count = params.get('camaras');
-const shots = ['T1-07', 'T5-08', 'T1-07'];
+const shots = params.has('solo-primero') ? ['T1-07'] : ['T1-07', 'T5-08', 'T1-07'];
 const frame = document.querySelector('#demo');
 const waitUntil = async (test, timeout) => {
   const deadline = performance.now() + timeout;
@@ -62,8 +62,8 @@ async function run() {
   log.textContent += '\nMedición terminada.';
   if (params.has('siguiente')) {
     const [next, ...rest] = params.get('siguiente').split(',');
-    const [port, cameras] = next.split('-');
-    location.href = `http://127.0.0.1:${port}/medir?camaras=${cameras}${rest.length ? '&siguiente=' + rest.join(',') : ''}`;
+    const [port, cameras, first] = next.split('-');
+    location.href = `http://127.0.0.1:${port}/medir?camaras=${cameras}${first ? '&solo-primero' : ''}${rest.length ? '&siguiente=' + rest.join(',') : ''}`;
   }
 }
 frame.addEventListener('load', () => run().catch(error => {log.textContent += `\n${error}`;}), {once: true});

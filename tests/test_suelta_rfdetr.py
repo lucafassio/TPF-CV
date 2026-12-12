@@ -17,7 +17,19 @@ class SueltaOpcionalTest(unittest.TestCase):
                metodo_habitual='pelota', resultados=None):
         imagen = np.zeros((80, 60, 3), dtype=np.uint8)
         captura = Mock()
-        captura.get.side_effect = {cv2.CAP_PROP_FPS: 60, cv2.CAP_PROP_FRAME_COUNT: 30}.__getitem__
+        posicion = 0
+
+        def avanzar():
+            nonlocal posicion
+            posicion += 1
+            return True
+
+        captura.grab.side_effect = avanzar
+        captura.get.side_effect = lambda propiedad: {
+            cv2.CAP_PROP_FPS: 60, cv2.CAP_PROP_FRAME_COUNT: 30,
+            cv2.CAP_PROP_POS_FRAMES: posicion,
+        }[propiedad]
+        captura.retrieve.return_value = (True, imagen)
         captura.read.return_value = (True, imagen)
         detector = Mock(return_value=[[0, 0, 60, 80]])
         cuerpo = Mock(return_value=(np.ones((1, 133, 2)), np.ones((1, 133))))
@@ -34,6 +46,8 @@ class SueltaOpcionalTest(unittest.TestCase):
         ):
             salida = analisis_auto.analizar_video('tiro.mp4', 'derecha', modelos=Path('modelos'),
                                                    estimador_suelta=estimador, cuadro_suelta=cuadro_suelta)
+        self.assertEqual(captura.retrieve.call_count, 5)
+        captura.read.assert_not_called()
         return salida, chequeos, habitual, refinamiento
 
     def test_estimacion_experimental_llega_a_los_chequeos(self):

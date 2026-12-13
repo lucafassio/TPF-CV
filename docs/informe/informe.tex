@@ -17,6 +17,9 @@
 \hypersetup{pdftitle={Análisis biomecánico del tiro libre con un celular},pdfauthor={Franco Needleman, Lautaro Garcia Conejero, Luca Fassio}}
 
 \graphicspath{{fig/}}
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 3pt}
+\addtolength{\textheight}{24pt}
 
 \begin{document}
 
@@ -115,24 +118,27 @@ en azul, las dos redes que ajustamos o entrenamos y comparamos contra la alterna
 
 \subsection{Pipeline de análisis}
 
-La Fig.~\ref{fig:pipeline} muestra el recorrido de un video.
+\textbf{Tirador y pose.} A 10\,Hz, YOLOX-m (COCO y Human-Art) detecta personas y E-BARD la pelota. Se elige en la primera asociación la persona más próxima a la pelota cuya distancia a la caja ampliada no supera media altura. Se la sigue por IoU ($\geq0{,}2$) en ambos sentidos. Sin asociación, se usa la mayor caja del primer cuadro con personas. RTMW (\texttt{rtmw-dw-x-l}, Cocktail14, $256\times192$) da 133 puntos; para mano se suma RTMPose-m (21 puntos). Ambos usan ONNX vía \texttt{rtmlib} en CPU o GPU.
 
-\textbf{Selección del tirador.} A 10\,Hz, YOLOX-m de COCO y Human-Art detecta personas y E-BARD detecta la pelota. Se elige la persona más próxima en el primer cuadro donde la distancia a la caja ampliada es $\leq$ la mitad de su altura. Se la sigue en ambos sentidos por IoU ($\geq0{,}2$). Sin asociación, se elige la persona más grande del primer cuadro con personas.
+\textbf{Suelta.} E-BARD (confianza 0,25) busca contacto a $\leq2{,}5$ radios de la muñeca, seguido en tres muestras o menos por una pelota más alta a $\geq3$ radios y sin retorno en 0,30\,s. Refina a partir del barrido de 10\,Hz en $\pm0{,}25$\,s, cuadro a cuadro. Sin transición, usa el mayor incremento positivo de ángulo de codo entre muestras.
 
-\textbf{Pose 2D.} RTMW (\texttt{rtmw-dw-x-l}, Cocktail14, entrada $256\times192$)
-estima 133 puntos sobre el recorte del tirador. Para los chequeos de mano también se
-usa RTMPose-m de mano (21 puntos). La inferencia usa ONNX vía \texttt{rtmlib} en CPU o GPU.
+En GPU, RF-DETR Small (ArcVision) asocia por cuadro la pelota más próxima a la muñeca (confianzas $\geq0{,}07$ y $\geq0{,}5$). Mide la distancia del centro a la punta más próxima entre al menos dos fiables ($\geq0{,}3$), en radios de la caja. Desde 1,35--4,2 radios, exige tres detecciones ascendentes como mínimo, separación creciente ($\geq1{,}1$ radios de aumento) y ascenso de muñeca sobre el hombro. Extrapola linealmente las primeras tres o cuatro detecciones al cruce de 1,2 radios, redondeado al cuadro inferior, y prioriza contacto cercano compatible. Limita huecos, saltos y cambios de tamaño y rechaza hipótesis dispersas. Si falla, recurre a E-BARD o pose. Extensión de codo, altura de liberación y brazo al aro requieren marca RF-DETR o manual.
 
-\textbf{Suelta.} El estimador habitual (E-BARD, confianza mínima 0,25) toma el primer contacto candidato ($\leq2{,}5$ radios de la muñeca) seguido, en hasta tres muestras, por una pelota más alta a $\geq3$ radios y sin retorno en 0,30\,s. El barrido a 10\,Hz se refina cuadro a cuadro en $\pm0{,}25$\,s. Si no se confirma la transición, el respaldo toma el mayor incremento positivo del ángulo de codo entre muestras.
+\textbf{Vista y chequeos.} La razón ancho proyectado de hombros y caderas/largo de torso distingue perfil ($<0{,}35$) y vista ancha ($>0{,}40$). El lado del hombro de tiro distingue frente de atrás. RTMW ubica nariz y ojos aun de espaldas, de modo que se prescinde de ellos para clasificar la vista. Hay 12 chequeos de perfil y siete de atrás (Tabla~\ref{tab:catalogo}), con signo según la mano. YOLOX, RTMW, RTMPose de mano, E-BARD, RF-DETR y VideoPose3D se usan en inferencia. Se ajustó la cabeza de MotionBERT y se entrenaron desde cero las redes de relleno y coordinación.
 
-En GPU, RF-DETR Small con pesos de ArcVision detecta por cuadro. Se asocia la pelota más próxima a la muñeca (confianzas $\geq0{,}07$ y $\geq0{,}5$). La separación es la distancia del centro a la punta más cercana, con al menos dos puntas fiables ($\geq0{,}3$), en radios de la caja. La regla inicia a 1,35--4,2 radios y exige al menos tres detecciones ascendentes, aumento $\geq1{,}1$ radios y ascenso de muñeca sobre el hombro. Retrocede al cuadro entero inferior del cruce de 1,2 radios, ajustando una recta a las primeras tres o cuatro detecciones, y prefiere el último contacto compatible en torno a ese cuadro. Limita huecos, saltos y cambios de tamaño y rechaza hipótesis dispersas. Si falla, recurre a E-BARD o pose. Extensión de codo, altura de liberación y brazo al aro requieren marca RF-DETR o manual.
+\textbf{Fases del tiro.} La suelta $t_s$ ancla las ventanas. Para el ángulo interno en $B$, los puntos 2D de RTMW dan $\mathbf u=A-B$, $\mathbf v=C-B$ y
+\[
+\theta_B=\tfrac{180}{\pi}\arccos\!\left(
+\operatorname{clip}_{[-1,1]}\tfrac{\mathbf u\cdot\mathbf v}{\|\mathbf u\|\|\mathbf v\|}
+\right).
+\]
+Para rodilla, $(A,B,C)$ son cadera, rodilla y tobillo de tiro. El detector de arranque deriva la media móvil de unos 100\,ms (ventana impar de al menos tres muestras), retrocede desde el máximo positivo al 20\,\% de su velocidad e interpola el cruce. Se abstiene si llega al borde de búsqueda.
 
-\textbf{Vista.} Se compara el ancho proyectado de hombros y caderas con el largo
-del torso: de perfil el cuerpo se ve angosto (razón $<0{,}35$) y de atrás ancho
-($>0{,}40$); atrás y frente se distinguen por el lado en que queda el hombro de la
-mano de tiro. No usamos la cara: el modelo ubica nariz y ojos aun de espaldas.
+\textbf{Impulso y fondo.} En perfil, el arranque de altura de muñeca en $[t_s-1{,}15\,\mathrm{s},t_s]$ aproxima el inicio concéntrico. Para el ángulo de flexión se busca el mínimo de rodilla desde 0,5\,s antes de ese inicio hasta $t_s$. Para pie adelantado y arranque coordinado se toma el mínimo interior de la rodilla suavizada en tres muestras en los 1,15\,s previos.
 
-\textbf{Chequeos.} Se implementaron 12 chequeos de perfil y siete desde atrás (Tabla~\ref{tab:catalogo}), con convenciones de signo según la mano. YOLOX, RTMW, RTMPose de mano, E-BARD, RF-DETR y VideoPose3D se usaron en inferencia. El grupo ajustó la cabeza de MotionBERT y entrenó desde cero las redes de relleno y coordinación.
+\textbf{Lanzamiento y subida del codo.} Para el armado de perfil, se toma el arranque de la apertura hombro--codo--muñeca desde el inicio concéntrico o desde el comienzo de la ventana si falta. Para hombro, se exige una sola ráfaga de velocidad angular positiva de al menos el 30\,\% del pico desde el inicio concéntrico y apertura $\geq15^\circ$. Atrás, se busca en 450\,ms, con el pico de referencia en los últimos 170\,ms: la ráfaga debe alcanzar ese tramo y durar al menos dos intervalos. Para codo cerca del cuerpo, se detecta el arranque de la altura del codo en los 1,15\,s previos. Se interpolan hasta dos muestras interiores y se exige un ascenso de al menos 25\,\% de la longitud mediana del eje entre los puntos medios de hombros y caderas. Se descartan varias ráfagas al 20\,\% que alcancen el 60\,\% del pico.
+
+\textbf{Extensión y seguimiento.} Sobre la ventana de rodilla $[-750,+400]$\,ms relativa a $t_s$, redondeada a la rejilla, se suavizan tres muestras. Se elige el primer máximo local tras el fondo, a $\leq3^\circ$ del pico y antes de las dos últimas muestras, con apertura total de al menos $10^\circ$. La llegada en perfil con RF-DETR usa ridge y pelvis. El seguimiento de codo y brazo es $[t_s,t_s+200\,\mathrm{ms}]$. Se busca el máximo ángulo interno de codo sin suavizar. Codo estirado requiere dos lecturas válidas; los chequeos de brazo requieren continuidad y usan el cuadro del máximo.
 
 \input{catalogo}
 

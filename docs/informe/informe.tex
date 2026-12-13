@@ -17,11 +17,6 @@
 \hypersetup{pdftitle={Análisis biomecánico del tiro libre con un celular},pdfauthor={Franco Needleman, Lautaro Garcia Conejero, Luca Fassio}}
 
 \graphicspath{{fig/}}
-\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
-\setlength{\dbltextfloatsep}{12pt plus 2pt minus 3pt}
-
-\newcommand{\rev}{10930b549a9d7ccfea04a9e3c740163f2be53a35}
-\newcommand{\repo}[2]{\href{https://github.com/lucafassio/TPF-CV/blob/\rev/#1}{#2}}
 
 \begin{document}
 
@@ -36,41 +31,59 @@ Universidad de San Andrés, Buenos Aires, Argentina}
 \maketitle
 
 \begin{abstract}
-Estudiamos hasta qué punto un video de celular, una pose 2D y la detección automática de la suelta permiten emitir devoluciones biomecánicas sobre el tiro libre, y cuándo conviene abstenerse. El sistema combina detectores y estimadores de pose preentrenados (YOLOX, RTMW, E-BARD, RF-DETR) con 19 chequeos geométricos dependientes de la vista. Ajustamos la cabeza de MotionBERT con captura de movimiento de SPL Open Data (568 tiros, un tirador reservado por pliegue): el error 3D medio por articulación bajó de 13,6 a 8,1\,cm desde atrás, pero los veredictos discreparon de la referencia 197 veces sobre 2840, frente a 107 con la pose 2D directa. Una red convolucional temporal propia no superó a Savitzky--Golay al rellenar puntos ocultos en ninguno de ocho escenarios. En 61 tiros propios de tres tiradores, los avisos de poca flexión de rodilla y de codo abierto aparecieron en los diez tiros con esas consignas, aunque cada consigna la ejecutó un solo tirador. En 33 recortes, RF-DETR ubicó la suelta a un cuadro o menos de la marca visual en 32, frente a 12 del estimador previo. Para la coordinación entre piernas y suelta, una regresión ridge sobre la curva de la pierna igualó a una red temporal. Los resultados son exploratorios y muestran que menor error espacial no implica mejores veredictos, y que la vista y el instante de medición condicionan los veredictos.
+Analizamos tiros libres con un celular mediante 19 chequeos con abstención. En 61 tiros propios detectamos los diez intentos con consignas de poca flexión o codo abierto (5 por error). En SPL, ajustar MotionBERT redujo el MPJPE trasero de 13,6 a 8,1\,cm y dio 197 discrepancias frente a 107 con 2D directo en 2840 chequeos. Savitzky--Golay superó a la red de relleno en ocho escenarios simulados. En 33 recortes de desarrollo, RF-DETR con nuestra regla temporal ubicó la suelta a un cuadro o menos de la marca visual en 32 casos, frente a 12 del estimador habitual. Ridge y la red de evento lograron exactitudes balanceadas de 1,00 y 0,96 en una comparación exploratoria con tres tiradores y una única tardía confirmada. Los resultados favorecen la pose 2D con chequeos por vista y abstención explícita.
+
 \end{abstract}
 
 \begin{IEEEkeywords}
-estimación de pose, biomecánica deportiva, básquet, MotionBERT, RTMW, RF-DETR, lifting 2D--3D
+estimación de pose, biomecánica deportiva, básquet, MotionBERT, RTMW, lifting 2D--3D
 \end{IEEEkeywords}
 
 %======================================================================
 \section{Introducción}
-El tiro libre es un gesto con posición y objetivo fijos, sin defensa, por lo que permite estudiar la técnica con una cámara quieta. Buscamos responder: \emph{¿qué devoluciones biomecánicas sobre el tiro libre puede emitir de forma defendible un sistema basado en el video de un celular, y qué decisiones de visión permiten hacerlo bajo las limitaciones de esas imágenes?} La entrada es uno o dos videos (perfil y/o atrás) y la mano de tiro; la salida, para cada chequeo, es una medida, un veredicto (en rango, corregir) o una abstención con su motivo. Se evalúa la técnica del gesto, no el acierto del tiro.
+El tiro libre permite estudiar un gesto deportivo con posición de lanzamiento y objetivo fijos. Proponemos analizar uno o dos videos de celular (perfil y/o vista trasera) de un tiro individual, con la mano de tiro indicada. El sistema informa la medida, el veredicto y el motivo de abstención cuando corresponde. El alcance se limita a la técnica del gesto: se excluyen la defensa, el tiro en suspensión y la predicción de acierto.
 
-La respuesta depende de tres cuellos de botella: la pose 2D pierde la profundidad, los puntos desaparecen por oclusión y casi todos los chequeos se calculan en un instante (la suelta) que hay que detectar. De ahí las hipótesis:
-\textbf{H1:} en la vista adecuada, la pose 2D detecta errores de postura específicos.
-\textbf{H2:} un modelo de \emph{lifting} 3D ajustado al gesto mejora los veredictos frente al 2D directo.
-\textbf{H3:} una red temporal entrenada por nosotros rellena puntos ocultos con menor error que un filtro clásico.
-Además preguntamos si la coordinación piernas--suelta requiere un modelo aprendido sobre la secuencia.
-
-Los aportes propios son: (i) un catálogo de 19 chequeos con fase, vista y motivo de abstención explícitos; (ii) pares 2D/3D sintéticos obtenidos proyectando captura de movimiento a cámaras virtuales con el ruido medido de RTMW; (iii) el ajuste regularizado de la cabeza de MotionBERT con validación por tirador; (iv) una red residual de relleno; (v) una regla de suelta sobre RF-DETR con respaldo y abstención; (vi) el contraste de reglas, bosque, redes y ridge para la coordinación; y (vii) un protocolo de evaluación con errores pedidos y marcas visuales. Los detectores y estimadores 2D se usan en modo inferencia.
+Evaluamos tres hipótesis. \textbf{H1:} la pose 2D permite detectar errores específicos de postura en una vista adecuada. \textbf{H2:} ajustar un modelo monocular de pose 3D mejora los veredictos frente al 2D directo. \textbf{H3:} una red temporal propia reconstruye puntos faltantes con menor error de posición que los métodos clásicos. Los aportes son el catálogo de chequeos con abstención, la regla de suelta contrastada con marcas visuales, el ajuste de MotionBERT, la red de relleno residual y el contraste de métodos para medir la coordinación entre piernas y suelta. La reconstrucción con dos celulares evaluó la viabilidad de una referencia angular propia.
 
 \section{Estado del arte}\label{sec:arte}
-\textbf{Pose 2D.} Los métodos \emph{top-down} detectan a cada persona y estiman sus articulaciones en el recorte. SimCC~\cite{simcc} reemplaza los mapas de calor por una clasificación de cada coordenada sobre posiciones subpíxel; RTMPose~\cite{rtmpose} la combina con una unidad de atención con compuertas, y RTMW~\cite{rtmw} lo extiende a los 133 puntos de COCO-WholeBody~\cite{cocowb} con destilación de DWPose~\cite{dwpose}. RTMPose, RTMW y el detector YOLOX~\cite{yolox} (de una pasada, sin anclas) son preprints: los citamos como documentación de las implementaciones usadas.
+Las publicaciones con referato sustentan la comparación de métodos y la elección de variables biomecánicas. Los informes técnicos, repositorios y pesos documentan las implementaciones concretas.
 
-\textbf{Pelota.} BARD~\cite{bard} anota acciones en transmisiones de la NBA; su extensión E-BARD publica un YOLOv8n~\cite{yolov8} para pelota, aro y jugadores. RF-DETR~\cite{rfdetr} es un detector de tiempo real de la familia DETR~\cite{detr} que predice el conjunto de cajas con un decodificador transformer y asignación bipartita, sin supresión de no máximos; usamos pesos públicos de RF-DETR Small ajustados para pelota y aro.
+\textbf{Pose 2D.} Los métodos \emph{top-down} detectan primero a cada persona y
+luego ubican sus articulaciones en el recorte. RTMPose~\cite{rtmpose} reemplaza los
+mapas de calor por SimCC, que trata cada coordenada como una clasificación sobre
+posiciones de medio píxel, y agrega una unidad de atención con compuertas para que
+los puntos se consulten entre sí. RTMW~\cite{rtmw} lo extiende a cuerpo entero (133
+puntos de COCO-WholeBody~\cite{cocowb}: cuerpo, pies, cara y manos) con un cuello que
+fusiona escalas, destilación desde un modelo mayor (DWPose~\cite{dwpose}) y 14
+conjuntos de datos combinados. Como detector de personas usamos
+YOLOX~\cite{yolox}, un detector de una pasada sin anclas y con cabeza desacoplada.
 
-\textbf{Lifting 2D$\to$3D y geometría.} Una vista pierde la profundidad, pero una secuencia de puntos 2D restringe la pose 3D. VideoPose3D~\cite{videopose3d} usa convoluciones temporales dilatadas (243 cuadros); MotionBERT~\cite{motionbert} preentrena un transformer espacio-temporal (DSTformer) reconstruyendo 3D desde 2D ruidoso y enmascarado, y se ajusta en Human3.6M~\cite{h36m}. Human3.6M no contiene tiros de básquet; no verificamos si los hay en el preentrenamiento de MotionBERT (AMASS y video sin anotar). Con dos cámaras, la triangulación DLT y la calibración por geometría epipolar~\cite{hz} permiten una referencia 3D propia.
+\textbf{Pelota.} BARD~\cite{bard} es un conjunto de clips de transmisiones de la NBA
+anotados por acción; su extensión E-BARD publica un YOLOv8n~\cite{yolov8}
+reentrenado para pelota, aro, jugadores y árbitros, que usamos sin modificar.
+RF-DETR~\cite{rfdetr} es un detector de tiempo real basado en transformer (familia
+DETR); usamos pesos públicos de RF-DETR Small ajustados para pelota y aro.
 
-\textbf{Biomecánica y devolución.} La literatura describe fases, coordinación y diferencias entre tiros acertados y errados~\cite{okazaki,schmidt,ammar,okubo}. Cabarkapa et al.~\cite{cabarkapa} midieron con captura sin marcadores mayor altura de suelta, menor inclinación del tronco y un codo cercano a $160^\circ$ al soltar en tiradores eficaces. Los rangos de armado y seguimiento provienen de un manual de enseñanza~\cite{wissel}. Lin et al.~\cite{lin} estudiaron visualizaciones de realidad aumentada y Miyazawa et al.~\cite{miyazawa}, devolución con sensores. No encontramos un sistema que, desde un celular, declare la vista, el instante medido y cuándo no puede emitir veredicto.
+\textbf{Lifting 2D$\to$3D.} Una imagen pierde la profundidad, pero una secuencia de
+puntos 2D restringe mucho el 3D posible. VideoPose3D~\cite{videopose3d} usa
+convoluciones temporales dilatadas con un campo receptivo de 243 cuadros.
+MotionBERT~\cite{motionbert} usa un transformer espacio-temporal de dos ramas
+(DSTformer), preentrenado reconstruyendo 3D a partir de 2D ruidoso y enmascarado, y
+ajustado en Human3.6M~\cite{h36m}. Evaluamos su transferencia al tiro libre.
+
+\textbf{Biomecánica y devolución.} Los estudios del gesto motivan medir flexión, extensión y coordinación en fases específicas~\cite{okazaki,schmidt,ammar,okubo,cabarkapa}. Cabarkapa et al.~\cite{cabarkapa} describen el codo al liberar; el corte de $160^\circ$ del grupo se aplica al máximo entre la suelta y 200\,ms después. La diferencia de evento y de medición impide trasladar directamente ese valor descriptivo. Los márgenes de rodilla y hombro son operativos; Wissel~\cite{wissel} orienta el catálogo de armado y seguimiento. Lin et al.~\cite{lin} estudiaron visualizaciones en realidad aumentada; Miyazawa et al.~\cite{miyazawa} evaluaron la devolución visual con sensores.
 
 %======================================================================
 \section{Conjuntos de datos}
-\textbf{SPL Open Data}~\cite{spl}: 583 tiros de cinco tiradores (125 de 2024 a 30\,Hz y 458 de 2025 a 60\,Hz) con esqueleto 3D de captura sin marcadores y trayectoria de la pelota, sin video. Proyectamos cada tiro con un modelo estenopeico a cámaras virtuales de perfil y atrás (4,57\,m de distancia y 1,22\,m de altura; variantes de $\pm5^\circ$ de giro, 3,05--7,62\,m y 0,61--1,83\,m) y sumamos ruido gaussiano independiente con el desvío por punto y vista medido en RTMW sobre video propio. La simulación no reproduce la correlación temporal ni las oclusiones reales. Los eventos (inicio concéntrico, inicio de lanzamiento y suelta) se derivan del esqueleto y la pelota. En SPL cada tirador repite su gesto y los tiradores difieren entre sí: el brazo al iniciar el lanzamiento va de $68^\circ$ a $122^\circ$ entre medianas de tirador, con rango intercuartil de $7^\circ$ dentro de cada uno. Por eso los rangos no se obtienen promediando tiradores y toda partición es \textbf{por tirador}.
+\textbf{SPL Open Data}~\cite{spl} contiene 583 tiros de cinco tiradores: 125 de la sesión 2024 a 30\,Hz y 458 de 2025 a 60\,Hz. Incluye coordenadas 3D de referencia obtenidas mediante captura sin marcadores y trayectorias de pelota. Los eventos se derivan del esqueleto y la pelota; se prioriza el dedo para anclar la suelta cuando está disponible. Se simulan vistas nominales de perfil y trasera a 4,57\,m de distancia y 1,22\,m de altura, con variantes de giro $\pm5^\circ$, distancia 3,05--7,62\,m y altura 0,61--1,83\,m. El ruido se parametrizó con RTMW en cinco gestos sin pelota de un tirador propio a 60\,Hz. Por punto y vista se promedió entre ejes el desvío robusto en píxeles ($1{,}4826\,\mathrm{MAD}(\Delta^2)/\sqrt6$, sobre ternas consecutivas), usando la serie del piloto. Se expresó como fracción de la mediana nariz--tobillos en el gesto. En SPL esa fracción multiplica la longitud mediana proyectada y fija el desvío gaussiano por eje, con extracciones independientes. El piloto mide fluctuación temporal y la simulación omite sesgos sistemáticos y oclusiones reales.
 
-\textbf{Videos propios.} 61 tiros en seis tandas de tres tiradores (P1 zurdo), filmados a la vez por dos celulares (1080$\times$1920, $\sim$60\,fps), de perfil y desde atrás: 30 habituales, 30 con seis consignas de error (cinco por consigna) y uno a una mano. Cada consigna la ejecutó un solo tirador (por ejemplo, ``sin flexionar'' P2 y ``codo abierto'' P3); P1 solo aportó tiros habituales. Sobre 50 tiros de perfil se anotaron cuadro a cuadro la suelta y el fin de la extensión de rodilla.
+Para seleccionar el modelo de pose 3D se filtraron tiros derechos con inicio de lanzamiento y suelta disponibles. Por sesión y tirador se ordenaron identificadores y se tomaron hasta cuatro índices equiespaciados, incluidos los extremos (24 tiros y dos vistas nominales por tiro). Para el ajuste se excluyeron 15 tiros clasificados como zurdos por el detector de eventos. Los 568 restantes tenían inicio de lanzamiento y suelta. La elección de arquitectura reutiliza tiradores de SPL y es exploratoria; dentro de cada pliegue el ajuste excluye al tirador evaluado.
 
-\textbf{BARD.} 51 recortes de tiro libre (de 252 tramos revisados) sirvieron solo para inspeccionar la pose con tiradores lejanos.
+La red de relleno usa la sesión de 60\,Hz para conservar la duración de los huecos. Exige un evento de suelta detectable (dedo o palma) y una ventana de al menos 39 cuadros (15 de contexto a cada lado de un hueco de nueve); refleja los tiros zurdos. El reparto por tirador fue P0001--P0003 para entrenamiento (271), P0004 para validación (89) y P0005 para prueba (98). Las variantes de un tiro permanecen juntas. El entrenamiento usa tres cámaras por vista; validación y prueba usan la nominal.
+
+\textbf{Videos propios.} Se grabaron 61 tiros en seis tandas de tres tiradores, uno zurdo, con dos celulares (1080$\times$1920, alrededor de 60\,fps). Hubo 30 tiros de consigna habitual, 30 repartidos entre seis errores solicitados y un tiro a una mano. Los videos propios aportan evaluación de postura y suelta, y curvas y anotaciones para entrenar la coordinación. MotionBERT y la red de relleno se ajustan con SPL.
+
+\textbf{BARD.} De 252 tramos revisados en 122 clips de transmisiones NBA con etiqueta de tiro libre~\cite{bard}, se conservaron 51 recortes. Se excluyeron 98 primeros planos, 47 tramos sin tiro visible, 38 con el tiro ya iniciado y 18 con cámara en movimiento. La inspección cualitativa de la pose se resume en la Sec.~\ref{sec:casos}.
 
 \section{Método}
 
@@ -86,113 +99,190 @@ Los aportes propios son: (i) un catálogo de 19 chequeos con fase, vista y motiv
 \node[caja, right=0.32cm of d] (t) {Tirador\\pelota más cerca\\+ seguimiento IoU};
 \node[red, right=0.32cm of t] (p) {RTMW\\133 puntos 2D};
 \node[caja, right=0.32cm of p] (s) {Suelta y vista\\RF-DETR en GPU};
-\node[caja, right=0.32cm of s] (c) {19 chequeos\\o abstención};
+\node[caja, right=0.32cm of s] (c) {19 chequeos\\ángulos y desfases};
 \node[caja, right=0.32cm of c] (o) {Devolución\\en palabras};
 \foreach \a/\b in {v/d,d/t,t/p,p/s,s/c,c/o} \draw[flecha] (\a) -- (\b);
-\node[red, below=0.45cm of p, text width=2.05cm, fill=blue!10] (m) {MotionBERT\\ajustado (2D$\to$3D)};
-\node[red, below=0.45cm of s, text width=2.05cm, fill=blue!10] (r) {Red de relleno\\(evaluada)};
-\node[red, below=0.45cm of c, text width=2.05cm, fill=blue!10] (l) {Ridge + pelvis\\(coordinación)};
+\node[red, below=0.45cm of p, text width=2.6cm, fill=blue!10] (m) {MotionBERT ajustado\\(2D$\to$3D, evaluado)};
+\node[red, below=0.45cm of s, xshift=0.35cm, text width=2.4cm, fill=blue!10] (r) {Red de relleno\\(evaluada)};
 \draw[flecha, dashed] (p) -- (m);
-\draw[flecha, dashed] (p.south east) -- (r.north west);
-\draw[flecha] (l) -- (c);
+\draw[flecha, dashed] (p.south east) -- (r);
 \end{tikzpicture}
-\caption{Pipeline. Naranja: redes preentrenadas en inferencia. Azul: modelos que ajustamos o entrenamos. Las flechas punteadas indican alternativas evaluadas que no forman parte del demo; la coordinación aprendida sí se integró.}
+\caption{Pipeline del sistema. En naranja, redes preentrenadas usadas en inferencia;
+en azul, las dos redes que ajustamos o entrenamos y comparamos contra la alternativa
+2D y el filtro clásico (líneas punteadas: no forman parte del demo final).}
 \label{fig:pipeline}
 \end{figure*}
 
 \subsection{Pipeline de análisis}
-\textbf{Detección y tirador.} El video se escanea a 10\,Hz. YOLOX-m (COCO y Human-Art) da las personas y E-BARD (confianza $\geq0{,}25$) la pelota. El tirador es la persona más próxima a la pelota en el primer cuadro con asociación válida (distancia a la caja ampliada menor que media altura); luego se lo sigue hacia ambos lados por IoU con la caja anterior ($\geq0{,}2$). Sin asociación, se toma la persona de mayor área.
 
-\textbf{Pose.} RTMW-l (\texttt{rtmw-dw-x-l}, Cocktail14, entrada $256\times192$) estima 133 puntos sobre el recorte; los chequeos de mano usan además RTMPose-m de mano. La inferencia corre en ONNX (\texttt{rtmlib}) en CPU o GPU. Los zurdos se espejan.
+La Fig.~\ref{fig:pipeline} muestra el recorrido de un video.
 
-\textbf{Vista.} De perfil el cuerpo se ve angosto: si el ancho proyectado de hombros y caderas es menor que 0,35 veces el largo del torso, la vista es de perfil; si supera 0,40, es ancha, y el lado del hombro de tiro distingue atrás de frente. La cara no se usa porque RTMW ubica nariz y ojos aun de espaldas.
+\textbf{Selección del tirador.} A 10\,Hz, YOLOX-m de COCO y Human-Art detecta personas y E-BARD detecta la pelota. Se elige la persona más próxima en el primer cuadro donde la distancia a la caja ampliada es $\leq$ la mitad de su altura. Se la sigue en ambos sentidos por IoU ($\geq0{,}2$). Sin asociación, se elige la persona más grande del primer cuadro con personas.
 
-\textbf{Suelta.} La mayoría de los chequeos se mide en una ventana anclada a la suelta (Tabla~\ref{tab:catalogo}); un error de pocos cuadros desplaza la ventana a otra fase del gesto. El estimador \emph{habitual} mide la distancia muñeca--pelota en radios de pelota: toma el primer contacto ($\leq2{,}5$ radios) seguido de una pelota más alta a $\geq3$ radios que no vuelve en 0,3\,s, y refina cuadro a cuadro en $\pm0{,}25$\,s. Si la pelota no se ve, recurre a la pose (máximo incremento del ángulo de codo). Con GPU, RF-DETR detecta la pelota desde confianza 0,07, la asocia a la mano y exige al menos tres detecciones de vuelo ascendente, separación creciente ($\geq1{,}1$ radios) y muñeca sobre el hombro; tolera huecos breves con límites de velocidad y tamaño aparente. Si RF-DETR no da marca, se usa el estimador habitual, pero codo estirado, liberación sobre la frente y brazo al aro se \textbf{abstienen} por depender del instante exacto.
+\textbf{Pose 2D.} RTMW (\texttt{rtmw-dw-x-l}, Cocktail14, entrada $256\times192$)
+estima 133 puntos sobre el recorte del tirador. Para los chequeos de mano también se
+usa RTMPose-m de mano (21 puntos). La inferencia usa ONNX vía \texttt{rtmlib} en CPU o GPU.
 
-\textbf{Chequeos.} Cada chequeo es una magnitud geométrica en el plano de la imagen, medida en un evento y comparada con un rango (Tabla~\ref{tab:catalogo}). Los ángulos son ángulos internos entre segmentos 2D o ángulos respecto de la vertical de la imagen o del eje del tronco; por eso cada chequeo se asigna a la vista donde el plano del movimiento es aproximadamente paralelo a la imagen. El sistema se abstiene si la vista no corresponde, faltan puntos con confianza $\geq0{,}5$, el segmento se ve acortado (brazo visible $<40$\,\% de su largo de referencia) o el evento no se encuentra. La columna de evidencia (R/E/M/S) distingue el respaldo empírico: solo dos chequeos tienen avisos contrastados con consignas.
+\textbf{Suelta.} El estimador habitual (E-BARD, confianza mínima 0,25) toma el primer contacto candidato ($\leq2{,}5$ radios de la muñeca) seguido, en hasta tres muestras, por una pelota más alta a $\geq3$ radios y sin retorno en 0,30\,s. El barrido a 10\,Hz se refina cuadro a cuadro en $\pm0{,}25$\,s. Si no se confirma la transición, el respaldo toma el mayor incremento positivo del ángulo de codo entre muestras.
+
+En GPU, RF-DETR Small con pesos de ArcVision detecta por cuadro. Se asocia la pelota más próxima a la muñeca (confianzas $\geq0{,}07$ y $\geq0{,}5$). La separación es la distancia del centro a la punta más cercana, con al menos dos puntas fiables ($\geq0{,}3$), en radios de la caja. La regla inicia a 1,35--4,2 radios y exige al menos tres detecciones ascendentes, aumento $\geq1{,}1$ radios y ascenso de muñeca sobre el hombro. Retrocede al cuadro entero inferior del cruce de 1,2 radios, ajustando una recta a las primeras tres o cuatro detecciones, y prefiere el último contacto compatible en torno a ese cuadro. Limita huecos, saltos y cambios de tamaño y rechaza hipótesis dispersas. Si falla, recurre a E-BARD o pose. Extensión de codo, altura de liberación y brazo al aro requieren marca RF-DETR o manual.
+
+\textbf{Vista.} Se compara el ancho proyectado de hombros y caderas con el largo
+del torso: de perfil el cuerpo se ve angosto (razón $<0{,}35$) y de atrás ancho
+($>0{,}40$); atrás y frente se distinguen por el lado en que queda el hombro de la
+mano de tiro. No usamos la cara: el modelo ubica nariz y ojos aun de espaldas.
+
+\textbf{Chequeos.} Se implementaron 12 chequeos de perfil y siete desde atrás (Tabla~\ref{tab:catalogo}), con convenciones de signo según la mano. YOLOX, RTMW, RTMPose de mano, E-BARD, RF-DETR y VideoPose3D se usaron en inferencia. El grupo ajustó la cabeza de MotionBERT y entrenó desde cero las redes de relleno y coordinación.
 
 \input{catalogo}
 
 \subsection{Ajuste de MotionBERT (H2)}
-En 24 tiros de SPL, MotionBERT Lite tuvo menor error 3D medio por articulación (MPJPE) que VideoPose3D (9,2 frente a 13,0\,cm de perfil; 14,1 frente a 17,4\,cm desde atrás) y menos veredictos distintos de la referencia; esta elección reutiliza tiradores de SPL y es exploratoria. MotionBERT Lite es un DSTformer de 5 bloques y 8 cabezas: cada articulación en cada cuadro es un token, y cada bloque combina atención espacial (entre las 17 articulaciones de un cuadro) y temporal (una articulación a lo largo de la ventana) en dos ramas de orden inverso fusionadas con pesos aprendidos. La representación final tiene 512 dimensiones por token y una cabeza lineal la lleva a $(x,y,z)$.
 
-Con cinco tiradores, \textbf{congelamos el codificador} y ajustamos solo $W\in\mathbb{R}^{512\times3}$ (1536 parámetros). Cada fila de $X\in\mathbb{R}^{N\times512}$ es la representación de un token (tiro, cuadro y una de 12 articulaciones de extremidades), centrada en el punto medio de las caderas en el espacio de representación; la fila de $Y\in\mathbb{R}^{N\times3}$ es la posición SPL en centímetros respecto de ese punto. El centrado hace innecesario el sesgo. La cabeza original $W_0$ se lleva a centímetros con $W_{\mathrm{ini}}=sW_0$, donde $s=\langle W_0,X^\top Y\rangle/\langle W_0,X^\top XW_0\rangle$ es la escala de mínimos cuadrados con las proyecciones nominales de los tiradores de ajuste. Se minimiza
+Para probar si el 3D ayuda, primero comparamos MotionBERT Lite contra VideoPose3D
+(checkpoint COCO) en 24 tiros de SPL. MotionBERT tuvo menor error medio por
+articulación (MPJPE, 9,2 contra 13,0\,cm de perfil; 14,1 contra 17,4\,cm desde atrás)
+y menos veredictos distintos de la referencia, por lo que lo elegimos.
+
+MotionBERT Lite usa 5 bloques DSTformer de 8 cabezas. Cada bloque fusiona dos ramas que aplican atención entre las 17 articulaciones y a lo largo del tiempo, en orden inverso. La cabeza lineal predice 3 coordenadas por token de 512 dimensiones.
+
+Con cinco tiradores, \textbf{congelamos el codificador} y ajustamos los 1536 pesos
+de la cabeza lineal sin sesgo, $W\in\mathbb{R}^{512\times3}$. La entrada contiene
+coordenadas 2D y confianza. Las filas de $X$ e $Y$ son las representaciones y
+coordenadas SPL centradas en el punto medio de las caderas de cada cuadro.
+El factor $s$ de la cabeza inicial $W_{\mathrm{ini}}=sW_0$ se estima por mínimos
+cuadrados con las proyecciones nominales de los tiradores de ajuste. Con sus dos
+proyecciones seleccionadas por vista se minimiza
 \begin{equation}
-L(W)=\tfrac12\lVert XW-Y\rVert_F^2+\tfrac{\lambda}{2}\lVert W-W_{\mathrm{ini}}\rVert_F^2,
+L(W)=\tfrac12\lVert XW-Y\rVert_F^2+
+     \tfrac{\lambda}{2}\lVert W-W_{\mathrm{ini}}\rVert_F^2,
 \label{eq:ridge}
 \end{equation}
-con $\lambda=\tfrac12\,\mathrm{tr}(X^\top X)/512$. El término de penalización contrae hacia la cabeza original en lugar de hacia cero: adapta sin descartar lo aprendido en Human3.6M. Como $L$ es cuadrática y convexa, con $A=X^\top X+\lambda I$ y $B=X^\top Y+\lambda W_{\mathrm{ini}}$ su gradiente es $AW-B$ y se aplican 60 pasos de gradiente acelerado de Nesterov sobre el lote completo, desde $W^{(0)}=U^{(0)}=W_{\mathrm{ini}}$:
+donde $\lambda$ es la mitad del promedio de la diagonal de $X^\top X$.
+Con $A=X^\top X+\lambda I$ y $B=X^\top Y+\lambda W_{\mathrm{ini}}$,
+se inicializan $W^{(0)}=U^{(0)}=W_{\mathrm{ini}}$ y se aplican 60 pasos de Nesterov
+sobre el lote completo:
 \begin{align*}
 W^{(k)} &= U^{(k-1)}+(B-AU^{(k-1)})/\lVert A\rVert_\infty,\\
-U^{(k)} &= W^{(k)}+\tfrac{k-1}{k+2}\,(W^{(k)}-W^{(k-1)}),
+U^{(k)} &= W^{(k)}+\tfrac{k-1}{k+2}(W^{(k)}-W^{(k-1)}).
 \end{align*}
-donde $\lVert A\rVert_\infty\geq\lambda_{\max}(A)$ (máxima suma absoluta por fila) garantiza un paso estable. La entrada es una ventana de 81 cuadros a 50\,Hz alrededor de la suelta. En cinco pliegues se ajusta con cuatro tiradores (dos vistas y dos posiciones de cámara por vista) y se evalúa al quinto en las cámaras nominales (568 tiros diestros). El MPJPE promedia distancias euclidianas en 12 articulaciones, centradas en las caderas y sin alineación de rotación, desde el primer evento hasta 200\,ms después de la suelta; ``MB original'' denota $sW_0$. Los veredictos de referencia se calculan con las mismas fórmulas sobre el 3D de SPL; en los chequeos traseros, sobre su proyección en el plano frontal.
+$\lVert A\rVert_\infty$ es la máxima suma absoluta por fila. El código fija 60 pasos y usa el último, sin validación interna ni selección por MPJPE del tirador excluido.
+La ventana nominal de 81 cuadros a 50\,Hz se amplía hacia atrás si es necesario
+para incluir el inicio del gesto. En cinco pliegues se ajusta con cuatro tiradores
+(dos vistas y dos proyecciones por vista) y se evalúa al quinto en las vistas
+nominales (568 tiros diestros en total). La entrada $(x,y)$ se centra y escala por la caja de la secuencia a $[-1,1]$ usando el lado mayor de la caja; la confianza usa 1 para puntos presentes y 0,25 para faltantes.
+
+El MPJPE promedia distancias euclidianas 3D en centímetros. En cada tiro y vista
+se usan los pares válidos de cuadro y articulación (caderas, rodillas, tobillos,
+hombros, codos y muñecas, bilaterales). Se puntúa en la cadencia original de SPL
+desde el más temprano de tres eventos (inicio concéntrico, inicio del lanzamiento
+y suelta) hasta
+200\,ms después de la suelta. Predicción y referencia se centran por cuadro en
+el punto medio de sus caderas, sin rotación de ajuste. En el contraste inicial,
+la escala de cada red se estima con los otros tiradores. En el ajuste, ambas
+cabezas dan coordenadas en centímetros, sin escala adicional en prueba. El
+promedio por vista asigna el mismo peso a cada tiro.
 
 \subsection{Red de relleno temporal (H3)}
-RTMW pierde puntos durante algunos cuadros (muñeca tapada por la pelota o borrosa). La red no predice los puntos sino una \textbf{corrección residual} sobre un punto de partida: interpolación lineal dentro del hueco y Savitzky--Golay en los puntos observados. Por cuadro recibe, para 21 articulaciones, $(x,y)$ normalizados por el largo nariz--tobillos y dos máscaras (observado y con punto de partida), es decir 84 canales. Tiene cuatro convoluciones 1D de núcleo 3, dilataciones 1, 2, 4 y 8, 64 canales y GELU, y una convolución $1\times1$ de salida inicializada en cero, de modo que al comenzar devuelve exactamente el punto de partida. El campo receptivo es $1+2(1+2+4+8)=31$ cuadros y hay 55.978 parámetros.
 
-Se entrena con la sesión de 60\,Hz (de 1,6\,s antes a 0,4\,s después de la suelta), ocultando al azar bloques de 0, 1, 3, 5 o 9 cuadros en todo el cuerpo o solo en la muñeca. La pérdida es un error cuadrático ponderado contra el esqueleto limpio (peso 4 en ocultos, 1 en observados, 0 sin dato), con AdamW (tasa $10^{-3}$), lotes de 32, 12 épocas y semilla 24. Partición por tirador: P0001--P0003 entrenan (271 tiros, tres cámaras por vista), P0004 elige la época (89) y P0005 prueba (98, cámara nominal). Las bases son interpolación lineal y Savitzky--Golay~\cite{savgol} (9 cuadros, grado 3) aplicado tras un relleno lineal.
+RTMW pierde a veces puntos durante unos cuadros (muñeca tapada por la pelota o
+borrosa). Diseñamos una red convolucional temporal 1D que, en lugar de predecir los
+puntos, predice una \textbf{corrección residual} sobre un punto de partida:
+interpolación lineal dentro del hueco y suavizado de Savitzky--Golay en los puntos
+observados. Tiene 4 capas convolucionales de núcleo 3 con dilataciones 1, 2, 4 y 8,
+64 canales y activación GELU, más una capa $1\times1$ de salida inicializada en cero
+(al comenzar, la red devuelve exactamente el punto de partida). Su campo receptivo
+es de 31 cuadros y tiene 55.978 parámetros. La entrada por cuadro son, para 21
+articulaciones, $(x,y)$ normalizados por el largo nariz--tobillos y dos máscaras de observación y disponibilidad ($84$ canales de entrada y $42$ de salida).
 
-\subsection{Coordinación entre piernas y suelta}\label{sec:llegada}
-El chequeo de llegada mide el desfase $\Delta=t_{\mathrm{ext}}-t_{\mathrm{suelta}}$ entre el fin de la extensión de rodilla y la suelta: $\Delta>100$\,ms indica suelta temprana y $\Delta<-100$\,ms, tardía. El pico de extensión es inestable porque la rodilla queda casi recta varios cuadros. En 50 tiros de perfil anotados hay 22 confirmados (8 tempranas: 5 de P3 y 3 de P2; 13 habituales: 10 de P3; 1 tardía de P3) y 28 dudosos; la clase está fuertemente asociada al tirador.
+Se entrena con SPL a 60\,fps (de 1,6\,s antes a 0,4\,s después de la suelta),
+ocultando bloques de 0, 1, 3, 5 o 9 cuadros en todo el cuerpo o solo en la muñeca.
+La pérdida es un error cuadrático medio ponderado contra el esqueleto limpio: peso 4
+en los puntos ocultos, 1 en los observados y 0 donde SPL no tiene dato. Optimizador
+AdamW (decaimiento de pesos 0,01), tasa 0,001, lotes de 32, 12 épocas y semilla 24. La época 11 minimizó la suma de errores cuadráticos medios de puntos ocultos y observados en validación. Partición por tirador: tres entrenan
+(271 tiros), uno elige la época (89) y uno prueba (98). La comparamos contra
+Savitzky--Golay~\cite{savgol} (ventana de 9 cuadros, polinomio de grado 3) e
+interpolación lineal.
 
-Las entradas son tres curvas RTMW a 30\,Hz entre $-1$ y $+0{,}5$\,s de la suelta (46 muestras): ángulo de rodilla y alturas de pelvis y muñeca normalizadas por el largo nariz--tobillos. Se comparan (a) tres reglas: pico de rodilla, inicio de la meseta a $6^\circ$ del máximo y fin de subida de pelvis; (b) un bosque aleatorio~\cite{breiman} (200 árboles, profundidad 2) sobre los tres desfases; (c) una red de dos convoluciones 1D (8 filtros, núcleo 5, ReLU), \emph{dropout} 0,2 y salida escalar (825 parámetros) que clasifica temprana frente a habitual con BCE; (d) la misma red regresando $t_{\mathrm{ext}}$ (centro del intervalo visual) con Smooth L1, con desplazamientos de hasta dos muestras como aumento; y (e) una regresión ridge ($\alpha=10$) sobre las 138 entradas aplanadas con el mismo objetivo que (d). Las redes usan Adam (tasa 0,01, penalización $10^{-3}$), lote completo, 300 épocas fijas y ruido gaussiano ($\sigma=0{,}05$) como aumento; el clasificador pondera la clase positiva y el bosque usa clases balanceadas. Ridge tiene solución cerrada e intercepto sin penalizar. No hubo búsqueda de hiperparámetros. Redes y bosque usan 20 semillas y voto mayoritario. La validación deja un tirador afuera, sin partición interna; el objetivo pasó de la pelvis a la rodilla tras una primera corrida, de modo que la selección de variantes consultó la misma muestra. La exactitud balanceada es $\mathrm{EB}=\tfrac12(C_T/8+C_H/13)$, con $C_T$ tempranas avisadas y $C_H$ habituales en rango; una abstención cuenta como error y la tardía se informa aparte.
+\subsection{Coordinación entre piernas y suelta}
+\label{sec:llegada}
+Se mide el desfase entre el fin de la extensión y la suelta. Un valor mayor que $+100$\,ms indica suelta temprana y uno menor que $-100$\,ms, tardía. Se revisaron 50 tiros de perfil de los tres tiradores: 8 tempranas, 13 habituales y 1 tardía confirmadas y 28 dudosos o exploratorios. En 45 se delimitó en video el fin de extensión y de subida de pelvis. El primer ensayo usa suelta visual y pose RTMW guardada. Compara tres reglas: pico de rodilla, inicio de meseta (a $6^\circ$ del máximo) y fin de subida de pelvis.
+
+El bosque~\cite{breiman} usa los tres desfases, 200 árboles, profundidad 2 y pesos de clase balanceados. Las redes reciben $3\times46$ muestras a 30\,Hz entre $-1$ y $+0{,}5$\,s: rodilla y alturas de pelvis y muñeca, relativas a la suelta y normalizadas por el largo nariz--tobillos. Aplican dos convoluciones 1D de ocho filtros y núcleo 5, con relleno y ReLU, seguidas por aplanado, \emph{dropout} 0,2 y una salida escalar (825 parámetros; campo receptivo local de 9 muestras y lectura de toda la ventana). El clasificador usa BCE con logits y peso positivo según el desbalance (21 tiros elegibles). El regresor usa Smooth L1 sobre el centro estandarizado del intervalo visual de fin de extensión (45 tiros elegibles). Se ajustan las redes con Adam, tasa 0,01, penalización de pesos $10^{-3}$, lote completo y 300 épocas fijas. El aumento desplaza hasta dos muestras, recentra alturas, desplaza el objetivo temporal cuando se regresa y agrega ruido gaussiano ($\sigma=0{,}05$) a la entrada estandarizada. El bosque y las redes usan semillas 0 a 19 y voto mayoritario por tiro. Se excluyen los votos ausentes y un empate con la categoría en rango favorece ese estado en la evaluación temporal. La regresión ridge determinista usa 138 entradas aplanadas, intercepto sin penalizar y $\alpha=10$.
+
+Cada pliegue estandariza y ajusta con dos tiradores y evalúa al tercero. Los modelos temporales requieren series completas para el ajuste. No hubo partición interna de selección. La prueba exploratoria cambió el objetivo de pelvis a rodilla tras una primera corrida, por lo que la selección de variantes consultó la misma muestra de desarrollo.
 
 \subsection{Reconstrucción 3D con dos celulares}
-Para obtener una referencia angular propia triangulamos las dos vistas con el modelo $\tilde{\mathbf u}_{ic}\sim P_c\tilde{\mathbf X}_i$, $P_c=K_c[R_c\mid t_c]$ (focal común, punto principal centrado). Las cámaras se sincronizan por audio, y como los celulares no tenían trípode cada cuadro se lleva a uno de referencia con una homografía estimada con rasgos del fondo (persona enmascarada). La pose relativa se inicializa con la matriz esencial y se refina minimizando, con pérdida robusta \texttt{soft\_l1}, el error de reproyección junto con la variación del largo de huesos; los huesos del brazo quedan como control. En la calibración métrica, medidas de cancha tomadas con cinta fijan centros y escala, y las focales se acotan a 0,8--1,5 veces la de la ficha técnica. Cada punto se triangula por DLT~\cite{hz}: $\tilde{\mathbf u}_{ic}\times P_c\tilde{\mathbf X}_i=\mathbf 0$ aporta dos ecuaciones lineales por vista y $\tilde{\mathbf X}_i$ es el vector singular de menor valor singular. Como control, un punto del círculo de la cancha debe reconstruirse a altura cero.
+El modelo estenopeico usa $\tilde{\mathbf u}_{ic}\sim P_c\tilde{\mathbf X}_i$, con $P_c=K_c[R_c\mid t_c]$. $K_c$ usa una focal por cámara, igual en ambos ejes, y punto principal centrado. Se parte de la focal de ficha y se ajustan ambas por separado. Se supone distorsión nula. $R_c,t_c$ llevan del sistema de referencia a la cámara $c$. Para las seis tandas se alinea un segmento de audio común y se cotejan los tiros. La triangulación aplica el desfase registrado por tanda al emparejar cuadros por tiempo. Para estabilizar, se estiman homografías con rasgos del fondo y la persona enmascarada. La homografía local y el enlace entre ventanas llevan cada observación a la referencia de la tanda. DLT forma dos ecuaciones lineales por vista a partir de $\tilde{\mathbf u}_{ic}\times P_c\tilde{\mathbf X}_i=0$ y recupera el punto por SVD y deshomogeneización.
+
+En la calibración exploratoria se estima $E$ por RANSAC sobre coordenadas normalizadas, con $\mathbf x_2^\top E\mathbf x_1=0$. Se recuperan pose relativa y traslación de norma unitaria. En cada iteración se triangulan los puntos y se concatenan los residuos de reproyección con los residuos de longitud para los huesos $b$ de calibración, $r_{ib}=30\log(\ell_{ib}/\operatorname{mediana}_i\ell_{ib}+10^{-12})$. Se minimiza $\sum_j9(\sqrt{1+(r_j/3)^2}-1)$ (pérdida \texttt{soft\_l1}, escala 3\,px). Los huesos del brazo se reservan como control.
+
+En la calibración métrica las distancias de piso y alturas medidas con cinta fijan centros de cámara y escala. La marca del punto de tiro restringe la orientación. En las dos tandas que pasaron el control de piso se contrastó asimismo el desfase con la trayectoria de la pelota. Se ajustan focales e inclinaciones residuales con la misma pérdida robusta sobre el residuo epipolar normalizado (raíz con signo de la aproximación de Sampson). Las focales se acotan entre 0,8 y 1,5 veces la estimación de ficha. Se retienen soluciones con al menos 95\,\% de puntos delante de ambas cámaras. Se verifica luego un punto independiente del círculo de cancha contra altura cero, distancia medida y tolerancia de reproyección.
 
 \section{Resultados}
 
-\subsection{H2: menor error 3D, más discrepancias de veredicto}
+\subsection{H2: error espacial y veredictos biomecánicos}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{motionbert_ajuste.png}
-\caption{Ajuste de MotionBERT en SPL (568 tiros, un tirador reservado por pliegue). Arriba: MPJPE de prueba y RMSE 3D de entrenamiento (sin el término de penalización) por paso de Nesterov. Abajo: veredictos distintos de la referencia SPL en cinco chequeos.}
+\caption{Ajuste de MotionBERT en SPL (568 tiros, validación dejando afuera a un
+tirador). Arriba: MPJPE de prueba y RMSE de entrenamiento sin penalización por paso para
+cada tirador excluido. Abajo: veredictos distintos de la referencia SPL en 5
+chequeos, para 2D, MotionBERT original y ajustado.}
 \label{fig:mb}
 \end{figure}
 
 \begin{table}[t]
-\caption{Pose 2D directa frente a MotionBERT en SPL proyectado (568 tiros, un tirador reservado por pliegue)}
+\caption{MotionBERT en SPL: error de posición y veredictos}
 \label{tab:mb}
-\centering\small
-\setlength{\tabcolsep}{4pt}
+\centering
+\small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
- & 2D & MB orig. & MB ajust. \\
+ & 2D & MB original & MB ajustado \\
 \midrule
-MPJPE perfil/atrás (cm) & -- & 8,9 / 13,6 & \textbf{6,9} / \textbf{8,1} \\
-Veredictos distintos (de 2840) & \textbf{107} & 183 & 197 \\
-\quad codo en el armado & 7 & \textbf{5} & 22 \\
-\quad antebrazo alineado & \textbf{33} & 83 & 80 \\
-\quad codo cerca del cuerpo & \textbf{55} & 82 & 82 \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Solo cámara trasera: error medio / veredictos distintos (de 568)}}\\
-Flexión de rodilla & 44,1$^\circ$/475 & 20,7$^\circ$/264 & \textbf{14,8}$^\circ$/\textbf{157} \\
-Codo en el armado & 48,1$^\circ$/519 & \textbf{6,5}$^\circ$/\textbf{26} & 9,2$^\circ$/62 \\
-Codo estirado & \textbf{9,6}$^\circ$/\textbf{15} & 32,2$^\circ$/533 & 36,2$^\circ$/534 \\
+MPJPE perfil (cm) & -- & 8,9 & \textbf{6,9} \\
+MPJPE atrás (cm) & -- & 13,6 & \textbf{8,1} \\
+Veredictos distintos de SPL & \textbf{107} & 183 & 197 \\
+\quad codo en el armado & 7 & 5 & 22 \\
+\quad codo estirado (perfil) & 12 & 13 & 13 \\
+\quad flexión de rodilla (perfil) & 0 & 0 & 0 \\
+\quad antebrazo alineado & 33 & 83 & 80 \\
+\quad codo cerca del cuerpo & 55 & 82 & 82 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\columnwidth}{\footnotesize Codo estirado y flexión de rodilla completan los cinco chequeos (12/13/13 y 0/0/0). Como control, el 2D de perfil tuvo 1,5$^\circ$/0 en rodilla, 2,4$^\circ$/7 en codo en el armado y 3,4$^\circ$/12 en codo estirado.}
 \end{table}
 
-La pérdida de entrenamiento se estabiliza en unos 15 pasos en los cinco pliegues (Fig.~\ref{fig:mb}) y el MPJPE de prueba bajó de 8,9 a 6,9\,cm de perfil y de 13,6 a 8,1\,cm desde atrás. Sin embargo, sobre 2840 veredictos (568 tiros $\times$ 5 chequeos con la vista de cada uno), la pose 2D directa discrepó de la referencia 107 veces, MotionBERT original 183 y el ajustado 197 (Tabla~\ref{tab:mb}). El aumento frente al 2D se concentra en los chequeos traseros y el del ajuste, en codo en el armado (5 a 22).
+El RMSE de entrenamiento se estabiliza visualmente hacia el paso 15 (Fig.~\ref{fig:mb}). El ajuste redujo el MPJPE en ambas vistas. En los 2840 chequeos (568 tiros $\times$ 5), el 2D directo conservó el menor total de discrepancias con el 3D de SPL. En particular, el ajuste llevó de 5 a 22 las discrepancias en el armado (Tabla~\ref{tab:mb}).
 
-Con una sola cámara trasera, donde el 2D es ciego a la flexión sagital, el 3D sí aporta: en rodilla el error bajó de $44{,}1^\circ$ a $14{,}8^\circ$ y los veredictos distintos de 475 a 157. El ajustado señaló los 93 tiros fuera de rango, pero las 157 discrepancias fueron todas correcciones de más. En codo estirado, en cambio, ambas versiones fallaron en casi todos los tiros.
+Desde la cámara trasera, el 3D recuperó parcialmente la flexión de rodilla, cuya proyección acorta los segmentos relevantes. El 2D trasero tuvo un error de 44,1$^\circ$ y 475 veredictos equivocados; el
+ajustado, 14,8$^\circ$ y 157, todos como correcciones de más (señaló los 93 tiros
+fuera de rango). Aun así, el 2D de perfil conservó el menor error angular en los tres
+chequeos evaluados (1,5$^\circ$ en rodilla).
 
 \subsection{H3: reconstrucción de puntos ocultos}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{curvas.png}
-\caption{RMSE de entrenamiento (P0001--P0003) y validación (P0004) de la red de relleno, en \% del largo nariz--tobillos, separado en puntos ocultos y observados. La brecha en puntos ocultos existe desde la primera época.}
+\caption{RMSE de entrenamiento y validación de la red de relleno, en porcentaje del
+largo nariz--tobillos y separado por visibilidad del punto.}
 \label{fig:curvas}
 \end{figure}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{tres_chequeos.pdf}
+\caption{Tres chequeos en la corrida base. Cada panel muestra los tiros habituales y los de sus consignas con medida disponible.
+La banda verde indica el rango del chequeo. Los avisos de poca flexión y codo abierto identifican los cinco tiros de su consigna respectiva; los grupos se superponen en la llegada coordinada.}
+\label{fig:tres}
+\end{figure*}
+
 \begin{table}[t]
-\caption{Relleno en el tirador de prueba (RMSE de posición, \% del largo nariz--tobillos; mismos puntos por fila)}
+\caption{Relleno de huecos en el tirador de prueba (RMSE, \% nariz--tobillos)}
 \label{tab:relleno}
-\centering\small
+\centering
+\small
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Ocultos & Cuadros & Puntos & Lineal & S--G & Red \\
@@ -210,17 +300,19 @@ Ocultos & Cuadros & Puntos & Lineal & S--G & Red \\
 \end{tabular}
 \end{table}
 
-En validación, el RMSE de puntos ocultos quedó entre 0,66 y 0,67\,\% entre las épocas 1 y 10 y bajó a 0,62\,\% en la 11, que fue la elegida (Fig.~\ref{fig:curvas}). En el tirador de prueba, Savitzky--Golay tuvo el menor RMSE de posición en los ocho escenarios (Tabla~\ref{tab:relleno}). Con un cuadro oculto la red reprodujo casi exactamente su punto de partida lineal (0,210 en ambos); con huecos más largos quedó por encima de él. En error temporal la comparación es mixta: con nueve cuadros de cuerpo ocultos, la red ubicó el inicio de lanzamiento con RMSE de 71,3\,ms frente a 73,2\,ms de Savitzky--Golay, a costa de un 13\,\% más de error de posición, y con huecos de hasta cinco cuadros la interpolación lineal fue la mejor en ese evento en cinco de seis escenarios. En video propio sin huecos, ambos filtros redujeron igual la mediana de la segunda diferencia temporal (81\,\% de perfil y 80\,\% desde atrás), lo que indica estabilidad pero no precisión.
+La Fig.~\ref{fig:curvas} muestra la brecha entrenamiento--validación en puntos ocultos. En prueba, Savitzky--Golay obtuvo el menor RMSE de posición en los ocho escenarios. «Puntos» cuenta pares cuadro--articulación ocultos comunes a los métodos, con ambas vistas y dos ubicaciones del hueco por tiro (Tabla~\ref{tab:relleno}). Con nueve cuadros ocultos de cuerpo, la red redujo el RMSE del inicio de lanzamiento de 73,2 a 71,3\,ms frente a Savitzky--Golay, con mayor error de posición. En video propio, ambos redujeron la mediana de la segunda diferencia corporal (81\,\% de perfil y 80\,\% desde atrás).
 
-\subsection{H1: errores pedidos en 61 tiros propios}
+\subsection{H1: evaluación del sistema en los 61 tiros propios}
 
 \begin{table}[t]
-\caption{Avisos por consigna en la corrida base: veredictos en la dirección pedida (sí) y otros veredictos (no). Las abstenciones se excluyen y se informan en el texto. Los 30 habituales se reutilizan en cada fila.}
+\caption{Avisos por consigna en la corrida base. En cada fila se cuentan veredictos en la dirección solicitada (sí) y en cualquier otro estado evaluable (no).}
+
 \label{tab:conf}
-\centering\small
+\centering
+\small
 \begin{tabular}{@{}p{3.0cm}rrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Con consigna} & \multicolumn{2}{c}{Habituales} \\
+ & \multicolumn{2}{c}{Con error pedido} & \multicolumn{2}{c}{Tiros normales} \\
 Consigna $\to$ aviso esperado & sí & no & sí & no \\
 \midrule
 Sin flexionar $\to$ flexiona poco & \textbf{5} & 0 & 0 & 28 \\
@@ -231,44 +323,53 @@ Soltar después $\to$ rodilla antes & 0 & 5 & 0 & 29 \\
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
+\textbf{Corrida base.} Cada consigna de error la ejecutó un tirador. La consigna es una etiqueta débil y los tiros habituales pueden contener desvíos. Se usaron 15\,Hz en rodilla y codo y 30\,Hz en llegada. La marca fue visual en ocho tomas de perfil y aproximada del registro en las 53 restantes y en las 61 traseras. Hubo 15/20 avisos en el sentido pedido, incluidos 10/10 de postura. En el grupo tardío hubo cuatro en rango y uno temprano. Entre habituales, 22 de los $28+21+29=78$ veredictos fueron avisos (28\,\%); 18 figuran en la Tabla~\ref{tab:conf} y cuatro corresponden a flexión excesiva. Se cuenta una sola llegada por tiro. Hubo 12 abstenciones. La cobertura de rodilla, codo y llegada fue 54/61, 46/61 y 59/61.
+
+\textbf{Sistema integrado.} En el precálculo del visualizador (\texttt{2cc88c9}, CUDA), los 61 tiros aportaron 122 tomas con vista automática y RTMW. La suelta provino de RF-DETR en 112 tomas, de E-BARD en siete y de pose en tres. Como en el demo documentado, se usó ridge + pelvis para perfil detectado con RF-DETR y el pico en las demás tomas admitidas. Tres perfiles clasificados de frente quedaron sin sus chequeos. Poca flexión, codo abierto y suelta temprana mantuvieron 5/5, y la tardía pasó de 0/5 a 2/5. La cobertura de rodilla, codo y llegada bajó a 47/61, 42/61 y 53/61. En habituales con veredicto, los avisos en las primeras tres direcciones pasaron de 0/28 a 0/25, de 4/21 a 2/21 y de 14/29 a 10/28. Cambiaron recorte, vista, ancla y regla.
+
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.74\textwidth]{tres_chequeos.pdf}
-\caption{Tres chequeos en los 61 tiros propios (corrida base). Cada punto es un tiro; la banda verde es el rango del chequeo. Rodilla y codo separan los cinco tiros de su consigna; en la llegada coordinada (medida con el pico de rodilla) los grupos se superponen.}
-\label{fig:tres}
-\end{figure*}
+\begin{minipage}{0.24\columnwidth}\centering
+\includegraphics[width=\linewidth,height=2.9cm,keepaspectratio]{rodilla-normal.jpg}\\[-1pt]{\scriptsize Normal, 114$^\circ$}
+\end{minipage}\hfill
+\begin{minipage}{0.24\columnwidth}\centering
+\includegraphics[width=\linewidth,height=2.9cm,keepaspectratio]{rodilla-sin-flexionar.jpg}\\[-1pt]{\scriptsize Sin flexionar, 153$^\circ$}
+\end{minipage}\hfill
+\begin{minipage}{0.24\columnwidth}\centering
+\includegraphics[width=\linewidth,height=2.9cm,keepaspectratio]{codo-normal.jpg}\\[-1pt]{\scriptsize Codo normal}
+\end{minipage}\hfill
+\begin{minipage}{0.24\columnwidth}\centering
+\includegraphics[width=\linewidth,height=2.9cm,keepaspectratio]{codo-abierto.jpg}\\[-1pt]{\scriptsize Codo abierto, 31$^\circ$}
+\end{minipage}
+\caption{Casos cualitativos: rodilla en el fondo de la carga (perfil) y codo al
+iniciar la subida (atrás), en un tiro normal y uno con el error pedido.}
+\label{fig:casos}
+\end{figure}
 
-\textbf{Protocolo.} No hay ángulos anotados a mano: la consigna es la etiqueta. Es débil, porque documenta la instrucción y no el ángulo efectivo, e independiente del sistema. La corrida base mide rodilla y codo a 15\,Hz y la llegada a 30\,Hz; la suelta de perfil se revisó a ojo en 8/61 tiros y en el resto se tomó del registro aproximado (rodilla y codo se miden en la carga, lejos de ese instante).
-
-\textbf{Postura.} Los avisos de poca flexión y de codo abierto aparecieron en los 5/5 tiros de cada consigna (Tabla~\ref{tab:conf}, Fig.~\ref{fig:tres}), sin abstenciones. Como cada consigna la ejecutó un solo tirador, el contraste informativo es dentro de ese tirador: P2 flexionó hasta $144$--$162^\circ$ con la consigna y $114$--$130^\circ$ en sus diez habituales; el codo de P3 midió $20$--$35^\circ$ con la consigna y entre $-2$ y $7^\circ$ en sus habituales con veredicto. La especificidad es menor que lo que sugiere la tabla: el aviso de codo abierto apareció también en 4/21 habituales, todos de P1 (zurdo y espejado), y en 8/20 tiros de otras consignas; el de flexión excesiva (``baja mucho'') apareció en 17/24 tiros de P3, cuyos habituales midieron $92$--$104^\circ$, junto al límite de $100^\circ$. La cobertura fue 54/61 en rodilla y 46/61 en codo.
-
-\textbf{Tiempo.} La consigna de soltar antes dio el aviso en 5/5, pero también lo dieron 14/29 habituales; la de soltar después no se detectó con el pico de rodilla (0/5). En total hubo 15/20 avisos en la dirección pedida y 22 correcciones en 78 veredictos sobre habituales (28\,\%), que pueden ser desvíos reales no pedidos o falsas alarmas.
-
-\textbf{Flujo integrado.} Al reprocesar los 61 tiros con el visualizador final (dos cámaras, vista automática, RF-DETR y coordinación combinada), poca flexión, codo abierto y soltar antes conservaron 5/5, y soltar después pasó de 0/5 a 2/5. En habituales con veredicto los avisos pasaron de 0/28 a 0/25 (rodilla), de 4/21 a 2/21 (codo) y de 14/29 a 10/28 (llegada), pero la cobertura bajó de 54 a 47, de 46 a 42 y de 59 a 53 tiros. Menos avisos no implican mayor exactitud cuando también baja la cobertura. La Fig.~\ref{fig:interfaz} muestra la salida de esa versión.
-
-\subsection{Suelta automática}\label{sec:suelta}
+\subsection{Suelta automática}
+\label{sec:suelta}
+La referencia se anotó cuadro a cuadro mediante el último contacto aparente entre mano y pelota, conservando un intervalo si hay ambigüedad. En la auditoría inicial de E-BARD y pose, 22 tomas obtuvieron marca y 21 tenían referencia única. El estimador quedó a un cuadro o menos en 13/21 (10/18 de perfil, 3/3 de atrás), con mediana de 17\,ms. A vista fija, sustituir la marca revisada por la habitual cambió 25 de 237 estados aplicables: cinco devoluciones erróneas verificadas, ocho abstenciones nuevas y doce casos inconcluyentes.
 
 \begin{table}[t]
-\caption{Error de la suelta frente a la marca visual en 33 recortes sin ocultamiento inducido (27 de perfil, 6 de atrás). Ambos modos dieron marca en 33/33.}
+\caption{Error absoluto de suelta en 33 recortes emparejados sin ocultamiento inducido (27 de perfil y seis de atrás). Ambos modos dieron marca en 33/33.}
 \label{tab:suelta}
 \centering\small
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Fuente & $\leq1$ cuadro & $\geq14$ cuadros\\
 \midrule
-Habitual (E-BARD 18, pose 15) & 12/33 & 8/33\\
-RF-DETR & \textbf{32/33} & \textbf{0/33}\\
+Habitual (E-BARD o pose) & 12/33 & 8/33\\
+RF-DETR + regla temporal & 32/33 & 0/33\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-La referencia es el último contacto visible mano--pelota, anotado cuadro a cuadro. En una primera auditoría (21 tomas con marca única), el estimador habitual quedó a un cuadro o menos en 13/21 (mediana 17\,ms, un cuadro a 60\,fps) y, con la vista fija, reemplazar la marca revisada por la automática cambió 25 de 237 veredictos: cinco devoluciones erróneas verificadas en video, ocho abstenciones y doce casos sin referencia concluyente.
+El banco de desarrollo incluye 38 recortes, cinco con supresión de detecciones. Se fijaron pose, vista y reglas. Se reutilizaron casos previos y se añadieron seis tiros de perfil. La anotación de gesto fue previa en perfil (salvo revisión de T5-07) y posterior en brazo trasero. Con RF-DETR y regla temporal desaparecieron 14 de 18 avisos del modo habitual. Cuatro avisos de codo a menos de $1{,}5^\circ$ del umbral persistieron con marca visual. Apareció un aviso de altura al límite ($-0{,}9$\,\%). Los cinco controles recurrieron a pose, con tres errores de al menos 31 cuadros y uno de cuatro. La Tabla~\ref{tab:suelta} cuantifica localización por toma.
 
-El banco de la Tabla~\ref{tab:suelta} fija pose, vista y reglas, y cambia solo la marca. Reúne tomas de auditorías previas (usadas al diseñar la regla de RF-DETR) y seis tiros nuevos con marca anotada antes de correr el sistema; es un resultado de desarrollo, no de prueba reservada. RF-DETR quedó a un cuadro o menos en 32/33 (la excepción, a dos cuadros) y el habitual en 12/33, con errores de 14 o más cuadros en 8. En los tres chequeos sensibles al instante, 14 de los 18 avisos que contradecían el gesto anotado desaparecieron con RF-DETR; los cuatro restantes (codos a menos de $1{,}5^\circ$ del umbral) también aparecen con la marca visual, y surgió un aviso nuevo de altura en el límite ($-0{,}9$\,\%). En cinco copias con la pelota borrada, el respaldo por pose erró por 31, 36 y 106 cuadros en tres; de ahí la abstención sin marca de RF-DETR. Esta tabla mide localización temporal: no evalúa la detección de pelota por cuadro ni la validez técnica del aviso, y la muestra casi no tiene codos cortos o muñecas bajas confirmados, por lo que no estima omisiones.
-
-\subsection{Coordinación: referencia visual y suelta automática}\label{sec:res-llegada}
+\subsection{Coordinación: referencia visual y suelta automática}
+\label{sec:res-llegada}
 \begin{table}[t]
-\caption{Coordinación por protocolo. T: tempranas avisadas (de 8). F: avisos en habituales (de 13). L: única tardía avisada. A: abstenciones. EB: exactitud balanceada.}
+\caption{Coordinación por protocolo. T: tempranas detectadas (de 8). F: avisos en habituales (de 13). L: detección de la única tardía. A: abstenciones en el conjunto del protocolo. EB: exactitud balanceada temprana/habitual.}
 \label{tab:llegada}
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
@@ -279,73 +380,90 @@ Método & T & F & L & A & EB\\
 \multicolumn{6}{@{}l}{\emph{A. Suelta visual, pose guardada (22 confirmados)}}\\
 Pico de rodilla & 6 & 9 & no & 1 & 0,53\\
 Meseta a $6^\circ$ & 5 & 2 & no & 0 & 0,74\\
-Fin de subida de pelvis & 5 & \textbf{0} & sí & 0 & 0,81\\
+Fin de subida de pelvis & 5 & 0 & sí & 0 & 0,81\\
 Bosque & 4 & 7 & no & 1 & 0,48\\
-Red clasificadora & 5 & \textbf{0} & no & 0 & 0,81\\
-Red de evento & \textbf{8} & 1 & no & 0 & 0,96\\
-Ridge de evento & \textbf{8} & \textbf{0} & no & 0 & \textbf{1,00}\\
+Red clasificadora & 5 & 0 & no & 0 & 0,81\\
+Red de evento & 8 & 1 & no & 0 & 0,96\\
+Ridge de evento & 8 & 0 & no & 0 & 1,00\\
 \midrule
-\multicolumn{6}{@{}l}{\emph{B. Suelta RF-DETR, pose de la app, perfil fijado (30 tiros)}}\\
+\multicolumn{6}{@{}l}{\emph{B. Suelta RF-DETR, pose de la app (30 tiros)}}\\
 Pico de rodilla & 7 & 6 & no & 1 & 0,67\\
-Ridge + pelvis & \textbf{8} & \textbf{1} & sí & 1 & \textbf{0,96}\\
+Ridge + pelvis & 8 & 1 & sí & 1 & 0,96\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-En el protocolo A (Tabla~\ref{tab:llegada}), ningún resumen de un número por tiro separó las tres tempranas de P2: reglas, bosque y red clasificadora las dejaron en rango. Las recuperaron los modelos que estiman el instante a partir de la curva completa (red de evento y ridge). La diferencia entre ambos es un aviso en un tiro, de modo que la conclusión es que el modelo lineal \emph{alcanza}, no que sea mejor. La ganancia es frágil: las tres tempranas de P2 vienen de la misma consigna, ridge las ubicó entre 118 y 153\,ms (a pocos milisegundos del margen) y ningún modelo de trayectoria avisó la tardía, probablemente porque al reservar P3 el entrenamiento no tiene desfases negativos. La regla de pelvis, en cambio, sí la detecta. Las 20 corridas con entradas permutadas que registró el desarrollo no superaron $\mathrm{EB}=0{,}75$; sin el detalle por corrida, lo tomamos como indicio descriptivo.
+En la Tabla~\ref{tab:llegada}, $\mathrm{EB}=\tfrac12(C_T/8+C_H/13)$, donde $C_T$ cuenta avisos tempranos correctos y $C_H$ resultados en rango de tiros habituales. Las abstenciones permanecen en los denominadores, sin sumar aciertos. Se informa la tardía aparte. En A, el pico y el bosque se abstuvieron en la misma temprana (T6-09). Frente a pelvis (5/8), la red de evento y ridge (8/8) recuperaron tres tempranas de P2 con marca manual; ridge estimó sus desfases entre 118 y 153\,ms. Las tres provienen de una sola consigna. En una búsqueda exploratoria separada (41 variantes) ridge y una red ampliada alcanzaron EB 1,00 en los mismos confirmados. Al desplazar la suelta un cuadro cambiaron 1 y 4 avisos, respectivamente. En 20 permutaciones de entradas dentro de cada tirador, el máximo fue 0,7452. La búsqueda y el contraste son descriptivos.
 
-Por eso el demo combina ambas señales: avisa temprana si ridge ubica $\Delta>100$\,ms, tardía si la pelvis ubica $\Delta<-100$\,ms, y se abstiene si se contradicen o falta una medida. En el protocolo B, con la vista fijada en perfil, ridge reajustada por pliegue con la pose de la aplicación y la suelta de RF-DETR, la combinación avisó 8/8 tempranas y la tardía, y bajó los avisos en habituales de 6 a 1, con 29/30 veredictos. Con la suelta de respaldo (16 E-BARD, 14 pose) detectó 7/8 tempranas pero con 4 falsos avisos, por lo que solo se aplica con suelta de RF-DETR. En los mismos 30 tiros, el visualizador con vista automática dio 7/8 tempranas, 1/13 avisos en habituales, la tardía y 28/30 veredictos: perdió T5-10 al clasificar de frente una toma de perfil. El modelo desplegado se ajustó con las 44 trayectorias anotadas, por lo que estas cifras no evalúan esa versión final con datos nuevos.
+En B, los 22 confirmados y ocho dudosos de P1 se evaluaron con pose de aplicación. Los otros 20 tiros se usaron para revisión y ajuste si eran elegibles. Ridge se reajustó con marcas visuales de los otros dos tiradores. En los mismos 30 recortes, con respaldo (16 E-BARD y 14 pose) pico y combinación dieron 4/8 y 7/8 tempranas, con coberturas 23/30 y 26/30. Con marca visual dieron 7/8 y 8/8, ambos con cobertura 29/30.
 
-\subsection{Casos, consistencia y reconstrucción}
-La Fig.~\ref{fig:fallos} muestra cómo fallan las decisiones temporales. En T5-07, la suelta habitual cayó 14 cuadros (233\,ms) antes, con el tirador aún en la carga: el máximo de extensión se midió en $75{,}4^\circ$ y el sistema pidió estirar el brazo, mientras que con la marca visual da $176{,}5^\circ$. En T6-02 (suelta tardía), la rodilla queda extendida varios cuadros con la pelota en la mano: con RF-DETR el pico dio $+33{,}3$\,ms (en rango) y el fin de subida de pelvis $-266{,}7$\,ms (tardía).
+Ridge avisa temprana y pelvis tardía. Se abstienen ante contradicción o faltantes. Pelvis usa una banda de 1,5 y un ascenso mínimo de 4, en centésimos de nariz--tobillos. Con RF-DETR, la combinación recuperó T5-08 (temprana) y la tardía. Ambos métodos dieron 29/30 veredictos. El pico se abstuvo en un habitual y la combinación en un dudoso (Tabla~\ref{tab:matriz-llegada}). En la app se usa la combinación solo en perfil con RF-DETR. El respaldo y la marca manual conservan el pico.
+
+\begin{table}[t]
+\caption{Matriz de coordinación con suelta RF-DETR (30 tiros). Cada celda indica pico / ridge + pelvis. En los dudosos se muestran salidas sin clase confirmada.}
+\label{tab:matriz-llegada}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Clase visual & Temprana & En rango & Tardía & Abst.\\
+\midrule
+Temprana & 7 / 8 & 1 / 0 & 0 / 0 & 0 / 0\\
+Habitual & 6 / 1 & 6 / 12 & 0 / 0 & 1 / 0\\
+Tardía & 0 / 0 & 1 / 0 & 0 / 1 & 0 / 0\\
+Dudoso & 7 / 7 & 1 / 0 & 0 / 0 & 0 / 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Casos, consistencia y reconstrucción}\label{sec:casos}
+\textbf{BARD.} Se excluyó un recorte en que un gráfico tapaba al tirador. De 50 revisados, el seguimiento fue satisfactorio en 45 y parcial en cinco; la pose fue utilizable en 37, parcial en diez y no utilizable en tres. En dos recortes la pose mezcló o siguió a otro jugador. El piloto con dos tiros del mismo jugador, inicializado con un punto manual, mostró dedos menos distinguibles y más variación en la longitud proyectada del brazo en la vista lejana. Las oclusiones y los cortes de transmisión limitan la inspección.
+
+Las Figs.~\ref{fig:casos} y~\ref{fig:fallos} muestran casos de postura y sensibilidad a la fase. En T5-07, con pose fija, adelantar la suelta 14 cuadros (233\,ms) desplazó la ventana a la carga ($75{,}4^\circ$ frente a $176{,}5^\circ$ con marca visual en 3162). En T6-02, el pico dio $+66{,}7$\,ms en base. Con RF-DETR, dio $+33{,}3$\,ms y pelvis, $-266{,}7$\,ms. En video se ve la meseta de rodilla con la pelota en mano.
 
 \input{fallos}
 
-\textbf{Consistencia.} En 32 de 38 comparaciones válidas (13 chequeos), el rango intercuartil de los diez habituales de cada tirador propio superó al de tandas del mismo tamaño de SPL a 60\,Hz (en pie adelantado, 3,1 a 4,0 veces). La diferencia puede deberse a ruido de pose en video real y a tiradores menos regulares: márgenes fijados con la variabilidad de SPL avisarían de más.
+En 32 de 38 comparaciones válidas, que abarcan 13 chequeos, el rango intercuartil de diez tiros habituales propios fue mayor que el de tandas del mismo tamaño en la sesión SPL de 60\,Hz. En pie adelantado fue 3,1--4,0 veces mayor. El protocolo mide repetibilidad; la variabilidad del gesto y el error de pose pueden contribuir a la diferencia.
 
-\textbf{Triangulación.} Cubrió 5094 cuadros emparejados con el 99\,\% de los puntos usables en ambas vistas y medianas de reproyección de 2,4--5,1\,px de perfil y 3,7--7,4\,px desde atrás. Aun así, en esa calibración sin medidas de cancha la focal de perfil quedó en la cota de 1,5 veces la de ficha en 4 de 6 tandas; con la calibración métrica, solo 2/6 tandas pasaron el control métrico del piso y, frente a marcas manuales, los ángulos difirieron entre $1{,}3^\circ$ y $16{,}8^\circ$. Una reproyección baja no fija la profundidad: con focal y distancia libres, pares focal--distancia distintos proyectan casi igual a un objeto de poca profundidad relativa, y el error se traslada a la escala y a los ángulos 3D. Por eso descartamos la triangulación como referencia angular.
+La triangulación exploratoria cubrió 5094 cuadros emparejados y el 99\,\% de los puntos en ambas vistas. Las medianas de reproyección por tanda fueron 2,4--5,1\,px de perfil y 3,7--7,4\,px desde atrás. Solo 2/6 tandas pasaron el control métrico de piso, con discrepancias angulares de 1,3$^\circ$ a 16,8$^\circ$ frente a marcas manuales. Una proyección cercana puede coexistir con sesgos de profundidad o escala. Se descartó la triangulación como referencia angular de H1.
 
-\textbf{Costo.} En una RTX 4060 Laptop, con el estimador habitual y clips de 195 cuadros, la versión inicial tardaba una mediana de 23,7\,s por análisis con una cámara y 48,4\,s con dos (107 y 213\,s en el CPU i7-13700H). Con lectura secuencial de cuadros y modelos precargados al iniciar, las medianas por serie bajaron a 8,5--11,1\,s y 19,8--20,5\,s, tras un arranque de 6--26\,s, con salidas idénticas a las de referencia. Esas series no usan RF-DETR; su pasada de suelta, medida aparte en la misma RTX 4060 y otra revisión, tomó 11,0--12,8\,s por recorte. El banco de la Tabla~\ref{tab:suelta} usó una RTX 3050 y sus tiempos no se comparan.
-
-%======================================================================
 \section{Discusión}
-\textbf{H1: una postura se ve; un instante, menos.} Los avisos de rodilla y codo respaldan H1 para dos errores, en su vista, y para los dos tiradores que los ejecutaron; no la validan en general. La separación es clara dentro de cada tirador, pero los rangos fijos chocan con la variabilidad entre tiradores: P3 flexiona habitualmente cerca de $100^\circ$ y recibe ``baja mucho''. Dos factores plausibles explican los fallos de los chequeos de tiempo. A 30\,Hz un cuadro son 33\,ms, un tercio del margen de 100\,ms, y la extensión de rodilla es una meseta, de modo que el máximo es un evento mal definido. Además, si la suelta se desplaza, la ventana cae en otra fase (T5-07); con la pose fija, cambiar solo la marca alteró esos avisos (Sec.~\ref{sec:suelta}).
+\textbf{Postura y tiempo.} H1 recibe apoyo para dos errores y vistas. Cada grupo positivo procede de un tirador y su consigna es una etiqueta débil. El alcance depende de la cobertura. A 30\,Hz, un cuadro equivale a un tercio del margen de 100\,ms. Una meseta de rodilla o un cambio de ventana pueden alterar el aviso.
 
-\textbf{H2: menos centímetros no es mejor veredicto.} H2 no se sostuvo en el agregado de cinco chequeos. El MPJPE promedia 12 articulaciones y todos los cuadros del gesto, mientras que un veredicto depende de un ángulo, en un instante y cerca de un umbral. En los chequeos traseros, la referencia es un ángulo en el plano frontal y la pose 2D ya lo observa con poco ruido; el \emph{lifter} vuelve a estimar esas coordenadas junto con la profundidad, y una hipótesis compatible es que su error en el plano baste para cruzar umbrales. Una explicación compatible con el aumento en codo en el armado es que el ajuste por mínimos cuadrados contrae las predicciones hacia la pose media; no medimos el error por componente para confirmarlo. El 3D sí aportó donde el 2D es ciego (rodilla desde atrás), aunque con muchas correcciones de más. Por eso el demo trabaja en 2D y asigna cada chequeo a la vista donde su plano es visible.
+\textbf{Precisión espacial y utilidad del 3D.} El MPJPE promedia articulaciones y cuadros; cada veredicto depende de segmentos e instantes específicos. En las vistas admitidas, el 2D directo logró mayor acuerdo global y evitó estimar profundidad. La recuperación parcial de la flexión desde atrás motiva estudiar 3D cuando falta la vista adecuada.
 
-\textbf{H3 y coordinación: pocos tiradores.} H3 no se sostuvo. La brecha entre entrenamiento y validación aparece desde la primera época y la validación casi no mejora; esto es más compatible con que la red no aprendiera una corrección transferible a otro tirador que con un sobreajuste progresivo, aunque no lo demostramos. Una interpretación plausible del resultado es que su punto de partida dentro del hueco es la interpolación lineal sin suavizar, mientras que Savitzky--Golay suaviza también allí: si la corrección residual queda cerca de cero, la red conserva la desventaja de la interpolación lineal. En coordinación, la información útil estaba en la forma de la curva, pero un modelo lineal la aprovechó igual que una red. Con tres a cinco tiradores, el límite no parece ser la capacidad del modelo sino la cantidad y diversidad de tiradores con referencia.
+\textbf{Relleno y alcance.} La brecha entrenamiento--validación es compatible con sobreajuste. En video propio, la segunda diferencia mide estabilidad y falta referencia de posición. Los tiros y recortes de un mismo tirador son dependientes. Con tres tiradores propios y cinco en SPL, informamos métricas descriptivas sin intervalos de confianza por tirador.
 
-\textbf{Amenazas a la validez.} Los tiros de un mismo tirador no son independientes: las cifras de 61 tiros equivalen, para cada consigna, a la respuesta de una persona. Las consignas no miden el ángulo, los habituales pueden tener errores y no hay referencia angular independiente. SPL usa captura sin marcadores, cinco tiradores y ruido simulado independiente por cuadro. Los bancos de suelta y coordinación reutilizan tomas del desarrollo, y la tardía confirmada es una sola. Ningún resultado es confirmatorio; no usamos intervalos de confianza porque supondrían independencia entre tiros.
+\textbf{Despliegue.} En el demo web con RTX 4060, RF-DETR elevó la mediana de 49 a 57\,s por toma. La latencia depende del equipo, vista, longitud y ruta de modelos. La interfaz muestra medidas y motivos de abstención (Fig.~\ref{fig:interfaz}). El ajuste desplegado de coordinación usa 44 trayectorias con referencia visual y pose utilizable. La Tabla~\ref{tab:llegada} usa ajustes por pliegue.
 
 \begin{figure}[!b]
 \centering
-\includegraphics[height=3.0cm]{demo-t504.jpg}
-\caption{Interfaz final con T5-04 (consigna ``sin flexionar''): la vista de perfil midió $155{,}7^\circ$ en rodilla y emitió el aviso de poca flexión.}
+\includegraphics[viewport=105 562 650 1332,clip,height=3.6cm]{demo-t504.jpg}\quad
+\includegraphics[viewport=1430 997 1998 1362,clip,height=3.6cm]{demo-t504.jpg}
+\caption{Detalle de la interfaz del demo en T5-04. Se muestran la pose de perfil y el aviso de poca flexión durante la carga.}
 \label{fig:interfaz}
 \end{figure}
 
 \section{Conclusiones}
-Con un celular y pose 2D, el sistema detectó los dos errores de postura pedidos (poca flexión de rodilla y codo abierto) en los tiradores que los ejecutaron, declarando la vista, el instante y los motivos de abstención (H1, con respaldo limitado). Ajustar MotionBERT redujo el error 3D pero aumentó las discrepancias de veredicto (H2 no se sostuvo), salvo en la rodilla vista desde atrás. La red de relleno no superó a Savitzky--Golay (H3 no se sostuvo), y para la coordinación un modelo lineal sobre la curva de la pierna alcanzó lo mismo que una red. En los chequeos que dependen de la suelta, ubicarla con RF-DETR y abstenerse sin ella eliminó 14 de 18 avisos contrarios al gesto en el banco auditado. Validar el sistema requiere más tiradores y sueltas tardías confirmadas, una referencia angular independiente (captura con marcadores), mayor cadencia de grabación y tomas cercanas para los chequeos de mano.
+H1 recibió apoyo para poca flexión de rodilla y apertura excesiva de codo en la muestra inducida. RF-DETR con la regla temporal mejoró la localización de la suelta en desarrollo. H2 no se sostuvo en el total de veredictos: el ajuste de MotionBERT redujo el MPJPE y recuperó parte de la flexión desde atrás, con menor acuerdo agregado que 2D. H3 tampoco se sostuvo: Savitzky--Golay dio menor RMSE en los ocho escenarios del tirador de prueba. Los resultados favorecen una aplicación 2D con chequeos por vista y abstención explícita. La evaluación futura requiere más tiradores y sueltas tardías, referencia angular independiente y vistas cercanas de la mano.
 
 \section*{Código y datos}
-\href{https://github.com/lucafassio/TPF-CV/tree/\rev}{Repositorio (revisión 10930b5)} y protocolos de
-\repo{docs/spl/README.md}{pose 3D},
-\repo{docs/interpolacion/README.md}{relleno},
-\repo{docs/piloto/estabilidad-demo/README.md}{postura},
-\repo{docs/piloto/avisos-suelta/README.md}{suelta},
-\repo{docs/piloto/llegada-temporal/README.md}{coordinación},
-\repo{docs/piloto/llegada-automatica/README.md}{coordinación automática} y
-\repo{docs/piloto/latencia-demo/reutilizacion-modelos.md}{latencia}.
-Datos: \href{https://github.com/Sport-Performance-Lab/SPL-Open-Data}{SPL Open Data} (CC BY-NC-SA 4.0) y
+
+\href{https://github.com/lucafassio/TPF-CV/tree/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50}{Repositorio con acceso autorizado} y protocolos de
+\href{https://github.com/lucafassio/TPF-CV/blob/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50/docs/spl/README.md}{pose 3D},
+\href{https://github.com/lucafassio/TPF-CV/blob/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50/docs/interpolacion/README.md}{relleno},
+\href{https://github.com/lucafassio/TPF-CV/blob/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50/docs/piloto/estabilidad-demo/README.md}{postura},
+\href{https://github.com/lucafassio/TPF-CV/blob/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50/docs/piloto/avisos-suelta/README.md}{suelta} y
+\href{https://github.com/lucafassio/TPF-CV/blob/5e7ad55f4a70b9dd4a15c83dc32a5c2b8b4c9e50/docs/piloto/llegada-automatica/README.md}{coordinación}.
+Datos públicos:
+\href{https://github.com/Sport-Performance-Lab/SPL-Open-Data}{SPL Open Data} (CC BY-NC-SA 4.0) y
 \href{https://huggingface.co/datasets/GabrieleGiudici/BARD}{BARD}. Pesos:
 \href{https://huggingface.co/GabrieleGiudici/E-BARD-detection-models}{E-BARD} y
-\href{https://github.com/rish-mishra/ArcVision}{RF-DETR de ArcVision}. Los videos propios no se publican porque muestran a los tiradores.
+\href{https://github.com/rish-mishra/ArcVision}{RF-DETR de ArcVision}. Los videos
+propios se conservan bajo acceso del equipo.
 
 %======================================================================
 \begin{thebibliography}{99}
 \footnotesize
-
-\bibitem{simcc} Y.~Li \emph{et al.}, ``SimCC: A simple coordinate classification perspective for human pose estimation,'' in \emph{Proc. ECCV}, 2022. \href{https://doi.org/10.1007/978-3-031-20068-7_6}{[Enlace]}.
 
 \bibitem{rtmpose} T.~Jiang \emph{et al.}, ``RTMPose: Real-time multi-person pose
 estimation based on MMPose,'' preprint \href{https://arxiv.org/abs/2303.07399}{arXiv:2303.07399}, 2023.
@@ -362,16 +480,14 @@ two-stages distillation,'' in \emph{Proc. ICCV Workshops}, 2023. \href{https://o
 \bibitem{yolox} Z.~Ge \emph{et al.}, ``YOLOX: Exceeding YOLO series in 2021,''
 preprint \href{https://arxiv.org/abs/2107.08430}{arXiv:2107.08430}, 2021.
 
+\bibitem{yolov8} G.~Jocher, A.~Chaurasia, J.~Qiu, ``Ultralytics YOLOv8,'' 2023.
+[Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+
 \bibitem{bard} G.~Giudici, A.~Maurino, P.~Zuccolotto, ``BARD: A basketball action
 recognition dataset for multi-label classification,'' \emph{Computer Vision and Image Understanding}, 2026, art.~104713. \href{https://doi.org/10.1016/j.cviu.2026.104713}{[Enlace]}.
 
-\bibitem{yolov8} G.~Jocher, A.~Chaurasia, J.~Qiu, ``Ultralytics YOLOv8,'' software, 2023.
-\url{https://github.com/ultralytics/ultralytics}
-
-\bibitem{detr} N.~Carion \emph{et al.}, ``End-to-end object detection with transformers,'' in \emph{Proc. ECCV}, 2020. \href{https://doi.org/10.1007/978-3-030-58452-8_13}{[Enlace]}.
-
 \bibitem{rfdetr} I.~Robinson \emph{et al.}, ``RF-DETR: Neural architecture search
-for real-time detection transformers,'' in \emph{Proc. ICLR}, 2026. \href{https://iclr.cc/virtual/2026/poster/10007257}{[Enlace]}.
+for real-time detection transformers,'' in \emph{Proc. ICLR}, 2026, arXiv:2511.09554. \href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/5bed8703db85ab27dc32f6a42f8fbdb6-Abstract-Conference.html}{[Enlace]}.
 
 \bibitem{videopose3d} D.~Pavllo \emph{et al.}, ``3D human pose estimation in video
 with temporal convolutions and semi-supervised training,'' in \emph{Proc. CVPR},
@@ -382,9 +498,7 @@ learning human motion representations,'' in \emph{Proc. ICCV}, 2023. \href{https
 
 \bibitem{h36m} C.~Ionescu \emph{et al.}, ``Human3.6M: Large scale datasets and
 predictive methods for 3D human sensing in natural environments,'' \emph{IEEE
-TPAMI}, vol.~36, no.~7, 2014. \href{https://doi.org/10.1109/TPAMI.2013.248}{[Enlace]}.
-
-\bibitem{hz} R.~Hartley, A.~Zisserman, \emph{Multiple View Geometry in Computer Vision}, 2.\textsuperscript{a} ed., Cambridge University Press, 2004.
+TPAMI}, vol.~36, no.~7, 2014. \href{https://vision.imar.ro/human3.6m/pami-h36m.pdf}{[Enlace]}.
 
 \bibitem{okazaki} V.~H.~A. Okazaki, A.~L.~F. Rodacki, M.~N. Satern, ``A review on
 the basketball jump shot,'' \emph{Sports Biomechanics}, vol.~14, no.~2,
@@ -396,7 +510,7 @@ free-throw shooting,'' \emph{Human Movement Science}, vol.~31, no.~2, pp.~360--3
 
 \bibitem{ammar} A.~Ammar \emph{et al.}, ``Free throw shot in basketball: kinematic
 analysis of scored and missed shots during the learning process,'' \emph{Sport
-Sciences for Health}, vol.~12, no.~1, pp.~27--33, 2016.
+Sciences for Health}, vol.~12, no.~1, pp.~27--33, 2016. \href{https://scholars.georgiasouthern.edu/en/publications/free-throw-shot-in-basketball-kinematic-analysis-of-scored-and-mi/}{[Enlace]}.
 
 \bibitem{okubo} H.~Okubo, M.~Hubbard, ``Dynamics of the basketball shot with
 application to the free throw,'' \emph{J. Sports Sciences}, vol.~24, no.~12,
@@ -404,21 +518,21 @@ pp.~1303--1314, 2006. \href{https://doi.org/10.1080/02640410500520401}{[Enlace]}
 
 \bibitem{cabarkapa} D.~Cabarkapa \emph{et al.}, ``Biomechanical characteristics of proficient free-throw shooters---markerless motion capture analysis,'' \emph{Frontiers in Sports and Active Living}, vol.~5, art.~1208915, 2023. \href{https://doi.org/10.3389/fspor.2023.1208915}{[Enlace]}.
 
-\bibitem{wissel} H.~Wissel, \emph{Basketball: Steps to Success}, 3.\textsuperscript{a} ed., Human Kinetics, 2012 (manual de entrenamiento).
+\bibitem{wissel} H.~Wissel, \emph{Basketball: Steps to Success}, 3.\textsuperscript{a} ed., Human Kinetics, 2012. \href{https://us.humankinetics.com/products/basketball-3rd-edition-epub}{[Manual de entrenamiento]}.
 
 \bibitem{lin} T.~Lin \emph{et al.}, ``Towards an understanding of situated AR
 visualization for basketball free-throw training,'' in \emph{Proc. CHI}, 2021. \href{https://doi.org/10.1145/3411764.3445649}{[Enlace]}.
 
 \bibitem{miyazawa} S.~Miyazawa, S.~Kimura, G.~Lopez, ``A real-time visual feedback
 system for improving basketball shooting form,'' \emph{Int. J. Activity and
-Behavior Computing}, vol.~2025, no.~1, 2025. \href{https://www.jstage.jst.go.jp/article/ijabc/2025/1/2025_43/_article}{[Enlace]}.
+Behavior Computing}, vol.~2025, no.~1, pp.~1--17, 2025. \href{https://www.jstage.jst.go.jp/article/ijabc/2025/1/2025_43/_article}{[Enlace]}.
 
 \bibitem{spl} MLSE Sport Performance Lab, ``SPL Open Data: basketball free
-throws,'' conjunto de datos, 2024.
+throws,'' 2024. [Online]. Available:
 \url{https://github.com/Sport-Performance-Lab/SPL-Open-Data}
 
 \bibitem{breiman} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45,
-no.~1, pp.~5--32, 2001. \href{https://doi.org/10.1023/A:1010933404324}{[Enlace]}.
+no.~1, pp.~5--32, 2001. \href{https://link.springer.com/article/10.1023/A:1010933404324}{[Enlace]}.
 
 \bibitem{savgol} A.~Savitzky, M.~J.~E. Golay, ``Smoothing and differentiation of
 data by simplified least squares procedures,'' \emph{Analytical Chemistry},
